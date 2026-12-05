@@ -53,6 +53,10 @@ body {
 /* text in the pixel letters of pixel.js: an SVG that takes the colour of its place */
 .px { display: block; height: 14px; width: auto; flex: none; }
 [data-icon] > .px, .icon .px { height: 27px; }
+/* an icon drawn twice (pixel.smoothIcon, 2026-12-05): Kuroi shows the smooth one, the others the pixels */
+svg.smooth { display: none; height: 27px; width: auto; flex: none; }
+body[data-theme="kuroi"] svg.smooth { display: block; }
+body[data-theme="kuroi"] svg.px:has(+ svg.smooth) { display: none; }
 
 /* the same text twice: in pixel letters, and in the letters of the device for a look
    without pixel art */
@@ -350,9 +354,15 @@ body[data-view="donut"]:not([data-mode="learn"]) #ring-forms { display: grid; }
 body[data-view="map"]:not([data-mode]) #world-steps { display: grid; }
 #world-steps button { width: 46px; min-height: 44px; padding: 0; }
 #world-steps [data-icon] > .px { height: 18px; }
-/* (on a narrow screen the group of time, with one step since 2026-12-04, takes the bottom: these
-   two and those of the surfaces lie above it, as the row FLAT / IN SPACE) */
-@media (max-width: 699px) { #world-steps, #ring-forms { bottom: 84px; } }
+/* On a phone these two and those of the surfaces lie low, beside the group of time, right above
+   the bar (2026-12-05, the developer: "the up and down change world button should moved lower,
+   next to the time changing part. right above the main controls"; above it from 2026-12-04; the
+   surfaces' alike, the agents' choice); the row FLAT / IN SPACE stays above. A narrow phone takes
+   buttons of 40 pixels in both, so that they lie side by side (check_phone). */
+@media (max-width: 380px) {
+  #world-steps button, #ring-forms button, #time button { width: 40px; }
+  #world-steps, #ring-forms, #time { gap: 5px; }
+}
 /* Time on the screen (the developer, 2026-11-24: "Move time to the main Map screen ... Remove
    time from the menu"): at the bottom left of the map and of the surfaces (where #ring-forms
    is at the right), and of a big map; not on the third screen (it plays at one generation a
@@ -447,9 +457,9 @@ body[data-view="organism"][data-shows="numbers"] #organism-fate { display: grid;
 body[data-view="organism"] #hint { bottom: 180px; }  /* above the legend and the small map */
 /* the screen DONUT: above its two buttons */
 body[data-view="donut"]:not([data-mode="learn"]) #hint { bottom: 120px; }
-/* (on a narrow screen up and down lie above the group of time, 2026-12-04: the hint above them) */
+/* (on a narrow screen up and down lie beside the group of time since 2026-12-05: the hint above them) */
 @media (max-width: 699px) {
-  body[data-view="donut"]:not([data-mode="learn"]) #hint, body[data-view="map"]:not([data-mode]) #hint { bottom: 188px; }
+  body[data-view="donut"]:not([data-mode="learn"]) #hint, body[data-view="map"]:not([data-mode]) #hint { bottom: 140px; }
 }
 @media (orientation: landscape) { body[data-view="organism"] #hint { bottom: auto; top: 10px; left: auto; right: 72px; transform: none; max-width: min(360px, calc(100% - 392px)); } }  /* at the top right, beside the menu's button */
 /* the view GRAPH of the third screen: the cells of the window as a piece of a directed
@@ -757,6 +767,10 @@ body[data-playing="1"] #mascot { animation: hop 0.8s steps(1) infinite; }
 #view-kana { font-size: 12px; line-height: 1; color: var(--dim); font-weight: 700; }
 .hud-line { display: flex; flex-wrap: wrap; gap: 5px 12px; max-width: calc(100vw - 170px); }  /* (clear of the menu's button at the top right, round 50) */
 body[data-view="map"] .donut-only { display: none; }  /* the second line: ring and organism */
+/* the name of the world on the map (2026-12-05: CONWAY'S LIFE, BOUNCE GAS II, ... in place of MAP): on a
+   narrow phone a little smaller, so that the card stays inside the screen */
+body[data-view="map"] .hud-title { max-width: calc(100vw - 110px); }  /* (nothing at the top right of the map since round 51) */
+@media (max-width: 370px) { body[data-view="map"] .hud-title .px { height: 14px; } }
 /* On the third screen the picture keeps clear of this card, and a picture must not move
    because a number got longer or another view counts other things: the card has one
    size there, whatever it says (its two counts each on a line of their own). */
@@ -779,7 +793,11 @@ body[data-view="donut"] #view-kana, body[data-view="organism"] #view-kana { colo
   padding: 6px 12px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow);
   font-size: 13px; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.2s steps(4);
 }
-#hint.on { opacity: 1; }
+/* a swipe over it takes it away at once (2026-12-05, the developer: "the texts popping about,
+   explaining screens when they are switched should be swipable away"; app-basics.js): it takes
+   the finger only while it is shown, and goes without fading */
+#hint.on { opacity: 1; pointer-events: auto; touch-action: none; cursor: grab; }
+#hint.swiped { transition: none; }
 #stamp-bar {
   position: absolute; top: 66px; right: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;  /* (below the menu's button, round 50) */
   padding: 6px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow);
@@ -1076,6 +1094,42 @@ body[data-theme="kuroi"] #explanation h2 .plain { font-size: 18px; letter-spacin
   .cells i { width: 15px; height: 15px; }
 }
 
+/* ---- a desktop: the picture on the left, a column at the right (2026-12-05, the developer:
+   "Desktop and mobile will have somewhat different layouts"; "there should be a big screen on the
+   left. That is the map graphic. That has to be streched wider and higher, fill the screen"; "move
+   the box with the onigiri on the top left, to the right side"; "move the time changing menu also to
+   the right"; the explanations "should appear on the right. If possible not overlapping menu
+   elements"). On the map and the surfaces of the game (body[data-split], logic.splitShown; they chose
+   "Map + Surfaces" and "Solid column": the picture never lies under the column). The bar stays at the
+   bottom. From the top of the column: the card (the onigiri), the universe's name or the stamp bar or
+   the legend of the cube, the hint; at its bottom up and down (and FLAT / IN SPACE), then time. */
+body[data-split="1"] { --side: clamp(420px, 30vw, 520px); }
+body[data-split="1"] #stage::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: var(--side); box-sizing: border-box;
+  background: var(--surface-2); border-left: var(--px) solid var(--ink);
+}
+body[data-theme="kuroi"][data-split="1"] #stage::before { border-left-width: 1px; }
+body[data-split="1"] :is(#view, #donut, #cube, #universe) { right: auto; width: calc(100% - var(--side)); }  /* (a canvas takes its own width with auto) */
+body[data-split="1"][data-view] #hud {
+  left: auto; right: 12px; top: 12px; width: calc(var(--side) - 24px); box-sizing: border-box;
+  background: var(--surface); border-color: var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); color: var(--ink);
+}
+body[data-split="1"][data-view] #view-kana { color: var(--dim); opacity: 1; }
+body[data-split="1"] :is(.hud-title, .hud-line) { max-width: none; }
+body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) {
+  left: auto; right: 12px; top: 118px; bottom: auto; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box; text-align: left;
+}
+body[data-split="1"][data-view] #cube-legend { color: var(--ink); }
+body[data-split="1"][data-view] #stamp-bar { justify-content: flex-start; }
+body[data-split="1"][data-view] #hint {
+  left: auto; right: 12px; top: 190px; bottom: auto; transform: none; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box;
+  text-align: left; font-size: 15px; line-height: 1.45; padding: 10px 14px;
+}
+body[data-split="1"][data-cube="1"][data-view="donut"] #hint { top: 250px; }  /* (below the legend of the cube) */
+body[data-split="1"][data-view] #time { left: auto; right: 12px; bottom: 14px; gap: 6px; }
+body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 12px; bottom: 104px; grid-auto-flow: column; }  /* (side by side: a low window keeps room for the hint) */
+body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px; }
+
 /* Big maps (bigmap.js): a huge pattern as a map only; the other canvases and controls give way */
 #bigmap { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
 body[data-theme="kuroi"] #bigmap { image-rendering: auto; }
@@ -1259,7 +1313,7 @@ body[data-rpg] { overflow: hidden; }
          Surface, should be added to the Map view. It should switch between the worlds") -->
     <div id="world-steps" class="steps" role="group" aria-label="The world">
       <button type="button" id="world-up" title="The world before (up arrow key)" aria-label="The world before" data-icon="up"></button>
-      <button type="button" id="world-down" title="The next world: Conway's Life, Bounce Gas II, Bounce Gas 3D, Critters, Wolfram universes (down arrow key)" aria-label="The next world" data-icon="down"></button>
+      <button type="button" id="world-down" title="The next world: Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, Wolfram universes (down arrow key)" aria-label="The next world" data-icon="down"></button>
     </div>
     <div id="ring-forms" class="steps" role="group" aria-label="The surface of the world">
       <button type="button" id="form-up" title="The surface before (up arrow key)" aria-label="The surface before" data-icon="up"></button>
@@ -1270,7 +1324,8 @@ body[data-rpg] { overflow: hidden; }
          slower and faster set how many generations one picture jumps -->
     <div id="time" role="group" aria-label="Time">
       <span class="time-name" data-px="TIME" aria-hidden="true"></span>
-      <button type="button" id="reset" title="Back to the start (key Home)" aria-label="Back to the start" data-icon="reset"></button>
+      <!-- (back to the start has no button since 2026-12-05, the developer: "remove the 'Back to the
+           Start' Button"; the key Home still does it) -->
       <button type="button" id="back" title="One generation back (key ,)" aria-label="One generation back" data-icon="back"></button>
       <!-- one generation, beside one back and slower (2026-12-04, the developer: "Move the single step
            button next to the single back step button, and next to the "slower" button"); where the
@@ -1848,7 +1903,7 @@ body[data-rpg] { overflow: hidden; }
         <div class="book-page">
           <div class="group" data-px="CONWAY'S LIFE"></div>
           <div class="title" data-px="THE MAP"></div>
-          <p><b>Map</b> <span lang="ja">(マップ)</span> is Conway's Game of Life, in Japanese <span lang="ja">ライフゲーム</span>: a cell is born with exactly 3 alive neighbours, stays alive with 2 or 3, and dies otherwise. There are only two kinds of cells, alive and dead; a dead cell is empty ground. A finger or the mouse sets and unsets cells; two fingers or the wheel zoom and move. The buttons of <b>time</b> at the bottom of the screen go back to the start, one generation back, and slower or faster.</p>
+          <p><b>Map</b> <span lang="ja">(マップ)</span> is Conway's Game of Life, in Japanese <span lang="ja">ライフゲーム</span>: a cell is born with exactly 3 alive neighbours, stays alive with 2 or 3, and dies otherwise. There are only two kinds of cells, alive and dead; a dead cell is empty ground. A finger or the mouse sets and unsets cells; two fingers or the wheel zoom and move. The buttons of <b>time</b> go one generation back or on, and slower or faster; the key Home goes back to the start.</p>
           <p>In between, the colour passes step by step from young to old (close up, where cells are faces, the face changes at 12). So a block, which never changes, is soon all old; a glider and everything that blinks keep showing new and young cells; and where something is happening, the colours are mixed. The lights of the donut have the same colours. One look leaves the ages out: in <b>Kuroi</b> (Look, in the menu) there is black and white and nothing else, and an alive cell is white however old it is.</p>
         </div>
       </article>
@@ -2400,10 +2455,12 @@ body[data-rpg] { overflow: hidden; }
              the row and its words are the agents' choice, docs/decisions-4-rounds-27.md, round 31) -->
         <div id="rule-list" class="row" role="group" aria-label="The rule">
           <button type="button" data-rule="life" aria-pressed="true" title="Conway's Game of Life: a cell is born with 3 alive neighbours and stays alive with 2 or 3" data-px="CONWAY'S LIFE"></button>
+          <!-- round 46 (2026-11-26): the fourth rule, Critters (plans/2026-11-25-critters.md); second in the
+               row since 2026-12-05 (the developer: "this should be the order: conway's life, critters,
+               Bouncing Balls, Bouncing Balls 3D, Wolfram"; logic.WORLD_ORDER) -->
+          <button type="button" data-rule="critters" aria-pressed="false" title="Critters: blocks of 2 x 2 cells and two tables that take turns; four particles together fly as a glider, none is born and none dies" data-px="CRITTERS"></button>
           <button type="button" data-rule="bounce" aria-pressed="false" title="Bounce Gas II: blocks of 2 x 2 cells; particles fly diagonally and bounce, none is born and none dies" data-px="BOUNCE GAS II"></button>
           <button type="button" data-rule="bounce3d" aria-pressed="false" title="Bounce Gas 3D: a cube of cells in space, blocks of 2 x 2 x 2; particles fly along the diagonals of the cube, none is born and none dies" data-px="BOUNCE GAS 3D"></button>
-          <!-- round 46 (2026-11-26): the fourth rule, Critters (plans/2026-11-25-critters.md) -->
-          <button type="button" data-rule="critters" aria-pressed="false" title="Critters: blocks of 2 x 2 cells and two tables that take turns; four particles together fly as a glider, none is born and none dies" data-px="CRITTERS"></button>
           <!-- round 48 (2026-11-27): the mode of the Wolfram universes (plans/2026-11-27-wolfram-universes.md) -->
           <button type="button" data-rule="wolfram" aria-pressed="false" title="Wolfram universes: runs of the Wolfram model's rules that grow their own space, computed ahead and played back; read only" data-px="WOLFRAM"></button>
         </div>
@@ -2552,7 +2609,7 @@ body[data-rpg] { overflow: hidden; }
       <div id="map-about-says">
       <!-- Conway's Life -->
       <div id="flat-about" data-rule-only="life">
-        <p><b>Map</b> <span lang="ja">(マップ)</span>: the world of Conway's Game of Life. A cell is born with exactly 3 alive neighbours, stays alive with 2 or 3, and dies otherwise. A finger or the mouse sets and unsets cells; two fingers or the wheel zoom and move; the buttons of time at the bottom of the screen go back to the start, one generation back, slower or faster.</p>
+        <p><b>Map</b> <span lang="ja">(マップ)</span>: the world of Conway's Game of Life. A cell is born with exactly 3 alive neighbours, stays alive with 2 or 3, and dies otherwise. A finger or the mouse sets and unsets cells; two fingers or the wheel zoom and move; the buttons of time go one generation back or on, slower or faster; the key Home goes back to the start.</p>
         <div class="marks" id="map-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p id="colours"><b>The colours of alive cells</b> tell how long a cell has been alive, so that you see at a glance what is new and what stays:</p>
@@ -13328,8 +13385,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The scale at which the whole world fits (with a margin) in a view.
   /** @type {Logic["fitScale"]} */
-  function fitScale(width, height, worldWidth, worldHeight) {
-    return Math.min(width / worldWidth, height / worldHeight) * 0.9;
+  function fitScale(width, height, worldWidth, worldHeight, fill = 0.9) {
+    return Math.min(width / worldWidth, height / worldHeight) * fill;
   }
 
   // A camera {x, y, scale} kept inside its limits {min, max, width, height} (the scales it
@@ -13463,6 +13520,41 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (mode !== "game") throw new Error("timeShown: unknown mode " + mode);
     return view === "map" || view === "donut" || (view === "organism" && plain);
   }
+
+  // ---- the layout of a desktop (2026-12-05, the developer: "Desktop and mobile will have somewhat
+  // different layouts"; the strategic decision is in docs/rules-buttons-and-look.md)
+
+  // A desktop: a window at least this wide and high.
+  // (680 high until the developer's "this resolution should also trigger the desktop mode: 1280x800"
+  // of 2026-12-05: a screen of 1280 x 800 leaves a browser window of about 650 pixels high)
+  const DESK_QUERY = "(min-width: 1100px) and (min-height: 600px)";
+  // How much of the left part the map fills when it is fitted there: nothing lies on it.
+  const SPLIT_FILL = 0.97;
+
+  // Whether the screen is split: the picture large on the left, a column at the right with the card
+  // of the screen (the onigiri), the explanations, up and down, and time (the developer: "there
+  // should be a big screen on the left. That is the map graphic"; "move the box with the onigiri ...
+  // to the right side"; "move the time changing menu also to the right"). On a desktop (`desk`), on
+  // the map and the surfaces of the game only (the developer chose "Map + Surfaces"): ORGANISMS and
+  // GRAPH RULES keep their own layouts, the tutorial and a big map theirs. `mode` as in timeShown.
+  /** @type {Logic["splitShown"]} */
+  function splitShown(view, mode, desk) {
+    if (mode !== "game" && mode !== "big" && mode !== "learn") throw new Error("splitShown: unknown mode " + mode);
+    return desk && mode === "game" && (view === "map" || view === "donut");
+  }
+
+  // Whether a finger (or the mouse) that moved by (dx, dy) pixels over the hint swiped it away
+  // (2026-12-05): far enough any way; a tap, or a finger that shook a little, is not a swipe.
+  const SWIPE_AWAY = 28;
+  /** @type {Logic["swipedAway"]} */
+  const swipedAway = (dx, dy) => Math.hypot(dx, dy) >= SWIPE_AWAY;
+
+  // The worlds in the order of the row of the rule in World, of up and down on the map and of the
+  // World Explanations (2026-12-05, the developer: "this should be the order: conway's life,
+  // critters, Bouncing Balls, Bouncing Balls 3D, Wolfram"; Bouncing Balls is their name for Bounce
+  // Gas II). The order of the rules of the engine (life.RULES) is another thing and stays.
+  /** @type {Logic["WORLD_ORDER"]} */
+  const WORLD_ORDER = Object.freeze(["life", "critters", "bounce", "bounce3d", "wolfram"]);
 
   // What the group of time shows and which of its buttons are greyed out. In the game: the
   // speed (generations a second); back to the start where the world is not at its start, one
@@ -13897,6 +13989,24 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // cube's cells as points, linked by the edges of its blocks
     if (rule === "bounce3d" && key === "donut") return { key, name: "BLOCKS", kana: "ブロック" };
     return views.find((entry) => entry.key === key) || null;
+  }
+
+  // The name at the top of the map: the world shown, not MAP (2026-12-05, the developer: "instead
+  // of the text MAP in the map view, write the name of the current world"); the kana the agents'.
+  // The screen keeps its name MAP elsewhere (the buttons, the menu, viewWords). `rule` a rule of
+  // the world or "wolfram" (the mode of the universes); anything else throws.
+  const WORLD_WORDS = Object.freeze({
+    life: { name: "CONWAY'S LIFE", kana: "ライフゲーム" },
+    critters: { name: "CRITTERS", kana: "クリッター" },
+    bounce: { name: "BOUNCE GAS II", kana: "バウンスガス" },
+    bounce3d: { name: "BOUNCE GAS 3D", kana: "バウンスガス 3D" },
+    wolfram: { name: "WOLFRAM", kana: "ウルフラム" },
+  });
+  /** @type {Logic["mapWords"]} */
+  function mapWords(rule) {
+    const words = /** @type {Record<string, { name: string, kana: string }>} */ (WORLD_WORDS)[rule];
+    if (!words) throw new Error("mapWords: no world " + rule);
+    return { key: "map", ...words };
   }
 
   // Whose turn it is under Bounce Gas II, for the pictures of the second and third screens: the
@@ -14644,6 +14754,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (key === "Escape") return [s.shade ? "close-sheets" : "leave-big"];
       if (key === "ArrowLeft") return ["leave-big"];
       if (key === "s" || key === "m") return ["toggle-settings"];
+      if (key === "Home") return ["reset"];  // (the map anew: its button went on 2026-12-05, the key stays)
       return ["big-key"];
     }
     if (s.learn && !["Escape", " ", ".", "n", "ArrowLeft", "ArrowRight"].includes(key)) return null;
@@ -14696,6 +14807,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
+    DESK_QUERY, SPLIT_FILL, splitShown, swipedAway, WORLD_ORDER, mapWords,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
@@ -14837,20 +14949,32 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // icon"): three bars; until then a wheel in the bar
     menu: [".........", "#########", "#########", ".........", "#########", "#########", ".........", "#########", "#########"],
     // the map button of the bar (round 50: "add a map icon"): a map folded in three, its middle
-    // panel lower
+    // panel lower (a pin for a day, then back, 2026-12-05: "change back the map icon to the original")
     map: ["####..###", "#..####.#", "#..#..#.#", "#..#..#.#", "#..#..#.#", "#..#..#.#", "#..#..#.#", "####..###", "...####.."],
     close: [".........", ".##...##.", ".###.###.", "..#####..", "...###...", "..#####..", ".###.###.", ".##...##.", "........."],
     minus: [".........", ".........", ".........", ".#######.", ".#######.", ".#######.", ".........", ".........", "........."],
-    // the plus on the map of the mode WOLFRAM (round 48): the next universe, two steps on, pointing
-    // down, the way the next one lies in the list of the maps (the developer, 2026-12-02: "instead of
-    // pointing to the right, this arrow should point down")
-    next: turned([".........", "##..##...", ".##..##..", "..##..##.", "...##..##", "..##..##.", ".##..##..", "##..##...", "........."]),
+    // the plus on the map of the mode WOLFRAM (round 48): the next universe. Since 2026-12-05 two
+    // arrows that change places (the developer: "the one which has two down arrows should rather have
+    // a "change" icon. something to change. On kuroi style it should not look pixelated": Kuroi
+    // draws SMOOTH.change instead); two steps on pointing down from 2026-12-02 until then
+    change: ["......#..", "......##.", "#########", "......##.", "..#...#..", ".##......", "#########", ".##......", "..#......"],
     lens: ["..###....", ".#...#...", "#.....#..", "#.....#..", "#.....#..", ".#...#...", "..####...", "......##.", ".......##"],
   };
 
   function icon(name) {
     const rows = ICONS[name];
     return svg(rows[0].length, rows.length, pathOf(rows, 0, 0), "");
+  }
+
+  // An icon that Kuroi, the look without pixel art, draws with smooth lines (2026-12-05: "On kuroi
+  // style it should not look pixelated"): the pixel icon and, after it, the smooth one; app.css
+  // shows the second in Kuroi only (`svg.smooth`). Strokes of the colour round it, round ends.
+  const SMOOTH = {
+    change: "M3 7.5h16M15 3.5l4 4-4 4M21 16.5H5M9 12.5l-4 4 4 4",
+  };
+  function smoothIcon(name) {
+    return icon(name) + '<svg class="smooth" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="' + SMOOTH[name] + '"/></svg>';
   }
 
   // ---- sprites on a canvas
@@ -14961,7 +15085,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // render.js turns it for each side). Open strokes, unlike the solid arrows of the Klein bottle.
   const OUT_UP = ["...#...", "..###..", ".##.##.", "##...##", "...#...", "..###..", ".##.##.", "##...##"];
 
-  root.RetroLife.pixel = { text, icon, sprite, waves, CELLS, RICE_BALL, GLYPHS, ICONS, HEART, PLAIN_CELL, LOCK, GLUE_UP, GLUE_DOWN, OUT_UP };
+  root.RetroLife.pixel = { text, icon, smoothIcon, SMOOTH, sprite, waves, CELLS, RICE_BALL, GLYPHS, ICONS, HEART, PLAIN_CELL, LOCK, GLUE_UP, GLUE_DOWN, OUT_UP };
 })(/** @type {any} */ (window));
 
 </script>
@@ -20745,7 +20869,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.basics = function (ctx) {
-  const { $, PREFS, pixel, state } = ctx;
+  const { $, PREFS, logic, pixel, state } = ctx;
   // ---- small things
 
   /** @type {BasicsPart["readStored"]} */
@@ -20787,9 +20911,38 @@ window.RetroLife.app.basics = function (ctx) {
   function hint(text, lasts) {
     const box = $("hint");
     box.textContent = text;
+    box.classList.remove("swiped");
     box.classList.add("on");
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => box.classList.remove("on"), lasts || 2600);
+  }
+
+  // A swipe over the hint takes it away at once (2026-12-05, the developer: "if user swipes, it
+  // dissapears"): a finger or the mouse that moved far enough over it, any way (logic.swipedAway).
+  // Nothing slides with the finger: it is there, then it is gone.
+  function swipeHint() {
+    const box = $("hint");
+    /** @type {{ id: number, x: number, y: number } | null} */
+    let down = null;
+    box.addEventListener("pointerdown", (event) => {
+      if (!box.classList.contains("on")) return;
+      down = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      event.stopPropagation();
+    });
+    const end = (/** @type {PointerEvent} */ event) => {
+      if (!down || event.pointerId !== down.id) return;
+      const moved = { x: event.clientX - down.x, y: event.clientY - down.y };
+      down = null;
+      if (!logic.swipedAway(moved.x, moved.y)) return;
+      clearTimeout(hintTimer);
+      box.classList.add("swiped");
+      box.classList.remove("on");
+    };
+    window.addEventListener("pointerup", end);  // (also where it ends off the box)
+    box.addEventListener("pointercancel", () => { down = null; });
+    // (no fling of the page after a quick swipe: the browser would take the next tap to stop it,
+    // and a button pressed right after the swipe did nothing)
+    box.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
   }
 
   /** @type {BasicsPart["number"]} */
@@ -20839,6 +20992,9 @@ window.RetroLife.app.basics = function (ctx) {
     savePrefs,
     setPixels,
     store,
+    init() {
+      swipeHint();
+    },
   };
 };
 
@@ -20952,7 +21108,10 @@ window.RetroLife.app.camera = function (ctx) {
 
   const fitScale = () => {
     const { width, height } = renderer.size();
-    return logic.fitScale(width, height, state.world.width, state.world.height);
+    // (split on a desktop, 2026-12-05: nothing lies on the map, it fills its part: "stretched wider
+    // and higher, fill the screen")
+    const fill = document.body.dataset.split === "1" ? logic.SPLIT_FILL : undefined;
+    return logic.fitScale(width, height, state.world.width, state.world.height, fill);
   };
 
   /** @type {CameraPart["fit"]} */
@@ -21789,9 +21948,9 @@ window.RetroLife.app.worlds = function (ctx) {
   /** @type {{ key: string, title: string, words: string }[]} */
   const WORLDS = [
     { key: "life", title: "CONWAY'S LIFE", words: "Cells that are born and die by their eight neighbours." },
+    { key: "critters", title: "CRITTERS", words: "Blocks of 2 x 2 and two tables that take turns; gliders." },
     { key: "bounce", title: "BOUNCE GAS II", words: "Blocks of 2 x 2 cells; particles fly diagonally and bounce." },
     { key: "bounce3d", title: "BOUNCE GAS 3D", words: "The same kind of rule in a cube of cells in space." },
-    { key: "critters", title: "CRITTERS", words: "Blocks of 2 x 2 and two tables that take turns; gliders." },
     { key: "wolfram", title: "WOLFRAM UNIVERSES", words: "Rules that grow their own space, relation by relation." },
   ];
   /** @type {{ world: string, page: HTMLElement }[]} */
@@ -23777,7 +23936,7 @@ window.RetroLife.app.universe = function (ctx) {
         add.dataset.plusHtml = add.innerHTML;
         add.dataset.plusLabel = add.getAttribute("aria-label") ?? "";
       }
-      add.innerHTML = ctx.pixel.icon("next");
+      add.innerHTML = ctx.pixel.smoothIcon("change");  // (two arrows that change places, 2026-12-05)
       add.removeAttribute("aria-disabled");
       add.removeAttribute("aria-haspopup");
       add.title = "The next universe (key A; Shift+A the one before)";
@@ -26808,6 +26967,17 @@ window.RetroLife.app.world = function (ctx) {
     else setSpeed(state.speed + by);
   }
 
+  // A desktop has a layout of its own (2026-12-05): on the map and the surfaces the picture on the
+  // left and a column at the right (logic.splitShown; app.css, body[data-split]). The canvases
+  // change their size with it, and the ResizeObserver of app-browser.js draws them anew.
+  const desk = window.matchMedia ? window.matchMedia(logic.DESK_QUERY) : null;
+  /** @type {WorldPart["showSplit"]} */
+  function showSplit() {
+    const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", Boolean(desk && desk.matches));
+    const value = on ? "1" : "0";
+    if (document.body.dataset.split !== value) document.body.dataset.split = value;
+  }
+
   // The group of time on the screen (#time): what its speed says and which of its buttons
   // can be pressed, decided by logic.timeControl.
   /** @type {WorldPart["showTime"]} */
@@ -26816,6 +26986,7 @@ window.RetroLife.app.world = function (ctx) {
     // in the bar after start (2026-12-04, logic.timeShown)
     const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1");
     document.body.dataset.time = on ? "1" : "0";
+    showSplit();
     const step = $("step");
     if (on && step.previousElementSibling !== $("back")) $("back").after(step);
     if (!on && step.previousElementSibling !== $("play")) $("play").after(step);
@@ -26832,7 +27003,6 @@ window.RetroLife.app.world = function (ctx) {
     $("speed").title = shown.title;
     $("slower").disabled = shown.slower;
     $("faster").disabled = shown.faster;
-    $("reset").disabled = shown.reset;
     $("back").disabled = shown.back;
   }
 
@@ -27025,6 +27195,7 @@ window.RetroLife.app.world = function (ctx) {
     setSpeed,
     showPlaying,
     showTime,
+    showSplit,
     slowerOrFaster,
     stepOnce,
     worldText,
@@ -27720,6 +27891,7 @@ window.RetroLife.app.screens = function (ctx) {
     state.view = key;
     state.owed = 0;  // the screens play at their own pace
     document.body.dataset.view = key;
+    ctx.showSplit();  // (a desktop: the map and the surfaces split, the other screens not)
     showViewName();
     $("prev").disabled = at === 0;
     showNext();
@@ -27799,7 +27971,10 @@ window.RetroLife.app.screens = function (ctx) {
     const view = logic.viewWords(VIEWS, rule, state.view);
     if (!view) return;
     // (under Bounce Gas 3D the second screen shows no surface: its own name)
-    const words = state.view === "donut" && rule !== "bounce3d" && rule !== "wolfram" ? FORM_WORDS[state.world.form] || FORM_WORDS.donut : view;
+    // (the map says the world's name, 2026-12-05: "instead of the text MAP ... the name of the current
+    // world"; the tutorial, which hides the card, keeps MAP)
+    const words = state.view === "map" && !state.learn ? logic.mapWords(rule)
+      : state.view === "donut" && rule !== "bounce3d" && rule !== "wolfram" ? FORM_WORDS[state.world.form] || FORM_WORDS.donut : view;
     setPixels("view-name", words.name);
     $("view-kana").textContent = words.kana;
   }
@@ -28131,7 +28306,7 @@ window.RetroLife.app.screens = function (ctx) {
   /** @type {ScreensPart["stepWorld"]} */
   function stepWorld(by) {
     if (state.learn || state.big) return;
-    const worlds = [...life.RULES, "wolfram"];
+    const worlds = [...logic.WORLD_ORDER];  // (Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, WOLFRAM; 2026-12-05)
     const at = worlds.indexOf(ctx.universeOn() ? "wolfram" : state.world.rule);
     flash(by < 0 ? "world-up" : "world-down");
     // (a world that cannot take this one's cells, Bounce Gas II on rows or columns of an odd
@@ -29042,7 +29217,7 @@ window.RetroLife.app.buttons = function (ctx) {
       // the menu: its button in the bar, beside the map button (2026-12-04; at the top right in round 50)
       $("settings-button").addEventListener("click", () => ctx.openSheet("settings"));
       $("back").addEventListener("click", ctx.goBack);
-      $("reset").addEventListener("click", ctx.reset);
+      // (back to the start has no button since 2026-12-05: the key Home, "reset" of logic.keyActions)
       $("slower").addEventListener("click", () => ctx.slowerOrFaster(-1));
       $("faster").addEventListener("click", () => ctx.slowerOrFaster(1));
       // (the key 0: the whole world; in the mode WOLFRAM, round 48, the universe as it opens, the
@@ -29317,7 +29492,12 @@ window.RetroLife.app.browser = function (ctx) {
     toggleFullscreen,
     canFullscreen: () => canFullscreen,  // (the menu hides FULL SCREEN and its part without it: logic.menuPlan)
     init() {
-      if (window.ResizeObserver) new ResizeObserver(resized).observe($("stage"));
+      // (the map's canvas too: on a desktop it is narrower where the screen is split, body[data-split])
+      if (window.ResizeObserver) {
+        const observer = new ResizeObserver(resized);
+        observer.observe($("stage"));
+        observer.observe($("view"));
+      }
       window.addEventListener("resize", resized);
 
       showFullscreen();
@@ -29356,6 +29536,8 @@ window.RetroLife.app.probe = function (ctx) {
         data,
         state,
         webgl: ring.webgl,
+        // a hint said, as a part says one (the swipe that takes it away, 2026-12-05)
+        hint: (/** @type {string} */ text, /** @type {number} */ lasts) => ctx.hint(text, lasts),
         // the ring is drawn with the screen's pixels (a large screen, or the look Kuroi since round
         // 50), not as pixel art
         get fine() { return ring.fine; },
