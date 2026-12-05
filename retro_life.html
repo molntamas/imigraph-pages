@@ -580,6 +580,16 @@ body[data-universe="1"][data-view="map"] .hud-line.donut-only { display: flex; }
   padding: 3px 10px; background: var(--space); border: 2px solid var(--accent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 699px) { #universe-name { left: 12px; right: auto; top: 118px; } }
 body[data-universe="1"][data-view="map"] #universe-name { display: block; }
+/* a phone's map, upright: the picture and little text (round 53, the developer: "On the screen some
+   times there is too much text displayed. Especially on mobile phone. Most of the infos should
+   disappear from Map. E.g. on the boundcing world, "even blocks next" message, on Wolfram page the
+   name of the map/universe. The description pop-up is OK to be left"; they chose "Phone only": the
+   column of a split keeps them): no name of the universe (the menu and GRAPH RULES name it), no
+   legend of the cube (whose turn it is; its marks are in the menu), and on the card no line of the
+   universe's nodes. The hint stays. */
+@media (max-width: 699px) {
+  body:not([data-split="1"])[data-view="map"] :is(#universe-name, #cube-legend, .hud-line.donut-only) { display: none !important; }
+}
 #universe-name, #wolfram-rules-name { font-weight: 700; font-size: 15px; color: var(--accent); }
 #wolfram-rules-name { font-size: 17px; margin: 0 auto 4px; }
 /* what the shapes and colours of a universe mean ("What this is" in the mode), and of the cube of
@@ -610,7 +620,9 @@ body[data-universe="1"] #rules { display: none !important; }
 #universe-placings { position: absolute; right: 64px; bottom: 12px; display: none; margin: 0; }  /* (left of up and down of the worlds) */
 body[data-universe="1"][data-view="map"] #universe-placings { display: flex; }
 #universe-placings button { min-height: 44px; }
-@media (max-width: 699px) { #universe-placings { bottom: 84px; } }
+/* (on a phone held upright at the left, above the group of time: round 53, the developer: "Wolfram
+   map flat/in space should float to the left"; up and down of the worlds keep the right) */
+@media (max-width: 699px) { body:not([data-split="1"]) #universe-placings { left: 10px; right: auto; bottom: 84px; } }
 /* a screen that is not available with the edge set (round 37, logic.screenOff): a card says
    why, and nothing of the screen is drawn or can be touched */
 #screen-off { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100% - 32px)); display: none;
@@ -840,6 +852,17 @@ body[data-stamping="1"] #add { background: var(--seal); color: var(--surface); }
   background: var(--surface); padding: 12px 0 10px; border-bottom: var(--px) solid var(--ink); z-index: 1;
 }
 .sheet h2 { margin: 0; display: flex; align-items: baseline; gap: 10px; color: var(--accent); }
+/* the tabs of the menu (round 53): in its header that stays at the top, a line of their own below
+   its name and the close button (three tabs with GRAPH RULES do not fit beside the name, not even
+   in the desktop's menu), as wide as the menu. The parts of the other tabs are not shown. */
+#settings > header { flex-wrap: wrap; row-gap: 10px; }
+#menu-tabs { order: 1; flex: 1 0 100%; display: flex; flex-wrap: nowrap; margin: 0; }
+#menu-tabs button { flex: 1 1 auto; min-height: 40px; padding: 0 8px; }
+#settings section[data-tab-off] { display: none; }
+@media (max-width: 400px) {
+  #menu-tabs button { padding: 0 5px; }
+  #menu-tabs button .px { height: 12px; }
+}
 .sheet h2 .px { height: 21px; }
 .kana { font-size: 13px; font-weight: 700; color: var(--dim); }
 .sheet .close { min-height: 40px; width: 44px; padding: 0; }
@@ -1129,6 +1152,41 @@ body[data-split="1"][data-cube="1"][data-view="donut"] #hint { top: 250px; }  /*
 body[data-split="1"][data-view] #time { left: auto; right: 12px; bottom: 14px; gap: 6px; }
 body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 12px; bottom: 104px; grid-auto-flow: column; }  /* (side by side: a low window keeps room for the hint) */
 body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px; }
+/* the split of a phone held sideways, or of a low window (round 53, the developer: "if my pixel 8 is
+   tilted, the desktop view should be used"; they chose "Compact split"; logic.DESK_QUERY): a column
+   of about a third of the width, its card, buttons and words smaller, closer to the edges; the card
+   without its line of counts of nodes (and whose turn it is under Bounce Gas II: little text on a
+   phone, as they asked of the map). The legend of the cube says whose turn it is only (its marks are
+   in the menu, What this is), and the hint keeps to the room between the name and up and down: a
+   long one is cut there. */
+@media (max-height: 599px) {
+  body[data-split="1"] { --side: clamp(300px, 34vw, 380px); }
+  body[data-split="1"][data-view] #hud { top: 8px; right: 8px; width: calc(var(--side) - 16px); padding: 4px 8px 4px 4px; gap: 8px; }
+  body[data-split="1"] #mascot { width: 32px; height: 30px; }
+  body[data-split="1"] .hud-title .px { height: 14px; }
+  body[data-split="1"] .hud-line .px { height: 11px; }
+  body[data-split="1"] #view-kana { display: none; }  /* (the name on one line: BOUNCE GAS 3D) */
+  body[data-split="1"] .hud-line.donut-only { display: none !important; }  /* (the counts of the nodes: little text on a phone, round 53) */
+  body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
+  body[data-split="1"][data-view] #universe-name { font-size: 14px; padding: 2px 8px; }
+  body[data-split="1"][data-view] #cube-legend [data-cube-for] { display: none; }
+  body[data-split="1"][data-view] #hint {
+    top: 132px; right: 8px; width: calc(var(--side) - 16px); max-height: none; overflow: clip; overflow-clip-margin: content-box;  /* (the next line not in the padding) */
+    font-size: 13px; line-height: 1.35; padding: 6px 10px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5;  /* (cut at a whole line, with an ellipsis) */
+  }
+  body[data-split="1"][data-cube="1"][data-view="donut"] #hint { top: 132px; }  /* (not below the cube's legend: it is one line here) */
+  body[data-split="1"][data-view] #time { right: 8px; bottom: 8px; gap: 5px; padding: 4px 6px; }
+  body[data-split="1"][data-view] #time button { width: 40px; min-height: 40px; }
+  body[data-split="1"][data-view] #time [data-icon] > .px { height: 18px; }
+  body[data-split="1"][data-view] #time .time-name { display: none; }
+  body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 8px; bottom: 66px; gap: 5px; }
+  body[data-split="1"][data-view] :is(#world-steps, #ring-forms) button { width: 40px; min-height: 40px; }
+  body[data-split="1"][data-view] #universe-placings { left: auto; right: 102px; bottom: 66px; }
+  body[data-split="1"][data-view] #universe-placings button { min-height: 40px; }
+}
+@media (max-height: 440px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 4; } }  /* (a Pixel 8 sideways) */
+@media (max-height: 400px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 2; } }  /* (and with its browser's bars) */
 
 /* Big maps (bigmap.js): a huge pattern as a map only; the other canvases and controls give way */
 #bigmap { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
@@ -2350,7 +2408,19 @@ body[data-rpg] { overflow: hidden; }
   </aside>
 
   <aside id="settings" class="sheet" hidden role="dialog" aria-label="Settings">
-    <header><h2><span data-px="SETTINGS"></span><span class="kana" lang="ja">せってい</span></h2><button type="button" class="close" aria-label="Close" data-icon="close"></button></header>
+    <!-- the tabs of the menu (round 53, logic.menuTabs and logic.menuTab): a row of joined buttons in
+         the header, next to its name (the developer: "the tabs should be in the most top header part,
+         next to settings"); the screen's own tab is one of the last three, the others hidden. The
+         name is MENU, not SETTINGS, since one of the tabs is SETTINGS. -->
+    <header><h2><span data-px="MENU"></span><span class="kana" lang="ja">メニュー</span></h2>
+      <div id="menu-tabs" class="row" role="group" aria-label="The tabs of the menu">
+        <button type="button" data-tab="world" aria-pressed="false" title="The world: its rule, size and edge, Learn, the Lexicons, What this is" data-px="WORLD"></button>
+        <button type="button" data-tab="settings" aria-pressed="false" title="Settings: the look, full screen, pattern text, a message, RPG" data-px="SETTINGS"></button>
+        <button type="button" data-tab="surfaces" aria-pressed="false" title="What the screen of the surfaces shows" data-px="SURFACES"></button>
+        <button type="button" data-tab="organisms" aria-pressed="false" title="What the screen of the organisms shows" id="organisms-tab"><span data-px="ORGANISMS" id="organisms-tab-name"></span></button>
+        <button type="button" data-tab="rules" aria-pressed="false" title="What the screen GRAPH RULES shows" data-px="GRAPH RULES"></button>
+      </div>
+      <button type="button" class="close" aria-label="Close" data-icon="close"></button></header>
     <!-- What the menu shows is the table logic.MENU (web/logic.js), and nothing else decides it
          (the developer, 2026-12-02: "if a section is totally greyed out for a certain type of World,
          it should be hidden in the menu"): a part is a <section> with the part's id, a group an
@@ -13524,12 +13594,27 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // ---- the layout of a desktop (2026-12-05, the developer: "Desktop and mobile will have somewhat
   // different layouts"; the strategic decision is in docs/rules-buttons-and-look.md)
 
-  // A desktop: a window at least this wide and high.
+  // A desktop: a window at least 1,100 wide and 600 high; or one wider than high, at least 700 wide
+  // and lower than 600, a phone held sideways (round 53, the developer: "if my pixel 8 is tilted,
+  // the desktop view should be used"; they chose "Compact split": app.css narrows the column below
+  // 600 pixels high). deskShown says the same of a width and a height (the browser check holds the
+  // two equal).
   // (680 high until the developer's "this resolution should also trigger the desktop mode: 1280x800"
   // of 2026-12-05: a screen of 1280 x 800 leaves a browser window of about 650 pixels high)
-  const DESK_QUERY = "(min-width: 1100px) and (min-height: 600px)";
+  const DESK_QUERY = "(min-width: 1100px) and (min-height: 600px), (orientation: landscape) and (min-width: 700px) and (max-height: 599px)";
+  /** @type {Logic["deskShown"]} */
+  const deskShown = (width, height) => (width >= 1100 && height >= 600) || (width > height && width >= 700 && height < 600);
   // How much of the left part the map fills when it is fitted there: nothing lies on it.
   const SPLIT_FILL = 0.97;
+  // A phone held upright (below 700 pixels wide), and how much of its width the map fills there
+  // (round 53: "on the mobile screen when opening maps, I want as much space as possible filled with
+  // the map"; 0.9 before, as on a tablet).
+  const NARROW_QUERY = "(max-width: 699px)";
+  const PHONE_FILL = 0.98;
+  // How much of its part the map fills when it is fitted: split, on a phone upright (`narrow`), else
+  // the margin of fitScale.
+  /** @type {Logic["mapFill"]} */
+  const mapFill = (split, narrow) => (split ? SPLIT_FILL : narrow ? PHONE_FILL : 0.9);
 
   // Whether the screen is split: the picture large on the left, a column at the right with the card
   // of the screen (the onigiri), the explanations, up and down, and time (the developer: "there
@@ -13671,7 +13756,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // the second screen: under Bounce Gas 3D no surface can be chosen, the views of the ring are
     // not there and both lamps do nothing (the cube turns only when dragged), so the part is not
     // shown there
-    { id: "surfaces-part", place: "lead", screens: ["donut"], groups: [
+    { id: "surfaces-part", tab: "surfaces", place: "lead", screens: ["donut"], groups: [
       { id: "surfaces-forms", title: "", controls: [{ id: "form-list", worlds: ["life", "bounce", "critters"] }] },
       { id: "surfaces-views", title: "SEEN FROM", controls: [{ id: "ring-views", worlds: ["life", "bounce", "critters"] }] },
       { id: "surfaces-lamps", title: "WHILE IT PLAYS", controls: [
@@ -13680,7 +13765,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       ] },
     ] },
     // the third screen (GRAPH under the rules of blocks); not in the mode WOLFRAM
-    { id: "organisms-part", place: "lead", screens: ["organism"], groups: [
+    { id: "organisms-part", tab: "organisms", place: "lead", screens: ["organism"], groups: [
       { id: "organisms-views", title: "VIEW", controls: [
         { id: "modes", worlds: ["life"] },  // NORMAL, NUMBERS, GRAPH, PLAIN GRAPH
         { id: "plain-modes", worlds: ["bounce", "bounce3d", "critters"] },  // GRAPH, PLAIN GRAPH
@@ -13695,7 +13780,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "organisms-placing", title: "PLACES OF THE NODES", controls: [{ id: "placings", worlds: ["life"] }] },
     ] },
     // on every screen, not on a big map
-    { id: "world-part", place: "world", groups: [
+    { id: "world-part", tab: "world", place: "world", groups: [
       { id: "world-rule", title: "", controls: [{ id: "rule-list" }] },
       // (in the mode WOLFRAM the world of cells waits: its edited rules are not what is shown)
       { id: "rule-edited", title: "EDITED RULES", controls: [{ id: "rule-reset", worlds: CELLS, needs: "edited" }] },
@@ -13717,7 +13802,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // the explanation and the lessons are about Conway's Life: under Conway's Life only, directly
     // below World (round 50, the developer: "move Learn below World section", "remove Learn from
     // other worlds, only keep it for Conway's life")
-    { id: "learn-part", place: "learn", groups: [
+    { id: "learn-part", tab: "world", place: "learn", groups: [
       { id: "learn-buttons", title: "", controls: [
         { id: "explain", worlds: ["life"] },
         { id: "learn", worlds: ["life"] },
@@ -13726,7 +13811,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // the fourth screen, after World (and Learn): "in the GRAPH RULES screen the WORLD section
     // should be still in the top" (round 50); in the mode WOLFRAM it shows the universe's rules,
     // read only, and nothing of this part can be used there, so the part is not shown there
-    { id: "rules-part", place: "follow", screens: ["rules"], groups: [
+    { id: "rules-part", tab: "rules", place: "follow", screens: ["rules"], groups: [
       { id: "rules-pictures", title: "PICTURE", controls: [{ id: "rules-views-menu", worlds: CELLS }] },
       { id: "rules-walking", title: "THE RULES AT WORK", controls: [{ id: "rules-walk-start", worlds: CELLS }] },
       // what a kind of block becomes: the editor knows the one table of Bounce Gas II and of Bounce
@@ -13738,40 +13823,40 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
         { id: "rules-copy", worlds: CELLS },
       ] },
     ] },
-    { id: "book-part", place: "bottom", groups: [
+    { id: "book-part", tab: "world", place: "bottom", groups: [
       { id: "book-buttons", title: "", controls: [{ id: "open-book", worlds: CELLS }] },
     ] },
     // the World Explanations, directly below the Lexicon, for every world (round 50: "move WORLD
     // LEXICON below the LEXICON")
     // (on a big map too: its one button since 2026-12-04, the one of the map's "What this is" was there)
-    { id: "worlds-part", place: "bottom", big: true, groups: [
+    { id: "worlds-part", tab: "world", place: "bottom", big: true, groups: [
       { id: "worlds-buttons", title: "", controls: [{ id: "worlds-open" }] },
     ] },
     // full screen directly above Look (round 50: "To group visual configs together")
-    { id: "screen-part", place: "bottom", big: true, groups: [
+    { id: "screen-part", tab: "settings", place: "bottom", big: true, groups: [
       { id: "screen-buttons", title: "", controls: [{ id: "fullscreen", needs: "fullscreen" }] },
     ] },
-    { id: "look-part", place: "bottom", big: true, groups: [
+    { id: "look-part", tab: "settings", place: "bottom", big: true, groups: [
       { id: "look-themes", title: "", controls: [{ id: "theme-list" }] },
     ] },
     // "What this is" of the screen shown: its words alone, a group without controls (since
     // 2026-12-04 the World Explanations has one button only, in its part above: "There are two
     // World Lexicon buttons in the menu. Remove the second one")
-    { id: "map-about", place: "about", screens: ["map"], big: true, groups: [
+    { id: "map-about", tab: "world", place: "about", screens: ["map"], big: true, groups: [
       { id: "map-about-says", title: "", controls: [] },
     ] },
-    { id: "surfaces-about", place: "about", screens: ["donut"], groups: [
+    { id: "surfaces-about", tab: "surfaces", place: "about", screens: ["donut"], groups: [
       { id: "surfaces-about-says", title: "", controls: [] },
     ] },
-    { id: "organisms-about", place: "about", screens: ["organism"], groups: [
+    { id: "organisms-about", tab: "organisms", place: "about", screens: ["organism"], groups: [
       { id: "organisms-about-says", title: "", controls: [] },
     ] },
-    { id: "rules-about", place: "about", screens: ["rules"], groups: [
+    { id: "rules-about", tab: "rules", place: "about", screens: ["rules"], groups: [
       { id: "rules-about-says", title: "", controls: [] },
     ] },
     // the very bottom (round 50): Pattern text, the message, RPG last; a pattern text is a flat
     // pattern: not for a cube
-    { id: "text-part", place: "last", groups: [
+    { id: "text-part", tab: "settings", place: "last", groups: [
       { id: "text-pattern", title: "", controls: [
         { id: "rle", worlds: ["life", "bounce", "critters"] },
         { id: "rle-load", worlds: ["life", "bounce", "critters"] },
@@ -13779,10 +13864,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       ] },
     ] },
     // a message to the author (round 50: "send me a message button in the very bottom")
-    { id: "message-part", place: "last", groups: [
+    { id: "message-part", tab: "settings", place: "last", groups: [
       { id: "message-buttons", title: "", controls: [{ id: "write-to-me" }] },
     ] },
-    { id: "rpg-part", place: "last", groups: [
+    { id: "rpg-part", tab: "settings", place: "last", groups: [
       { id: "rpg-buttons", title: "", controls: [{ id: "rpg-open" }] },
     ] },
   ]);
@@ -13854,6 +13939,45 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // Every id a plan shows (its parts, groups and controls on); every other id of menuIds is hidden.
   /** @type {Logic["menuShown"]} */
   const menuShown = (plan) => plan.flatMap((part) => [part.id, ...part.groups.flatMap((group) => [group.id, ...group.controls])]);
+
+  // ---- the tabs of the menu (round 53, the developer, 2026-12-05: "split the setting areas in the
+  // menu into tabs: World: World stuff and "What is this", Lexicon, World Explanations. Learn;
+  // Settings: style, full screen, load text, write me, RPG; A space specific tab, e.g.
+  // Surfaces/Graphs. In the Map page I guess don't add nothing yet, no third menu")
+  //
+  // Every part of MENU names its tab (`tab`): WORLD, SETTINGS, or the screen's own (SURFACES,
+  // ORGANISM, GRAPH RULES, the parts with `screens` of one screen). The tabs of a plan are those that
+  // hold one of its parts, in the order of MENU_TABS: WORLD, SETTINGS, then the screen's own (the
+  // map has none: its "What this is" stands in WORLD). The menu shows one tab at a time; which one:
+  // menuTab.
+  /** @type {readonly MenuTab[]} */
+  const MENU_TABS = Object.freeze(["world", "settings", "surfaces", "organisms", "rules"]);
+
+  // The tab of a part of MENU; an unknown part throws.
+  /** @type {Logic["menuTabOf"]} */
+  const menuTabOf = (id) => {
+    const part = MENU.find((candidate) => candidate.id === id);
+    if (!part) throw new Error("menuTabOf: no part " + String(id));
+    return part.tab;
+  };
+
+  // The tabs a plan has, in their order.
+  /** @type {Logic["menuTabs"]} */
+  const menuTabs = (plan) => {
+    const held = new Set(plan.map((part) => menuTabOf(part.id)));
+    return MENU_TABS.filter((tab) => held.has(tab));
+  };
+
+  // The tab the menu shows: `kept` (the one last chosen on this visit of the screen, or null) where
+  // the plan still has it; otherwise the screen's own tab where there is one ("opens at the current
+  // screen's part", as the menu did before the tabs), else WORLD. A plan without tabs throws.
+  /** @type {Logic["menuTab"]} */
+  const menuTab = (tabs, kept) => {
+    if (!tabs.length) throw new Error("menuTab: no tabs");
+    if (kept && tabs.includes(kept)) return kept;
+    const own = tabs.find((tab) => tab !== "world" && tab !== "settings");
+    return own || (tabs.includes("world") ? "world" : tabs[0]);
+  };
 
   // ---- worlds and screens
 
@@ -14807,9 +14931,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
-    DESK_QUERY, SPLIT_FILL, splitShown, swipedAway, WORLD_ORDER, mapWords,
+    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, splitShown, swipedAway, WORLD_ORDER, mapWords,
     menuBlinker, menuScroll, formBlocked,
-    MENU, menuPlan, menuParts, menuIds, menuShown,
+    MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
     rulesKey, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords,
@@ -21109,8 +21233,9 @@ window.RetroLife.app.camera = function (ctx) {
   const fitScale = () => {
     const { width, height } = renderer.size();
     // (split on a desktop, 2026-12-05: nothing lies on the map, it fills its part: "stretched wider
-    // and higher, fill the screen")
-    const fill = document.body.dataset.split === "1" ? logic.SPLIT_FILL : undefined;
+    // and higher, fill the screen"; on a phone upright nearly its whole width, round 53)
+    const narrow = Boolean(window.matchMedia && window.matchMedia(logic.NARROW_QUERY).matches);
+    const fill = logic.mapFill(document.body.dataset.split === "1", narrow);
     return logic.fitScale(width, height, state.world.width, state.world.height, fill);
   };
 
@@ -28269,6 +28394,7 @@ window.RetroLife.app.screens = function (ctx) {
     $("back").setAttribute("aria-label", words.back);
     // the third screen and its part of the menu are called GRAPH under the rules of blocks
     setPixels("organisms-title", blocks ? "GRAPH" : "ORGANISMS");
+    setPixels("organisms-tab-name", blocks ? "GRAPH" : "ORGANISMS");  // (and its tab, round 53)
     if (!state.learn && !state.big) {
       showNext();
       showViewName();
@@ -28903,7 +29029,7 @@ window.RetroLife.app.sheets = function (ctx) {
     if (focused && focused.closest && focused.closest(".sheet, #book, #worlds, #explanation")) focused.blur();
     if (focused && focused.closest && focused.closest("#leave-ask")) focused.blur();
     // the menu opens again where it was left, on the same visit of a screen (menuScroll)
-    if (!$("settings").hidden) state.menuKept = { visit: state.visit, top: $("settings").scrollTop };
+    if (!$("settings").hidden && state.menuTab) state.menuKept = { visit: state.visit, top: $("settings").scrollTop, tab: state.menuTab };
     $("settings").hidden = true;
     $("formations").hidden = true;
     $("maps").hidden = true;
@@ -28938,8 +29064,9 @@ window.RetroLife.app.sheets = function (ctx) {
       if (state.learn) ctx.showLessonCard();
       return;
     }
+    // (the tab chosen last on this visit of the screen, else the screen's own: logic.menuTab)
+    state.menuTab = state.menuKept && state.menuKept.visit === state.visit ? state.menuKept.tab : null;
     applyMenu();
-    if (!state.big) showMenuBlink();
     sheet.scrollTop = logic.menuScroll(state.menuKept, state.visit, 0);
   }
 
@@ -28954,13 +29081,34 @@ window.RetroLife.app.sheets = function (ctx) {
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
   // not show is hidden, the others shown; the parts shown follow each other in the plan's order.
+  // Of them, the menu shows those of one tab (round 53): the tabs of the plan are shown in the
+  // header, the one shown pressed, and the parts of the other tabs carry data-tab-off (app.css
+  // hides them; `hidden` stays the plan's alone).
   function applyMenu() {
     const sheet = $("settings");
     const plan = logic.menuPlan(menuSituation());
     const shown = new Set(logic.menuShown(plan));
     for (const key of logic.menuIds()) $(key).hidden = !shown.has(key);
     for (const part of plan) sheet.appendChild($(part.id));
+    const tabs = logic.menuTabs(plan);
+    state.menuTab = logic.menuTab(tabs, state.menuTab);
+    for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("menu-tabs").querySelectorAll("[data-tab]"))) {
+      const tab = /** @type {MenuTab} */ (button.dataset.tab);
+      button.hidden = !tabs.includes(tab);
+      button.setAttribute("aria-pressed", String(tab === state.menuTab));
+    }
+    for (const part of plan) $(part.id).toggleAttribute("data-tab-off", logic.menuTabOf(part.id) !== state.menuTab);
+    if (!state.big) showMenuBlink();
     return plan;
+  }
+
+  // A press on a tab: its parts shown, from their top.
+  /** @param {MenuTab} tab */
+  function showTab(tab) {
+    if (tab === state.menuTab) return;
+    state.menuTab = tab;
+    applyMenu();
+    $("settings").scrollTop = 0;
   }
 
   // The menu shown anew while it is open, when the world, the rule, the mode, the screen or the
@@ -28986,6 +29134,7 @@ window.RetroLife.app.sheets = function (ctx) {
     const which = logic.menuBlinker(state.explained, state.tutored);
     $("explain").classList.toggle("blink", which === "explain");
     $("learn").classList.toggle("blink", which === "learn");
+    // (the tab WORLD that holds them does not blink: nothing else blinks, the user gets motion sick)
   }
 
   // The explanation of the Game of Life: a panel of its own over the game, like the Lexicon.
@@ -29164,6 +29313,9 @@ window.RetroLife.app.sheets = function (ctx) {
       $("explain").addEventListener("click", openExplanation);
       /** @type {HTMLElement} */ ($("explanation").querySelector(".close")).addEventListener("click", closeSheets);
       $("explain-learn").addEventListener("click", () => ctx.startLearning());
+      for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("menu-tabs").querySelectorAll("[data-tab]"))) {
+        button.addEventListener("click", () => showTab(/** @type {MenuTab} */ (button.dataset.tab)));
+      }
     },
   };
 };
@@ -29875,7 +30027,8 @@ window.RetroLife.app.probe = function (ctx) {
     explained: false,    // the explanation of the Game of Life was opened once (saved)
     tutored: false,      // the tutorial was opened once (saved)
     visit: 0,            // counts the visits of screens (a new screen, a big map, the tutorial)
-    menuKept: null,      // where the menu was when it was last closed: {visit, top}
+    menuKept: null,      // where the menu was when it was last closed: {visit, top, tab}
+    menuTab: null,       // the tab of the menu shown (logic.menuTab, round 53); null before it is opened
     learned: new Set(),  // the keys of the solved lessons (saved)
   };
 
