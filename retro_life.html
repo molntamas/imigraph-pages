@@ -2700,44 +2700,6 @@ body[data-rpg] { overflow: hidden; }
           <button type="button" id="rules-walk-start" title="The walk through the rules from its first step" data-px="WALK FROM THE START"></button>
         </div>
       </div>
-      <!-- how the rules are executed (the developer, 2026-12-06: "add a section in the menu of graph
-           rules: 'How are the rules executed?' Describe the algorithm in detail how the rules are
-           executed on a graph"; the full text in the menu, their choice). What it says is rewrite.js
-           (wolfram_physics: matching, evolution) and the models of wolframs_game_of_life. -->
-      <div id="rules-executing" class="menu-group">
-        <h4 data-px="HOW ARE THE RULES EXECUTED?"></h4>
-        <div id="rules-executed-says">
-          <p class="note"><b>A rule</b> has two sides. The left side (BEFORE) is a small pattern of arrows between letters; a letter stands for any node. The right side (AFTER) is the arrows put in their place. A letter on both sides is a node that stays; a letter only on the right is a node the rule makes; a node that no arrow holds any more is gone. A rule takes every arrow of its left side, also those it gives back unchanged: a thin line in CHANGE is an arrow taken away and put in again.</p>
-          <p class="note"><b>One step</b> of the rewriting engine, in four parts:</p>
-          <p class="note"><b>1. Find every match.</b> For each rule the engine looks for every way its left side fits the graph (a match). A letter stands for one node throughout: where it comes twice, both places hold the same node. Two letters may hold the same node, but an arrow is used at most once in a match, and an arrow from a letter to itself (a loop) fits only an arrow from a node to itself. The engine goes through the left side arrow by arrow, each next arrow, where it can, one that touches a node already found, so it mostly looks at the arrows out of or into nodes it knows.</p>
-          <p class="note"><b>2. Put the matches in order</b> (the standard order of the Wolfram model). Every arrow has a number by age: older is smaller. The match whose newest arrow is oldest comes first; on a tie its second newest decides, and so on; then the match whose arrows, read in the order of the left side, are older, arrow by arrow; then the rule earlier in the list.</p>
-          <p class="note"><b>3. Choose the changes.</b> Down that list, a match is taken unless one of its arrows is already taken by a match before it. So no two changes (events) share an arrow, and every match that overlaps none taken is taken: the rules act everywhere at once.</p>
-          <p class="note"><b>4. Make them</b>, in that order: the arrows of each change are removed, and the arrows of its right side added at the end, as the newest. A made node gets the next number, above every node there has been. All changes of a step were chosen before the first was made, so what one puts in can be taken only from the next step on.</p>
-          <p class="note">How the matches were found changes nothing; the order of part 2 alone decides which of two overlapping matches is taken. When nothing fits anywhere the graph rests.</p>
-
-          <div data-rule-only="life">
-            <p class="note"><b>Under Conway's Life</b> a generation is ten steps. Between two generations every cell is a ring of eight doors with 20 arrows: its rim, four cords (across: alive; along the rim: dead) and a line to each neighbour.</p>
-            <p class="note"><b>Step 1, send</b> (2 rules): every cell at once puts the message "alive" or "dead" on its eight lines, opens its rim and gets new nodes: a reader with the count 0 and an ear at every door. Each cell's send takes only its own arrows, so none overlap.</p>
-            <p class="note"><b>Steps 2 to 9, read</b> (6 rules): the reader takes a message that waits at one of its ears; the line is empty again, the message's nodes are gone, and an "alive" message counts one more. Every read rule takes the reader's loop, so two reads of one cell always overlap and the order lets one through a step: eight messages, eight steps. Which comes first does not matter; Life only counts.</p>
-            <p class="note"><b>Step 10, decide</b> (9 rules): all eight ears have heard. A count of 3 makes the cell alive, 2 leaves it as it was, any other count makes it dead: the cords lie across or along the rim. Reader, count and ears are removed and the rim closes; the graph is exactly the graph of the new cells.</p>
-            <p class="note">With walls a door towards the wall is closed. 7 rules more: six send for a cell with closed doors and put a wall ear at each, and one lets the reader hear a wall ear like a message. So every cell still decides at the tenth step.</p>
-          </div>
-          <div data-rule-only="bounce critters" hidden>
-            <p class="note"><b>Under the flat block rules</b> a step of the engine is a step of the map. Every cell is three nodes (two corners and a middle) and a triangle of three arrows; its cross arrow leaves the corner whose block acts next. Every block is a square of four arrows round its corners.</p>
-            <p class="note">A rule takes a whole block: a square whose four cross arrows all leave it, with its four triangles, 16 arrows on 12 nodes. It puts back 16 arrows on the same nodes: the square, the cross arrows turned to point at it, every middle as the table says. Nothing is made, nothing removed. So all even blocks act in one step and all odd ones in the next. A block may fit a rule in more than one way (starting at another corner); those matches share all their arrows, so one is taken.</p>
-            <p class="note" data-rule-only="bounce" hidden>Bounce Gas II has 6 rules, one per kind of block up to a quarter turn.</p>
-            <p class="note" data-rule-only="critters" hidden>Critters has two tables, so its two kinds of block have two shapes: 9 rules fit only the zigzag squares of the even blocks, the 6 rules of Bounce Gas II only the round squares of the odd ones. The shape alone tells which table plays.</p>
-            <p class="note">With walls a block cut by the wall is a ring of two (its two cells swap) or, in a corner, a ring of three with two posts (its cell stays): 5 rules more. The open edge has the same graph; its 5 rules empty what they take.</p>
-          </div>
-          <div data-rule-only="bounce3d" hidden>
-            <p class="note"><b>Under Bounce Gas 3D</b> a step of the engine is a step of the cube. Every cell is three nodes and a triangle, as in the flat block rules; every block of 2 x 2 x 2 is a cube of arrows, one each way along its 12 edges.</p>
-            <p class="note">A rule takes a cube whose eight cross arrows all leave it: 36 arrows in, 36 out on the same 24 nodes, the cross arrows turned round, the middles as the table says. Nothing is made, nothing removed. A block may fit in several of the 48 ways a cube can be turned or mirrored; those matches overlap, so one is taken, and 22 rules cover all 256 kinds of block. All even blocks act in one step, all odd ones in the next. With walls or the open edge, 11 rules more play the blocks the edge cuts.</p>
-          </div>
-
-          <p class="note"><b>Limits</b> (a budget): the search of a step may look at so many candidates per rule (partial matches) and take so many milliseconds; the walk 2,000,000 and 0.4 s, PLAIN GRAPH 20,000,000 and 2 s, and at most 600,000 nodes. A step that runs into a limit is not made: the walk stops there, PLAIN GRAPH stops and says which rule.</p>
-          <p class="note"><b>Where it plays</b>: the walk on the example and PLAIN GRAPH run exactly this engine with the rules shown here (also an edited table). Tests hold it equal to the project's rewriting engine in Python, step by step: the same arrows, the same node numbers. The map and the other screens compute the cells directly; tests hold that these rules give the same cells.</p>
-        </div>
-      </div>
       <div id="rules-editing" class="menu-group">
         <h4 data-px="EDIT THE TABLE"></h4>
         <p class="note">With EDIT on, a tap on a cell of the picture on the right of a block's card changes what that kind of block becomes; RESET TO THE RULE'S OWN sets it back.</p>
@@ -3043,6 +3005,49 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline points="4,15 15,5 26,13" fill="none" stroke-width="1.5" data-stroke="rock"/><rect x="11" y="1" width="8" height="8" data-fill="old"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><circle cx="26" cy="13" r="2.4" data-fill="young"/></svg><span><b>Lines, squares, the large point, filled triangles</b>: relations as the map draws them (What this is of the map names each). The letters or numbers are the rule's own names for its nodes.</span></p>
         </div>
         <p class="keys">Keys: . or NEXT the next picture · , or BACK the one before · Home the first · A or the plus the next universe's rules (Shift+A the one before) · ← → screens (or 1 2 3 4) · S menu · N maps</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- how the rules are executed (the developer, 2026-12-06: "add a section in the menu of graph
+         rules: 'How are the rules executed?' Describe the algorithm in detail how the rules are
+         executed on a graph"; the full text in the menu, their choice; then "move the rule execution
+         explanation in the menu that was added, to the very bottom of the menu"): the last part of
+         the tab GRAPH RULES, after What this is. What it says is rewrite.js (wolfram_physics:
+         matching, evolution) and the models of wolframs_game_of_life. -->
+    <section id="rules-how-part">
+      <h3 data-px="HOW ARE THE RULES EXECUTED?"></h3>
+      <div id="rules-executing">
+      <div id="rules-executed-says">
+        <p class="note"><b>A rule</b> has two sides. The left side (BEFORE) is a small pattern of arrows between letters; a letter stands for any node. The right side (AFTER) is the arrows put in their place. A letter on both sides is a node that stays; a letter only on the right is a node the rule makes; a node that no arrow holds any more is gone. A rule takes every arrow of its left side, also those it gives back unchanged: a thin line in CHANGE is an arrow taken away and put in again.</p>
+        <p class="note"><b>One step</b> of the rewriting engine, in four parts:</p>
+        <p class="note"><b>1. Find every match.</b> For each rule the engine looks for every way its left side fits the graph (a match). A letter stands for one node throughout: where it comes twice, both places hold the same node. Two letters may hold the same node, but an arrow is used at most once in a match, and an arrow from a letter to itself (a loop) fits only an arrow from a node to itself. The engine goes through the left side arrow by arrow, each next arrow, where it can, one that touches a node already found, so it mostly looks at the arrows out of or into nodes it knows.</p>
+        <p class="note"><b>2. Put the matches in order</b> (the standard order of the Wolfram model). Every arrow has a number by age: older is smaller. The match whose newest arrow is oldest comes first; on a tie its second newest decides, and so on; then the match whose arrows, read in the order of the left side, are older, arrow by arrow; then the rule earlier in the list.</p>
+        <p class="note"><b>3. Choose the changes.</b> Down that list, a match is taken unless one of its arrows is already taken by a match before it. So no two changes (events) share an arrow, and every match that overlaps none taken is taken: the rules act everywhere at once.</p>
+        <p class="note"><b>4. Make them</b>, in that order: the arrows of each change are removed, and the arrows of its right side added at the end, as the newest. A made node gets the next number, above every node there has been. All changes of a step were chosen before the first was made, so what one puts in can be taken only from the next step on.</p>
+        <p class="note">How the matches were found changes nothing; the order of part 2 alone decides which of two overlapping matches is taken. When nothing fits anywhere the graph rests.</p>
+
+        <div data-rule-only="life">
+          <p class="note"><b>Under Conway's Life</b> a generation is ten steps. Between two generations every cell is a ring of eight doors with 20 arrows: its rim, four cords (across: alive; along the rim: dead) and a line to each neighbour.</p>
+          <p class="note"><b>Step 1, send</b> (2 rules): every cell at once puts the message "alive" or "dead" on its eight lines, opens its rim and gets new nodes: a reader with the count 0 and an ear at every door. Each cell's send takes only its own arrows, so none overlap.</p>
+          <p class="note"><b>Steps 2 to 9, read</b> (6 rules): the reader takes a message that waits at one of its ears; the line is empty again, the message's nodes are gone, and an "alive" message counts one more. Every read rule takes the reader's loop, so two reads of one cell always overlap and the order lets one through a step: eight messages, eight steps. Which comes first does not matter; Life only counts.</p>
+          <p class="note"><b>Step 10, decide</b> (9 rules): all eight ears have heard. A count of 3 makes the cell alive, 2 leaves it as it was, any other count makes it dead: the cords lie across or along the rim. Reader, count and ears are removed and the rim closes; the graph is exactly the graph of the new cells.</p>
+          <p class="note">With walls a door towards the wall is closed. 7 rules more: six send for a cell with closed doors and put a wall ear at each, and one lets the reader hear a wall ear like a message. So every cell still decides at the tenth step.</p>
+        </div>
+        <div data-rule-only="bounce critters" hidden>
+          <p class="note"><b>Under the flat block rules</b> a step of the engine is a step of the map. Every cell is three nodes (two corners and a middle) and a triangle of three arrows; its cross arrow leaves the corner whose block acts next. Every block is a square of four arrows round its corners.</p>
+          <p class="note">A rule takes a whole block: a square whose four cross arrows all leave it, with its four triangles, 16 arrows on 12 nodes. It puts back 16 arrows on the same nodes: the square, the cross arrows turned to point at it, every middle as the table says. Nothing is made, nothing removed. So all even blocks act in one step and all odd ones in the next. A block may fit a rule in more than one way (starting at another corner); those matches share all their arrows, so one is taken.</p>
+          <p class="note" data-rule-only="bounce" hidden>Bounce Gas II has 6 rules, one per kind of block up to a quarter turn.</p>
+          <p class="note" data-rule-only="critters" hidden>Critters has two tables, so its two kinds of block have two shapes: 9 rules fit only the zigzag squares of the even blocks, the 6 rules of Bounce Gas II only the round squares of the odd ones. The shape alone tells which table plays.</p>
+          <p class="note">With walls a block cut by the wall is a ring of two (its two cells swap) or, in a corner, a ring of three with two posts (its cell stays): 5 rules more. The open edge has the same graph; its 5 rules empty what they take.</p>
+        </div>
+        <div data-rule-only="bounce3d" hidden>
+          <p class="note"><b>Under Bounce Gas 3D</b> a step of the engine is a step of the cube. Every cell is three nodes and a triangle, as in the flat block rules; every block of 2 x 2 x 2 is a cube of arrows, one each way along its 12 edges.</p>
+          <p class="note">A rule takes a cube whose eight cross arrows all leave it: 36 arrows in, 36 out on the same 24 nodes, the cross arrows turned round, the middles as the table says. Nothing is made, nothing removed. A block may fit in several of the 48 ways a cube can be turned or mirrored; those matches overlap, so one is taken, and 22 rules cover all 256 kinds of block. All even blocks act in one step, all odd ones in the next. With walls or the open edge, 11 rules more play the blocks the edge cuts.</p>
+        </div>
+
+        <p class="note"><b>Limits</b> (a budget): the search of a step may look at so many candidates per rule (partial matches) and take so many milliseconds; the walk 2,000,000 and 0.4 s, PLAIN GRAPH 20,000,000 and 2 s, and at most 600,000 nodes. A step that runs into a limit is not made: the walk stops there, PLAIN GRAPH stops and says which rule.</p>
+        <p class="note"><b>Where it plays</b>: the walk on the example and PLAIN GRAPH run exactly this engine with the rules shown here (also an edited table). Tests hold it equal to the project's rewriting engine in Python, step by step: the same arrows, the same node numbers. The map and the other screens compute the cells directly; tests hold that these rules give the same cells.</p>
       </div>
       </div>
     </section>
@@ -14298,9 +14303,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "rules-part", tab: "rules", place: "follow", screens: ["rules"], groups: [
       { id: "rules-pictures", title: "PICTURE", controls: [{ id: "rules-views-menu", worlds: CELLS }] },
       { id: "rules-walking", title: "THE RULES AT WORK", controls: [{ id: "rules-walk-start", worlds: CELLS }] },
-      // how the rewriting engine plays the rules, in detail (2026-12-06, the developer: "add a section
-      // in the menu of graph rules: 'How are the rules executed?'"; the full text, their choice)
-      { id: "rules-executing", title: "HOW ARE THE RULES EXECUTED?", controls: [{ id: "rules-executed-says", worlds: CELLS }] },
       // what a kind of block becomes: the editor knows the one table of Bounce Gas II and of Bounce
       // Gas 3D (edits.RULES); Conway's Life has no table of blocks, Critters two
       { id: "rules-editing", title: "EDIT THE TABLE", controls: [{ id: "rules-edit-lamp", worlds: ["bounce", "bounce3d"] }] },
@@ -14345,6 +14347,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ] },
     { id: "rules-about", tab: "rules", place: "about", screens: ["rules"], groups: [
       { id: "rules-about-says", title: "", controls: [] },
+    ] },
+    // how the rewriting engine plays the rules, in detail (2026-12-06, the developer: "add a section
+    // in the menu of graph rules: 'How are the rules executed?'"; the full text, their choice; then
+    // "move the rule execution explanation in the menu that was added, to the very bottom of the
+    // menu"): the last part of the tab GRAPH RULES, after What this is; not in the mode WOLFRAM
+    { id: "rules-how-part", tab: "rules", place: "last", screens: ["rules"], groups: [
+      { id: "rules-executing", title: "", controls: [{ id: "rules-executed-says", worlds: CELLS }] },
     ] },
     // the very bottom (round 50): Pattern text, the message, RPG last; a pattern text is a flat
     // pattern: not for a cube
