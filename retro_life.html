@@ -40,13 +40,20 @@ body[data-theme="kuroi"] {
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+/* The page never scrolls, and it fills the screen the browser gives (2026-12-06, the developer: a menu
+   scrolled quickly to its bottom on a phone, then the main screen "gets stuck scrolled down and some of
+   the screen in the bottom is cut off"): the body is fixed to the window, so the browser's bars that
+   went away while a sheet scrolled leave no strip under it (a body of 100 % of the first window,
+   with a frame of 100dvh inside it, was cut off by those bars), and nothing can move it. */
+body { position: fixed; inset: 0; }
+aside { overscroll-behavior: contain; }
 body {
   background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font);
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
   user-select: none; -webkit-user-select: none;
 }
 #app {
-  display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column; height: 100%;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
@@ -352,6 +359,7 @@ body[data-view="donut"]:not([data-mode="learn"]) #ring-forms { display: grid; }
    "The same looking up and down button that is on the Surface, should be added to the Map view") */
 #world-steps { position: absolute; right: 10px; bottom: 12px; display: none; gap: 8px; z-index: 2; }
 body[data-view="map"]:not([data-mode]) #world-steps { display: grid; }
+#world-steps[data-off="1"] { display: none !important; }  /* (one world at the level: hidden, not greyed out, 2026-12-06) */
 #world-steps button { width: 64px; min-height: 44px; padding: 0; }  /* (wide: a globe and an arrow, 2026-12-05: "it should be wider") */
 #world-steps [data-icon] > .px { height: 27px; }  /* (three screen pixels a pixel: the globe is seen) */
 #world-steps [data-icon] > svg.smooth { height: 26px; }
@@ -1028,6 +1036,7 @@ body[data-view="organism"]:not([data-mode="learn"]) #organism-name { display: fl
 .book-page .pictures canvas { image-rendering: pixelated; image-rendering: crisp-edges; border: var(--px) solid var(--ink); background: var(--space); max-width: 100%; }
 .book-page .caption { color: var(--dim); font-size: 12.5px; text-align: center; }
 .book-page .try { justify-self: start; }
+.book-page .tries { display: flex; flex-wrap: wrap; gap: 8px; justify-self: start; }  /* (TRY IT and TRY ON A NEW MAP, 2026-12-06) */
 .book-page .try-not { margin: 0; color: var(--dim); font-size: 13px; }
 .book-page .toc { display: grid; gap: 8px; }  /* (14 px until a seventh group came, 2026-11-23) */
 .book-page .toc h4 { margin: 0 0 4px; color: var(--accent); }
@@ -1181,6 +1190,10 @@ body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px
   body[data-split="1"] #view-kana { display: none; }  /* (the name on one line: BOUNCE GAS 3D) */
   body[data-split="1"] .hud-line.donut-only { display: none !important; }  /* (the counts of the nodes: little text on a phone, round 53) */
   body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
+  /* (the stamp bar on one line, its name cut where it is long: on two it lay on the hint below) */
+  body[data-split="1"][data-view] #stamp-bar { flex-wrap: nowrap; gap: 4px; padding: 4px; }
+  body[data-split="1"][data-view] #stamp-bar button { flex: none; min-height: 34px; padding: 2px 8px; }
+  body[data-split="1"][data-view] #stamp-name { flex: 1 1 0; white-space: nowrap; padding: 0 4px; }
   body[data-split="1"][data-view] #universe-name { font-size: 14px; padding: 2px 8px; }
   body[data-split="1"][data-view] #cube-legend [data-cube-for] { display: none; }
   body[data-split="1"][data-view] #hint {
@@ -1591,14 +1604,14 @@ body[data-rpg] { overflow: hidden; }
 
   <aside id="formations" class="sheet" hidden role="dialog" aria-label="Add a formation">
     <header><h2><span data-px="ADD"></span><span class="kana" lang="ja">ついか</span></h2><button type="button" class="close" aria-label="Close" data-icon="close"></button></header>
-    <p class="note" data-rule-only="life">Pick one, then tap the map (or, on the third screen, the picture of the organism) to place it. It stays on your finger until you tap the cross.</p>
+    <p class="note" data-rule-only="life">Pick one, then tap the map (or, on the second screen, the surface; on the third, the picture of the organism) to place it. It stays on your finger until you tap the cross.</p>
     <div id="formation-list" data-rule-only="life"></div>
     <!-- under Bounce Gas II its pieces instead (2026-11-25, round 35: "We should have some examples,
          that make sense and not show the game of life organisms"); retro_game.gas.PIECES -->
-    <p class="note" data-rule-only="bounce" hidden>The pieces of Bounce Gas II. Pick one, then tap the map to place it; it stays on your finger until you tap the cross. An arrow shows where a lone particle flies; turning a piece turns its arrows. A piece is laid on the blocks of the next step, so it may sit one cell above or left of your finger: then it does what it says. Each has a page in the Lexicon.</p>
+    <p class="note" data-rule-only="bounce" hidden>The pieces of Bounce Gas II. Pick one, then tap the map or, on the second screen, the surface to place it; it stays on your finger until you tap the cross. An arrow shows where a lone particle flies; turning a piece turns its arrows. A piece is laid on the blocks of the next step, so it may sit one cell above or left of your finger: then it does what it says. Each has a page in the Lexicon.</p>
     <div id="piece-list" data-rule-only="bounce" hidden></div>
     <!-- under Critters (round 46): its pieces; retro_game.critters_game.CRITTERS_PIECES -->
-    <p class="note" data-rule-only="critters" hidden>The pieces of Critters. Pick one, then tap the map to place it; it stays on your finger until you tap the cross. Where a piece lies against the blocks decides what it does, so it is laid on the blocks: it may sit one cell above or left of your finger. When the odd blocks are next it is laid one step on, as it will look then, so that it does what it says; its line says which way it flies, and turning it turns that way. Each has a page in the Lexicon.</p>
+    <p class="note" data-rule-only="critters" hidden>The pieces of Critters. Pick one, then tap the map or, on the second screen, the surface to place it; it stays on your finger until you tap the cross. Where a piece lies against the blocks decides what it does, so it is laid on the blocks: it may sit one cell above or left of your finger. When the odd blocks are next it is laid one step on, as it will look then, so that it does what it says; its line says which way it flies, and turning it turns that way. Each has a page in the Lexicon.</p>
     <div id="critters-piece-list" data-rule-only="critters" hidden></div>
     <!-- under Bounce Gas 3D (round 39): nothing to add -->
     <p class="note" id="cube-add" data-rule-only="bounce3d" hidden><b>Not available under Bounce Gas 3D.</b> A formation or a piece is a flat shape, and the world is a cube: a finger cannot reach a place inside it to lay one. The maps and RANDOM (in the menu) fill the cube.</p>
@@ -2692,7 +2705,7 @@ body[data-rpg] { overflow: hidden; }
           <button type="button" data-level="1" aria-pressed="true" title="Conway's Game of Life on its map, and nothing else" data-px="1 LIFE"></button>
           <button type="button" data-level="2" aria-pressed="false" title="Conway's Life on the surfaces in 3D too: the donut and the others" data-px="2 DONUT"></button>
           <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: Critters, Bounce Gas II, Bounce Gas 3D" data-px="3 WORLDS"></button>
-          <button type="button" data-level="4" aria-pressed="false" title="Everything: the graphs, GRAPH RULES, the Wolfram universes and the RPG" data-px="4 GRAPHS"></button>
+          <button type="button" data-level="4" aria-pressed="false" title="Everything: the graphs, GRAPH RULES and the Wolfram universes" data-px="4 GRAPHS"></button>
         </div>
         <p class="note" id="level-says"></p>
       </div>
@@ -2801,8 +2814,9 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="10" x2="16" y2="10" stroke-width="2.5" data-stroke="young"/><line x1="16" y1="10" x2="23" y2="10" stroke-width="1.2" data-stroke="young"/><path d="M7 5L12 10L7 15L2 10Z" data-fill="young"/><rect x="22" y="8" width="4" height="4" data-fill="rock"/></svg><span><b>A coloured line</b>: one of the life signals, an alive node sending "alive" to a neighbour. It has the colour of the node that sends, strong at that node and fading towards a dead neighbour; between two alive nodes it is strong all the way (LIFE SIGNALS turns the colours off).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="link"/></svg><span><b>A long bent line</b>, on the sheet: neighbours across the edges of the map; how it bends stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="5" r="0.9" data-fill="star"/><circle cx="20" cy="4" r="0.7" data-fill="star"/><circle cx="25" cy="14" r="0.9" data-fill="star"/><circle cx="11" cy="15" r="0.7" data-fill="star"/></svg><span><b>Stars</b> (in Hiru the sky and the sun): the background, which stands for nothing.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round nodes that follow the pointer</b>: a formation of the plus, on the cells it would fill; a tap lays it there, a drag still turns the shape.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu · N maps</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · S menu · N maps · R F turn/mirror</p>
       </div>
       <div id="surfaces-blocks" data-rule-only="bounce critters" hidden>
         <p>The second screen under <span data-rule-only="bounce">Bounce Gas II</span><span data-rule-only="critters" hidden>Critters</span>: the world on the <b>donut</b> or the <b>sheet</b> (with walls the sheet with walls, at the open edge the open sheet), one point per cell, linked by the rings of its blocks of 2 x 2. Drag to turn it, two fingers or the wheel to zoom; tap a point to set or unset a particle.</p>
@@ -2814,8 +2828,9 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect class="odd" x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="born"/></svg><span><b>Links in the other colour</b> (in Kuroi dashed): the ring of an odd block, one cell further down and to the right.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the kind whose blocks act next (the line at the top says which).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path class="odd" d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="born"/></svg><span><b>A long bent line</b>, on the sheet: a link of an odd block over the edge of the map; how it bends stands for nothing.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round points that follow the pointer</b>: a piece of the plus, on the cells it would fill, laid on the blocks of the next step; a tap lays it there, a drag still turns the shape.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu · N maps</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · S menu · N maps · R F turn/mirror</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the cube's cells as points and its blocks as links -->
       <div id="surfaces-cube" data-rule-only="bounce3d" hidden>
@@ -2861,7 +2876,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="marks-view" data-px="PLAIN GRAPH"></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span><b>A circle</b>: a node; <b>a line with a head</b>: an arrow (far out the nodes are small squares and the heads are left out).</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · N maps · 0 fit</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · N maps · 0 fit · drag with the right button or two fingers: move the window (it stays until another organism or 0)</p>
       </div>
       <!-- under Bounce Gas II and Critters (rounds 33 and 46) the third screen is GRAPH -->
       <div id="graph-blocks" data-rule-only="bounce critters" hidden>
@@ -2878,7 +2893,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path class="odd" d="M6 7H24M6 13H24" fill="none" stroke-width="1.2" data-stroke="born"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="6" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/></g></svg><span><b>A ring of two</b>, with walls or the open edge: a block the edge cuts at a side; at a corner of the world <b>a ring of three</b> through two <b>posts</b>, small nodes that are no cell.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN GRAPH: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · N maps · 0 fit</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · N maps · 0 fit · drag (any button, or two fingers): move the window</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the rule's graph for a window of the cube -->
       <div id="graph-cube" data-rule-only="bounce3d" hidden>
@@ -13582,6 +13597,43 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return at < 0 || at >= steps.length ? -1 : at;
   }
 
+  // ---- moving the window of the third screen by hand (round 56: a drag with the right mouse
+  // button or with two fingers moves the middle of the window, as on the map)
+
+  // The whole steps of `unit` pixels a hand has gone (dx, dy pixels): a cell (or a block) for
+  // each cell's width, towards zero, so that the picture moves only by whole cells and only
+  // while the hand moves; what is left over stays with the hand.
+  /** @type {Logic["dragSteps"]} */
+  function dragSteps(dx, dy, unit) {
+    if (!(unit > 0) || !Number.isFinite(unit)) return { x: 0, y: 0 };
+    return { x: Math.trunc(dx / unit) || 0, y: Math.trunc(dy / unit) || 0 };
+  }
+
+  // The middle of a window (cells along one side, not wrapped) moved `by` cells. Where the world
+  // wraps round it goes on for ever; with walls and at the open edge (`size` cells, `half` the
+  // window's half less half a cell) it does not leave the world: it goes no further out than
+  // [half, size - 1 - half], and a window already partly beyond the edge (the camera that follows
+  // an organism may put it there) is not pulled in, only kept from going further out.
+  /** @type {Logic["panMiddle"]} */
+  function panMiddle(middle, by, half, size, edge) {
+    switch (edge) {
+      case "wraps": return middle + by;
+      case "walls": case "open": {
+        const low = Math.min(half, middle), high = Math.max(size - 1 - half, middle);
+        return Math.max(low, Math.min(high, middle + by));
+      }
+      default: throw new Error("no edge " + edge);
+    }
+  }
+
+  // The window moved by hand, if it still holds: for the same world and the same organism (`pick`
+  // counts the organisms chosen; another one, chosen by the user or because the followed one is
+  // gone, takes the camera back). `panned` is {world, pick, x, y} or null.
+  /** @type {Logic["keptPan"]} */
+  function keptPan(panned, world, pick) {
+    return panned && panned.world === world && panned.pick === pick ? { x: panned.x, y: panned.y } : null;
+  }
+
   // The room of the picture of an organism, in pixels of its canvas (`box`: width, height,
   // left, top of the canvas on the screen; `card`: bottom and right of the line at the top;
   // `pick` and `ways`: the small map and the row of views). The picture keeps clear of the
@@ -13753,7 +13805,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["clampSpeed"]} */
   const clampSpeed = (index, count) => Math.max(0, Math.min(count - 1, index));
   /** @type {Logic["speedLabel"]} */
-  const speedLabel = (rate) => (rate ? rate + "/S" : "MAX");
+  const speedLabel = (rate) => (rate ? rate + "/s" : "MAX");  // (a small s, 2026-12-06: "Change the uppercase S to lowercase s")
 
   // ---- time: the group of controls on the screen (back to the start, one generation back,
   // slower, the speed, faster; the developer, 2026-11-24: "Move time to the main Map screen")
@@ -13848,7 +13900,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     1: Object.freeze({ name: "LIFE", says: "Level 1, LIFE: Conway's Game of Life on its map, and nothing else. Draw, start, watch what lives." }),
     2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces." }),
     3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II and Bounce Gas 3D." }),
-    4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES; the Wolfram universes and the RPG (in the menu) are there too." }),
+    4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES; the Wolfram universes are there too." }),
   });
 
   // A level from a stored value or the address (a number or its digits), or null.
@@ -14275,6 +14327,17 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return needs <= current ? current : sizes.find((candidate) => candidate >= needs);
   }
 
+  // The side of the new map a formation is tried on (2026-12-06, the developer: "a new map that is
+  // sufficiently large, it doesn't have to be the smallest possible"): the smallest of `sizes` that
+  // leaves the formation room of twice its own size round it and is at least TRY_LEAST cells, so that
+  // what it sends out or grows has room before it meets the edge; the largest where none does.
+  const TRY_LEAST = 32;
+  /** @type {Logic["trySide"]} */
+  function trySide(shapeWidth, shapeHeight, sizes) {
+    const needs = Math.max(TRY_LEAST, 3 * Math.max(shapeWidth, shapeHeight));
+    return sizes.find((candidate) => candidate >= needs) ?? sizes[sizes.length - 1];
+  }
+
   // The form before (by -1) or after (by 1) this one in the list, round and round, that
   // fits the world (`fits(form)`); the same one where none other fits.
   /** @type {Logic["nextForm"]} */
@@ -14346,6 +14409,34 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     }
   }
 
+  // What a switch to another world says (2026-12-06; every world keeps its own map, setRule): the
+  // rule in a few words, then the world as it was left (`back`, at its generation or step) or the
+  // rule's first map (`title`), and the edge where it is another than before (`edge`, a key of
+  // forms.EDGES, or "" where it stayed).
+  /** @type {Record<string, string>} */
+  const SWITCH_SAYS = {
+    life: "Conway's Life: a cell stays alive with two or three alive neighbours, and an empty cell with exactly three comes alive.",
+    critters: "Critters: blocks of 2 x 2 that take turns, even and odd. Four particles together fly as a glider; a lone particle stays where it is.",
+    bounce: "Bounce Gas II: blocks of 2 x 2 that take turns, even and odd. Particles fly diagonally and bounce off each other.",
+    bounce3d: "Bounce Gas 3D: a cube of cells in space, cut into blocks of 2 x 2 x 2. Particles fly along the diagonals of the cube and bounce. Drag to turn it.",
+  };
+  /** @type {Record<string, string>} */
+  const SWITCH_EDGE = {
+    wraps: " This world wraps round.",
+    walls: " This world has walls.",
+    open: " This world's edge is open: what crosses it is gone.",
+  };
+  /** @type {Logic["switchWords"]} */
+  function switchWords(rule, s) {
+    const says = SWITCH_SAYS[rule];
+    if (!says) throw new Error("no words for a switch to " + rule);
+    const where = s.back
+      ? " The world as you left it, at " + (rule === "life" ? "generation " : "step ") + s.generation + "."
+      : " Its first map: " + s.title + ".";
+    if (s.edge && !SWITCH_EDGE[s.edge]) throw new Error("no words for the edge " + s.edge);
+    return says + where + (s.edge ? SWITCH_EDGE[s.edge] : "");
+  }
+
   // The form (surface) a world goes to when it takes a rule, `plays(form)` saying which forms
   // the rule plays at the world's size: the form itself if it plays; else the first form of
   // the same edge (`offered(edgeOf(form))`, in the order of up and down) that plays, so that
@@ -14371,6 +14462,58 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       case "walls": case "open": return { rows, columns };
       default: throw new Error("no rule for pieces at the edge " + edge);
     }
+  }
+
+  // The screen a formation chosen with the plus (or TRY IT in the Lexicon) is laid on (2026-12-06,
+  // the developer: "Make it possible to insert organisms/formations on the Surfaces view"): the map,
+  // the surfaces (the second screen: on the cells of the surface under the finger) and the picture
+  // of an organism keep it; GRAPH under a flat block rule changes no cell (round 33), a screen whose
+  // card says it is not available (`off`, logic.screenOff) shows nothing to lay it on, and the
+  // tutorial lays one on its map only: from there, and from every other screen, it goes to the map.
+  /** @type {Logic["stampView"]} */
+  function stampView(view, flat, learn, off) {
+    if (off) return "map";
+    if (view === "donut") return learn ? "map" : "donut";
+    if (view === "organism") return flat ? "map" : "organism";
+    return "map";
+  }
+
+  // What a formation on the finger is placed on, in the hint "Tap ... to place it" (the screens of
+  // stampView).
+  /** @type {Logic["placeWhere"]} */
+  function placeWhere(view) {
+    switch (view) {
+      case "donut": return "the surface";
+      case "organism": return "the picture";
+      default: return "the map";
+    }
+  }
+
+  // The cells a formation laid with its top left corner at (top, left) fills, as `life.stamp` lays
+  // it (a shape {width, height, cells}; the world `width` x `height` at an edge of forms.EDGES):
+  // round the world where it wraps round, cut off at the border with walls and at the open edge.
+  // The surfaces frame these cells while the formation is on the finger. (A new edge needs its case.)
+  /** @type {Logic["ghostCells"]} */
+  function ghostCells(shape, top, left, width, height, edge) {
+    /** @type {boolean} */
+    let cut;
+    switch (edge) {
+      case "wraps": cut = false; break;
+      case "walls": case "open": cut = true; break;
+      default: throw new Error("no rule for a formation at the edge " + edge);
+    }
+    /** @type {number[]} */
+    const found = [];
+    for (let y = 0; y < shape.height; y++) {
+      for (let x = 0; x < shape.width; x++) {
+        if (!shape.cells[y * shape.width + x]) continue;
+        const row = top + y, column = left + x;
+        if (cut && (row < 0 || row >= height || column < 0 || column >= width)) continue;
+        const cell = (((row % height) + height) % height) * width + (((column % width) + width) % width);
+        if (!found.includes(cell)) found.push(cell);
+      }
+    }
+    return found;
   }
 
   // The edge a map of Bounce Gas II opens with (rounds 36, 37): the edge set where its words
@@ -15252,7 +15395,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   root.RetroLife.logic = {
     nearestAlive, sortedHas, nearestOf, organismMiddle, organismFate, majorityLabel, keepsName,
-    zoomSteps, snapAcross, zoomTarget, organismRoom, tapAction, nearestMiddle,
+    zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
@@ -15260,9 +15403,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
-    sideFor, nextForm, formForEdge, formForRule, pieceBounds, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
+    sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
-    rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords,
+    rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords, switchWords, trySide,
     PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainStepWords, plainLine, plainStopWords, modePressed,
     freeCheckWords, freeCountWords, freeSaysWords, freeOff, plainFreeWords,
     TAPPED, lessonFromHash, rpgFromHash, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
@@ -15337,6 +15480,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     "(": "...#./..#../.#.../.#.../.#.../..#../...#.",
     ")": ".#.../..#../...#./...#./...#./..#../.#...",
     "=": "...../...../#####/...../#####/...../.....",
+    // the one small letter: the s of the speed, 5/s (2026-12-06: "Change the uppercase S to lowercase s")
+    s: "...../...../.####/#..../.###./....#/####.",
   };
 
   // The pixels of a table as one SVG path of unit squares (runs along a row joined).
@@ -15366,11 +15511,12 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // comes the same text in the letters of the device, hidden: a look without pixel art
   // (Kuroi) shows that one instead (app.css, `.plain`).
   function text(string) {
-    const letters = String(string).toUpperCase().replace(/ x /gi, " * ");
+    // (every letter is drawn as a capital, but for the small letters that have a glyph of their own)
+    const letters = String(string).replace(/ x /gi, " * ");
     let d = "";
     let at = 0;
     for (const letter of letters) {
-      const glyph = GLYPHS[letter] || GLYPHS["?"];
+      const glyph = (letter !== letter.toUpperCase() && GLYPHS[letter]) || GLYPHS[letter.toUpperCase()] || GLYPHS["?"];
       d += pathOf(glyph.split("/"), at, 0);
       at += 6;
     }
@@ -16366,7 +16512,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 // below the sheet (graph.bendOf); every other line is straight. Behind it all: stars, which
 // turn with the ring; in the look Hiru (the day) a blue sky in bands with a glowing sun
 // that goes slowly round the ring by itself, whatever the ring does (it starts low on the
-// right), and the lights have no glow.
+// right), and the lights have no glow. A formation on the finger (the plus, 2026-12-06) is a
+// frame in the ink of the screen round the node of every cell it would fill (`scene.ghost`).
 //
 // It is drawn with WebGL on a canvas of few pixels, shown enlarged with hard edges, so
 // that the picture is pixel art like the rest of the game. On a large screen with a mouse
@@ -16434,6 +16581,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const STRONG_MIX = 0.9;
   const DAY_STRONG = 0.45;  // by day (Hiru): the kind's own colour, and the marked one this far towards the ink
   const DASHES = 2;
+  // The frame of a cell of the formation on the finger (2026-12-06; the agents' choice): this many
+  // times the size of a node, so that it lies round the light of an alive cell (1.3, by day
+  // DAY_LIGHT) and about touches the frame of the next cell, and at least GHOST_LEAST pixels of the
+  // picture across (a world of many small nodes).
+  const GHOST_SIZE = 1.6;
+  const GHOST_SIZE_DAY = 1.95;
+  const GHOST_LEAST = 5;
 
   // The colours of the links of the even and of the odd blocks, [r, g, b] each, in a look
   // (`theme`); `blocks` {next, marked}: the phase whose blocks act next, and whether to mark it
@@ -16652,6 +16806,47 @@ uniform float uDashed;
 void main() {
   if (uDashed > 0.5 && fract(vDash) > 0.5) discard;
   gl_FragColor = vColour;
+}`;
+
+  // The formation on the finger (2026-12-06): a frame round the node of every cell it would fill,
+  // in the ink of the screen, solid (a state is told by colour or shape, never by transparency).
+  // uGhost (GHOST_SIZE) times as wide as a node, at least uLeast pixels; its line uLine pixels, or
+  // a tenth of the frame where that is more. A little nearer to the eye than its node (uAhead), so
+  // that a node of the near side does not hide the frame of its neighbour, while the far side of the
+  // shape still hides behind the near one.
+  const GHOST_VERTEX = `
+attribute vec3 aPlace;
+attribute float aSize;
+uniform vec3 uAcross;
+uniform vec3 uUp;
+uniform vec3 uTowards;
+uniform float uEye;
+uniform float uFocus;
+uniform vec2 uHalf;
+uniform float uRadius;
+uniform float uNode;
+uniform float uGhost;
+uniform float uLeast;
+uniform float uAhead;
+varying float vSize;
+void main() {
+  vec3 e = vec3(dot(uAcross, aPlace), dot(uUp, aPlace), dot(uTowards, aPlace));
+  float w = uEye - e.z;
+  // (whole pixels: a point of a broken size is drawn a pixel smaller, and a side of its frame lost)
+  vSize = floor(max(uNode * aSize * uFocus / w * uGhost, uLeast) + 0.5);
+  gl_Position = vec4(e.xy * uFocus / uHalf, (-e.z / (3.0 * uRadius) - uAhead) * w, w);
+  gl_PointSize = vSize;
+}`;
+
+  const GHOST_FRAGMENT = `
+precision mediump float;
+uniform vec3 uInk;
+uniform float uLine;
+varying float vSize;
+void main() {
+  vec2 q = abs(gl_PointCoord - 0.5) * vSize;   // pixels from the middle
+  if (max(q.x, q.y) < vSize * 0.5 - max(uLine, vSize * 0.1)) discard;
+  gl_FragColor = vec4(uInk, 1.0);
 }`;
 
   const STAR_VERTEX = `
@@ -16895,7 +17090,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     try {
       gl = document.createElement("canvas").getContext("webgl");
       if (gl) {
-        for (const [vertex, fragment] of [[NODE_VERTEX, NODE_FRAGMENT], [LINE_VERTEX, LINK_FRAGMENT], [STAR_VERTEX, LINE_FRAGMENT], [SKY_VERTEX, SKY_FRAGMENT]]) program(vertex, fragment);
+        for (const [vertex, fragment] of [[NODE_VERTEX, NODE_FRAGMENT], [LINE_VERTEX, LINK_FRAGMENT], [STAR_VERTEX, LINE_FRAGMENT], [SKY_VERTEX, SKY_FRAGMENT], [GHOST_VERTEX, GHOST_FRAGMENT]]) program(vertex, fragment);
         gl = canvas.getContext("webgl", { antialias: fine, alpha: false, depth: true, preserveDrawingBuffer: true });
       }
     } catch {
@@ -16947,16 +17142,18 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       return { made, uniforms: names, attributes };
     }
 
-    let nodes, lines, stars, sky, skyTexture, sunTexture, buffers;
+    let nodes, lines, stars, sky, ghosts, skyTexture, sunTexture, buffers;
     if (gl) {
       nodes = program(NODE_VERTEX, NODE_FRAGMENT);
       lines = program(LINE_VERTEX, LINK_FRAGMENT);
       stars = program(STAR_VERTEX, LINE_FRAGMENT);
       sky = program(SKY_VERTEX, SKY_FRAGMENT);
+      ghosts = program(GHOST_VERTEX, GHOST_FRAGMENT);
       buffers = {
         places: gl.createBuffer(), seeds: gl.createBuffer(), sizes: gl.createBuffer(), shade: gl.createBuffer(),
         lines: gl.createBuffer(), ends: gl.createBuffer(), along: gl.createBuffer(), dash: gl.createBuffer(),
         stars: gl.createBuffer(), starSeeds: gl.createBuffer(), corners: gl.createBuffer(),
+        ghostPlaces: gl.createBuffer(), ghostSizes: gl.createBuffer(),
       };
       gl.bindBuffer(gl.ARRAY_BUFFER, buffers.corners);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -17439,6 +17636,37 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       }
       gl.disable(gl.BLEND);
       gl.depthMask(true);
+      if (scene.ghost && scene.ghost.length) ghostGl(scene, camera);
+    }
+
+    // the formation on the finger: a frame round each node of its cells (GHOST_VERTEX), on top
+    function ghostGl(scene, camera) {
+      const cells = scene.ghost;
+      const where = new Float32Array(cells.length * 3);
+      const sizes = new Float32Array(cells.length);
+      cells.forEach((cell, k) => {
+        where.set(state.places.subarray(cell * 3, cell * 3 + 3), k * 3);
+        sizes[k] = state.sizes[cell];
+      });
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.ghostPlaces);
+      gl.bufferData(gl.ARRAY_BUFFER, where, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.ghostSizes);
+      gl.bufferData(gl.ARRAY_BUFFER, sizes, gl.DYNAMIC_DRAW);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.depthMask(false);
+      cameraUniforms(ghosts, camera, scene.theme);
+      const u = ghosts.uniforms;
+      gl.uniform1f(u.uNode, camera.node);
+      gl.uniform1f(u.uGhost, scene.theme.sky ? GHOST_SIZE_DAY : GHOST_SIZE);
+      gl.uniform1f(u.uLeast, state.fine ? Math.max(GHOST_LEAST, 8 / state.pixel) : GHOST_LEAST);
+      gl.uniform1f(u.uLine, state.fine ? Math.max(1, Math.round(1.5 / state.pixel)) : 1);
+      gl.uniform1f(u.uAhead, (2 * camera.node) / (3 * state.radius));
+      gl.uniform3fv(u.uInk, unit(render.rgbOf(scene.theme.star)));
+      attribute(ghosts, "aPlace", buffers.ghostPlaces, 3);
+      attribute(ghosts, "aSize", buffers.ghostSizes, 1);
+      gl.drawArrays(gl.POINTS, 0, cells.length);
+      gl.depthMask(true);
     }
 
     // Without WebGL: the links drawn at every size (`state.always`; no other links), the
@@ -17525,6 +17753,16 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
         plain.fillRect(Math.round(x - side / 2), Math.round(y - side / 2), side, side);
       }
       plain.globalAlpha = 1;
+      // the formation on the finger: a frame round each node of its cells, on top
+      if (scene.ghost && scene.ghost.length) {
+        plain.strokeStyle = theme.star;
+        plain.lineWidth = 1;
+        for (const cell of scene.ghost) {
+          const [x, y, , size] = seen(camera, cell);
+          const side = Math.max(GHOST_LEAST, Math.round(size * (day ? GHOST_SIZE_DAY : GHOST_SIZE)));
+          plain.strokeRect(Math.round(x - side / 2) + 0.5, Math.round(y - side / 2) + 0.5, side - 1, side - 1);
+        }
+      }
     }
 
     // scene: {world, turn: {across, up, towards}, zoom, theme, signals, sun (how far the
@@ -18143,7 +18381,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 // window is always full of nodes, so nothing appears or goes at its edge when the
 // organism changes. The camera moves only when the organism comes within EDGE nodes of
 // the edge of the window, and then it moves ahead of it, so that a glider has the whole
-// window to cross before the picture moves again.
+// window to cross before the picture moves again. A window the user has moved by hand
+// (scene.held, round 56) stays where it was put: the camera does not follow then.
 //
 // How much the window shows: as the organism needs it (scene.across 0: the scale changes
 // only when the organism no longer fits, or has become small in a wide room), or as the
@@ -18480,12 +18719,21 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       const want = across ? Math.min(wide, high) / across : Math.min(most, wide / (size.x + 2 * MARGIN), high / (size.y + 2 * MARGIN));
       const whole = (pitch) => (pitch >= 4 ? Math.floor(pitch) : pitch);
       const fresh = !state.camera || state.pick !== scene.pick || state.across !== across;
+      // A window the user moved by hand (scene.held, round 56: a drag with the right button or
+      // two fingers) keeps its middle there: nothing below moves it, not even a zoom; the page
+      // drops it when another organism, FIT or the whole world is chosen (app-organism.js).
+      const held = scene.held || null;
       if (fresh) {
-        state.camera = { x: middle.x, y: middle.y, tx: middle.x, ty: middle.y, pitch: whole(want) };
+        const at = held || middle;
+        state.camera = { x: at.x, y: at.y, tx: at.x, ty: at.y, pitch: whole(want) };
         state.pick = scene.pick;
         state.across = across;
       }
       const camera = state.camera;
+      if (held) {
+        camera.tx = held.x;
+        camera.ty = held.y;
+      }
       if (across) camera.pitch = whole(want);
       else if (want < camera.pitch) camera.pitch = whole(want * 0.88);
       else if (want >= camera.pitch * 1.5) camera.pitch = whole(want);
@@ -18498,7 +18746,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       }
       const limit = { x: extent.columns, y: extent.rows };
       const focus = across ? focusOf(scene, piece) : null;
-      const jump = fresh || Boolean(scene.jump) || still();
+      const jump = fresh || Boolean(held) || Boolean(scene.jump) || still();  // (a window moved by hand follows it at once)
       // Too small for the organism one way: the named cell lies in the middle, both
       // ways, and from then on (until another organism or another zoom is chosen). An
       // organism that fits in one generation and not in the next, or across and not down
@@ -18511,7 +18759,9 @@ void main() { outColour = vec4(vColour, 1.0); }`;
         const half = (count[axis] - 1) / 2;
         const first = camera[goal] - half;
         const outside = low[axis] - EDGE < first || low[axis] + size[axis] - 1 + EDGE > first + count[axis] - 1;
-        if (close) {
+        if (held) {
+          // (the user's window: the camera does not follow the organism)
+        } else if (close) {
           camera[goal] = focus[axis];
         } else if (!fresh && outside && count[axis] < limit[axis]) {
           // (a window as wide as the world shows all of it: it has no reason to move)
@@ -21712,7 +21962,7 @@ window.RetroLife.app.camera = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.organism = function (ctx) {
-  const { $, TAP, data, flash, graph, graphSvg, hint, logic, number, organismCanvas, picture, renderer, requestDraw, savePrefs, setPixels, state } = ctx;
+  const { $, TAP, data, flash, forms, graph, graphSvg, hint, logic, number, organismCanvas, picture, renderer, requestDraw, savePrefs, setPixels, state } = ctx;
   // What the window of the third screen shows; `says` pops up when the view is changed
   // (the user, 2026-11-22: "when changing view a short description should pop up").
   const MODES = [
@@ -21885,7 +22135,44 @@ window.RetroLife.app.organism = function (ctx) {
     if (ctx.blocksOn() && !across) return ctx.fitBlocks();  // (FIT on GRAPH under Bounce Gas II)
     if (ctx.cubeOn()) return ctx.fitCube();  // (FIT on GRAPH under Bounce Gas 3D: its window and view as it opens)
     state.across = logic.snapAcross(zoomSteps(), across);
+    // (FIT, key 0, and the whole world give the window back to the camera of the organism)
+    if (!state.across || state.across >= Math.max(state.world.width, state.world.height)) panned = null;
     requestDraw();
+  }
+
+  // ---- the window moved by hand (round 56; the developer: "with the mouse right clicking [or]
+  // with two fingers you can move the center location of the map. Similarly to the main Map")
+  //
+  // The agent's choice (theirs to change): a window moved by hand stays where the hand left it.
+  // The camera that follows the organism (cameraFor in organism.js: ahead of it near the edge,
+  // the named cell in the middle of a close window) does not take it back by itself, not even
+  // after a zoom; it follows again when another organism is chosen (a tap, the buttons, the small
+  // map, or because the one followed is gone: state.pick), when a cell is tapped in a close
+  // window (it comes into the middle), with FIT (key 0) and when minus reaches the whole world.
+  /** @type {{ world: World, pick: number, x: number, y: number } | null} */
+  let panned = null;
+
+  // The hand went dx, dy pixels: the window moves by whole cells the other way (the world follows
+  // the hand), inside a world with walls (logic.panMiddle). Returns the pixels used; the rest
+  // stays with the hand.
+  /**
+   * @param {number} dx
+   * @param {number} dy
+   */
+  function panOrganism(dx, dy) {
+    const seen = state.organismView;
+    if (ctx.blocksOn() || ctx.cubeOn() || ctx.plainOn() || !seen || !seen.columns || seen.whole) return { x: 0, y: 0 };
+    const steps = logic.dragSteps(dx, dy, seen.step);
+    if (!steps.x && !steps.y) return { x: 0, y: 0 };
+    const { width, height, form } = state.world;
+    const edge = forms.edgeOf(form);
+    // (from where the hand left it, which may not be drawn yet; else from the window drawn)
+    const from = logic.keptPan(panned, state.world, state.pick) || { x: seen.x, y: seen.y };
+    const x = logic.panMiddle(from.x, -steps.x, (seen.columns - 1) / 2, width, edge);
+    const y = logic.panMiddle(from.y, -steps.y, (seen.rows - 1) / 2, height, edge);
+    panned = { world: state.world, pick: state.pick, x, y };
+    requestDraw();
+    return { x: steps.x * seen.step, y: steps.y * seen.step };
   }
 
   // One step closer (1) or one step further out (-1). From the window that suits the
@@ -21918,6 +22205,7 @@ window.RetroLife.app.organism = function (ctx) {
       world: state.world, labels: now.labels, number: now.which, organism: now.organism, forecast: now.forecast,
       mode: state.mode, theme: renderer.theme(), room, pick: state.pick,
       across: Math.min(state.across, most), focus: lookAtCell(), jump: state.mode === "graph",
+      held: logic.keptPan(panned, state.world, state.pick),
       ghost: state.stamp && state.spot && !state.learn ? { shape: state.stamp.shape, x: state.spot.x, y: state.spot.y } : null,
     };
   }
@@ -22013,6 +22301,7 @@ window.RetroLife.app.organism = function (ctx) {
     if (index < 0 || index >= state.world.cells.length) return;
     lookAtCell();
     state.cell = index;
+    panned = null;  // (the cell tapped comes into the middle: the user chose it)
     requestDraw();
   }
   /** @type {OrganismPart["forgetOrganism"]} */
@@ -22038,54 +22327,92 @@ window.RetroLife.app.organism = function (ctx) {
       // ---- the picture of an organism: a tap (tapOrganism), the wheel and two fingers for
       // how much it shows, a tap on an arrow of the view GRAPH
 
+      /** @type {Map<number, { x: number, y: number }>} */
       const fingers = new Map();  // on the picture of an organism: pointer id -> where it is
       /** @type {{ id: number, x: number, y: number } | null} */
       let tapped = null;
       let spread = 0;
+      // a hand that moves the window (round 56): the right (or middle) mouse button, or two
+      // fingers; `x, y` where the window last moved (the middle of the fingers)
+      /** @type {{ x: number, y: number } | null} */
+      let hand = null;
       const spreadNow = () => {
         const [a, b] = Array.from(fingers.values());
         return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+      const handNow = () => {
+        const all = Array.from(fingers.values());
+        return { x: all.reduce((sum, at) => sum + at.x, 0) / all.length, y: all.reduce((sum, at) => sum + at.y, 0) / all.length };
+      };
+      /** @param {number} id */
+      const capture = (id) => {
+        // (held by the canvas: the hand passes over the arrows of GRAPH, which lie over it; a tap
+        // is not captured, so that a tap on an arrow stays the arrow's)
+        try {
+          organismCanvas.setPointerCapture(id);
+        } catch {
+          // (a pointer that is no longer down: nothing to hold)
+        }
+      };
+      /** @param {number} id */
+      const lift = (id) => {
+        tapped = null;
+        fingers.delete(id);
+        spread = 0;
+        hand = null;
+        // (a finger left over moves nothing until a second one comes down again)
       };
       // (the rings of the view GRAPH lie over the canvas: a finger may come down on a face or
       // on an arrow of theirs, so both listen)
       for (const element of /** @type {HTMLElement[]} */ ([organismCanvas, graphSvg])) {
         element.addEventListener("pointerdown", (event) => {
-          if (state.stamp && !state.learn && fingers.size === 0) ctx.holdOverOrganism(event.clientX, event.clientY);
+          const panning = event.pointerType === "mouse" && (event.button === 1 || event.button === 2);
+          if (state.stamp && !state.learn && fingers.size === 0 && !panning) ctx.holdOverOrganism(event.clientX, event.clientY);
           fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-          tapped = fingers.size === 1 ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
+          tapped = fingers.size === 1 && !panning ? { id: event.pointerId, x: event.clientX, y: event.clientY } : null;
           if (fingers.size === 2) spread = spreadNow();
+          if (panning || fingers.size === 2) {
+            for (const id of fingers.keys()) capture(id);
+            hand = handNow();
+          }
         });
         element.addEventListener("pointermove", (event) => {
           // a formation on the finger follows it (a mouse without a button too)
-          if (state.stamp && !state.learn && fingers.size < 2 && (event.pointerType === "mouse" || fingers.has(event.pointerId))) ctx.holdOverOrganism(event.clientX, event.clientY);
+          if (state.stamp && !state.learn && fingers.size < 2 && !hand && (event.pointerType === "mouse" || fingers.has(event.pointerId))) ctx.holdOverOrganism(event.clientX, event.clientY);
           if (!fingers.has(event.pointerId)) return;
           fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+          if (hand && !state.learn) {
+            // the window follows the hand, by whole cells (the middle of two fingers)
+            const now = handNow();
+            const used = panOrganism(now.x - hand.x, now.y - hand.y);
+            hand = { x: hand.x + used.x, y: hand.y + used.y };
+          }
           if (fingers.size !== 2 || !spread) return;
           // two fingers: a step closer when they have spread, a step out when they have closed
           const now = spreadNow();
           if (now < spread * 0.72 || now > spread * 1.38) {
             zoomBy(now > spread ? 1 : -1);
             spread = now;
+            if (hand) hand = handNow();  // (a new size of a cell: the hand starts again from here)
           }
         });
         element.addEventListener("pointerup", (event) => {
           const tap = tapped && tapped.id === event.pointerId && Math.hypot(event.clientX - tapped.x, event.clientY - tapped.y) < TAP;
-          tapped = null;
-          fingers.delete(event.pointerId);
-          spread = 0;
+          lift(event.pointerId);
           // (a tap on an arrow is its own: the click below says which arrow it is)
           if (tap && state.stamp && !state.learn) ctx.placeOnOrganism(event.clientX, event.clientY, event.pointerType !== "mouse");
           else if (tap && !(/** @type {Element} */ (event.target).closest && /** @type {Element} */ (event.target).closest(".arrow[data-arrow]"))) ctx.tapOrganism(event.clientX, event.clientY);
         });
         for (const type of /** @type {("pointercancel" | "pointerleave")[]} */ (["pointercancel", "pointerleave"])) {
           element.addEventListener(type, (event) => {
-            tapped = null;
-            fingers.delete(event.pointerId);
-            spread = 0;
+            // (a captured pointer leaves only when it is lifted: then pointerup has seen it)
+            if (type === "pointerleave" && hand && organismCanvas.hasPointerCapture(event.pointerId)) return;
+            lift(event.pointerId);
           });
         }
+        // the right button moves the window: no menu of the browser
+        element.addEventListener("contextmenu", (event) => event.preventDefault());
       }
-      organismCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
       // the wheel: a step at a time
       let wheeled = 0;
       for (const element of /** @type {HTMLElement[]} */ ([organismCanvas, graphSvg])) {
@@ -22287,8 +22614,9 @@ window.RetroLife.app.book = function (ctx) {
         bookPage('<div class="title' + (page.title.length > BOOK_LONG ? " long" : "") + '">' + pixel.text(page.title) + '</div><ul class="facts">' + page.facts.map((line) => "<li>" + escapeText(line) + "</li>").join("") +
           "</ul><p>" + escapeText(page.about) + "</p>" +
           (cube
-            ? '<button type="button" class="try" disabled title="Not available under Bounce Gas 3D: a shape of Conway\'s Life is flat, and the world is a cube">' + pixel.text("TRY IT") + "</button>"
-            : '<button type="button" class="try" data-try="' + page.key + '" title="Close the Lexicon and place it on the map">' + pixel.text("TRY IT") + "</button>"));
+            ? '<div class="tries"><button type="button" class="try" disabled title="Not available under Bounce Gas 3D: a shape of Conway\'s Life is flat, and the world is a cube">' + pixel.text("TRY IT") + "</button>" +
+              '<button type="button" class="try-new" disabled title="Not available under Bounce Gas 3D: a shape of Conway\'s Life is flat, and the world is a cube">' + pixel.text("TRY ON A NEW MAP") + "</button></div>"
+            : tries(page.key)));
       const room = /** @type {HTMLElement} */ (spread.querySelector(".pictures"));
       const wide = room.clientWidth || 300;
       // side by side in one row (their frames and the gaps between them taken off)
@@ -22327,7 +22655,7 @@ window.RetroLife.app.book = function (ctx) {
         (arrows ? "; an arrow, where a lone particle flies.</p>" : ".</p>")) +
       bookPage('<div class="title' + (page.title.length > BOOK_LONG ? " long" : "") + '">' + pixel.text(page.title) + '</div><ul class="facts">' + page.facts.map((line) => "<li>" + escapeText(line) + "</li>").join("") +
         "</ul><p>" + escapeText(page.about) + '</p><p><b>Why.</b> ' + escapeText(page.why) + '</p><p><b>Try.</b> ' + escapeText(page.tries) + "</p>" +
-        '<button type="button" class="try" data-try="' + page.key + '" title="Close the Lexicon and place it on the map">' + pixel.text("TRY IT") + "</button>");
+        tries(page.key));
     const room = /** @type {HTMLElement} */ (spread.querySelector(".pictures"));
     const wide = room.clientWidth || 300;
     // three a row at most, so that the cells stay large enough to read
@@ -22341,6 +22669,13 @@ window.RetroLife.app.book = function (ctx) {
       room.append(canvas);
     });
   }
+
+  // TRY IT (the shape on the finger, to place on the map) and TRY ON A NEW MAP (2026-12-06: an empty
+  // map of its own with the shape in the middle, the edge kept: tryOnNewMap)
+  /** @param {string} key */
+  const tries = (key) => '<div class="tries">' +
+    '<button type="button" class="try" data-try="' + key + '" title="Close the Lexicon and place it on the map">' + pixel.text("TRY IT") + "</button>" +
+    '<button type="button" class="try-new" data-try-new="' + key + '" title="Close the Lexicon and open a new empty map with it in the middle (the edge stays as it is set)">' + pixel.text("TRY ON A NEW MAP") + "</button></div>";
 
   /** @type {BookPart["turnPage"]} */
   function turnPage(by) {
@@ -22372,7 +22707,10 @@ window.RetroLife.app.book = function (ctx) {
         const target = /** @type {HTMLElement} */ (event.target).closest("button");
         if (!target) return;
         if (target.dataset.page) showPage(Number(target.dataset.page));
-        else if (target.dataset.try) {
+        else if (target.dataset.tryNew) {
+          ctx.closeSheets();
+          ctx.tryOnNewMap(target.dataset.tryNew);
+        } else if (target.dataset.try) {
           ctx.closeSheets();
           ctx.chooseFormation(target.dataset.try);
           // (what the Lexicon says of a shape is said of an open plane: with walls it holds
@@ -22386,7 +22724,7 @@ window.RetroLife.app.book = function (ctx) {
             case "open": edgeSays = " The edge is open: what crosses it is gone, so place it away from the edge to see all the Lexicon says."; break;
             default: throw new Error("no words for the edge " + state.edge);
           }
-          hint("Tap the map to place it; the cross puts it away." + (gas() ? " It is laid on the blocks of the next step." : "") +
+          hint("Tap " + logic.placeWhere(state.view) + " to place it; the cross puts it away." + (gas() ? " It is laid on the blocks of the next step." : "") +
             (state.world.rule === "critters" ? " When the odd blocks are next it is laid one step on." : "") + edgeSays,
             edgeSays ? 5200 : undefined);
         }
@@ -23221,34 +23559,52 @@ window.RetroLife.app.blockgraph = function (ctx) {
     moveBlocksTo,
     zoomBlocks,
     init() {
-      // a drag on the picture moves the window, a block for each block's width the finger went
-      // (the world follows the finger); a tap on an arrow names it
-      /** @type {{ id: number, x: number, y: number, moved: boolean } | null} */
-      let held = null;
+      // a drag on the picture moves the window, a block for each block's width the hand went
+      // (the world follows the hand): one finger or any mouse button, the right one too, and two
+      // fingers by their middle (round 56; two fingers also zoom, app-organism.js); a tap on an
+      // arrow names it
+      /** @type {Map<number, { x: number, y: number }>} */
+      const touching = new Map();  // pointer id -> where it is
+      /** @type {{ x: number, y: number, start: { x: number, y: number }, moved: boolean } | null} */
+      let held = null;  // where the window last moved (the middle of the fingers), and whether it has moved
       let dragged = false;  // the last touch moved the window: it names no arrow
+      const handNow = () => {
+        const all = Array.from(touching.values());
+        return { x: all.reduce((sum, at) => sum + at.x, 0) / all.length, y: all.reduce((sum, at) => sum + at.y, 0) / all.length };
+      };
+      // (a finger more or less: the hand starts again from the new middle, nothing jumps)
+      const regrip = () => {
+        const at = handNow();
+        held = { x: at.x, y: at.y, start: at, moved: Boolean(held && held.moved) || touching.size > 1 };
+      };
       for (const element of /** @type {HTMLElement[]} */ ([organismCanvas, graphSvg])) {
         element.addEventListener("pointerdown", (event) => {
           if (!blocksOn() || state.view !== "organism") return;
-          held = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+          touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+          regrip();
         });
+        element.addEventListener("contextmenu", (event) => event.preventDefault());
       }
       // (followed on the window: the finger passes over the arrows, which lie over the canvas)
       window.addEventListener("pointermove", (event) => {
-        if (!held || held.id !== event.pointerId || !last) return;
-        const block = 2 * last.pitch;
-        const dx = Math.trunc((event.clientX - held.x) / block), dy = Math.trunc((event.clientY - held.y) / block);
-        if (!dx && !dy) {
-          if (Math.hypot(event.clientX - held.x, event.clientY - held.y) >= TAP) held.moved = true;
+        if (!held || !touching.has(event.pointerId) || !last) return;
+        touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        const at = handNow();
+        const steps = logic.dragSteps(at.x - held.x, at.y - held.y, 2 * last.pitch);
+        if (!steps.x && !steps.y) {
+          if (Math.hypot(at.x - held.start.x, at.y - held.start.y) >= TAP) held.moved = true;
           return;
         }
         held.moved = true;
-        held.x += dx * block;
-        held.y += dy * block;
-        moveBlocksBy(-dx, -dy);
+        held.x += steps.x * 2 * last.pitch;
+        held.y += steps.y * 2 * last.pitch;
+        moveBlocksBy(-steps.x, -steps.y);
       });
       for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
         window.addEventListener(type, (event) => {
-          if (!held || held.id !== event.pointerId) return;
+          if (!held || !touching.has(event.pointerId)) return;
+          touching.delete(event.pointerId);
+          if (touching.size) return regrip();
           dragged = held.moved;
           held = null;
         });
@@ -27155,7 +27511,17 @@ window.RetroLife.app.draw = function (ctx) {
       world: state.world, turn: state.orbit.turn, zoom: state.orbit.zoom, theme: renderer.theme(), signals: state.signals, sun: sunPhase(),
       // Bounce Gas II (and Critters, round 46): whose turn it is, marked only while the world rests (logic.blockMark)
       blocks: life.flatBlocks(state.world.rule) ? logic.blockMark(life.phaseOf(state.world), state.playing) : null,
+      ghost: ringGhost(),
     };
+  }
+
+  // The cells the formation on the finger would fill on the surfaces, where it lands (2026-12-06),
+  // or null.
+  function ringGhost() {
+    const ghost = state.ghost;
+    if (!state.stamp || !ghost || state.learn) return null;
+    const world = state.world;
+    return logic.ghostCells(ghost.shape, ghost.top, ghost.left, world.width, world.height, forms.edgeOf(world.form));
   }
 
   // how far the sun has come on its way round the ring (0 to 1)
@@ -28415,11 +28781,11 @@ window.RetroLife.app.screens = function (ctx) {
           hinted.add("graph-" + state.world.rule);
           hint("Graph: a piece of the world as the graph of " + RULE_NAMES[state.world.rule] + ", three nodes a cell." +
             (state.world.rule === "critters" ? " The even blocks are zigzag squares, the odd ones round squares." : "") +
-            " Drag it or tap the small map to move it; minus and plus show more or less. Time runs slowly here.", 7200);
+            " Drag it (two fingers too) or tap the small map to move it; minus and plus show more or less. Time runs slowly here.", 7200);
         }
       } else if (!state.learn && !hinted.has("organism")) {
         hinted.add("organism");
-        hint("One organism on its piece of the ring's grid. The row at the bottom changes what you see, minus and plus how much. Time runs slowly here.", 6400);
+        hint("Organisms: one group of alive cells up close, on its piece of the world's grid. Up and down go to the organism before or the next one; the row at the bottom changes what you see, minus and plus how much; two fingers or the right mouse button move the window. Time runs slowly here.", 7200);
       }
     }
     ctx.showRulesBar();
@@ -28432,15 +28798,18 @@ window.RetroLife.app.screens = function (ctx) {
     ctx.showMenu();  // (a menu open while the screen changes shows that screen's parts)
     if (key === "donut" && !off && !ctx.cubeOn()) {
       ring.resize();
-      if (state.stamp) ctx.leaveStamping();
+      // (a formation on the finger stays: it is laid on the surface too, 2026-12-06; its frame,
+      // laid for a point of another screen, waits for the pointer here)
+      if (state.stamp && state.learn) ctx.leaveStamping();
+      state.ghost = null;
       const blocks = life.flatBlocks(state.world.rule) && !state.learn;
       if (!state.learn && !hinted.has(blocks ? "donut-blocks" : "donut")) {
         hinted.add(blocks ? "donut-blocks" : "donut");
         hint(blocks
-          ? "Every cell is a node, lit where a particle is. Each block of 2 x 2 is a ring of four links: the even blocks in one colour, the odd ones in the other."
+          ? "Surfaces: the map's world laid on a surface in 3D. Every cell is a node, lit where a particle is; each block of 2 x 2 is a ring of four links, the even blocks in one colour, the odd ones in the other. Drag to turn it; up and down change the surface."
           : ring.webgl
-            ? "Every cell is a node: a rock while dead, a light while alive. Drag to turn it any way."
-            : "Every cell is a node. This browser draws it the plain way (no WebGL).", blocks ? 5200 : 4600);
+            ? "Surfaces: the map's world laid on a surface in 3D, a donut first. Every cell is a node: a rock while dead, a light while alive. Drag to turn it any way; up and down change the surface."
+            : "Surfaces: the map's world laid on a surface in 3D. Every cell is a node. This browser draws it the plain way (no WebGL); up and down change the surface.", 7200);
       }
     }
     requestDraw();
@@ -28524,17 +28893,15 @@ window.RetroLife.app.screens = function (ctx) {
       button.hidden = !worlds.includes(/** @type {string} */ (button.dataset.rule));
     }
     const modes = logic.levelModes(level);
-    for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ ($("modes").querySelectorAll("[data-mode]"))) {
+    // (the menu's row and the screen's row alike: 2026-12-06, "the Graph button shouldn't be visible,
+    // unless the ... Graph level is chosen")
+    for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll("#modes [data-mode], #organism-views [data-mode]"))) {
       button.hidden = !modes.includes(/** @type {string} */ (button.dataset.mode));
     }
-    for (const id of ["world-up", "world-down"]) {
-      const button = /** @type {HTMLButtonElement} */ ($(id));
-      button.dataset.title = button.dataset.title ?? button.title;
-      button.disabled = worlds.length < 2;
-      button.title = worlds.length < 2
-        ? "Level " + level + ", " + logic.LEVEL_WORDS[level].name + ", is Conway's Life only: other worlds open at level 3, WORLDS (the menu, SETTINGS, LEVEL)"
-        : button.dataset.title;
-    }
+    // up and down of the worlds: hidden where the level has one world (2026-12-06: "The switching world
+    // button should be hidden instead of disabled when the 1 Life or 2 Donut level is chosen"); the
+    // keys up and down still say why (stepWorld)
+    $("world-steps").dataset.off = worlds.length < 2 ? "1" : "0";
     if (!state.learn && !state.big) showNext();
     ctx.showMenu();
   }
@@ -28726,14 +29093,13 @@ window.RetroLife.app.screens = function (ctx) {
     return true;
   }
 
-  // The rule (the menu part World, since 2026-11-25): Conway's Life or Bounce Gas II. A switch
-  // keeps the cells and starts the count anew (generation 0, the cells as they are the start,
-  // under Bounce Gas II the even phase); the camera and the grid stay. The edge stays (since
-  // round 36 Bounce Gas II plays with walls too); a surface the rule does not play becomes the
-  // first of the same edge that it does (logic.formForRule: the Klein bottles and two donuts the
-  // donut, two rooms the sheet with walls), said in the hint. The screen stays (since round 33
-  // all three are there under both rules; the third is GRAPH under Bounce Gas II). Not in the
-  // tutorial (its world is Conway's Life) or on a big map.
+  // The rule (the menu part World, since 2026-11-25; up and down on the map): a world of its own
+  // per rule since 2026-12-06 (below: until then a switch kept the cells). The screen stays (the
+  // third is GRAPH under the block rules). Not in the tutorial (its world is Conway's Life) or on a
+  // big map.
+  // the worlds left, one per rule (setRule)
+  /** @type {Map<string, World>} */
+  const keptWorlds = new Map();
   /** @type {ScreensPart["setRule"]} */
   function setRule(rule) {
     // a world the level does not have is not taken (2026-12-05; its button is hidden, showLevel)
@@ -28749,10 +29115,60 @@ window.RetroLife.app.screens = function (ctx) {
     if (state.universe) {
       ctx.leaveUniverse();
       if (rule === state.world.rule) {
-        hint((RULE_NAMES[rule] || rule) + ": the world of cells as it was left.", 5200);
+        hint((RULE_NAMES[rule] || rule) + ": the world as you left it, at " + (rule === "life" ? "generation " : "step ") + state.world.generation + ".", 5200);
         return true;
       }
     }
+    const world = state.world;
+    if (rule === world.rule) {
+      state.rule = rule;
+      showRule();
+      return false;
+    }
+    // Every world keeps its own map (2026-12-06, the developer: "When switching between worlds the
+    // map shouldn't be carried over from one world to the next. Instead when first time switching,
+    // the default world should be chosen. Later the map should be stored, meaning if you switch back
+    // to the same world, you should see the same map and state as when you left it"): the world left
+    // is kept as it is (its cells, generation, past and edge), and the one switched to is its own
+    // kept world, or the first time the rule's first map (logic.ruleStart), with the edge set where
+    // that map's words hold for it. Kept while the page is open.
+    // (an edit of the rules belongs to the rule it was made for: it is set back, round 45; and the
+    // rules edited freely, round 47, part 3)
+    const freed = ctx.dropFree();
+    const unedit = world.table || freed ? logic.editResetWords("rule") : "";
+    if (world.table) life.setTable(world, null);
+    keptWorlds.set(world.rule, world);
+    const edgeWas = state.edge;
+    const back = keptWorlds.get(rule);
+    if (back) {
+      state.rule = rule;
+      state.edge = forms.edgeOf(back.form);
+      ctx.newWorld(back);
+    } else {
+      ctx.loadMap(logic.ruleStart(rule, ctx.data), true);
+    }
+    ctx.savePrefs();
+    if (state.view === "organism" && state.stamp && life.flatBlocks(rule)) ctx.leaveStamping();  // (GRAPH changes no cell)
+    if (rule === "bounce3d" && state.stamp) ctx.leaveStamping();  // (a shape is flat, the cube is not)
+    const key = logic.ruleStart(rule, ctx.data);
+    const title = [...ctx.data.cubeMaps, ...ctx.data.crittersMaps, ...ctx.data.gasMaps, ...ctx.data.maps].find((entry) => entry.key === key)?.title ?? key;
+    hint(logic.switchWords(rule, {
+      back: Boolean(back), title, generation: state.world.generation,
+      edge: state.edge !== edgeWas ? state.edge : "",
+    }) + unedit, 7200);
+    requestDraw();
+    return true;
+  }
+
+  // The rule taken by the world shown, on its cells (until 2026-12-06 what a switch of the world did;
+  // since then for the browser check only, `window.retroLife.setRule`, which sets a rule on the
+  // cells it has laid). The cells stay and the count starts anew (generation 0, under a block rule
+  // the even phase); a surface the rule does not play becomes the first of the same edge that it
+  // does (logic.formForRule), said in the hint; a cube, or Critters, opens a start of the rule.
+  /** @type {ScreensPart["ruleOnCells"]} */
+  function ruleOnCells(rule) {
+    if (rule === "wolfram" || state.learn || state.big || !life.RULES.includes(rule) || !logic.levelWorlds(state.level).includes(rule)) return setRule(rule);
+    if (state.universe) ctx.leaveUniverse();
     const world = state.world;
     const { width, height } = world;
     const plays = (/** @type {string} */ key) => forms.fits(key, width, height) && life.ruleFits(rule, width, height, key);
@@ -28897,7 +29313,7 @@ window.RetroLife.app.screens = function (ctx) {
     // Bounce Gas 3D, WOLFRAM; 2026-12-05); one alone, and up and down are greyed out (showLevel)
     const worlds = logic.levelWorlds(state.level);
     if (worlds.length < 2) {
-      hint(/** @type {HTMLElement} */ ($("world-down")).title, 6400);
+      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", is Conway's Life only: other worlds open at level 3, WORLDS (the menu, SETTINGS, LEVEL).", 6400);
       return;
     }
     // (on a big map too, 2026-12-05: "Add the switch button also to the view when Big Maps are
@@ -28994,6 +29410,7 @@ window.RetroLife.app.screens = function (ctx) {
     setEdge,
     setForm,
     setRule,
+    ruleOnCells,
     setView,
     showForm,
     showRule,
@@ -29117,9 +29534,14 @@ window.RetroLife.app.stamps = function (ctx) {
     }
     state.stamp = { entry, turns: 0, flip: false, shape: entry.shape };
     state.spot = null;
-    // (under Bounce Gas II a piece is laid on the map, where the blocks are: also from the
-    // second screen and from GRAPH, which changes no cell; round 33 keeps it)
-    if (life.flatBlocks(state.world.rule) && state.view !== "map") ctx.setView("map");
+    state.ghost = null;
+    // (the map, the surfaces and the picture of an organism keep it, logic.stampView: under Bounce
+    // Gas II a piece chosen on GRAPH, which changes no cell, is laid on the map, round 33; on the
+    // surfaces on the blocks of the surface, 2026-12-06)
+    const world = state.world;
+    const off = logic.screenOff(world.rule, forms.edgeOf(world.form), state.view, forms.gluing(world.form)) !== null;
+    const where = logic.stampView(state.view, life.flatBlocks(world.rule), Boolean(state.learn), off);
+    if (where !== state.view) ctx.setView(where);
     if (state.view === "organism" && !ctx.lookAtOrganism().organism) {
       // an empty world has no picture to lay it on: it goes into the middle of the world
       const { width, height } = state.world;
@@ -29128,7 +29550,6 @@ window.RetroLife.app.stamps = function (ctx) {
       hint(entry.title + " added in the middle of the world", 3200);
       return;
     }
-    if (state.view !== "map" && state.view !== "organism") ctx.setView("map");
     showStamping();
   }
 
@@ -29150,6 +29571,32 @@ window.RetroLife.app.stamps = function (ctx) {
   function ghostAt(cell) {
     state.ghost = ghostFor(/** @type {Stamp} */ (state.stamp).shape, cell.row, cell.column);
     requestDraw();
+  }
+
+  // On the surfaces (2026-12-06): the formation on the finger over the node of a cell (`index`, the
+  // node the ring's picking finds under the point, as a tap that sets a cell does; -1: over none).
+  // It lands as on the map (ghostFor), and the surface frames the cells it would fill.
+  /** @type {StampsPart["ghostOnRing"]} */
+  function ghostOnRing(index) {
+    if (index < 0) {
+      if (state.ghost) requestDraw();
+      state.ghost = null;
+      return;
+    }
+    const { width } = state.world;
+    ghostAt({ row: Math.floor(index / width), column: index % width, inside: true, index });
+  }
+
+  // A tap on the surfaces with a formation on the finger: laid on the cells under it as on the map
+  // (placeStamp), and it stays on the finger; a finger's frame goes with the finger (`touch`).
+  /** @type {StampsPart["placeOnRing"]} */
+  function placeOnRing(index, touch) {
+    ghostOnRing(index);
+    if (!state.ghost) return;
+    const before = state.world.population;
+    placeStamp();
+    if (state.world.population === before) hint("Those cells are alive already");
+    if (touch) state.ghost = null;
   }
 
   // On the picture of an organism: the place of the picture a point of the screen is over
@@ -29201,13 +29648,56 @@ window.RetroLife.app.stamps = function (ctx) {
     requestDraw();
   }
 
+  // A formation tried on a new map (2026-12-06, the developer: "When selecting an organism add a new
+  // option "Try it on new map". This opens a new map that is sufficiently large, it doesn't have to
+  // be the smallest possible. It should keep the current edge/wall setting"): TRY ON A NEW MAP in the
+  // Lexicon. An empty square world of logic.trySide cells, with the edge set and the rule playing
+  // (ctx.newWorld), the rule's own rules (as a map opens), the formation in its middle as the plus
+  // lays it (under a block rule on the blocks of the next step), resting, on the map.
+  /** @type {StampsPart["tryOnNewMap"]} */
+  function tryOnNewMap(key) {
+    const entry = formations.find((candidate) => candidate.key === key) || pieces.find((candidate) => candidate.key === key);
+    if (!entry) throw new Error("no formation " + key);
+    if (state.world.rule === "bounce3d") {
+      hint("Not available under Bounce Gas 3D: a shape is flat, and the world is a cube. The maps and RANDOM in the menu fill the cube.", 5200);
+      return;
+    }
+    if (state.stamp) leaveStamping();
+    ctx.pause();
+    const freed = ctx.dropFree();
+    const edited = Boolean(state.world.table) || freed;
+    const side = logic.trySide(entry.shape.width, entry.shape.height, ctx.data.sizes);
+    ctx.newWorld(life.createWorld(side, side));
+    state.stamp = { entry, turns: 0, flip: false, shape: entry.shape };
+    const ghost = ghostFor(entry.shape, Math.floor(side / 2), Math.floor(side / 2));
+    state.stamp = null;
+    life.stamp(state.world, ghost.shape, ghost.top, ghost.left);
+    if (state.view !== "map") ctx.setView("map");
+    showStamping();
+    ctx.fit();
+    /** @type {string} */
+    let edge;
+    switch (state.edge) {
+      case "wraps": edge = "it wraps round"; break;
+      case "walls": edge = "with walls"; break;
+      case "open": edge = "its edge open"; break;
+      default: throw new Error("no words for the edge " + state.edge);
+    }
+    hint(entry.title + " on a new map of " + side + " x " + side + " cells, " + edge + ", as the edge is set. Press start to watch it." +
+      (edited ? logic.editResetWords("map") : ""), 6400);
+    requestDraw();
+  }
+
   return {
     chooseFormation,
+    tryOnNewMap,
     flipStamp,
     ghostAt,
+    ghostOnRing,
     holdOverOrganism,
     leaveStamping,
     placeOnOrganism,
+    placeOnRing,
     placeStamp,
     showStamping,
     turnStamp,
@@ -29221,7 +29711,7 @@ window.RetroLife.app.stamps = function (ctx) {
         if (!element) return;
         chooseFormation(/** @type {string} */ (element.dataset.key));
         ctx.closeSheets();
-        if (state.stamp) hint(state.view === "organism" ? "Tap the picture to place it" : "Tap the map to place it");
+        if (state.stamp) hint("Tap " + logic.placeWhere(state.view) + " to place it");
       });
     },
   };
@@ -29436,16 +29926,31 @@ window.RetroLife.app.touch = function (ctx) {
       }, { passive: false });
 
       // ---- touches and the mouse on the ring
+      //
+      // A formation on the finger (2026-12-06) is laid on the surface as on the map, but a drag
+      // still turns the ring: the mouse moves its frame (a drag turns, a click places); a finger
+      // shows the frame where it comes down, a tap places, a drag turns the ring instead.
+
+      /** whether the ring takes a formation now (not in the tutorial, which lays one on its map) */
+      const stamping = () => Boolean(state.stamp) && !state.learn;
+      /** @param {Point} point */
+      const nodeUnder = (point) => ring.pick(ctx.ringScene(), point.x, point.y);
 
       ringCanvas.addEventListener("pointerdown", (event) => {
         if (!down(event, ringCanvas)) return;
         const point = /** @type {Point} */ (pointers.get(event.pointerId));
         gesture = { kind: "turn", start: point, last: point, moved: 0 };
         state.held = true;
+        if (stamping() && event.pointerType !== "mouse") ctx.ghostOnRing(nodeUnder(point));
       });
 
       ringCanvas.addEventListener("pointermove", (event) => {
-        if (!pointers.has(event.pointerId) || !gesture) return;
+        if (!pointers.has(event.pointerId)) {
+          // a mouse moving without a button: the formation follows it
+          if (stamping() && event.pointerType === "mouse") ctx.ghostOnRing(nodeUnder(pointOf(event, ringCanvas)));
+          return;
+        }
+        if (!gesture) return;
         const point = pointOf(event, ringCanvas);
         pointers.set(event.pointerId, point);
         if (gesture.kind === "pinch") {
@@ -29464,16 +29969,33 @@ window.RetroLife.app.touch = function (ctx) {
       function endOnRing(event, cancelled) {
         const ended = up(event, cancelled);
         if (!pointers.size) state.held = false;
+        const touch = event.pointerType !== "mouse";
         if (ended && ended.kind === "turn" && ended.moved < TAP) {
-          // a tap: the node under the finger, its cell set or unset
-          const index = ring.pick(ctx.ringScene(), ended.start.x, ended.start.y);
-          if (index >= 0) life.setCell(state.world, index, state.world.cells[index] ? 0 : 1);
+          const index = nodeUnder(ended.start);
+          if (stamping()) {
+            // a tap with a formation on the finger: laid on the cells under it
+            ctx.placeOnRing(index, touch);
+          } else if (index >= 0) {
+            // a tap: the node under the finger, its cell set or unset
+            life.setCell(state.world, index, state.world.cells[index] ? 0 : 1);
+          }
+        } else if (stamping() && !pointers.size) {
+          // a drag turned the ring: a finger's frame goes with the finger, the mouse's is laid
+          // anew under the pointer
+          if (touch) state.ghost = null;
+          else ctx.ghostOnRing(nodeUnder(pointOf(event, ringCanvas)));
         }
         requestDraw();
       }
 
       ringCanvas.addEventListener("pointerup", (event) => endOnRing(event, false));
       ringCanvas.addEventListener("pointercancel", (event) => endOnRing(event, true));
+      ringCanvas.addEventListener("pointerleave", (event) => {
+        if (!pointers.has(event.pointerId) && state.ghost && event.pointerType === "mouse") {
+          state.ghost = null;
+          requestDraw();
+        }
+      });
       ringCanvas.addEventListener("contextmenu", (event) => event.preventDefault());
       ringCanvas.addEventListener("wheel", (event) => {
         event.preventDefault();
@@ -29516,7 +30038,12 @@ window.RetroLife.app.sheets = function (ctx) {
     $("shade").hidden = true;
     if (state.learn) ctx.showLessonCard();  // which button blinks depends on it
     pageAtTop();
+    // (a fling of the sheet may still be running and move the page a moment later: once more then)
+    clearTimeout(settling);
+    settling = setTimeout(() => { if ($("settings").hidden && $("maps").hidden && $("formations").hidden) pageAtTop(); }, 450);
   }
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let settling;
 
   // The page itself never scrolls: only a sheet does, inside itself. A phone may still move the page
   // when a sheet is scrolled to its end (or a focused button is brought into view), and then the
@@ -29813,6 +30340,7 @@ window.RetroLife.app.sheets = function (ctx) {
       document.body.addEventListener("scroll", back, { passive: true });
       $("stage").addEventListener("scroll", back, { passive: true });
       window.visualViewport?.addEventListener("resize", back);
+      window.visualViewport?.addEventListener("scroll", back);
       $("explain").addEventListener("click", openExplanation);
       /** @type {HTMLElement} */ ($("explanation").querySelector(".close")).addEventListener("click", closeSheets);
       $("explain-learn").addEventListener("click", () => ctx.startLearning());
@@ -30370,16 +30898,25 @@ window.RetroLife.app.probe = function (ctx) {
           requestDraw();
         },
         sunPhase: ctx.sunPhase,
-        // the rule: the setting, and as the row in the menu sets it
+        // the rule: the setting; setRule takes it on the cells shown (ruleOnCells), switchWorld as the
+        // row in the menu and up and down do (every world its own map, 2026-12-06)
         rule: () => state.rule,
         /** @param {string} rule */
         setRule(rule) {
+          const changed = ctx.ruleOnCells(rule);
+          ctx.drawNow();
+          return changed;
+        },
+        /** @param {string} rule */
+        switchWorld(rule) {
           const changed = ctx.setRule(rule);
           ctx.drawNow();
           return changed;
         },
         // the shape on the finger, where it would land (and, for a piece of Bounce Gas II, its arrows)
         ghost: () => (state.ghost ? { top: state.ghost.top, left: state.ghost.left, width: state.ghost.shape.width, height: state.ghost.shape.height, arrows: state.ghost.arrows || [] } : null),
+        // ... and the cells the surfaces frame for it (2026-12-06)
+        ringGhost: () => ctx.ringScene().ghost || [],
         setEdge: ctx.setEdge, edge: () => state.edge,
         // the open edge under Conway's Life: the map and its unseen margin, as one text of 0 and 1
         wide() {
