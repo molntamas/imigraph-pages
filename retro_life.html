@@ -1405,7 +1405,7 @@ body[data-rpg] { overflow: hidden; }
          Surface, should be added to the Map view. It should switch between the worlds") -->
     <div id="world-steps" class="steps" role="group" aria-label="The world">
       <button type="button" id="world-up" title="The world before (up arrow key)" aria-label="The world before" data-icon="worldUp"></button>
-      <button type="button" id="world-down" title="The next world: Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, Wolfram universes (down arrow key)" aria-label="The next world" data-icon="worldDown"></button>
+      <button type="button" id="world-down" title="The next world: Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, Wolfram universes (down arrow key or W)" aria-label="The next world" data-icon="worldDown"></button>
     </div>
     <div id="ring-forms" class="steps" role="group" aria-label="The surface of the world">
       <button type="button" id="form-up" title="The surface before (up arrow key)" aria-label="The surface before" data-icon="up"></button>
@@ -1563,11 +1563,11 @@ body[data-rpg] { overflow: hidden; }
     <button type="button" id="add" title="Add a formation (key A)" aria-label="Add a formation" aria-haspopup="dialog" data-icon="add"></button>
     <!-- the maps, where the menu's button was (round 50: "add a map icon, where the maps can be
          directly opened"): the panel of the maps, #maps -->
-    <button type="button" id="maps-button" title="The maps: ready worlds to open, and under Conway's Life the big maps (in the mode WOLFRAM the universes)" aria-label="Maps" aria-haspopup="dialog" data-icon="map"></button>
+    <button type="button" id="maps-button" title="The maps: ready worlds to open, and under Conway's Life the big maps (in the mode WOLFRAM the universes; key N, and J the next map)" aria-label="Maps" aria-haspopup="dialog" data-icon="map"></button>
     <!-- the menu's button, three bars, back in the bar between the maps and the screen to the right
          (2026-12-04, the developer: "move back the menu button into the middle controls"); not in the
          tutorial, which has no menu (app.css) -->
-    <button type="button" id="settings-button" title="The menu: the world, the screen's own settings, learning, the Lexicons, the look (key S)" aria-label="Menu" aria-haspopup="dialog" data-icon="menu"></button>
+    <button type="button" id="settings-button" title="The menu: the world, the screen's own settings, learning, the Lexicons, the look (key M)" aria-label="Menu" aria-haspopup="dialog" data-icon="menu"></button>
     <button type="button" id="next" title="The screen to the right (right arrow key)" aria-label="The screen to the right" data-icon="right"></button>
   </footer>
 
@@ -13859,16 +13859,19 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // ---- the layout of a desktop (2026-12-05, the developer: "Desktop and mobile will have somewhat
   // different layouts"; the strategic decision is in docs/rules-buttons-and-look.md)
 
-  // A desktop: a window at least 1,100 wide and 600 high; or one wider than high, at least 700 wide
+  // A desktop: a window at least 1,000 wide and 600 high; or one wider than high, at least 700 wide
   // and lower than 600, a phone held sideways (round 53, the developer: "if my pixel 8 is tilted,
   // the desktop view should be used"; they chose "Compact split": app.css narrows the column below
   // 600 pixels high). deskShown says the same of a width and a height (the browser check holds the
   // two equal).
   // (680 high until the developer's "this resolution should also trigger the desktop mode: 1280x800"
   // of 2026-12-05: a screen of 1280 x 800 leaves a browser window of about 650 pixels high)
-  const DESK_QUERY = "(min-width: 1100px) and (min-height: 600px), (orientation: landscape) and (min-width: 700px) and (max-height: 599px)";
+  // (1,000 wide since 2026-12-06, the developer: "If I open full screen on my laptop: 1280x800, the
+  // mobile layout is shown"; they chose "from 1000 wide": a screen of 1280 x 800 at 125 % is a window
+  // of 1024 x 640; 1,100 until then)
+  const DESK_QUERY = "(min-width: 1000px) and (min-height: 600px), (orientation: landscape) and (min-width: 700px) and (max-height: 599px)";
   /** @type {Logic["deskShown"]} */
-  const deskShown = (width, height) => (width >= 1100 && height >= 600) || (width > height && width >= 700 && height < 600);
+  const deskShown = (width, height) => (width >= 1000 && height >= 600) || (width > height && width >= 700 && height < 600);
   // How much of the left part the map fills when it is fitted there: nothing lies on it.
   const SPLIT_FILL = 0.97;
   // A phone held upright (below 700 pixels wide), and how much of its width the map fills there
@@ -15364,7 +15367,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //   turn-page (-1 or 1), turn-worlds (-1 or 1; worlds: the World Explanations is open), big-key (the big map decides), nothing (taken, and does nothing),
   //   play, pause, step, back, reset, faster, slower, move-view (-1 or 1), step-organism,
   //   step-form (-1 or 1), step-world (-1 or 1), set-view (the number of the screen, from 0), turn-stamp,
-  //   flip-stamp, across-fit, fit.
+  //   flip-stamp, across-fit, fit, next-theme (the next look), next-edge (the next edge of the world),
+  //   next-map (the next map of the world).
   /** @type {Logic["keyAction"]} */
   function keyAction(key, s) {
     if (s.leaveAsk) {
@@ -15391,7 +15395,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       // a big map: Esc and the arrow to the left go back, the settings open, the rest is its own
       if (key === "Escape") return [s.shade ? "close-sheets" : "leave-big"];
       if (key === "ArrowLeft") return ["leave-big"];
-      if (key === "s" || key === "m") return ["toggle-settings"];
+      if (key === "m") return ["toggle-settings"];
+      if (key === "s") return ["next-theme"];  // (the next look, 2026-12-06)
+      if (key === "w") return ["step-world", 1];  // (the next world: it leaves the big map)
       if (key === "n") return ["toggle-maps"];  // (the panel of the maps, 2026-12-06)
       if (key === "Home") return ["reset"];  // (the map anew: its button went on 2026-12-05, the key stays)
       return ["big-key"];
@@ -15422,6 +15428,15 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (N opens the panel of the maps, and closes it, 2026-12-06, the developer: "add a hotkey for the Map
     // selection -> the key N"; it was one step, as . is, until then)
     if (key === "n") return ["toggle-maps"];
+    // (2026-12-06, the developer: "W changes to the next World", "S changes to the next style (default
+    // is Yoru, then Hiru and Kuroi)", "E changes what kind of Edge is on the world"; S opened the menu
+    // until then, M still does)
+    if (key === "w") return ["step-world", 1];
+    if (key === "s") return ["next-theme"];
+    if (key === "e") return ["next-edge"];
+    // (J, the next map of the world, on the map, the surfaces and ORGANISMS / GRAPH, 2026-12-06: "This
+    // should switch to the next Map in every Map, Surface and Organism/Graph screen")
+    if (key === "j") return s.view === "rules" ? null : ["next-map"];
     if (key === "," || key === "b") return ["back"];
     if (key === "Home") return ["reset"];
     if (key === "+" || key === "=") return ["faster"];
@@ -15435,15 +15450,36 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (vertical && s.view === "map" && !s.shade && !s.learn) return ["step-world", vertical];
     if (key >= "1" && key <= String(s.views)) return ["set-view", Number(key) - 1];
     if (key === "a") return [s.formationsOpen ? "close-sheets" : "open-formations"];
-    if (key === "s" || key === "m") return ["toggle-settings"];
+    if (key === "m") return ["toggle-settings"];
     if (key === "r") return ["turn-stamp"];
     if (key === "f") return ["flip-stamp"];
     if (key === "0") return [s.view === "organism" ? "across-fit" : "fit"];
     return null;
   }
 
+  // Words typed on the keys (2026-12-06, the developer: "if RPG is pressed in this order (3 key
+  // presses) -> start RPG", "if GOL if pressed during RPG, it switches to game of life"): the last
+  // letters typed (`recent`, at most three) and the key now give the letters kept and the word they
+  // end in, or null. Any key that is not a letter starts the word anew.
+  const TYPED_WORDS = Object.freeze(["rpg", "gol"]);
+  /** @type {Logic["typedWord"]} */
+  function typedWord(recent, key) {
+    if (!/^[a-z]$/i.test(key)) return { recent: "", word: null };
+    const kept = (recent + key.toLowerCase()).slice(-3);
+    return { recent: kept, word: TYPED_WORDS.find((word) => kept === word) ?? null };
+  }
+
+  // The one after `now` in a round of `list` (the last is followed by the first; one not in the list
+  // by the first): the next look on the key S.
+  /** @type {Logic["nextInRound"]} */
+  function nextInRound(list, now) {
+    if (list.length === 0) throw new Error("nextInRound: an empty list");
+    return /** @type {string} */ (list[(list.indexOf(now) + 1) % list.length]);
+  }
+
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   root.RetroLife.logic = {
+    TYPED_WORDS, typedWord, nextInRound,
     nearestAlive, sortedHas, nearestOf, organismMiddle, organismFate, majorityLabel, keepsName,
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
@@ -28842,6 +28878,9 @@ window.RetroLife.app.world = function (ctx) {
   // left and a column at the right (logic.splitShown; app.css, body[data-split]). The canvases
   // change their size with it, and the ResizeObserver of app-browser.js draws them anew.
   const desk = window.matchMedia ? window.matchMedia(logic.DESK_QUERY) : null;
+  // (and anew when the window changes, entering full screen too: 2026-12-06, the developer saw the
+  // phone's layout in full screen at 1280 x 800, which was only looked at on a change of screen)
+  if (desk) desk.addEventListener("change", () => showSplit());
   /** @type {WorldPart["showSplit"]} */
   function showSplit() {
     const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", Boolean(desk && desk.matches));
@@ -28937,6 +28976,7 @@ window.RetroLife.app.world = function (ctx) {
     const gas = data.gasMaps.find((candidate) => candidate.key === key);
     const entry = cube || crit || gas || data.maps.find((candidate) => candidate.key === key);
     if (!entry) throw new Error("no map " + key);
+    if (!state.learn) state.mapKey = key;
     const rule = cube ? "bounce3d" : crit ? "critters" : gas ? "bounce" : "life";
     if (!state.learn && rule !== state.rule) {
       state.rule = rule;
@@ -28994,6 +29034,21 @@ window.RetroLife.app.world = function (ctx) {
     life.setRule(world, "bounce3d", 0);
     life.setForm(world, form);
     return world;
+  }
+
+  // The key J (2026-12-06, the developer: "This should switch to the next Map in every Map, Surface
+  // and Organism/Graph screen"): the map after the one last opened among the maps of the world's
+  // rule, round (the first when none of them was); in the mode WOLFRAM the next universe. Not in the
+  // tutorial or on a big map.
+  /** @type {WorldPart["nextMap"]} */
+  function nextMap() {
+    if (state.learn || state.big) return;
+    if (ctx.universeOn()) return void ctx.nextUniverse(1);
+    /** @type {Record<string, { key: string }[]>} */
+    const maps = { life: data.maps, bounce: data.gasMaps, bounce3d: data.cubeMaps, critters: data.crittersMaps };
+    const list = maps[state.world.rule];
+    if (!list || list.length === 0) return;
+    loadMap(logic.nextInRound(list.map((entry) => entry.key), state.mapKey ?? ""));
   }
 
   /** @type {WorldPart["resizeWorld"]} */
@@ -29064,6 +29119,7 @@ window.RetroLife.app.world = function (ctx) {
     randomWorld,
     reset,
     resizeWorld,
+    nextMap,
     setSpeed,
     showPlaying,
     showTime,
@@ -30349,6 +30405,21 @@ window.RetroLife.app.screens = function (ctx) {
     }
   }
 
+  // The key E (2026-12-06, the developer: "E changes what kind of Edge is on the world"): the next
+  // edge in the order of the row (wraps round, walls, open), round, passing over one the world cannot
+  // take (setEdge says what the edge does). Not in the tutorial; a universe of WOLFRAM has none.
+  /** @type {ScreensPart["nextEdge"]} */
+  function nextEdge() {
+    if (state.learn) return;
+    if (ctx.universeOn()) return void hint("A universe of WOLFRAM has no edge to change: it grows its own space.", 5200);
+    let edge = forms.edgeOf(state.world.form);
+    for (let k = 1; k < forms.EDGES.length; k++) {
+      edge = logic.nextInRound(forms.EDGES, edge);
+      if (setEdge(edge)) return void ctx.savePrefs();
+    }
+    hint("This world takes no other edge.", 4200);
+  }
+
   // A surface chosen in the row of Surfaces: one that is greyed out is not taken, and the hint
   // says why (round 38).
   /** @param {string} key */
@@ -30435,6 +30506,7 @@ window.RetroLife.app.screens = function (ctx) {
     showRule,
     stepForm,
     stepWorld,
+    nextEdge,
     setLevel,
     showLevel,
     init() {
@@ -31345,8 +31417,19 @@ window.RetroLife.app.sheets = function (ctx) {
     ctx.big.redraw();
   }
 
+  // The key S (2026-12-06, the developer: "S changes to the next style (default is Yoru, then Hiru
+  // and Kuroi)"): the next look in the order of the row of Look, round, kept as a press of it is.
+  /** @type {SheetsPart["nextTheme"]} */
+  function nextTheme() {
+    setTheme(logic.nextInRound(Object.keys(render.THEMES), state.theme));
+    savePrefs();
+    const theme = render.THEMES[state.theme];
+    ctx.hint("Look: " + theme.title + " (" + theme.meaning + ")", 2600);
+  }
+
   return {
     buildLists,
+    nextTheme,
     closeSheets,
     openExplanation,
     openSheet,
@@ -31513,11 +31596,34 @@ window.RetroLife.app.buttons = function (ctx) {
         }
       });
 
+      // the letters last typed, for the words RPG and GOL (2026-12-06, logic.typedWord)
+      let typed = "";
       window.addEventListener("keydown", (event) => {
-        if (rpgGame.isOpen()) return;  // the RPG has its own keys
         const target = /** @type {HTMLElement} */ (event.target);
         if (target.closest && target.closest("textarea")) return;
         if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const word = logic.typedWord(typed, event.key);
+        typed = word.recent;
+        if (rpgGame.isOpen()) {
+          // the RPG has its own keys; G, O and L are not among them: GOL leads back to the Game of Life,
+          // as the RPG's menu does ("if GOL if pressed during RPG, it switches to game of life")
+          if (word.word === "gol") {
+            typed = "";
+            rpgGame.close();
+            leftRpg();
+            event.preventDefault();
+          }
+          return;
+        }
+        if (word.word === "rpg" && !state.learn) {
+          // ("if RPG is pressed in this order (3 key presses) -> start RPG"; at level 4 only, where the
+          // menu has it, as its link: R turns a formation on the finger, P and G are no other key's)
+          typed = "";
+          if (state.level === 4) openRpg();
+          else hint("The RPG opens at level 4, GRAPHS (the menu, SETTINGS, LEVEL).", 5200);
+          event.preventDefault();
+          return;
+        }
         const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
         // what the key means is logic.keyAction; what that does is here
         const does = logic.keyAction(key, {
@@ -31567,6 +31673,10 @@ window.RetroLife.app.buttons = function (ctx) {
             "roll-universe": () => ctx.rollUniverse(argument),
             "next-universe": () => ctx.nextUniverse(argument),
             fit: showAll,
+            // (2026-12-06: W the next world is step-world; S, E and J)
+            "next-theme": () => ctx.nextTheme(),
+            "next-edge": () => ctx.nextEdge(),
+            "next-map": () => ctx.nextMap(),
           };
           acts[what]();
         }
@@ -31959,6 +32069,8 @@ window.RetroLife.app.probe = function (ctx) {
         // ... and the cells the surfaces frame for it (2026-12-06)
         ringGhost: () => ctx.ringScene().ghost || [],
         setEdge: ctx.setEdge, edge: () => state.edge,
+        // the map last opened (the key J, 2026-12-06)
+        mapKey: () => state.mapKey,
         // the open edge under Conway's Life: the map and its unseen margin, as one text of 0 and 1
         wide() {
           const wide = ctx.life.wideCells(state.world);
@@ -32102,6 +32214,7 @@ window.RetroLife.app.probe = function (ctx) {
     sunPinned: null,     // the sun of the day held at a place on its way (for the page check), or null
     sunDrawn: 0,         // when the ring was last drawn (the sun goes on from there)
     seed: (Date.now() ^ 0x5eed) >>> 0,
+    mapKey: null,
     learn: null,         // set while the tutorial runs (app-tutorial.js)
     big: null,           // set while a big map is open (app-bigmode.js)
     universe: null,      // set while the mode WOLFRAM shows a universe (app-universe.js, round 48)
