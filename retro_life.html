@@ -13922,12 +13922,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // switch between all surfaces. You cannot got to graph view. You cannot switch between worlds"),
   // and ORGANISMS with NORMAL and NUMBERS (the developer chose "From level 2"). 3 WORLDS: every world
   // but WOLFRAM, still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES, WOLFRAM, the RPG.
-  // Level 1 is the start of someone new; the level is kept by the browser and a link may set it
-  // (?level=2).
+  // Level 2 is the start of someone new (2026-12-06, the developer: "make the default LEVEL to
+  // level 2: 2 DONUT. Instead of the current default which is 1 LIFE"); the level is kept by the
+  // browser and a link may set it (?level=1).
   /** @type {Logic["LEVELS"]} */
   const LEVELS = Object.freeze([1, 2, 3, 4]);
   /** @type {Logic["FIRST_LEVEL"]} */
-  const FIRST_LEVEL = 1;
+  const FIRST_LEVEL = 2;
   /** @type {Logic["LEVEL_WORDS"]} */
   const LEVEL_WORDS = Object.freeze({
     1: Object.freeze({ name: "LIFE", says: "Level 1, LIFE: Conway's Game of Life on its map, and nothing else. Draw, start, watch what lives." }),
@@ -32151,7 +32152,7 @@ window.RetroLife.app.probe = function (ctx) {
   ctx.setIcon();
   ctx.buildLists();
   const prefs = ctx.readStored(PREFS) || {};
-  // the level (2026-12-05): a link's (retro_life.html?level=2), else the one kept, else level 1, LIFE
+  // the level (2026-12-05): a link's (retro_life.html?level=2), else the one kept, else level 2, DONUT
   state.level = ctx.logic.levelAtStart(location.search, prefs.level);
   ctx.setTheme(prefs.theme || "yoru");
   ctx.setSpeed(Number.isInteger(prefs.speed) ? prefs.speed : FIRST_SPEED);
