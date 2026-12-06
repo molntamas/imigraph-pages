@@ -15480,7 +15480,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     "(": "...#./..#../.#.../.#.../.#.../..#../...#.",
     ")": ".#.../..#../...#./...#./...#./..#../.#...",
     "=": "...../...../#####/...../#####/...../.....",
-    // the one small letter: the s of the speed, 5/s (2026-12-06: "Change the uppercase S to lowercase s")
+    // the one small letter: the s of the speed, 5/s, drawn only after a slash (text, below;
+    // 2026-12-06: "Change the uppercase S to lowercase s")
     s: "...../...../.####/#..../.###./....#/####.",
   };
 
@@ -15511,12 +15512,15 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // comes the same text in the letters of the device, hidden: a look without pixel art
   // (Kuroi) shows that one instead (app.css, `.plain`).
   function text(string) {
-    // (every letter is drawn as a capital, but for the small letters that have a glyph of their own)
-    const letters = String(string).replace(/ x /gi, " * ");
+    // (every letter is drawn as a capital; the one exception is the s of "a second" after a slash,
+    // 5/s in the group of time, 2026-12-06: only there, "you were only supposed to replace ... the S
+    // letter for seconds in the Time control")
+    const letters = Array.from(String(string).replace(/ x /gi, " * "));
     let d = "";
     let at = 0;
-    for (const letter of letters) {
-      const glyph = (letter !== letter.toUpperCase() && GLYPHS[letter]) || GLYPHS[letter.toUpperCase()] || GLYPHS["?"];
+    for (const [k, letter] of letters.entries()) {
+      const small = letter === "s" && letters[k - 1] === "/";
+      const glyph = (small ? GLYPHS.s : GLYPHS[letter.toUpperCase()]) || GLYPHS["?"];
       d += pathOf(glyph.split("/"), at, 0);
       at += 6;
     }
