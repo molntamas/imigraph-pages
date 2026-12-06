@@ -142,6 +142,30 @@ details pre { font-size: 0.75rem; overflow-x: auto; background: var(--button); p
 <tr><td>plays Conway's Life</td><td>no (2 neighbours only)</td><td>no</td><td>yes: 17 rules, 10 steps a generation (the page <i>Game of Graphs</i>)</td></tr>
 </table>
 
+<h2>Could the notebook's logic give simpler rules for Life?</h2>
+<p>Not built on this page. But an earlier pass of this project (2026-11-18, <i>simpler models</i>) built and measured, for Life with eight neighbours, the design closest to the notebook's logic: a line from each neighbour goes <i>idle → message → read → idle</i>, a cell decides when all its lines are read, and only then may its neighbours send again (<code>any</code>; the count is the size of one loop, not a heap of marks). Measured then, world of 16 &times; 16 cells:</p>
+<table class="data">
+<tr><th>design</th><th>idea</th><th>rules</th><th>relations per cell</th><th>ms per generation</th><th>random order</th></tr>
+<tr><td>reader (the present model)</td><td>messages and a reader that takes them one by one</td><td>17</td><td>20</td><td>27–29</td><td class="verdict-good">right</td></tr>
+<tr><td>chain</td><td>the same, the reader's round folded into the lines</td><td>17</td><td>11</td><td>15–19</td><td class="verdict-good">right</td></tr>
+<tr><td>any</td><td><b>the notebook's handshake</b></td><td>21</td><td>11</td><td>66–75</td><td class="verdict-good">right</td></tr>
+<tr><td>any-sync</td><td>the handshake without the line state "read"</td><td>21</td><td>11</td><td>66–72</td><td class="verdict-bad">wrong in 4 of 4 runs</td></tr>
+<tr><td>ladder</td><td>the count as a pointer to shared number nodes</td><td>9</td><td>22</td><td>91–104</td><td class="verdict-good">right</td></tr>
+<tr><td>chain-tables</td><td>the rule of Life as two tables in the start graph</td><td>3</td><td>32</td><td>21–24</td><td class="verdict-good">right</td></tr>
+<tr><td>the notebook's own framework, with its tally</td><td>counted, not built</td><td>about 16</td><td>–</td><td>not playable (1.6&nbsp;&times;&nbsp;10<sup>9</sup> fits per update)</td><td>–</td></tr>
+</table>
+<div class="box">
+<p><b>What it says.</b></p>
+<ul>
+<li>The handshake carries over to Life and is right in any order, but has <b>4 rules more</b> than ours and is about <b>2.5 times slower</b>: "take any waiting message" fits in up to eight ways per cell, and "decide when all eight lines are read" is a big pattern the engine tries again and again.</li>
+<li>Without "read" it goes wrong, the same lesson as the notebook's early message: a cell may free its neighbours only after it has used what they sent.</li>
+<li><b>Fewer rules come from another idea</b>, not the notebook's: numbers and the rule of Life written into the start graph (9 or 3 rules, but 22 or 32 relations per cell, and the rules no longer say what Life is).</li>
+<li>The leanest design by every measure is <b>chain</b>: 17 rules, 11 relations per cell, about twice as fast as the present model, right in any order.</li>
+</ul>
+<p><b>Assumed, not measured.</b> With the tally replaced by a chain of marks (a reader moves along it, every rule fits in one way, the count visible as a row of marks), a notebook-style Life would have about 16 to 21 rules and 10 steps per generation: no fewer rules than 17 and not faster than chain, but perhaps easier to tell. Names for every piece and a table of each change (the notebook's real strength) would make any of these designs easier to follow without changing a rule.</p>
+<p><b>A real attempt (not done):</b> keep the handshake and the names; replace the tally by a chain; play it against Life in all 512 worlds of 3 &times; 3 cells and in random order; count rules, relations, steps, matches and milliseconds beside reader, chain and any.</p>
+</div>
+
 <h2>How rules for an automaton are found</h2>
 <p>None of the project's models was found by a search program. Each was <b>designed</b> from a short list of what a Wolfram model cannot do, and then <b>held to the automaton by the engine</b> on every small world. The recipe that worked six times (Life, Life in 3D, Life on a directed graph, Bounce Gas II, Bounce Gas 3D, Critters, and the walls and open edges of each):</p>
 <div class="box">
