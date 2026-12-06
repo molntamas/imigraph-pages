@@ -1,0 +1,37 @@
+{
+  "id": "retro_life",
+  "name": "Retro Life",
+  "short_name": "Retro Life",
+  "description": "Conway's Game of Life in pixel art, with the same world as a hypergraph on a surface in space and as a directed graph.",
+  "lang": "en",
+  "start_url": "retro_life.html",
+  "scope": "retro_life",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16152b",
+  "theme_color": "#16152b",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "retro_life_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "retro_life_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "retro_life_icon_maskable_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
