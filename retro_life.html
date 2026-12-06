@@ -352,15 +352,17 @@ body[data-view="donut"]:not([data-mode="learn"]) #ring-forms { display: grid; }
    "The same looking up and down button that is on the Surface, should be added to the Map view") */
 #world-steps { position: absolute; right: 10px; bottom: 12px; display: none; gap: 8px; z-index: 2; }
 body[data-view="map"]:not([data-mode]) #world-steps { display: grid; }
-#world-steps button { width: 46px; min-height: 44px; padding: 0; }
-#world-steps [data-icon] > .px { height: 18px; }
+#world-steps button { width: 64px; min-height: 44px; padding: 0; }  /* (wide: a globe and an arrow, 2026-12-05: "it should be wider") */
+#world-steps [data-icon] > .px { height: 27px; }  /* (three screen pixels a pixel: the globe is seen) */
+#world-steps [data-icon] > svg.smooth { height: 26px; }
 /* On a phone these two and those of the surfaces lie low, beside the group of time, right above
    the bar (2026-12-05, the developer: "the up and down change world button should moved lower,
    next to the time changing part. right above the main controls"; above it from 2026-12-04; the
    surfaces' alike, the agents' choice); the row FLAT / IN SPACE stays above. A narrow phone takes
    buttons of 40 pixels in both, so that they lie side by side (check_phone). */
 @media (max-width: 380px) {
-  #world-steps button, #ring-forms button, #time button { width: 40px; }
+  #ring-forms button, #time button { width: 40px; }
+  #world-steps button { width: 56px; }
   #world-steps, #ring-forms, #time { gap: 5px; }
 }
 /* Time on the screen (the developer, 2026-11-24: "Move time to the main Map screen ... Remove
@@ -617,7 +619,7 @@ body[data-universe="1"] #rules { display: none !important; }
 #wolfram-walk .chips { margin-top: 6px; }
 /* the row FLAT / IN SPACE (stage 2): at the bottom right of the map, where #ring-forms lies on the
    second screen; on a narrow screen above the group of time, which takes the bottom */
-#universe-placings { position: absolute; right: 64px; bottom: 12px; display: none; margin: 0; }  /* (left of up and down of the worlds) */
+#universe-placings { position: absolute; right: 82px; bottom: 12px; display: none; margin: 0; }  /* (left of up and down of the worlds) */
 body[data-universe="1"][data-view="map"] #universe-placings { display: flex; }
 #universe-placings button { min-height: 44px; }
 /* (on a phone held upright at the left, above the group of time: round 53, the developer: "Wolfram
@@ -766,7 +768,7 @@ body[data-theme="kuroi"] #rules-name .plain { font-size: 15px; white-space: norm
   /* (below the menu's button at the top right, round 50) */
   #rules-card { font-size: 12px; margin-top: 56px; }
 }
-body[data-off="1"] :is(#donut, #organism, #organism-graph, #organism-ways, #organism-pick, #organism-name, #organism-fate, #organism-note, #ring-forms, .donut-only) { display: none !important; }
+body[data-off="1"] :is(#donut, #organism, #organism-graph, #organism-ways, #organism-pick, #organism-name, #organism-fate, #organism-note, #blocks-legend, #ring-forms, .donut-only) { display: none !important; }
 
 #hud { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 10px; pointer-events: none;
   padding: 6px 10px 6px 6px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); }
@@ -779,6 +781,15 @@ body[data-playing="1"] #mascot { animation: hop 0.8s steps(1) infinite; }
 #view-kana { font-size: 12px; line-height: 1; color: var(--dim); font-weight: 700; }
 .hud-line { display: flex; flex-wrap: wrap; gap: 5px 12px; max-width: calc(100vw - 170px); }  /* (clear of the menu's button at the top right, round 50) */
 body[data-view="map"] .donut-only { display: none; }  /* the second line: ring and organism */
+/* the second screen says no counts and not whose turn it is (2026-12-05, the developer: "Remove Even
+   Block, Odd Block Text from Surface View - Remove Nodes and Links from the surface view") */
+body[data-view="donut"] .hud-line.donut-only { display: none !important; }
+/* the world's name above the screen's, on every screen but the map (2026-12-05: "also display the
+   active World name on the Surface and Graph view as well ... Conway's Life / Donut") */
+.hud-world { color: var(--dim); line-height: 0; }
+.hud-world .px { height: 14px; }
+body[data-theme="kuroi"] .hud-world .plain { font-size: 13px; letter-spacing: 0.12em; line-height: 1.2; }
+body[data-view="donut"] .hud-world, body[data-view="organism"] .hud-world { color: var(--space-ink); }
 /* the name of the world on the map (2026-12-05: CONWAY'S LIFE, BOUNCE GAS II, ... in place of MAP): on a
    narrow phone a little smaller, so that the card stays inside the screen */
 body[data-view="map"] .hud-title { max-width: calc(100vw - 110px); }  /* (nothing at the top right of the map since round 51) */
@@ -944,7 +955,7 @@ textarea {
 /* the menu on a phone, upright or sideways, takes the whole screen (2026-12-04, the developer:
    "Settings should be Full Screen on Mobile, so more elements are visible") */
 @media (max-width: 560px), (max-height: 460px) {
-  #settings.sheet { inset: 0; width: 100%; height: 100dvh; max-height: none; border: 0; }
+  #settings.sheet { inset: 0; width: 100%; height: auto; max-height: none; border: 0; }  /* (inset alone: the screen the browser gives, with or without its bars) */
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-playing="1"] #mascot { animation: none; }
@@ -1138,6 +1149,7 @@ body[data-split="1"][data-view] #hud {
   background: var(--surface); border-color: var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); color: var(--ink);
 }
 body[data-split="1"][data-view] #view-kana { color: var(--dim); opacity: 1; }
+body[data-split="1"][data-view] .hud-world { color: var(--dim); }
 body[data-split="1"] :is(.hud-title, .hud-line) { max-width: none; }
 body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) {
   left: auto; right: 12px; top: 118px; bottom: auto; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box; text-align: left;
@@ -1151,7 +1163,7 @@ body[data-split="1"][data-view] #hint {
 body[data-split="1"][data-cube="1"][data-view="donut"] #hint { top: 250px; }  /* (below the legend of the cube) */
 body[data-split="1"][data-view] #time { left: auto; right: 12px; bottom: 14px; gap: 6px; }
 body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 12px; bottom: 104px; grid-auto-flow: column; }  /* (side by side: a low window keeps room for the hint) */
-body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px; }
+body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px; }
 /* the split of a phone held sideways, or of a low window (round 53, the developer: "if my pixel 8 is
    tilted, the desktop view should be used"; they chose "Compact split"; logic.DESK_QUERY): a column
    of about a third of the width, its card, buttons and words smaller, closer to the edges; the card
@@ -1165,6 +1177,7 @@ body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px
   body[data-split="1"] #mascot { width: 32px; height: 30px; }
   body[data-split="1"] .hud-title .px { height: 14px; }
   body[data-split="1"] .hud-line .px { height: 11px; }
+  body[data-split="1"] .hud-world .px { height: 11px; }
   body[data-split="1"] #view-kana { display: none; }  /* (the name on one line: BOUNCE GAS 3D) */
   body[data-split="1"] .hud-line.donut-only { display: none !important; }  /* (the counts of the nodes: little text on a phone, round 53) */
   body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
@@ -1182,8 +1195,12 @@ body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px
   body[data-split="1"][data-view] #time .time-name { display: none; }
   body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 8px; bottom: 66px; gap: 5px; }
   body[data-split="1"][data-view] :is(#world-steps, #ring-forms) button { width: 40px; min-height: 40px; }
-  body[data-split="1"][data-view] #universe-placings { left: auto; right: 102px; bottom: 66px; }
-  body[data-split="1"][data-view] #universe-placings button { min-height: 40px; }
+  body[data-split="1"][data-view] #world-steps button { width: 56px; }
+  body[data-split="1"][data-view] #world-steps [data-icon] > .px { height: 18px; }
+  body[data-split="1"][data-view] #universe-placings { left: auto; right: 130px; bottom: 66px; }
+  body[data-split="1"][data-view] #universe-placings button { min-height: 40px; padding: 4px 6px; }
+  body[data-split="1"][data-view] #universe-placings .px { height: 11px; }  /* (smaller: beside the wider globes, 2026-12-05) */
+  body[data-theme="kuroi"][data-split="1"][data-view] #universe-placings .plain { font-size: 12px; }
 }
 @media (max-height: 440px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 4; } }  /* (a Pixel 8 sideways) */
 @media (max-height: 400px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 2; } }  /* (and with its browser's bars) */
@@ -1192,17 +1209,17 @@ body[data-split="1"][data-view] #universe-placings { right: 124px; bottom: 104px
 #bigmap { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
 body[data-theme="kuroi"] #bigmap { image-rendering: auto; }
 body[data-mode="big"] #bigmap { display: block; }
-body[data-mode="big"] #stage > :not(#bigmap):not(#big-card):not(#hint):not(#time) { display: none !important; }
+body[data-mode="big"] #stage > :not(#bigmap):not(#big-card):not(#hint):not(#time):not(#world-steps) { display: none !important; }
+body[data-mode="big"] #world-steps { display: grid; top: 10px; bottom: auto; }  /* (up and down to the other worlds on a big map too, 2026-12-05: "Add the switch button also to the view when Big Maps are selected"; at the top right, beside the card: the group of time takes the bottom) */
 #big-card {
-  position: absolute; z-index: 3; left: 10px; top: 10px; width: min(340px, calc(100% - 76px));  /* (beside the menu's button, round 50) */
+  position: absolute; z-index: 3; left: 10px; top: 10px; width: min(340px, calc(100% - 96px));  /* (beside up and down of the worlds, 2026-12-05) */
   display: none; gap: 4px; padding: 9px 12px 10px;
   background: var(--surface); border: var(--px) solid var(--ink); box-shadow: 0 var(--px) 0 var(--shadow); font-size: 13px; line-height: 1.4; pointer-events: none;
 }
 body[data-mode="big"] #big-card { display: grid; }
 #big-title .px { height: 18px; }
 #big-counts { color: var(--accent); }
-#big-scale, #big-only, #big-working { color: var(--dim); }
-#big-only { margin: 2px 0 0; font-size: 12px; }
+#big-working { color: var(--dim); }
 #big-working { color: var(--accent); }
 /* ---- the RPG: another game; its own colours whatever the look. The place is a Phaser game (pixel art, Tuxemon tiles) on a dark ground; the panels are the blue boxes of a classic RPG: a navy fill, a light edge, a dark edge round it. */
 #rpg-root {
@@ -1370,8 +1387,8 @@ body[data-rpg] { overflow: hidden; }
          rule in World (2026-12-04, the developer: "The same looking up and down button that is on the
          Surface, should be added to the Map view. It should switch between the worlds") -->
     <div id="world-steps" class="steps" role="group" aria-label="The world">
-      <button type="button" id="world-up" title="The world before (up arrow key)" aria-label="The world before" data-icon="up"></button>
-      <button type="button" id="world-down" title="The next world: Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, Wolfram universes (down arrow key)" aria-label="The next world" data-icon="down"></button>
+      <button type="button" id="world-up" title="The world before (up arrow key)" aria-label="The world before" data-icon="worldUp"></button>
+      <button type="button" id="world-down" title="The next world: Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, Wolfram universes (down arrow key)" aria-label="The next world" data-icon="worldDown"></button>
     </div>
     <div id="ring-forms" class="steps" role="group" aria-label="The surface of the world">
       <button type="button" id="form-up" title="The surface before (up arrow key)" aria-label="The surface before" data-icon="up"></button>
@@ -1501,14 +1518,13 @@ body[data-rpg] { overflow: hidden; }
     <div id="big-card">
       <div id="big-title"></div>
       <div id="big-counts"></div>
-      <div id="big-scale"></div>
       <div id="big-working" hidden>Working … (the first jump of a size takes the longest)</div>
-      <p id="big-only">A big map is one screen only, with one colour for alive cells: the arrow on the left, or a map of the map button, goes back to the game.</p>
     </div>
 
     <div id="hud">
       <canvas id="mascot" width="16" height="15" aria-hidden="true"></canvas>
       <div class="hud-text">
+        <div class="hud-world" id="hud-world" hidden></div>
         <div class="hud-title"><span id="view-name"></span><span id="view-kana" lang="ja"></span><span id="hud-edited" hidden title="The rules are edited (GRAPH RULES); World in the menu sets them back" data-px="EDITED"></span></div>
         <div class="hud-line"><span id="hud-generation" title="Generations played"></span><span id="hud-alive" title="Alive cells"></span></div>
         <div class="hud-line donut-only"><span id="hud-nodes" title="Every cell is a node of the hypergraph"></span><span id="hud-relations" title="20 relations per node: 1 neighbourhood, 9 of its round, 1 alive or dead, 1 ready, 8 lines"></span></div>
@@ -1637,7 +1653,7 @@ body[data-rpg] { overflow: hidden; }
     <div id="map-list" class="rows"></div>
     <div id="big-maps">
       <h3 data-px="BIG MAPS"></h3>
-      <p class="note">Huge patterns, shown as a map only, on a plane without borders, and computed with HashLife, which jumps over many generations at once. One colour for alive cells; no drawing on them, and no other screens. Slower and faster, at the bottom of the screen, set how many generations one picture jumps. Your world waits until you come back: with the arrow on the left, or by choosing one of the maps above.</p>
+      <p class="note">Huge patterns, shown as a map only, on a plane without borders, and computed with HashLife, which jumps over many generations at once. A big map is one screen only: one colour for alive cells, no drawing on them, and no other screens; the card at the top says the generation and how many cells are alive. Zoomed far out one pixel stands for many cells. Slower and faster, at the bottom of the screen, set how many generations one picture jumps. Your world waits until you come back: with the arrow on the left, or by choosing one of the maps above.</p>
       <div id="big-list" class="rows"></div>
       <p class="note">Open a file: a Life pattern of your own, in RLE (<b>.rle</b>, the usual text form of patterns, as on the LifeWiki) or in macrocell (<b>.mc</b>, the format of the program Golly, for huge patterns), also gzipped (<b>.gz</b>) or as <b>.txt</b>. Very large ones, such as the Caterpillar (31 MB), take a minute or more to step and a lot of memory.</p>
       <div class="chips">
@@ -1972,7 +1988,7 @@ body[data-rpg] { overflow: hidden; }
           <p id="bounce-about"><b>Bounce Gas II</b> (World, in the menu, the rule) is a second rule for the same map, a <b>block automaton</b> (a cellular automaton on the Margolus neighbourhood). Every step cuts the world into blocks of 2 x 2 cells and puts in the place of each block what a table of 16 blocks says; the next step cuts it again, the cut moved one cell down and to the right, and so on by turns. An alive cell is a <b>particle</b> here. A lone particle flies diagonally, one cell a step. Two particles that meet head-on turn by 90 degrees and fly on. A particle that runs into a group stops for a step and bounces back the way it came. Nothing is born and nothing dies: the number of particles never changes (unless the edge is open, where particles leave), so the line at the top counts <b>steps</b> and <b>particles</b>, and every particle has one colour (there is no age to show). The rule can be played backwards exactly: a step back is the same table on the cut before, so <b>back</b> in the group of time goes back exactly, as far as the start (at the open edge over the steps the game keeps). Walls along a diagonal, three cells thick, stand still where they go all the way round the world, and so does a world full of particles round a room shaped like a diamond; the maps of the rule show them. The rule is by Tim Tyler (as the program js-revca lists it); the blocks of 2 x 2 are the Margolus neighbourhood of Tommaso Toffoli and Norman Margolus. On this site the page <b>Bounce Gas II</b> (bounce_gas.html, beside Retro Life) plays the same rule with a graph of nodes and arrows.</p>
         </div>
         <div class="book-page">
-          <p id="bounce-off">Under Bounce Gas II the second screen shows the world on the <b>donut</b> or the <b>sheet</b>, with walls on the <b>sheet with walls</b>, and with the open edge on the <b>open sheet</b>, one point per cell, linked by the rings of its blocks of 2 x 2, and the third screen is <b>Graph</b>, the rule's own graph of nodes and arrows for a piece of the world (there are no organisms under this rule). The Klein bottles, two donuts, two rooms and big maps are not available, and the lessons and the explanation stay with Conway's Life. The plus and the Lexicon have pieces of their own under this rule (one particle, a stream, particles that meet, groups that part), none of Life's shapes; a piece is laid on the map, also when it is chosen on the second or third screen. A size of world needs an even number of rows and of columns under this rule; every size here has.</p>
+          <p id="bounce-off">Under Bounce Gas II the second screen shows the world on the <b>donut</b> or the <b>sheet</b>, with walls on the <b>sheet with walls</b>, and with the open edge on the <b>open sheet</b>, one point per cell, linked by the rings of its blocks of 2 x 2, and the third screen is <b>Graph</b>, the rule's own graph of nodes and arrows for a piece of the world (there are no organisms under this rule). The <b>Klein bottles</b>, <b>two donuts</b> and <b>two rooms</b> are there too, the second screen drawing their blocks the same way, but Graph and Graph rules are not drawn on them: the rule's graph is built for the four surfaces above only. Two donuts and two rooms need a number of rows that is a multiple of 4 under this rule (every size here has), and their door lies a column to the right of Conway's Life's where needed, so that its ends fall between blocks. Big maps are not available, and the lessons and the explanation stay with Conway's Life. The plus and the Lexicon have pieces of their own under this rule (one particle, a stream, particles that meet, groups that part), none of Life's shapes; a piece is laid on the map, also when it is chosen on the second or third screen. A size of world needs an even number of rows and of columns under this rule; every size here has.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="critters" data-title="The map" data-screen="map">
@@ -1983,7 +1999,7 @@ body[data-rpg] { overflow: hidden; }
           <p id="critters-gliders">What it does: a lone particle goes nowhere (it is back after 4 steps). Four particles in the right shape are a <b>glider</b>: the same shape every 4 steps, 2 cells further, half a cell a step, always straight along a row or a column, never on a slant. It is a glider only where it lies right against the blocks: moved by one cell it flies nowhere. Two gliders side by side fly slower, a quarter of a cell a step; the slow ship slower still. Two gliders that meet head-on either both turn by a quarter or fly on as if they had not met, by how far apart they started. A random <b>blob</b> in empty space falls apart and sends gliders out: the book's own demonstration, and the map this rule opens with; RANDOM makes such a blob (a full random field stays a random field under this rule). Every claim of the maps is measured (research/critters of this project).</p>
         </div>
         <div class="book-page">
-          <p id="critters-off">Under Critters the second screen shows the world on the <b>donut</b> or the <b>sheet</b> (with walls the sheet with walls, at the open edge the open sheet), one point per cell linked by the rings of its blocks, as under Bounce Gas II; the third screen is <b>Graph</b>, the rule's own graph, in which the even blocks are <b>zigzag squares</b> and the odd blocks round ones. The Klein bottles, two donuts, two rooms and big maps are not available, and the lessons and the explanation stay with Conway's Life. The research page <b>Critters</b> of this project (critters.html) plays the same rule with the same graph and says why the graph is this one.</p>
+          <p id="critters-off">Under Critters the second screen shows the world on the <b>donut</b> or the <b>sheet</b> (with walls the sheet with walls, at the open edge the open sheet), one point per cell linked by the rings of its blocks, as under Bounce Gas II; the third screen is <b>Graph</b>, the rule's own graph, in which the even blocks are <b>zigzag squares</b> and the odd blocks round ones. On the <b>Klein bottles</b>, <b>two donuts</b> and <b>two rooms</b> it plays too, as Bounce Gas II does, without Graph and Graph rules there. Big maps are not available, and the lessons and the explanation stay with Conway's Life. The research page <b>Critters</b> of this project (critters.html) plays the same rule with the same graph and says why the graph is this one.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="bounce3d" data-title="The cube on the map" data-screen="map">
@@ -2043,7 +2059,7 @@ body[data-rpg] { overflow: hidden; }
           <p id="edge-note">The edge of the world, three ways. <b>Wraps round</b>: what leaves on one side comes back on the other, which is why it is a donut on the second screen. <b>Walls</b>: the world ends at its edge, and nothing comes back on the other side; under Conway's Life a cell there has fewer neighbours, under Bounce Gas II and Critters a wall is a mirror. <b>Open</b>: what crosses the edge goes on into nothing and is gone, as if the world went on without end beyond the map; under Conway's Life the game computes a few unseen cells beyond the map and forgets what has left, under Bounce Gas II and Critters a particle that reaches the edge flies out. A switch changes the edge and nothing else.</p>
           <p data-world-only="life" id="walls-about"><b>The edge of the world</b> (World, in the menu). Usually the world <b>wraps round</b>: what leaves on one side comes back on the other. With <b>walls</b> it ends at its edge, drawn as a wall round the map. With an <b>open</b> edge what crosses it is gone (on this page). A cell beside a wall has fewer neighbours (five on a side, three in a corner), as if the cells beyond were dead for ever; the rule stays the same. What flies into a wall does not come back, but it does not simply vanish either: a <b>glider</b> that flies into a wall, a side or a corner, turns into a <b>block</b> (a square of four cells) at the wall, in every way it can arrive (measured); a <b>spaceship</b> (the lightweight one) that hits a wall throws off a glider, which flies on to another wall and becomes a block there. A blinker that lies along a wall dies; one that stands across it blinks on. So the cells that would cross the wall die, and what is left of them stays.</p>
           <p data-world-only="bounce" id="bounce-walls"><b>Walls under Bounce Gas II are mirrors</b> (World, the edge of the world). The world goes on beyond each wall as its own mirror image, and a particle that reaches a wall meets its mirror image there: it comes back like a ball off the cushion of a billiard table. The part of its flight along the wall goes on and the part towards the wall turns round; in the step in which it is mirrored it moves one cell along the wall, so it never waits. In a corner it meets three images of itself: it stays there for one step and flies back the way it came. Two particles side by side along a wall, in one block, stand for a step and then part. A stream that flies at a wall comes back mirrored and passes through itself, every particle as if it were alone. The number of particles never changes, and back still goes back exactly. A wall three cells thick from corner to corner of a square world stands still (the map A gas in a box); nothing smaller than the world does. How it works: every other step the wall cuts the blocks at the edge; a block cut at a side keeps two cells, which swap, and the block of a corner keeps one, which stays. Under Conway's Life a wall does something else: a cell beside it has fewer neighbours, and what flies into it ends as a block.</p>
-          <p data-world-only="bounce">Under Bounce Gas II <b>a wall is a mirror</b>: a particle that reaches it comes back like a ball off a cushion, and in a corner it stays a step and flies back the way it came. (Every other step a wall cuts the blocks of 2 x 2 at the edge; a cut block swaps its two cells.) Under Conway's Life a wall does something else: a cell beside it simply has fewer neighbours. With walls this rule plays on the sheet with walls; two rooms cannot be chosen under it (greyed out in Surfaces, in the menu of the second screen).</p>
+          <p data-world-only="bounce">Under Bounce Gas II <b>a wall is a mirror</b>: a particle that reaches it comes back like a ball off a cushion, and in a corner it stays a step and flies back the way it came. (Every other step a wall cuts the blocks of 2 x 2 at the edge; a cut block swaps its two cells.) Under Conway's Life a wall does something else: a cell beside it simply has fewer neighbours. With walls this rule plays on the sheet with walls and on two rooms, whose wall across the middle is a mirror too (where its number of rows is not a multiple of 4, two rooms are greyed out under it in Surfaces, in the menu of the second screen).</p>
           <p data-world-only="critters">Under Critters <b>a wall is a mirror</b>, as under Bounce Gas II: the world goes on beyond the wall as its mirror image. A glider that reaches a wall meets its own mirror image head-on, is no glider for 4 steps and comes back the other way (measured at every side and in a corner). Every other step a wall cuts the blocks at the edge, and those are the blocks that play Bounce Gas II's table; a cut block swaps its two cells. With the <b>open</b> edge a glider that touches the edge is gone 3 steps later. Two rooms cannot be chosen under it (greyed out in Surfaces, in the menu of the second screen).</p>
         </div>
         <div class="book-page">
@@ -2101,7 +2117,7 @@ body[data-rpg] { overflow: hidden; }
         <div class="book-page">
           <div class="group" data-px="BOUNCE GAS II"></div>
           <div class="title" data-px="THE SURFACES"></div>
-          <p><b>Bounce Gas II on the surfaces</b> (the rule, World in the menu). When the world wraps round it is shown as the <b>donut</b> or the <b>sheet</b>: the same world, glued into a ring or laid flat. With walls it is the <b>sheet with walls</b>, with the open edge the <b>open sheet</b>. The Klein bottles and two donuts cannot be chosen under this rule (greyed out in Surfaces, in the menu), because their seams would cut blocks of 2 x 2 in half, and two rooms neither: at the ends of its door the wall across the middle would cut blocks only half-way.</p>
+          <p><b>Bounce Gas II on the surfaces</b> (the rule, World in the menu). When the world wraps round it is shown as the <b>donut</b> or the <b>sheet</b>: the same world, glued into a ring or laid flat. With walls it is the <b>sheet with walls</b>, with the open edge the <b>open sheet</b>. The <b>Klein bottles</b>, <b>two donuts</b> and <b>two rooms</b> can be chosen too: a block over the seam of a Klein bottle is still a whole block, seen upside down from the other side; the line between the halves of two donuts and two rooms runs between blocks when the number of rows is a multiple of 4 (else they are greyed out), and their door is moved by a column where needed so that its ends do too. On these three Graph and Graph rules are not drawn: the rule's graph is built for the other surfaces.</p>
           <p><b>One point per cell.</b> Every cell is a point, at the same place as for Conway's Life: lit, in the one colour of a particle, where a particle is, and a faint grey rock where the cell is empty. What is further away from you is fainter. Drag to turn the surface; tap a point to set or unset a particle.</p>
         </div>
         <div class="book-page">
@@ -2115,6 +2131,7 @@ body[data-rpg] { overflow: hidden; }
           <div class="title" data-px="WALLS AND OPEN"></div>
           <p id="surfaces-bounce-walls"><b>On the sheet with walls</b> nothing leaves the paper: there are no long lines. A wall is a mirror here: a particle comes off it like a ball off a cushion (the edge of the world, a page of this chapter, says more; under Conway's Life a wall does something else, a cell beside it simply has fewer neighbours), and every other step it cuts the odd blocks at the edge of the map. A block cut at a side keeps two cells, side by side along the wall, and is <b>one link</b> between them; the block of a corner keeps one cell and has <b>no link</b>. So a cell at a side has three links, a cell in a corner two, and the line at the top counts the links that are there. In the rule's model (Graph, the third screen) the cut block is a ring of two arrows, one each way, and the corner a ring of three.</p>
           <p id="surfaces-bounce-open"><b>On the open sheet</b> (the open edge) the picture is that of the sheet with walls: no long lines, a block the edge cuts is one link, a corner of the world none. The graph is the same as with walls; only what the cut blocks do differs: at their turn their particles leave the world, and the points go dark.</p>
+          <p id="surfaces-bounce-rooms"><b>On two rooms</b> the wall across the middle cuts, beside the door, the odd blocks on it in two halves: each half is one link and swaps its cells at its turn, a mirror as at the edge.</p>
         </div>
         <div class="book-page">
           <p><b>A picture made simpler.</b> There are no life signals under this rule: nothing is sent, a particle simply moves. This screen draws each cell as one point and each block as a ring of four links. The rule's whole model, a graph of three nodes and five arrows per cell in which rewriting rules play the rule, is on the third screen, <b>Graph</b>.</p>
@@ -2125,12 +2142,12 @@ body[data-rpg] { overflow: hidden; }
         <div class="book-page">
           <div class="group" data-px="CRITTERS"></div>
           <div class="title" data-px="THE SURFACES"></div>
-          <p><b>Critters on the surfaces</b> (the rule, World in the menu). The picture is the one of Bounce Gas II, because the blocks are the same: the <b>donut</b> or the <b>sheet</b> when the world wraps round, the <b>sheet with walls</b> with walls, the <b>open sheet</b> with the open edge; the Klein bottles, two donuts and two rooms cannot be chosen (their seams and walls would cut blocks of 2 x 2 in ways the rule has nothing for).</p>
+          <p><b>Critters on the surfaces</b> (the rule, World in the menu). The picture is the one of Bounce Gas II, because the blocks are the same: the <b>donut</b> or the <b>sheet</b> when the world wraps round, the <b>sheet with walls</b> with walls, the <b>open sheet</b> with the open edge, and the <b>Klein bottles</b>, <b>two donuts</b> and <b>two rooms</b> as under Bounce Gas II (two donuts and two rooms with a number of rows that is a multiple of 4; Graph is not drawn on these three).</p>
           <p><b>One point per cell</b>, lit in the one colour of a particle where a particle is. <b>The links are the blocks</b>: every block of 2 x 2 cells joins its four cells in a ring of four links, the even blocks in one colour and the odd blocks in another (in Kuroi the odd ones are dashed). In one step all even blocks act, by the table of the even blocks, in the next all odd blocks, by Bounce Gas II's table. While the world rests the kind whose blocks act next is drawn stronger; while it plays both kinds stay as they are, and the line at the top says which kind is next. With walls a block that a wall cuts is one link, a corner of the world has none.</p>
         </div>
         <div class="book-page">
           <p><b>A picture made simpler.</b> These links have no direction. In the rule's whole model, on the third screen <b>Graph</b>, the arrows of an even block form a <b>zigzag square</b> and those of an odd block a <b>round square</b>: that is how the graph tells its two tables apart.</p>
-          <p><b>Life signals are not available under Critters</b>: nothing is sent along the lines, a particle simply moves. The lines here are the rings of the blocks of 2 x 2, the even blocks in one colour and the odd ones in another (the pages before say more). The Klein bottles, two donuts and two rooms are greyed out, as under Bounce Gas II.</p>
+          <p><b>Life signals are not available under Critters</b>: nothing is sent along the lines, a particle simply moves. The lines here are the rings of the blocks of 2 x 2, the even blocks in one colour and the odd ones in another (the pages before say more).</p>
         </div>
       </article>
       <article class="worlds-page" data-world="bounce3d" data-title="Blocks" data-screen="donut">
@@ -2665,6 +2682,22 @@ body[data-rpg] { overflow: hidden; }
       <div id="look-themes"><div id="theme-list" class="row"></div></div>
     </section>
 
+    <!-- the level (2026-12-05, the developer: "a new setting in a section called Level. This should be
+         added after the Look section ... Four levels, one can be chosen, similarly as the LOOK";
+         logic.LEVELS, levelWorlds, levelViews, levelModes; the address may set it: ?level=2) -->
+    <section id="level-part">
+      <h3 data-px="LEVEL"></h3>
+      <div id="level-choice">
+        <div id="level-list" class="row" role="group" aria-label="The level">
+          <button type="button" data-level="1" aria-pressed="true" title="Conway's Game of Life on its map, and nothing else" data-px="1 LIFE"></button>
+          <button type="button" data-level="2" aria-pressed="false" title="Conway's Life on the surfaces in 3D too: the donut and the others" data-px="2 DONUT"></button>
+          <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: Critters, Bounce Gas II, Bounce Gas 3D" data-px="3 WORLDS"></button>
+          <button type="button" data-level="4" aria-pressed="false" title="Everything: the graphs, GRAPH RULES, the Wolfram universes and the RPG" data-px="4 GRAPHS"></button>
+        </div>
+        <p class="note" id="level-says"></p>
+      </div>
+    </section>
+
     <!-- "What this is" of every screen, below Look and above the very bottom (Pattern text, the
          message, RPG: round 50; it was the last part of the menu from 2026-11-25), short since
          2026-12-02 (the developer: "by default only the part 'What shapes and colours mean' part is
@@ -2696,7 +2729,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="9" y="4" width="4" height="4" data-fill="ghost"/><rect x="13" y="8" width="4" height="4" data-fill="ghost"/><rect x="5" y="12" width="4" height="4" data-fill="ghost"/><rect x="9" y="12" width="4" height="4" data-fill="ghost"/><rect x="13" y="12" width="4" height="4" data-fill="ghost"/></svg><span><b>Pale cells that follow the finger</b>: a formation of the plus, before it is laid down.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="8.5" y="3.5" width="13" height="13" fill="none" stroke-width="2" data-stroke="seal"/></svg><span><b>A square that grows and fades once</b>: where a formation was just laid.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · A add · S menu · R F turn/mirror · 0 show all</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · A add · S menu · N maps · R F turn/mirror · 0 show all</p>
       </div>
       <!-- Bounce Gas II and Critters -->
       <div id="blocks-about" data-rule-only="bounce critters" hidden>
@@ -2711,7 +2744,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="9" y="4" width="5" height="5" data-fill="ghost"/><rect x="16" y="11" width="5" height="5" data-fill="ghost"/></svg><span><b>Pale cells that follow the finger</b>: a piece of the plus, laid on the blocks of the next step.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="8.5" y="3.5" width="13" height="13" fill="none" stroke-width="2" data-stroke="seal"/></svg><span><b>A square that grows and fades once</b>: where a piece was just laid.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · A add · S menu · R F turn/mirror · 0 show all</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · A add · S menu · N maps · R F turn/mirror · 0 show all</p>
       </div>
       <!-- Bounce Gas 3D (round 39): the cube -->
       <div id="cube-about" data-rule-only="bounce3d" hidden>
@@ -2727,7 +2760,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="5" y="3" width="20" height="14" fill="none" stroke-width="1.2" stroke-dasharray="3 2" data-stroke="star"/></svg><span><b>A dashed line</b>: the open edge, what crosses it is gone.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="2" data-fill="rock"/><circle cx="20" cy="9" r="4.5" data-fill="young"/></svg><span><b>Nearer</b> is drawn larger and brighter. EVEN BLOCKS NEXT or ODD BLOCKS NEXT, at the top of the map, says which blocks act in the next step.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · S menu · 0 show all</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · S menu · N maps · 0 show all</p>
       </div>
       <!-- the mode WOLFRAM (round 48): a universe -->
       <div id="universe-about" data-rule-only="wolfram" hidden>
@@ -2747,7 +2780,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="4.5" cy="10" r="3" data-fill="born"/><circle cx="11.5" cy="10" r="3" data-fill="young"/><circle cx="18.5" cy="10" r="3" data-fill="old"/><circle cx="25.5" cy="10" r="3" data-fill="rock"/></svg><span>After <b>a tap on a node</b>: the others by how many hops away they are, 0 to 5, 6 to 11, 12 to 17, and the grey beyond or not reached; a tap on empty ground ends it (not in Kuroi).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="10" x2="25" y2="10" stroke-width="1.5" data-stroke="rock"/><polyline points="20,6 25,10 20,14" fill="none" stroke-width="1.5" data-stroke="rock"/></svg><span><b>ARROWHEADS</b>: the way a relation goes, from its first node to its last; only while at most 300 lines are drawn.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · A the next universe (Shift+A the one before) · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · [ ] turn a flat universe · S menu · 0 show all</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · Home the start · + − speed · A the next universe (Shift+A the one before) · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · [ ] turn a flat universe · S menu · N maps · 0 show all</p>
       </div>
       </div>
     </section>
@@ -2755,6 +2788,9 @@ body[data-rpg] { overflow: hidden; }
     <section id="surfaces-about" class="about">
       <h3 data-px="WHAT THIS IS"></h3>
       <div id="surfaces-about-says">
+      <!-- the idea first (2026-12-05, the developer: "explain the idea that this is nothing but placing
+           the 2D cellular automaton game on a surface, and showing the cell as a graph") -->
+      <p id="surfaces-idea" data-rule-only="life bounce critters"><b>The idea:</b> this second screen shows the same game as the first one, the map, laid on the surface of a shape in space. The map is a flat sheet of cells; glue its edges together and it becomes a donut, glue them another way and it becomes another surface. Nothing of the game changes: the same cells, the same rule, the same generations, only wrapped round a shape in 3D. And each cell is drawn as a point (a node) with lines (links) to the cells it works with, so the world is seen as a graph.</p>
       <div id="surfaces-life" data-rule-only="life">
         <p><b>Donut</b> <span lang="ja">(ドーナツ)</span> and the other surfaces: the same world as a hypergraph on a surface in space, every cell a node and every line a relation between nodes. Drag to turn it, two fingers or the wheel to zoom, tap a node to set or unset its cell; up and down go through the surfaces.</p>
         <div class="marks" id="surfaces-marks">
@@ -2766,7 +2802,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="link"/></svg><span><b>A long bent line</b>, on the sheet: neighbours across the edges of the map; how it bends stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="5" r="0.9" data-fill="star"/><circle cx="20" cy="4" r="0.7" data-fill="star"/><circle cx="25" cy="14" r="0.9" data-fill="star"/><circle cx="11" cy="15" r="0.7" data-fill="star"/></svg><span><b>Stars</b> (in Hiru the sky and the sun): the background, which stands for nothing.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu · N maps</p>
       </div>
       <div id="surfaces-blocks" data-rule-only="bounce critters" hidden>
         <p>The second screen under <span data-rule-only="bounce">Bounce Gas II</span><span data-rule-only="critters" hidden>Critters</span>: the world on the <b>donut</b> or the <b>sheet</b> (with walls the sheet with walls, at the open edge the open sheet), one point per cell, linked by the rings of its blocks of 2 x 2. Drag to turn it, two fingers or the wheel to zoom; tap a point to set or unset a particle.</p>
@@ -2779,7 +2815,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the kind whose blocks act next (the line at the top says which).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path class="odd" d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="born"/></svg><span><b>A long bent line</b>, on the sheet: a link of an odd block over the edge of the map; how it bends stands for nothing.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · S menu · N maps</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the cube's cells as points and its blocks as links -->
       <div id="surfaces-cube" data-rule-only="bounce3d" hidden>
@@ -2793,7 +2829,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="5" y="3" width="20" height="14" fill="none" stroke-width="1.2" data-stroke="link"/></svg><span><b>A faint box</b> round the cube: it wraps round; <b>a double line</b>: walls; <b>a dashed line</b>: the open edge (as on the map).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="2" data-fill="rock"/><circle cx="20" cy="9" r="4.5" data-fill="young"/></svg><span><b>Nearer</b> is drawn larger and brighter.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · S menu · 0 show all</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · S menu · N maps · 0 show all</p>
       </div>
       </div>
     </section>
@@ -2825,7 +2861,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="marks-view" data-px="PLAIN GRAPH"></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span><b>A circle</b>: a node; <b>a line with a head</b>: an arrow (far out the nodes are small squares and the heads are left out).</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · 0 fit</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · N maps · 0 fit</p>
       </div>
       <!-- under Bounce Gas II and Critters (rounds 33 and 46) the third screen is GRAPH -->
       <div id="graph-blocks" data-rule-only="bounce critters" hidden>
@@ -2842,7 +2878,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path class="odd" d="M6 7H24M6 13H24" fill="none" stroke-width="1.2" data-stroke="born"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="6" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/></g></svg><span><b>A ring of two</b>, with walls or the open edge: a block the edge cuts at a side; at a corner of the world <b>a ring of three</b> through two <b>posts</b>, small nodes that are no cell.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN GRAPH: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · 0 fit</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · N maps · 0 fit</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the rule's graph for a window of the cube -->
       <div id="graph-cube" data-rule-only="bounce3d" hidden>
@@ -2857,7 +2893,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="1.5" data-fill="rock"/><circle cx="20" cy="9" r="3.5" data-fill="star"/></svg><span><b>Nearer</b> is drawn larger and brighter.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN GRAPH: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · S menu · 0 fit</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · S menu · N maps · 0 fit</p>
       </div>
       </div>
     </section>
@@ -2878,7 +2914,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="6" x2="27" y2="6" stroke-width="1.4" data-stroke="young"/><line x1="3" y1="14" x2="27" y2="14" stroke-width="1.4" data-stroke="star"/></svg><span>In <b>BEFORE</b> and <b>AFTER</b> every kind of arrow has the colour it has on the third screen; the legend under the words names every kind of node and arrow of the rule shown.</span></p>
           <p class="mark-line" data-rule-only="bounce3d" hidden><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M6 8H18V18H6ZM12 3H24V13H12ZM6 8L12 3M18 8L24 3M18 18L24 13M6 18L12 13" fill="none" stroke-width="1" data-stroke="star"/></svg><span>Under Bounce Gas 3D <b>a rule is a cube in space</b>: drag to turn it, two fingers or the wheel to zoom. Its rules make and remove no node.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop the walk · . one picture of the walk · ↑ ↓ rules · ← → screens (or 1 2 3 4) · S menu</p>
+        <p class="keys">Keys: Space start/stop the walk · . one picture of the walk · ↑ ↓ rules · ← → screens (or 1 2 3 4) · S menu · N maps</p>
       </div>
       <div id="rules-wolfram" data-rule-only="wolfram" hidden>
         <p><b>Graph rules of a universe</b> <span lang="ja">(ルール)</span>: every rule of the universe shown, as a picture of the relations it looks for (left) and of what it puts in their place (right), drawn as the map draws them, with the rule as the engine writes it and what it does in plain words. Start and one step walk through the first stored steps; the plus shows the rules of the next universe.</p>
@@ -2888,7 +2924,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="15" x2="15" y2="5" stroke-width="1.5" data-stroke="rock"/><line x1="15" y1="5" x2="27" y2="15" stroke-width="3.5" data-stroke="born"/></svg><span><b>Thick lines</b> in the walk: the relations the next step takes (before it), or the relations it put in (after it).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline points="4,15 15,5 26,13" fill="none" stroke-width="1.5" data-stroke="rock"/><rect x="11" y="1" width="8" height="8" data-fill="old"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><circle cx="26" cy="13" r="2.4" data-fill="young"/></svg><span><b>Lines, squares, the large point, filled triangles</b>: relations as the map draws them (What this is of the map names each). The letters or numbers are the rule's own names for its nodes.</span></p>
         </div>
-        <p class="keys">Keys: . or NEXT the next picture · , or BACK the one before · Home the first · A or the plus the next universe's rules (Shift+A the one before) · ← → screens (or 1 2 3 4) · S menu</p>
+        <p class="keys">Keys: . or NEXT the next picture · , or BACK the one before · Home the first · A or the plus the next universe's rules (Shift+A the one before) · ← → screens (or 1 2 3 4) · S menu · N maps</p>
       </div>
       </div>
     </section>
@@ -2994,10 +3030,17 @@ body[data-rpg] { overflow: hidden; }
   const halves = (form) => form === "two" || form === "rooms";
 
   // The columns of the door of two donuts: a quarter of them, made even (rounded down, at
-  // least two), in the middle of the map.
-  function doorOf(width) {
+  // least two), in the middle of the map. `blocks`: the door of the flat block rules (round 55,
+  // the developer's decision of 2026-12-05), moved by one column to the right where its first
+  // column is even, so that its ends lie between two blocks of the odd phase, which straddle the
+  // middle line (blocks.js, retro_game.block_forms). A flag rather than a table of doors per
+  // rule: the door is the form's, a rule only moves its ends; Conway's Life keeps its own, and
+  // its table of neighbours (stepFrom) is Life's alone.
+  function doorOf(width, blocks) {
     const size = Math.min(width, Math.max(2, 2 * Math.floor(width / 8)));
-    return { first: Math.floor((width - size) / 2), width: size };
+    let first = Math.floor((width - size) / 2);
+    if (blocks && first % 2 === 0 && size < width) first++;
+    return { first, width: size };
   }
 
   function fits(form, width, height) {
@@ -3291,12 +3334,132 @@ body[data-rpg] { overflow: hidden; }
     return width >= 2 && height >= 2 && width % 2 === 0 && height % 2 === 0;
   }
 
+  // ---- the other surfaces (round 55, 2026-12-06; the developer: "Implement all surfaces that are
+  // possible for the block based Critters and Bounce Balls II worlds"). The gluings of forms.js
+  // these rules play (GLUINGS): the donut's, the sheet with walls and the open sheet as above, and
+  // the Klein bottle, two donuts and two rooms by a list of their blocks (partsOf, LISTED;
+  // retro_game.block_forms is the reference, tests/test_js_block_forms.py holds the two equal):
+  //   klein  a block over the seam is a whole block of the same phase: its cells on the right at
+  //          rows y, y + 1 and on the left at rows height - 1 - y, height - 2 - y; read as its top
+  //          left cell sees it (seen from the left it is its mirror image, and both rules' tables
+  //          are their own mirror images: a test). Every even size.
+  //   two    the middle line is a wall except in the door, here the door of the block rules
+  //          (forms.doorOf with `blocks`: its ends between two odd blocks), and the height a
+  //          multiple of HALF_ROWS: the even blocks never cross the middle line; an odd block on
+  //          it lies wholly in the door (as on the donut) or wholly beside it, where it closes up
+  //          on its own ring (rows half - 1 and 0, or height - 1 and half).
+  //   rooms  the sheet with walls and that wall across the middle: an odd block beside the door
+  //          is cut into two halves of two cells, each a block cut at a side (a mirror: they swap,
+  //          as at the walls of the sheet; one cell beside two walls stays).
+  const GLUINGS = ["donut", "klein", "two", "walled", "rooms", "open"];
+  const LISTED = ["klein", "two", "rooms"];
+  const HALF_ROWS = 4;  // two donuts and two rooms: the height a multiple of this
+  const forms = () => root.RetroLife.forms;  // forms.js, loaded before this file
+
+  // Whether a world of this size plays the block rules glued so (forms.gluing): even sides, a
+  // gluing of GLUINGS, and for two donuts and two rooms a height that is a multiple of HALF_ROWS
+  // (with half the rows odd the blocks of a ring could not close up round it).
+  function playsOn(width, height, gluing) {
+    if (!fits(width, height) || !GLUINGS.includes(gluing)) return false;
+    return (gluing !== "two" && gluing !== "rooms") || height % HALF_ROWS === 0;
+  }
+
+  // The blocks of a phase of a gluing of LISTED, four cells each, [top left, top right, bottom
+  // left, bottom right, ...], -1 for a place that a wall cuts off (two rooms: of a block cut by
+  // the wall across the middle each half is a piece of its own; at the border as at the sheet's
+  // walls). Every cell lies in exactly one. Made once per size and phase (kept in `partsKept`).
+  /** @type {Map<string, Int32Array>} */
+  const partsKept = new Map();
+  function partsOf(width, height, phase, gluing) {
+    const key = gluing + " " + width + " " + height + " " + (phase & 1);
+    let parts = partsKept.get(key);
+    if (!parts) {
+      parts = makeParts(width, height, phase & 1, gluing);
+      if (partsKept.size >= 12) partsKept.clear();
+      partsKept.set(key, parts);
+    }
+    return parts;
+  }
+
+  function makeParts(width, height, first, gluing) {
+    if (!LISTED.includes(gluing)) throw new Error("no list of blocks for the gluing " + gluing);
+    if (!playsOn(width, height, gluing)) throw new Error("a world of " + width + " x " + height + " glued as " + gluing + " has no blocks");
+    const found = [];
+    const at = (/** @type {number} */ r, /** @type {number} */ c) => (r >= 0 && r < height && c >= 0 && c < width ? r * width + c : -1);
+    const half = height / 2;
+    const door = forms().doorOf(width, true);
+    const inDoor = (/** @type {number} */ c) => c >= door.first && c < door.first + door.width;
+    switch (gluing) {
+      case "klein":
+        for (let y = first; y < height; y += 2) {
+          const below = (y + 1) % height;
+          for (let x = first; x < width; x += 2) {
+            if (x + 1 < width) found.push(at(y, x), at(y, x + 1), at(below, x), at(below, x + 1));
+            else found.push(at(y, x), at(height - 1 - y, 0), at(below, x), at(height - 1 - below, 0));  // over the seam
+          }
+        }
+        break;
+      case "two":
+        for (let y = first; y < height; y += 2) {
+          for (let x = first; x < width; x += 2) {
+            const right = (x + 1) % width;
+            const crosses = y === half - 1 || y === height - 1;  // (a block over a line, the odd ones)
+            if (crosses && inDoor(x) !== inDoor(right)) throw new Error("the door ends inside a block");
+            let below = (y + 1) % height;
+            if (!inDoor(x) && y === half - 1) below = 0;  // the upper ring closes up
+            else if (!inDoor(x) && y === height - 1) below = half;  // the lower ring closes up
+            found.push(at(y, x), at(y, right), at(below, x), at(below, right));
+          }
+        }
+        break;
+      case "rooms":
+        for (let y = -first; y < height; y += 2) {
+          for (let x = -first; x < width; x += 2) {
+            const block = [at(y, x), at(y, x + 1), at(y + 1, x), at(y + 1, x + 1)];
+            if (y === half - 1 && x >= 0 && x + 1 < width && inDoor(x) !== inDoor(x + 1)) throw new Error("the door ends inside a block");
+            if (y === half - 1 && !inDoor(x)) found.push(block[0], block[1], -1, -1, -1, -1, block[2], block[3]);  // cut by the wall
+            else found.push(...block);
+          }
+        }
+        break;
+      default: throw new Error("no list of blocks for the gluing " + gluing);
+    }
+    return Int32Array.from(found);
+  }
+
+  // One step of the blocks of a list (partsOf): a whole block by the table; of a piece a wall
+  // cuts, two cells swap and one stays (a mirror, as at the walls of the sheet: stepWithWalls).
+  function stepParts(cells, out, parts, lookup) {
+    for (let k = 0; k < parts.length; k += 4) {
+      const a = parts[k], b = parts[k + 1], c = parts[k + 2], d = parts[k + 3];
+      if (a >= 0 && b >= 0 && c >= 0 && d >= 0) {
+        const block = lookup[cells[a] | (cells[b] << 1) | (cells[c] << 2) | (cells[d] << 3)];
+        out[a] = block & 1;
+        out[b] = (block >> 1) & 1;
+        out[c] = (block >> 2) & 1;
+        out[d] = block >> 3;
+        continue;
+      }
+      const own = [a, b, c, d].filter((cell) => cell >= 0);
+      if (own.length === 2) {
+        out[own[0]] = cells[own[1]];
+        out[own[1]] = cells[own[0]];
+      } else {
+        for (const cell of own) out[cell] = cells[cell];
+      }
+    }
+    return out;
+  }
+
   // One step: every block of the phase (0 or 1) of `cells` (1 alive, 0 empty, row by row)
   // replaced by its entry of `table`, written into `out` (another array of the same length;
   // every cell of it is written once). `edge`: "wraps" (none given), "walls" or "open" (EDGES).
-  function step(cells, out, width, height, phase, table, edge) {
+  // `gluing` (forms.gluing of the world's form; none given: the one of the edge's first surface):
+  // a gluing of LISTED is played by its list of blocks (round 55).
+  function step(cells, out, width, height, phase, table, edge, gluing) {
     if (!fits(width, height)) throw new Error("a world of blocks has an even number of rows and of columns");
     const lookup = table || BOUNCE_GAS_II;
+    if (gluing !== undefined && LISTED.includes(gluing)) return stepParts(cells, out, partsOf(width, height, phase, gluing), lookup);
     const first = phase & 1;
     const at = edgeOf(edge);
     if (first === 1) {
@@ -3442,10 +3605,32 @@ body[data-rpg] { overflow: hidden; }
   // With walls (`edge` "walls") a block cut at a side is one link between its two cells (the
   // model's ring of two), and a corner of the world has none of its odd block (its ring of
   // three is the cell's own corner and two posts, which are no cells).
-  function squarePairs(width, height, edge) {
+  // `gluing` (round 55): on a gluing of LISTED the links of its list of blocks (partsOf), the even
+  // blocks' first: a whole block its ring, a piece of two cells one link, one cell none
+  // (retro_game.block_forms.square_pairs). The squares over a seam or the middle line are drawn
+  // as any other: these surfaces have no graph model (the screen GRAPH says so), the links are the
+  // blocks of the rule.
+  function squarePairs(width, height, edge, gluing) {
     if (!fits(width, height)) throw new Error("a world of blocks has an even number of rows and of columns");
     const pairs = [];
     let even = 0;
+    if (gluing !== undefined && LISTED.includes(gluing)) {
+      for (let side = 0; side < PHASES; side++) {
+        const parts = partsOf(width, height, side, gluing);
+        for (let k = 0; k < parts.length; k += 4) {
+          const own = [parts[k], parts[k + 1], parts[k + 2], parts[k + 3]];
+          if (own.every((cell) => cell >= 0)) {
+            const ring = [own[0], own[1], own[3], own[2]];
+            for (let j = 0; j < 4; j++) pairs.push(ring[j], ring[(j + 1) % 4]);
+          } else {
+            const left = own.filter((cell) => cell >= 0);
+            if (left.length === 2) pairs.push(left[0], left[1]);
+          }
+        }
+        if (side === 0) even = pairs.length / 2;
+      }
+      return { pairs: Uint32Array.from(pairs), even };
+    }
     for (let side = 0; side < PHASES; side++) {
       for (const [top, left] of wholeBlocks(width, height, side, edge)) {
         const ring = blockCells(top, left, width, height);
@@ -3642,7 +3827,7 @@ body[data-rpg] { overflow: hidden; }
 
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.blocks = {
-    BOUNCE_GAS_II, CRITTERS_EVEN, CRITTERS, SHAPES, PHASES, EDGES, cut, inverse, fits, step, flights, landing, shapesOf,
+    BOUNCE_GAS_II, CRITTERS_EVEN, CRITTERS, SHAPES, PHASES, EDGES, GLUINGS, LISTED, HALF_ROWS, cut, inverse, fits, playsOn, partsOf, step, flights, landing, shapesOf,
     FIRST_NODE, NODES_PER_CELL, EVEN, ODD, MIDDLE, blockCells, wholeBlocks, cutPairs, cornerCells, postNode, squarePairs, startArrows, kindOf, windowGraph,
   };
 })(typeof window !== "undefined" ? window : globalThis);
@@ -6132,6 +6317,9 @@ body[data-rpg] { overflow: hidden; }
     if (world.rule === "life" && edge === "open") {
       throw new Error("Conway's Life with the open edge has no graph model: its margin is not a rule of the Wolfram model");
     }
+    if (familyOf(world.rule) === "blocks" && blocks().LISTED.includes(forms().gluing(world.form))) {
+      throw new Error("the flat block rules have no graph model on the form " + world.form);  // (round 55)
+    }
     return { rule: world.rule, width: world.width, height: world.height, depth: world.depth || 1, form: world.form, edge, family: familyOf(world.rule) };
   }
 
@@ -7759,12 +7947,12 @@ body[data-rpg] { overflow: hidden; }
   const blocks = () => root.RetroLife.blocks;  // blocks.js, loaded before this file
   const blocks3d = () => root.RetroLife.blocks3d;  // blocks3d.js, loaded before this file
 
-  // The gluings of the forms Bounce Gas II plays: the donut's (the donut and the sheet) and,
-  // since round 36, the sheet with walls (its walls are mirrors, blocks.js); not the Klein
-  // bottles, two donuts or two rooms, whose seams or middle wall would cut blocks in ways the
-  // rule has nothing for; since round 37 the sheet with an open edge (a cut block loses its
-  // particles, blocks.js). (A new edge of the world adds its gluing here once blocks.js plays it.)
-  const BOUNCE_GLUINGS = ["donut", "walled", "open"];
+  // The gluings of the forms Bounce Gas II and Critters play are blocks.GLUINGS (blocks.playsOn):
+  // the donut's (the donut and the sheet), since round 36 the sheet with walls (its walls are
+  // mirrors), since round 37 the open sheet (a cut block loses its particles), and since round 55
+  // the Klein bottles (every even size), two donuts and two rooms (a height that is a multiple of
+  // 4, the door of the block rules: forms.doorOf with `blocks`). (A new gluing is added there once
+  // blocks.js plays it.)
   // The forms a cube of Bounce Gas 3D takes (round 40): one per edge of the world, the first
   // surface offered with that edge (forms.offered); a cube has no surface of the game, so its form
   // only carries its edge: "donut" wraps round, "walled" has walls (mirrors), "open" the open edge.
@@ -7777,13 +7965,13 @@ body[data-rpg] { overflow: hidden; }
   }
 
   // Whether a world of this size and form can play a rule: Bounce Gas II needs even sides and
-  // one of BOUNCE_GLUINGS. Bounce Gas 3D needs a box of `depth` layers (more than one) with even
+  // a gluing it plays (blocks.playsOn). Bounce Gas 3D needs a box of `depth` layers (more than one) with even
   // sides and one of CUBE_FORMS, and plays on no flat world; a box plays nothing else.
   function ruleFits(rule, width, height, form, depth) {
     if ((depth || 1) > 1) return rule === "bounce3d" && blocks3d().fits(width, height, depth) && CUBE_FORMS.includes(form);
     if (rule === "life") return true;
     // (Critters plays where Bounce Gas II does: the same blocks, round 46)
-    return flatBlocks(rule) && blocks().fits(width, height) && BOUNCE_GLUINGS.includes(forms().gluing(form));
+    return flatBlocks(rule) && blocks().playsOn(width, height, forms().gluing(form));
   }
 
   // The phase (0 even, 1 odd) of the next step of a world under a block rule.
@@ -8005,7 +8193,7 @@ body[data-rpg] { overflow: hidden; }
     else if (leaves || !reversible(world)) keepBlockStep(world);
     // (the rule's own table is its own inverse; an edited one is undone by its inverse, round 45)
     const table = back ? (world.table ? /** @type {Uint8Array} */ (world.tableBack) : tableOf(world, phaseOf(world))) : tableOf(world, phaseOf(world));
-    blocks().step(cells, next, width, height, phaseOf(world), table, edge);
+    blocks().step(cells, next, width, height, phaseOf(world), table, edge, forms().gluing(world.form));
     for (let i = 0; i < next.length; i++) shade[i] = next[i];
     world.cells = next;
     world.next = cells;
@@ -13641,6 +13829,91 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["WORLD_ORDER"]} */
   const WORLD_ORDER = Object.freeze(["life", "critters", "bounce", "bounce3d", "wolfram"]);
 
+  // ---- the levels (2026-12-05, the developer: "I want to group the retro game into different
+  // complexity levels ... There are Four levels ... 1 LIFE 2 DONUT 3 WORLDS 4 GRAPHS")
+  //
+  // 1 LIFE: Conway's Life on its map and nothing else (left and right, the buttons of the world
+  // greyed out, no RPG). 2 DONUT: the surfaces too ("You can go right to Surfaces from the Map and
+  // switch between all surfaces. You cannot got to graph view. You cannot switch between worlds"),
+  // and ORGANISMS with NORMAL and NUMBERS (the developer chose "From level 2"). 3 WORLDS: every world
+  // but WOLFRAM, still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES, WOLFRAM, the RPG.
+  // Level 1 is the start of someone new; the level is kept by the browser and a link may set it
+  // (?level=2).
+  /** @type {Logic["LEVELS"]} */
+  const LEVELS = Object.freeze([1, 2, 3, 4]);
+  /** @type {Logic["FIRST_LEVEL"]} */
+  const FIRST_LEVEL = 1;
+  /** @type {Logic["LEVEL_WORDS"]} */
+  const LEVEL_WORDS = Object.freeze({
+    1: Object.freeze({ name: "LIFE", says: "Level 1, LIFE: Conway's Game of Life on its map, and nothing else. Draw, start, watch what lives." }),
+    2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces." }),
+    3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II and Bounce Gas 3D." }),
+    4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES; the Wolfram universes and the RPG (in the menu) are there too." }),
+  });
+
+  // A level from a stored value or the address (a number or its digits), or null.
+  /** @type {Logic["levelOf"]} */
+  function levelOf(value) {
+    const number = typeof value === "string" && /^\s*\d+\s*$/.test(value) ? Number(value) : value;
+    return typeof number === "number" && LEVELS.includes(number) ? number : null;
+  }
+
+  // The level a page opens at: the address's (?level=2), else the one kept, else the first.
+  /** @type {Logic["levelAtStart"]} */
+  function levelAtStart(search, kept) {
+    /** @type {number | null} */
+    let linked;
+    try {
+      linked = levelOf(new URLSearchParams(search).get("level"));
+    } catch {
+      linked = null;
+    }
+    return linked ?? levelOf(kept) ?? FIRST_LEVEL;
+  }
+
+  /** @param {number} level */
+  const levelKnown = (level) => {
+    if (!LEVELS.includes(level)) throw new Error("no level " + String(level));
+    return level;
+  };
+
+  // The worlds of a level, in the order of WORLD_ORDER.
+  /** @type {Logic["levelWorlds"]} */
+  function levelWorlds(level) {
+    switch (levelKnown(level)) {
+      case 1: case 2: return ["life"];
+      case 3: return WORLD_ORDER.filter((world) => world !== "wolfram");
+      default: return [...WORLD_ORDER];
+    }
+  }
+
+  // The screens a level shows under a world (keys of VIEWS: map, donut, organism, rules). ORGANISMS
+  // is Conway's Life's third screen from level 2 (its graph views only at level 4: levelModes); the
+  // third screen of the other worlds is their GRAPH, and GRAPH RULES is graphs too: level 4.
+  /** @type {Logic["levelViews"]} */
+  function levelViews(level, world) {
+    if (!MENU_WORLDS.includes(/** @type {MenuWorld} */ (world))) throw new Error("levelViews: no world " + world);
+    switch (levelKnown(level)) {
+      case 1: return ["map"];
+      case 2: case 3: return world === "life" ? ["map", "donut", "organism"] : world === "wolfram" ? ["map"] : ["map", "donut"];
+      default: return world === "wolfram" ? [...UNIVERSE_SCREENS] : ["map", "donut", "organism", "rules"];
+    }
+  }
+
+  // The views of the window of ORGANISMS a level shows (MODES of the page): NORMAL and NUMBERS
+  // before level 4, GRAPH and PLAIN GRAPH from it.
+  /** @type {Logic["levelModes"]} */
+  const levelModes = (level) => (levelKnown(level) < 4 ? ["normal", "numbers"] : ["normal", "numbers", "graph", "plain"]);
+
+  // Why a screen is not shown at a level, in a sentence for the hint, or null where it is.
+  /** @type {Logic["levelOff"]} */
+  function levelOff(level, world, view) {
+    if (levelViews(level, world).includes(view)) return null;
+    const needed = LEVELS.find((candidate) => candidate > level && levelViews(candidate, world).includes(view)) ?? 4;
+    return "Level " + level + ", " + LEVEL_WORDS[level].name + ", does not show this screen: it opens at level " + needed + ", " +
+      LEVEL_WORDS[needed].name + " (the menu, SETTINGS, LEVEL).";
+  }
+
   // What the group of time shows and which of its buttons are greyed out. In the game: the
   // speed (generations a second); back to the start where the world is not at its start, one
   // back where a generation before is kept. On a big map the same slower and faster go through
@@ -13777,11 +14050,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
         { id: "zoom-in", worlds: CELLS },
         { id: "zoom-fit", worlds: CELLS },
       ] },
-      { id: "organisms-placing", title: "PLACES OF THE NODES", controls: [{ id: "placings", worlds: ["life"] }] },
+      // (where the nodes of the view GRAPH lie: the graph views open at level 4)
+      { id: "organisms-placing", title: "PLACES OF THE NODES", controls: [{ id: "placings", worlds: ["life"], level: 4 }] },
     ] },
     // on every screen, not on a big map
     { id: "world-part", tab: "world", place: "world", groups: [
-      { id: "world-rule", title: "", controls: [{ id: "rule-list" }] },
+      // (the row of the rule from level 3, WORLDS: "You cannot switch worlds" before; 2026-12-05)
+      { id: "world-rule", title: "", controls: [{ id: "rule-list", level: 3 }] },
       // (in the mode WOLFRAM the world of cells waits: its edited rules are not what is shown)
       { id: "rule-edited", title: "EDITED RULES", controls: [{ id: "rule-reset", worlds: CELLS, needs: "edited" }] },
       { id: "universe-ways", title: "HOW IT IS DRAWN", controls: [
@@ -13839,6 +14114,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "look-part", tab: "settings", place: "bottom", big: true, groups: [
       { id: "look-themes", title: "", controls: [{ id: "theme-list" }] },
     ] },
+    // the level, after Look (2026-12-05, the developer: "In the Settings menu, there is a new setting
+    // in a section called Level. This should be added after the Look section")
+    { id: "level-part", tab: "settings", place: "bottom", big: true, groups: [
+      { id: "level-choice", title: "", controls: [{ id: "level-list" }] },
+    ] },
     // "What this is" of the screen shown: its words alone, a group without controls (since
     // 2026-12-04 the World Explanations has one button only, in its part above: "There are two
     // World Lexicon buttons in the menu. Remove the second one")
@@ -13868,7 +14148,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "message-buttons", title: "", controls: [{ id: "write-to-me" }] },
     ] },
     { id: "rpg-part", tab: "settings", place: "last", groups: [
-      { id: "rpg-buttons", title: "", controls: [{ id: "rpg-open" }] },
+      // (only at level 4, GRAPHS, 2026-12-05: "You can see the RPG button now in the menu, otherwise you don't")
+      { id: "rpg-buttons", title: "", controls: [{ id: "rpg-open", level: 4 }] },
     ] },
   ]);
 
@@ -13880,7 +14161,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; edited: boolean }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; edited: boolean; level: number }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -13888,7 +14169,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     for (const flag of /** @type {const} */ (["fullscreen", "edited"])) {
       if (typeof s[flag] !== "boolean") throw new Error("the flag " + flag + " of the menu is not true or false: " + String(s[flag]));
     }
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, edited: s.edited };
+    // the level (2026-12-05): a plan made without one is that of level 4, where everything is shown
+    const level = s.level === undefined ? 4 : levelKnown(s.level);
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, edited: s.edited, level };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -13898,7 +14181,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @param {MenuTableControl} control @param {ReturnType<typeof menuSeen>} seen */
   const menuOn = (control, seen) => (!control.screens || control.screens.includes(seen.screen))
     && (!control.worlds || control.worlds.includes(seen.world))
-    && (!control.needs || seen[control.needs]);
+    && (!control.needs || seen[control.needs])
+    && (!control.level || seen.level >= control.level);
 
   // What the menu shows in a situation: the parts in their order, each with its groups shown and
   // their controls on. On a big map only the parts used there are shown (`big` in the table:
@@ -14067,8 +14351,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // the same edge (`offered(edgeOf(form))`, in the order of up and down) that plays, so that
   // the edge stays; null where none does (Bounce Gas II on a world of odd sides). Under Bounce
   // Gas II (round 36): the donut, the sheet and the sheet with walls stay, the Klein bottles
-  // and two donuts become the donut, two rooms the sheet with walls. Conway's Life plays on
-  // every surface. (The agents' choice of 2026-11-25, theirs to change; until round 36 walls
+  // and two donuts become the donut, two rooms the sheet with walls (since round 55 only two
+  // donuts and two rooms whose rows are no multiple of 4). Conway's Life plays on every surface. (The agents' choice of 2026-11-25, theirs to change; until round 36 walls
   // went: the sheet with walls became the sheet.)
   /** @type {Logic["formForRule"]} */
   function formForRule(form, plays, offered, edgeOf) {
@@ -14243,9 +14527,39 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // needs its case.) The block automata show every screen at every edge: their graphs with walls
   // and the open edge are rules of the model (Bounce Gas II since round 37, Bounce Gas 3D since
   // round 40).
+  // The gluings (forms.gluing) on which the flat block rules play without a graph model (round 55,
+  // the developer, 2026-12-05: no graph models for the new surfaces): the Klein bottles, two donuts
+  // and two rooms. Their screen GRAPH and GRAPH RULES show a card that says so.
+  const GRAPH_OFF_GLUINGS = ["klein", "two", "rooms"];
+  /** @type {Record<string, string>} */
+  const GLUING_NAMES = { klein: "the Klein bottle", two: "two donuts", rooms: "two rooms" };
+
+  // The words of that card: on the third screen (`what` "graph") or on GRAPH RULES ("rules").
+  /** @type {Logic["graphOffWords"]} */
+  function graphOffWords(rule, gluing, what) {
+    const named = RULE_NAMES[rule] || rule;
+    const surface = GLUING_NAMES[gluing];
+    if (!surface) throw new Error("a graph model exists for the gluing " + gluing);
+    const head = "Not drawn on this surface. Under " + named + " the graph of the rule (its nodes and arrows, rewritten step by step) is built for the donut, the sheet, the sheet with walls and the open sheet; " +
+      "on " + surface + " there is no such model, so ";
+    const tail = " The world plays on " + surface + " as on every surface, and the second screen shows its blocks as squares. Choose one of those surfaces (Surfaces in the menu) to see " +
+      (what === "rules" ? "the rules again." : "the graph again.");
+    switch (what) {
+      case "graph": return head + "this screen would show something the world does not do." + tail;
+      case "rules": return head + "there are no graph rules of this world to show." + tail;
+      default: throw new Error("no card for " + what);
+    }
+  }
+
+  // `gluing` (round 55; forms.gluing of the world's form, none given: the edge's own surface): the
+  // flat block rules on a surface without a graph model (GRAPH_OFF_GLUINGS) show the map and the
+  // second screen (the blocks as squares) but not the third screen, GRAPH, nor GRAPH RULES.
   /** @type {Logic["screenOff"]} */
-  function screenOff(rule, edge, view) {
-    if (view === "rules") return rulesKey(rule, edge).why;  // (GRAPH RULES, round 42)
+  function screenOff(rule, edge, view, gluing) {
+    if (view === "rules") return rulesKey(rule, edge, gluing).why;  // (GRAPH RULES, round 42)
+    if (view === "organism" && ruleKind(rule) === "flat" && gluing !== undefined && GRAPH_OFF_GLUINGS.includes(gluing)) {
+      return graphOffWords(rule, gluing, "graph");
+    }
     if (view === "map" || ruleKind(rule) !== "life") return null;  // (Critters, round 46, as Bounce Gas II)
     switch (edge) {
       case "wraps": case "walls": return null;
@@ -14418,12 +14732,19 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // of their model in data.graphRules (retro_game.graph_rules.MODELS), or, where there is none,
   // the words that say why (the open edge of Conway's Life is no graph model: logic.screenOff
   // says the same for the third screen). A new rule or edge needs its case here.
+  // `gluing` (forms.gluing of the world's form; none given: the edge's own surface): the flat block
+  // rules have graph models on the donut's gluing, the sheet with walls and the open sheet only,
+  // so on the other surfaces they play (round 55: GRAPH_OFF_GLUINGS, the developer's choice of
+  // 2026-12-05 not to build models for them) there are no graph rules of the world either.
   /** @type {Logic["rulesKey"]} */
-  function rulesKey(rule, edge) {
+  function rulesKey(rule, edge, gluing) {
     if (!["wraps", "walls", "open"].includes(edge)) throw new Error("no graph rules for the edge " + edge);
     switch (rule) {
       case "life": return edge === "open" ? { key: null, why: RULES_OFF } : { key: "life-" + edge, why: null };
-      case "bounce": case "bounce3d": case "critters": return { key: rule + "-" + edge, why: null };
+      case "bounce": case "critters":
+        if (gluing !== undefined && GRAPH_OFF_GLUINGS.includes(gluing)) return { key: null, why: graphOffWords(rule, gluing, "rules") };
+        return { key: rule + "-" + edge, why: null };
+      case "bounce3d": return { key: rule + "-" + edge, why: null };
       default: throw new Error("no graph rules for the rule " + rule);
     }
   }
@@ -14846,7 +15167,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // onButton (the key went to a button), view (the screen shown) and views
   // (how many screens there are). Returns [what, argument] or null for a key that is not
   // the page's (the browser keeps it):
-  //   close-sheets, ask-leave, leave-stamping, leave-big, toggle-settings, open-formations,
+  //   close-sheets, ask-leave, leave-stamping, leave-big, toggle-settings, toggle-maps, open-formations,
   //   turn-page (-1 or 1), turn-worlds (-1 or 1; worlds: the World Explanations is open), big-key (the big map decides), nothing (taken, and does nothing),
   //   play, pause, step, back, reset, faster, slower, move-view (-1 or 1), step-organism,
   //   step-form (-1 or 1), step-world (-1 or 1), set-view (the number of the screen, from 0), turn-stamp,
@@ -14878,10 +15199,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (key === "Escape") return [s.shade ? "close-sheets" : "leave-big"];
       if (key === "ArrowLeft") return ["leave-big"];
       if (key === "s" || key === "m") return ["toggle-settings"];
+      if (key === "n") return ["toggle-maps"];  // (the panel of the maps, 2026-12-06)
       if (key === "Home") return ["reset"];  // (the map anew: its button went on 2026-12-05, the key stays)
       return ["big-key"];
     }
-    if (s.learn && !["Escape", " ", ".", "n", "ArrowLeft", "ArrowRight"].includes(key)) return null;
+    if (s.learn && !["Escape", " ", ".", "ArrowLeft", "ArrowRight"].includes(key)) return null;
     if (key === "Escape") {
       if (s.shade) return ["close-sheets"];
       if (s.learn) return ["ask-leave"];
@@ -14903,7 +15225,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (key === "r" || key === "f" || key === "0") return ["nothing"];
     }
     if (key === " ") return [s.playing ? "pause" : "play"];
-    if (key === "." || key === "n") return ["step"];
+    if (key === ".") return ["step"];
+    // (N opens the panel of the maps, and closes it, 2026-12-06, the developer: "add a hotkey for the Map
+    // selection -> the key N"; it was one step, as . is, until then)
+    if (key === "n") return ["toggle-maps"];
     if (key === "," || key === "b") return ["back"];
     if (key === "Home") return ["reset"];
     if (key === "+" || key === "=") return ["faster"];
@@ -14932,11 +15257,12 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, splitShown, swipedAway, WORLD_ORDER, mapWords,
+    LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
-    rulesKey, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords,
+    rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords,
     PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainStepWords, plainLine, plainStopWords, modePressed,
     freeCheckWords, freeCountWords, freeSaysWords, freeOff, plainFreeWords,
     TAPPED, lessonFromHash, rpgFromHash, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
@@ -15058,7 +15384,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const turned = (rows) => rows[0].split("").map((_, x) => rows.map((row) => row[x]).join(""));  // rows become columns
   const STEP = [".#....##.", ".##...##.", ".###..##.", ".####.##.", ".#######.", ".####.##.", ".###..##.", ".##...##.", ".#....##."];
   const RIGHT = ["...#.....", "...##....", "...###...", "...####..", "...#####.", "...####..", "...###...", "...##....", "...#....."];
+  // the buttons of the world on the map (2026-12-05, the developer: "it should be wider and the icon
+  // should show a world/globe and an up icon next to it"): a globe, a gap, an arrow
+  const GLOBE = ["..#####..", ".#..#..#.", "#..#.#..#", "#..#.#..#", "#########", "#..#.#..#", "#..#.#..#", ".#..#..#.", "..#####.."];
+  const ARROW_UP = ["..#..", ".###.", "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "....."];
+  const besides = (left, right) => left.map((row, y) => row + "." + right[y]);
   const ICONS = {
+    worldUp: besides(GLOBE, ARROW_UP),
+    worldDown: besides(GLOBE, [...ARROW_UP].reverse()),
     play: ["..#......", "..##.....", "..###....", "..####...", "..#####..", "..####...", "..###....", "..##.....", "..#......"],
     pause: [".........", ".##...##.", ".##...##.", ".##...##.", ".##...##.", ".##...##.", ".##...##.", ".##...##.", "........."],
     step: STEP,
@@ -15093,12 +15426,18 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // An icon that Kuroi, the look without pixel art, draws with smooth lines (2026-12-05: "On kuroi
   // style it should not look pixelated"): the pixel icon and, after it, the smooth one; app.css
   // shows the second in Kuroi only (`svg.smooth`). Strokes of the colour round it, round ends.
+  // (a wide one is [its width, its path]; the others are 24 wide)
+  const SMOOTH_GLOBE = "M3 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M11 4c-3.5 4.5-3.5 11.5 0 16c3.5-4.5 3.5-11.5 0-16M3 12h16";
   const SMOOTH = {
     change: "M3 7.5h16M15 3.5l4 4-4 4M21 16.5H5M9 12.5l-4 4 4 4",
+    worldUp: [38, SMOOTH_GLOBE + "M30 20V5M25.5 9.5L30 5l4.5 4.5"],
+    worldDown: [38, SMOOTH_GLOBE + "M30 4v15M25.5 14.5L30 19l4.5-4.5"],
   };
   function smoothIcon(name) {
-    return icon(name) + '<svg class="smooth" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
-      '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="' + SMOOTH[name] + '"/></svg>';
+    const entry = SMOOTH[name];
+    const [width, path] = Array.isArray(entry) ? entry : [24, entry];
+    return icon(name) + '<svg class="smooth" viewBox="0 0 ' + width + ' 24" width="' + width + '" height="24" aria-hidden="true">' +
+      '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="' + path + '"/></svg>';
   }
 
   // ---- sprites on a canvas
@@ -15461,7 +15800,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       }
       // two donuts
       const half = scene.world.height / 2;
-      const door = root.RetroLife.forms.doorOf(scene.world.width);
+      // (under a block rule its door, moved where needed so that its ends lie between blocks: round 55)
+      const door = root.RetroLife.forms.doorOf(scene.world.width, root.RetroLife.life.flatBlocks(scene.world.rule || "life"));
       const wall = s >= FACES_FROM ? (theme.plain ? 1.5 : 2) : 1;
       const x0 = ox;
       const xa = Math.round(ox + door.first * s);
@@ -16727,8 +17067,13 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
         // with walls) a block that a wall cuts is one link, a corner of the world none, and no
         // long line is drawn. The open sheet (round 37) the same: its graph is that of walls
         // (model_blocks_open), only the rules of the cut blocks differ.
-        const squares = root.RetroLife.blocks.squarePairs(world.width, world.height, root.RetroLife.forms.edgeOf(form));
-        state.always = form === "sheet" ? thinned(overBorders(squares.pairs, world.width, world.height), world.width, world.height, state.linked) : null;
+        // Since round 55 also the Klein bottles, two donuts and two rooms (the squares of their
+        // lists of blocks, blocks.partsOf, at the places of Life; two rooms as the sheet with
+        // walls, its wall across the middle cutting the odd blocks beside the door in halves). Two
+        // donuts draw the squares that join their two rings at every size, as Life's door.
+        const squares = root.RetroLife.blocks.squarePairs(world.width, world.height, root.RetroLife.forms.edgeOf(form), root.RetroLife.forms.gluing(form));
+        state.always = form === "sheet" ? thinned(overBorders(squares.pairs, world.width, world.height), world.width, world.height, state.linked)
+          : form === "two" ? betweenHalves(squares.pairs, world.width, world.height) : null;
         state.evenPairs = state.linked ? squares.even : 0;
         state.pairs = state.linked ? squares.pairs : state.always;
       } else {
@@ -16777,6 +17122,17 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       const kept = [];
       for (let k = 0; k < pairs.length; k += 2) {
         if (graph.bendOf("sheet", width, height, pairs[k], pairs[k + 1])) kept.push(pairs[k], pairs[k + 1]);
+      }
+      return Uint32Array.from(kept);
+    }
+
+    // Under a block rule on two donuts (round 55): the links of the squares in the door, whose ends
+    // lie in the two halves of the map (all that joins the two rings, as graph.doorPairs for Life).
+    function betweenHalves(pairs, width, height) {
+      const half = (height / 2) * width;
+      const kept = [];
+      for (let k = 0; k < pairs.length; k += 2) {
+        if ((pairs[k] < half) !== (pairs[k + 1] < half)) kept.push(pairs[k], pairs[k + 1]);
       }
       return Uint32Array.from(kept);
     }
@@ -20071,7 +20427,9 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       $("big-title").innerHTML = pixel.text(one.map.title.toUpperCase());
       $("big-counts").textContent =
         "Generation " + hooks.number(info.generation) + " · " + hooks.number(info.population) + " alive";
-      $("big-scale").textContent =
+      // (the scale is not on the screen since 2026-12-05, the developer: "remove the additional texts in
+      // the top like: \"1 cell = 1.3 pixels\" and \"256 generation a picture\""; the browser check reads it here)
+      $("bigmap").dataset.scale =
         (s > 0 ? "1 pixel = " + 2 ** s + " × " + 2 ** s + " cells" : "1 cell = " + (one.p >= 10 ? Math.round(one.p) : one.p.toFixed(1)) + " pixels") +
         " · " + hooks.number(one.step) + " generations a picture";
       hooks.changed();
@@ -20257,7 +20615,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       hooks.changed();
       $("big-title").innerHTML = pixel.text(map.title.toUpperCase());
       $("big-counts").textContent = "Opening …";
-      $("big-scale").textContent = "";
+      $("bigmap").dataset.scale = "";
       working(true);
       try {
         one.info = await made.call({ op: "open", [map.format === "mc" ? "macrocell" : "rle"]: map.text, maxNodes: maxNodes() });
@@ -20288,7 +20646,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
     function key(name) {
       if (!one) return false;
       if (name === " ") (playing ? pause() : play());
-      else if (name === "." || name === "n") stepOnce();
+      else if (name === ".") stepOnce();  // (N opens the panel of the maps since 2026-12-06: logic.keyAction)
       else if (name === "+" || name === "=") zoomAt(1.5, width / 2, height / 2);
       else if (name === "-" || name === "_") zoomAt(1 / 1.5, width / 2, height / 2);
       else if (name === "0") {
@@ -21022,6 +21380,7 @@ window.RetroLife.app.basics = function (ctx) {
     store(PREFS, {
       theme: state.theme, speed: state.speed, signals: state.signals, turning: state.spin,
       mode: state.mode, placing: state.placing, lesson: state.lessonAt || 0, edge: state.edge, rule: state.rule,
+      level: state.level,  // (2026-12-05: "The level should be saved in the browser local data")
       explained: state.explained, tutored: state.tutored, learned: Array.from(state.learned || []),
       // the mode WOLFRAM and its universe (round 48), or null
       universe: state.universe ? state.universe.key : null,
@@ -21500,6 +21859,9 @@ window.RetroLife.app.organism = function (ctx) {
   // What the window of the third screen shows. `says`: with the short description.
   /** @type {OrganismPart["setMode"]} */
   function setMode(key, says) {
+    // (a view the level does not show is NORMAL, 2026-12-05: the graph views open at level 4; the
+    // tutorial leaves the game alone and shows what its lesson says)
+    if (!state.learn && !logic.levelModes(state.level).includes(key)) key = "normal";
     const at = Math.max(0, MODES.findIndex((entry) => entry.key === key));
     state.mode = MODES[at].key;
     document.body.dataset.shows = state.mode;
@@ -21856,7 +22218,7 @@ window.RetroLife.app.book = function (ctx) {
     plate.classList.toggle("long", (page ? page.title : "AN ORGANISM").length > 8);
     box = plate.getBoundingClientRect();
     const card = $("hud").getBoundingClientRect();
-    const words = [...document.querySelectorAll("#hud .hud-title > *, #hud .hud-line > *")].map((word) => word.getBoundingClientRect());
+    const words = [...document.querySelectorAll("#hud .hud-world, #hud .hud-title > *, #hud .hud-line > *")].map((word) => word.getBoundingClientRect());
     const free = words.every((word) => !word.width || word.right + 8 <= box.left || word.bottom <= box.top || word.top >= box.bottom);
     plate.hidden = !free || box.width === 0 || box.bottom > card.bottom;
   }
@@ -24623,7 +24985,7 @@ window.RetroLife.app.rules = function (ctx) {
   /** @type {RulesPart["rulesOn"]} */
   // (in the mode WOLFRAM, round 48, GRAPH RULES shows no world of cells: not yet a universe's rules)
   const rulesOn = () => state.view === "rules" && !state.learn && !state.big && !state.universe;
-  const keyNow = () => logic.rulesKey(state.world.rule, forms.edgeOf(state.world.form)).key;
+  const keyNow = () => logic.rulesKey(state.world.rule, forms.edgeOf(state.world.form), forms.gluing(state.world.form)).key;
 
   /** @param {number[]} rgb */
   const css = (rgb) => "rgb(" + rgb.join(",") + ")";
@@ -26277,7 +26639,7 @@ window.RetroLife.app.plain = function (ctx) {
   // whatever view was chosen, and the world is played by its graph on every screen)
   /** @type {PlainPart["plainOn"]} */
   const plainOn = () => state.view === "organism" && (state.mode === "plain" || ctx.freePlays()) && !state.learn && !state.big && !state.universe &&
-    !logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), "organism");
+    !logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), "organism", forms.gluing(state.world.form));
   /** @type {PlainPart["plainPlays"]} */
   const plainPlays = () => plainOn() || ctx.freePlays();
   // whether the graph reads as a world at rest now (or has not been played: the world is its cells)
@@ -26295,7 +26657,7 @@ window.RetroLife.app.plain = function (ctx) {
     // (the rules edited freely, while the world plays them: round 47, part 3)
     const played = ctx.freeRulesPlayed();
     if (played) return { key: played.key, model: { space: played.space }, rules: played.rules };
-    const key = /** @type {string} */ (logic.rulesKey(world.rule, forms.edgeOf(world.form)).key);
+    const key = /** @type {string} */ (logic.rulesKey(world.rule, forms.edgeOf(world.form), forms.gluing(world.form)).key);
     const model = data.graphRules.models[key];
     if (!world.table || !edits.RULES.includes(world.rule)) return { key, model, rules: model.rules };
     const tableKey = key + "|" + Array.from(world.table).join(",");
@@ -26903,7 +27265,7 @@ window.RetroLife.app.draw = function (ctx) {
     // (round 47, part 3: the map and the second screen while freely edited rules play and the graph
     // is no world at rest, logic.freeOff)
     const off = state.learn || state.big ? null
-      : logic.screenOff(world.rule, edge, state.view) || logic.freeOff(state.view, ctx.freePlays(), ctx.plainReadable());
+      : logic.screenOff(world.rule, edge, state.view, forms.gluing(world.form)) || logic.freeOff(state.view, ctx.freePlays(), ctx.plainReadable());
     document.body.dataset.off = off ? "1" : "0";
     // the fourth screen, GRAPH RULES (round 42): the rules, not the world (app-rules.js)
     const rules = !off && ctx.rulesOn();
@@ -27144,8 +27506,8 @@ window.RetroLife.app.world = function (ctx) {
       if (form) life.setForm(world, form);
     }
     // ... and the rule that is set (the tutorial's is always Conway's Life): on a surface of that
-    // edge the rule plays (logic.formForRule: under Bounce Gas II two rooms become the sheet with
-    // walls, the Klein bottles and two donuts the donut); a world of odd sides cannot play it
+    // edge the rule plays (logic.formForRule: under Bounce Gas II two donuts and two rooms whose rows
+    // are no multiple of 4 become the donut and the sheet with walls); a world of odd sides cannot play it
     // (the game offers none) and stays Conway's Life
     if (!state.learn && world.rule !== state.rule) {
       const { width, height } = world;
@@ -27934,16 +28296,21 @@ window.RetroLife.app.screens = function (ctx) {
     klein: { name: "KLEIN EIGHT", kana: "クライン 8の字", row: "KLEIN 8",
       says: "Klein eight: a Klein bottle drawn as a ring whose tube is a figure of eight. What leaves on the right comes back on the left upside down. In space its tube has to pass through itself.",
       marks: "Klein bottle: the arrows beside the map say that its left and right edges are glued upside down. Top and bottom are glued as on the donut.",
-      bounceNot: "its seam, glued upside down, would cut blocks of 2 x 2 in half" },
+      // (the flat block rules, round 55: a block over the seam is a whole block, the map's sides even)
+      bounceSays: "Klein eight: a Klein bottle drawn as a ring whose tube is a figure of eight. What leaves on the right comes back on the left upside down; a block over that seam is still a whole block of 2 x 2, seen upside down from the other side. Its graph is not drawn (GRAPH says why)." },
     bottle: { name: "KLEIN BOTTLE", kana: "クラインのつぼ", row: "BOTTLE",
       says: "Klein bottle: the same cells, drawn as a hand-blown bottle. Its neck passes through the wall and opens into the bottom from inside. Same neighbours as the Klein eight, only another picture.",
       marks: "Klein bottle: the arrows beside the map say that its left and right edges are glued upside down. Top and bottom are glued as on the donut.",
-      bounceNot: "its seam, glued upside down, would cut blocks of 2 x 2 in half" },
+      bounceSays: "Klein bottle: the same cells and blocks as the Klein eight, drawn as a hand-blown bottle. A block over the seam is a whole block of 2 x 2, seen upside down from the other side. Its graph is not drawn (GRAPH says why)." },
+    // (the flat block rules, round 55, the developer's decision of 2026-12-05: a height that is a
+    // multiple of 4, and the door moved by a column where needed, so that the middle line and the
+    // ends of the door lie between blocks: forms.doorOf with `blocks`)
     two: { name: "TWO DONUTS", kana: "ふたつのドーナツ", row: "TWO",
       says: "Two donuts: the upper and the lower half of the map are a ring each, joined at the door in the middle.",
       marks: "Two donuts: the lines across the map are walls between the two rings. Where they are open is the door from one ring into the other.",
       needs: "an even number of rows, at least six",
-      bounceNot: "the walls between its two rings would cut blocks of 2 x 2 in half" },
+      bounceSays: "Two donuts: the upper and the lower half of the map are a ring each, joined at the door in the middle. Under a block rule the door's ends lie between blocks (a column to the right of Conway's Life's where needed). Its graph is not drawn (GRAPH says why).",
+      bounceNot: "under a block rule its number of rows must be a multiple of 4: then the line between its rings runs between blocks of 2 x 2, and each ring closes up in whole blocks" },
     // With walls (the developer, 2026-11-24: "if there are walls at the edge of the surfaces.
     // then the surface stays 2D ... implement surfaces that can be drawn. I guess two: 1. a
     // sheet, 2. a sheet with "walls" in it aswell")
@@ -27959,7 +28326,10 @@ window.RetroLife.app.screens = function (ctx) {
       says: "Two rooms: the sheet with walls, and a wall across the middle with a door. Cells on its two sides are not neighbours, except in the door.",
       marks: "Two rooms: the band round the map and the line across it are walls. Where the line is open is the door from one room into the other.",
       needs: "an even number of rows, at least six",
-      bounceNot: "at the ends of its door the wall across the middle would cut blocks of 2 x 2 only half-way" },
+      bounceSays: "Two rooms: the sheet with walls, and a wall across the middle with a door. A block that a wall cuts keeps two cells, linked once, or one. Under a block rule the door's ends lie between blocks (a column to the right of Conway's Life's where needed). Its graph is not drawn (GRAPH says why).",
+      bounceMarks: "Two rooms: the band round the map and the line across it are walls, and under Bounce Gas II a wall is a mirror: a particle that reaches it comes back like a ball off a cushion. Where the line is open is the door.",
+      crittersMarks: "Two rooms: the band round the map and the line across it are walls, and under Critters a wall is a mirror: a glider that reaches it meets its own mirror image and comes back. Where the line is open is the door.",
+      bounceNot: "under a block rule its number of rows must be a multiple of 4: then the wall across the middle runs between blocks of 2 x 2" },
     // The open edge (round 37; the developer, 2026-11-25: "alive cells should disappear, like
     // leaving the map, continouing in to nothing")
     open: { name: "OPEN SHEET", kana: "ひらいたかみ", row: "OPEN",
@@ -28003,6 +28373,12 @@ window.RetroLife.app.screens = function (ctx) {
       hint(/** @type {string} */ (logic.universeOff(key)), 6400);
       return;
     }
+    // the level (2026-12-05): a screen it does not show says why, and the screen stays
+    const levelOff = state.learn || state.big ? null : logic.levelOff(state.level, worldShown(), key);
+    if (levelOff) {
+      hint(levelOff, 6400);
+      return;
+    }
     if (ctx.universeOn() && key !== "map" && state.view === "map") ctx.pause();  // (a universe plays on its map)
     if (key !== state.view) state.visit++;  // another screen: the menu opens at its top (logic.menuScroll)
     // GRAPH RULES (round 42) shows the rules, not the world: a world that plays stops on the way in,
@@ -28021,7 +28397,7 @@ window.RetroLife.app.screens = function (ctx) {
     $("prev").disabled = at === 0;
     showNext();
     // (a screen not available with the edge set says why on its card: no hint of its own)
-    const off = !state.learn && logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), key) !== null;
+    const off = !state.learn && logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), key, forms.gluing(state.world.form)) !== null;
     if (off) {
       if (state.stamp && key !== "map") ctx.leaveStamping();
     } else if (ctx.cubeOn()) {
@@ -28087,6 +28463,80 @@ window.RetroLife.app.screens = function (ctx) {
     const next = VIEWS[at + 1] && (state.world.rule !== "life" || VIEWS[at + 1].key === "rules") ? logic.viewWords(VIEWS, state.world.rule, VIEWS[at + 1].key) : null;
     $("next").title = next ? "The screen to the right: " + next.name + " (right arrow key)" : "The screen to the right (right arrow key)";
     $("next").setAttribute("aria-label", next ? "The screen to the right: " + next.name : "The screen to the right");
+    // (the level, 2026-12-05: greyed out where the screen to the right is not shown at it, and says why)
+    const levelOff = VIEWS[at + 1] ? logic.levelOff(state.level, state.world.rule, VIEWS[at + 1].key) : null;
+    if (levelOff) {
+      $("next").disabled = true;
+      $("next").title = levelOff;
+      $("next").setAttribute("aria-label", "No screen to the right at this level");
+    }
+  }
+
+  // The world shown: the world's rule, or "wolfram" in the mode WOLFRAM.
+  const worldShown = () => (ctx.universeOn() ? "wolfram" : state.world.rule);
+
+  // ---- the level (2026-12-05, the developer: "I want to group the retro game into different
+  // complexity levels"; logic.levelWorlds, levelViews, levelModes say what each shows)
+
+  // A level chosen (the row LEVEL in the menu, the address at the start): what it does not show is
+  // left (WOLFRAM and the other worlds for Conway's Life, a screen for the map, the graph views of
+  // ORGANISMS for NORMAL), the level is kept, and a level that changed says what it opens. Not in
+  // the tutorial, which is Conway's Life and leaves the game alone.
+  /** @type {ScreensPart["setLevel"]} */
+  function setLevel(level, says = true) {
+    const known = logic.levelOf(level);
+    if (known === null) return false;
+    const was = state.level;
+    state.level = known;
+    if (!state.learn) {
+      const worlds = logic.levelWorlds(known);
+      if (!worlds.includes(worldShown())) setRule(worlds.includes(state.world.rule) ? state.world.rule : "life");
+      if (!worlds.includes(state.world.rule)) setRule("life");
+      if (!logic.levelViews(known, worldShown()).includes(state.view)) {
+        if (state.big) {
+          // (a big map shows its own screen: the game is back on its map when it is left)
+          state.view = "map";
+          document.body.dataset.view = "map";
+        } else setView("map");
+      }
+      if (!logic.levelModes(known).includes(state.mode)) ctx.setMode("normal");
+    }
+    showLevel();
+    ctx.savePrefs();
+    if (says && known !== was) hint(logic.LEVEL_WORDS[known].says, 8800);
+    return known !== was;
+  }
+
+  // The level shown where it is chosen and what it hides or greys out: the row LEVEL and its words,
+  // the buttons of the rule a level does not have (hidden in the row), the views of ORGANISMS it
+  // does not show (hidden in their row), up and down of the world (greyed out with one world), the
+  // button to the right, and the menu while it is open.
+  /** @type {ScreensPart["showLevel"]} */
+  function showLevel() {
+    const level = state.level;
+    document.body.dataset.level = String(level);
+    for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ ($("level-list").querySelectorAll("[data-level]"))) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.level) === level));
+    }
+    $("level-says").textContent = logic.LEVEL_WORDS[level].says;
+    const worlds = logic.levelWorlds(level);
+    for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ ($("rule-list").querySelectorAll("[data-rule]"))) {
+      button.hidden = !worlds.includes(/** @type {string} */ (button.dataset.rule));
+    }
+    const modes = logic.levelModes(level);
+    for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ ($("modes").querySelectorAll("[data-mode]"))) {
+      button.hidden = !modes.includes(/** @type {string} */ (button.dataset.mode));
+    }
+    for (const id of ["world-up", "world-down"]) {
+      const button = /** @type {HTMLButtonElement} */ ($(id));
+      button.dataset.title = button.dataset.title ?? button.title;
+      button.disabled = worlds.length < 2;
+      button.title = worlds.length < 2
+        ? "Level " + level + ", " + logic.LEVEL_WORDS[level].name + ", is Conway's Life only: other worlds open at level 3, WORLDS (the menu, SETTINGS, LEVEL)"
+        : button.dataset.title;
+    }
+    if (!state.learn && !state.big) showNext();
+    ctx.showMenu();
   }
 
   // The name at the top: the screen's (under Bounce Gas II the third is GRAPH), and on the
@@ -28102,6 +28552,11 @@ window.RetroLife.app.screens = function (ctx) {
       : state.view === "donut" && rule !== "bounce3d" && rule !== "wolfram" ? FORM_WORDS[state.world.form] || FORM_WORDS.donut : view;
     setPixels("view-name", words.name);
     $("view-kana").textContent = words.kana;
+    // (the world's name above the screen's on every screen but the map, 2026-12-05: "also display
+    // the active World name on the Surface and Graph view as well ... Conway's Life / Donut")
+    const world = state.view !== "map" && !state.learn;
+    $("hud-world").hidden = !world;
+    if (world) setPixels("hud-world", logic.mapWords(rule).name);
   }
 
   // ---- the forms of the world: a donut, a Klein bottle, two donuts (forms.js)
@@ -28281,6 +28736,12 @@ window.RetroLife.app.screens = function (ctx) {
   // tutorial (its world is Conway's Life) or on a big map.
   /** @type {ScreensPart["setRule"]} */
   function setRule(rule) {
+    // a world the level does not have is not taken (2026-12-05; its button is hidden, showLevel)
+    if (!state.learn && !logic.levelWorlds(state.level).includes(rule)) {
+      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", does not have this world: " +
+        (rule === "wolfram" ? "the Wolfram universes open at level 4, GRAPHS" : "other worlds open at level 3, WORLDS") + " (the menu, SETTINGS, LEVEL).", 6400);
+      return false;
+    }
     // the fifth button, WOLFRAM (round 48): the mode of the universes, beside the world of cells
     if (rule === "wolfram") return ctx.enterUniverse();
     if (state.learn || state.big || !life.RULES.includes(rule)) return false;
@@ -28431,8 +28892,17 @@ window.RetroLife.app.screens = function (ctx) {
   // press of that row does (WOLFRAM the mode of the universes). Not in the tutorial or on a big map.
   /** @type {ScreensPart["stepWorld"]} */
   function stepWorld(by) {
-    if (state.learn || state.big) return;
-    const worlds = [...logic.WORLD_ORDER];  // (Conway's Life, Critters, Bounce Gas II, Bounce Gas 3D, WOLFRAM; 2026-12-05)
+    if (state.learn) return;
+    // the worlds of the level in the order of WORLD_ORDER (Conway's Life, Critters, Bounce Gas II,
+    // Bounce Gas 3D, WOLFRAM; 2026-12-05); one alone, and up and down are greyed out (showLevel)
+    const worlds = logic.levelWorlds(state.level);
+    if (worlds.length < 2) {
+      hint(/** @type {HTMLElement} */ ($("world-down")).title, 6400);
+      return;
+    }
+    // (on a big map too, 2026-12-05: "Add the switch button also to the view when Big Maps are
+    // selected": it leads back to the game, into the world before or the next one)
+    if (state.big) ctx.leaveBig();
     const at = worlds.indexOf(ctx.universeOn() ? "wolfram" : state.world.rule);
     flash(by < 0 ? "world-up" : "world-down");
     // (a world that cannot take this one's cells, Bounce Gas II on rows or columns of an odd
@@ -28529,6 +28999,8 @@ window.RetroLife.app.screens = function (ctx) {
     showRule,
     stepForm,
     stepWorld,
+    setLevel,
+    showLevel,
     init() {
       $("rule-list").addEventListener("click", (event) => {
         const element = /** @type {HTMLElement} */ (event.target).closest("[data-rule]");
@@ -28538,6 +29010,10 @@ window.RetroLife.app.screens = function (ctx) {
       $("form-down").addEventListener("click", () => stepForm(1));
       $("world-up").addEventListener("click", () => stepWorld(-1));
       $("world-down").addEventListener("click", () => stepWorld(1));
+      $("level-list").addEventListener("click", (event) => {
+        const element = /** @type {HTMLElement} */ (event.target).closest("[data-level]");
+        if (element) setLevel(Number(element.dataset.level));
+      });
       $("form-list").addEventListener("click", (event) => {
         const element = /** @type {HTMLElement} */ (event.target).closest("[data-form]");
         if (element) chooseForm(/** @type {string} */ (element.dataset.form));
@@ -29039,6 +29515,23 @@ window.RetroLife.app.sheets = function (ctx) {
     $("leave-ask").hidden = true;
     $("shade").hidden = true;
     if (state.learn) ctx.showLessonCard();  // which button blinks depends on it
+    pageAtTop();
+  }
+
+  // The page itself never scrolls: only a sheet does, inside itself. A phone may still move the page
+  // when a sheet is scrolled to its end (or a focused button is brought into view), and then the
+  // bottom of the map was out of the frame after the menu closed (2026-12-05, the developer: "if I
+  // scroll down in the menu to the bottom ... and then switch back to the main screen ... the bottom
+  // of my main Map or Surface screens disappear"). So it is set back to the top, and the screen is
+  // measured anew (the browser's bars may have come or gone meanwhile).
+  function pageAtTop() {
+    const moved = window.scrollY !== 0 || document.documentElement.scrollTop !== 0 || document.body.scrollTop !== 0 || $("stage").scrollTop !== 0;
+    if (!moved) return;
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    $("stage").scrollTop = 0;
+    ctx.resized();
   }
 
   // The menu (the developer, 2026-11-24, "the big menu restructure"; 2026-12-02: "if a section is
@@ -29077,6 +29570,7 @@ window.RetroLife.app.sheets = function (ctx) {
     mode: state.big ? "big" : "game",
     fullscreen: ctx.canFullscreen(),
     edited: Boolean(state.world.table) || ctx.freePlays(),
+    level: state.level,
   });
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
@@ -29159,7 +29653,10 @@ window.RetroLife.app.sheets = function (ctx) {
       element.insertAdjacentHTML("afterbegin", pixel.text(/** @type {string} */ (element.dataset.px)));
     }
     for (const element of document.querySelectorAll("[data-icon]")) {
-      element.insertAdjacentHTML("afterbegin", pixel.icon(/** @type {string} */ (element.dataset.icon)));
+      const name = /** @type {string} */ (element.dataset.icon);
+      // (an icon that has a smooth form gets both: Kuroi shows the smooth one, app.css)
+      const smooth = name === "worldUp" || name === "worldDown" ? name : null;
+      element.insertAdjacentHTML("afterbegin", smooth ? pixel.smoothIcon(smooth) : pixel.icon(name));
     }
     // the pictures of the explanation: rows of "#" (alive) and "." (empty), "|" between rows;
     // the cell in the middle of a 3 x 3 picture is framed (setTheme colours the alive ones)
@@ -29310,6 +29807,12 @@ window.RetroLife.app.sheets = function (ctx) {
     setTheme,
     showMenu,
     init() {
+      // (the page never stays moved: pageAtTop; while a sheet is open it waits until it closes)
+      const back = () => { if ($("settings").hidden && $("maps").hidden && $("formations").hidden) pageAtTop(); };
+      window.addEventListener("scroll", back, { passive: true });
+      document.body.addEventListener("scroll", back, { passive: true });
+      $("stage").addEventListener("scroll", back, { passive: true });
+      window.visualViewport?.addEventListener("resize", back);
       $("explain").addEventListener("click", openExplanation);
       /** @type {HTMLElement} */ ($("explanation").querySelector(".close")).addEventListener("click", closeSheets);
       $("explain-learn").addEventListener("click", () => ctx.startLearning());
@@ -29489,6 +29992,7 @@ window.RetroLife.app.buttons = function (ctx) {
             "leave-stamping": () => ctx.leaveStamping(),
             "leave-big": () => ctx.leaveBig(),
             "toggle-settings": () => ($("settings").hidden ? ctx.openSheet("settings") : ctx.closeSheets()),
+            "toggle-maps": () => ($("maps").hidden ? ctx.openSheet("maps") : ctx.closeSheets()),  // (the key N, 2026-12-06)
             "open-formations": () => ctx.openSheet("formations"),
             "turn-page": () => ctx.turnPage(argument),
             "turn-worlds": () => ctx.turnWorlds(argument),  // (the World Explanations, 2026-12-02)
@@ -30023,6 +30527,7 @@ window.RetroLife.app.probe = function (ctx) {
     learn: null,         // set while the tutorial runs (app-tutorial.js)
     big: null,           // set while a big map is open (app-bigmode.js)
     universe: null,      // set while the mode WOLFRAM shows a universe (app-universe.js, round 48)
+    level: 1,            // the level, 1 LIFE to 4 GRAPHS (2026-12-05; set from the address or the saved preferences below)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
     explained: false,    // the explanation of the Game of Life was opened once (saved)
     tutored: false,      // the tutorial was opened once (saved)
@@ -30069,6 +30574,8 @@ window.RetroLife.app.probe = function (ctx) {
   ctx.setIcon();
   ctx.buildLists();
   const prefs = ctx.readStored(PREFS) || {};
+  // the level (2026-12-05): a link's (retro_life.html?level=2), else the one kept, else level 1, LIFE
+  state.level = ctx.logic.levelAtStart(location.search, prefs.level);
   ctx.setTheme(prefs.theme || "yoru");
   ctx.setSpeed(Number.isInteger(prefs.speed) ? prefs.speed : FIRST_SPEED);
   ctx.setSignals(prefs.signals !== false);
@@ -30095,13 +30602,18 @@ window.RetroLife.app.probe = function (ctx) {
   // round 36 the rule plays with walls too)
   // (and under Bounce Gas 3D with the first map of that rule, a cube, which wraps round: round 39)
   // (and under Critters with its first map, the blob: round 46)
-  state.rule = life.RULES.includes(prefs.rule) ? prefs.rule : "life";
+  // (a rule the level does not have: Conway's Life)
+  state.rule = life.RULES.includes(prefs.rule) && ctx.logic.levelWorlds(state.level).includes(prefs.rule) ? prefs.rule : "life";
   ctx.loadMap(ctx.logic.ruleStart(state.rule, data), true);
   document.body.dataset.universe = "0";
   ctx.takeUniversePrefs(prefs.universeWays);
   // a page left in the mode WOLFRAM (round 48) opens in it, with the universe last shown, at its
   // start and resting; the world of cells of the rule saved waits beside it
-  if (!(typeof prefs.universe === "string" && ctx.enterUniverse(prefs.universe, true))) ctx.play();
+  // (only at a level that has it: level 4)
+  const universe = typeof prefs.universe === "string" && ctx.logic.levelWorlds(state.level).includes("wolfram");
+  if (!(universe && ctx.enterUniverse(prefs.universe, true))) ctx.play();
+  ctx.showLevel();
+  if (state.level !== ctx.logic.levelOf(prefs.level)) ctx.savePrefs();  // (a level of a link is kept too)
   // a link straight into the tutorial: retro_life.html#learn (where one stopped; the first
   // lesson for someone new) or #learn-5 (the fifth lesson)
   const linked = ctx.linkedLesson();
@@ -30111,7 +30623,8 @@ window.RetroLife.app.probe = function (ctx) {
   }
   // a link straight into the RPG: retro_life.html#rpg (BACK TO GAME OF LIFE then shows the
   // map of someone new, the Life waiting as after the button RPG)
-  else if (ctx.logic.rpgFromHash(location.hash)) ctx.openRpg();
+  // (the RPG is in the menu at level 4 only, and so is its link)
+  else if (ctx.logic.rpgFromHash(location.hash) && state.level === 4) ctx.openRpg();
   document.body.dataset.ready = "1";
 })();
 
