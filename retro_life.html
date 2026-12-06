@@ -403,24 +403,15 @@ body[data-view="map"]:not([data-mode]) #hint, body[data-mode="big"] #hint { bott
   body[data-view="map"]:not([data-mode]) #hint, body[data-mode="big"] #hint { bottom: 96px; }
 }
 /* the view PLAIN GRAPH of the third screen (round 47, app-plain.js): the world as its graph alone,
-   on a canvas of its own; nothing of the other views; the line under it at the bottom left above
-   the row of views; time (back to the kept steps of the graph) at the bottom right, where the
-   small map is in the other views; the card of a world too large in the middle. Nothing fades. */
-#plain { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; }
+   on a canvas of its own; nothing of the other views and no words on it (2026-12-06: a limit that
+   stops it is said in the hint); time (back to the kept steps of the graph) at the bottom right,
+   where the small map is in the other views; the card of a world too large in the middle. Nothing
+   fades. The hand moves and zooms a flat picture, turns one in space (2026-12-06). */
+#plain { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; }
 body[data-view="organism"][data-plain="1"] #plain { display: block; }
-body[data-plain="1"][data-cube="1"] #plain { cursor: grab; }
-body[data-plain="1"] :is(#organism, #organism-graph, #organism-fate, #organism-name, #organism-pick, #organism-note, #blocks-legend, #cube-graph, #cube-legend, #organism-ways .zoom) { display: none !important; }
+body[data-plain="1"] :is(#organism, #organism-graph, #organism-fate, #organism-name, #organism-pick, #organism-note, #cube-graph, #cube-legend, #organism-ways .zoom) { display: none !important; }
 body[data-view="organism"][data-plain="1"]:not([data-mode]) #time { left: auto; right: 10px; }
-/* (one height whatever it says, its words at its bottom: the room of the picture never depends on
-   the length of a text, so the picture does not move when the words change) */
-#plain-legend { position: absolute; left: 12px; right: 12px; bottom: 66px; max-width: 520px; height: 84px; display: none; flex-direction: column; justify-content: flex-end;
-  color: var(--space-ink); pointer-events: none; font-size: 13px; line-height: 1.35; }
-@media (max-width: 560px) { #plain-legend { height: 118px; font-size: 12px; } }
-body[data-view="organism"][data-plain="1"] #plain-legend { display: flex; }
 body[data-plain="1"] #time .speed { display: none; }
-body[data-plain-off="1"] #plain-legend { display: none !important; }
-#plain-legend p { margin: 4px 0 0; }
-#plain-stop { color: var(--accent); font-weight: bold; }
 #plain-off { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(360px, calc(100% - 32px)); display: none;
   text-align: center; padding: 12px 14px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); }
 body[data-view="organism"][data-plain="1"][data-plain-off="1"] #plain-off { display: block; }
@@ -429,7 +420,6 @@ body[data-view="organism"][data-plain="1"][data-plain-off="1"] #plain-off { disp
 #plain-off p { margin: 8px 0; font-size: 13px; line-height: 1.45; color: var(--dim); }
 #plain-off button { min-height: 44px; padding: 4px 10px; }
 #plain-off button .px { height: 12px; }
-@media (min-width: 700px) and (min-height: 560px) { #plain-legend { bottom: 76px; } }
 #organism-pick { position: absolute; right: 10px; bottom: 12px; display: none; align-items: flex-end; gap: 8px; }
 body[data-view="organism"] #organism-pick { display: flex; }
 #organism-pick .steps { display: grid; gap: 8px; }
@@ -448,6 +438,16 @@ body[data-view="organism"] #organism-ways { display: flex; }
 #organism-ways [data-icon] > .px { height: 18px; }
 #organism-size { display: inline-flex; justify-content: center; width: 104px; }  /* a fixed width: the button beside it does not move */
 #zoom-size { display: inline-flex; justify-content: center; width: 104px; color: var(--accent); }
+/* NUMBERS on the screen's row, NUM on a phone (2026-12-06, the developer: "On mobile I think the 4
+   views NORMAL, NUMBERS, GRAPH and PLAIN won't fit -> write NUM"): below 700 pixels wide, the
+   phone's layout (logic.NARROW_QUERY), where the four views and the small map share the bottom; the
+   menu's row keeps NUMBERS */
+#organism-views .label-long { display: contents; }
+#organism-views .label-short { display: none; }
+@media (max-width: 699px) {
+  #organism-views .label-long { display: none; }
+  #organism-views .label-short { display: contents; }
+}
 /* a narrow screen: the row beside the small map needs smaller letters */
 @media (max-width: 440px) {
   #organism-ways .row button { padding: 4px 6px; }
@@ -496,7 +496,8 @@ body[data-view="organism"][data-rings="1"] #organism-graph { display: block; }
    the ink of the rim, dashed, so that it is told from the rim by its shape */
 .cell-graph .arrow.bridge .line { stroke-dasharray: 4 3; }
 /* a face takes the tap that is meant for its cell (the cords lie under it) */
-.cell-graph .sign { pointer-events: all; cursor: pointer; }
+/* the middle of an alive ring takes a tap for its cell, and is not drawn (no face since 2026-12-06) */
+.cell-graph .tap { fill: none; stroke: none; pointer-events: all; cursor: pointer; }
 .cell-graph .pad { fill: currentColor; stroke: currentColor; stroke-linejoin: round; opacity: 0.055; }
 .cell-graph .group { color: var(--space-ink); }
 .cell-graph .group.alive .pad { opacity: 0.2; }
@@ -514,25 +515,12 @@ body[data-view="organism"][data-rings="1"] #organism-graph { display: block; }
    coming generation, no name plate, no buttons from organism to organism) */
 body[data-view="organism"][data-blocks="1"] #organism-graph { display: block; }
 body[data-blocks="1"] :is(#organism-fate, #organism-name, #organism-pick .steps, #organism-note) { display: none !important; }
-/* (round 47: under a block rule the row of views is GRAPH and PLAIN GRAPH; the legend stands above it) */
+/* (round 47: under a block rule the row of views is GRAPH and PLAIN;
+   under Life the row shows PLAIN always since 2026-12-06: "Add the PLAIN button also to Conway's
+   Game of Life world in the ORGANISM view", where the level shows the graph views) */
 body:is([data-blocks="1"], [data-cube="1"]) #organism-views :is([data-mode="normal"], [data-mode="numbers"]) { display: none !important; }
-/* (under Life the screen's row keeps its three views, so that the layout of the organism stays as
-   it was; PLAIN GRAPH is in the menu's row, and on the screen's row while it is shown) */
-body:not([data-blocks="1"]):not([data-cube="1"]):not([data-plain="1"]) #organism-views [data-mode="plain"] { display: none; }
-body[data-view="organism"][data-blocks="1"] #blocks-legend { bottom: 118px; }
-#blocks-legend { position: absolute; left: 12px; right: 118px; bottom: 66px; max-width: 480px; display: none; color: var(--space-ink); pointer-events: none; font-size: 13px; line-height: 1.3; }
-body[data-view="organism"][data-blocks="1"] #blocks-legend { display: block; }
-#blocks-legend p { margin: 4px 0 0; display: flex; align-items: center; gap: 2px 6px; }
-#blocks-legend p:first-child, #blocks-legend p:last-child { display: block; }
-#blocks-legend p:last-child #blocks-turn { display: block; }
-#blocks-legend .ring { flex: none; width: 10px; height: 10px; border: 2px solid currentColor; }
-body[data-theme="kuroi"] #blocks-legend .ring.odd { border-style: dashed; }
-/* Critters (round 46): the zigzag square, its sides drawn in, as the graph draws it */
-#blocks-legend .zigzag { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
-#blocks-legend .dot { flex: none; width: 11px; height: 11px; border-radius: 50%; background: currentColor; }
-#blocks-turn { color: var(--accent); }
-#blocks-turn .px { height: 11px; }
-@media (orientation: landscape) and (max-height: 560px) { #blocks-legend { right: auto; width: 250px; } }
+/* (the tutorial has no PLAIN: it leaves the game alone, and its graph is the game's) */
+body[data-mode="learn"] #organism-views [data-mode="plain"] { display: none; }
 /* its arrows: the rings of the even and the odd blocks in their two colours (the kind whose turn
    is next stronger while the world rests), a cross arrow in ink, the arrows of the middle node
    grey, a particle's in its colour */
@@ -554,7 +542,7 @@ body:not([data-view="organism"]) #organism-note { display: none; }
 body[data-cube="1"]:not([data-view="organism"]) #cube { display: block; }
 body[data-cube="1"][data-view="organism"] #cube-graph { display: block; }
 body[data-cube="1"] :is(#view, #donut, #organism, #organism-graph) { visibility: hidden !important; pointer-events: none !important; }
-body[data-cube="1"] :is(#organism-fate, #organism-name, #organism-pick, #organism-note, #blocks-legend) { display: none !important; }
+body[data-cube="1"] :is(#organism-fate, #organism-name, #organism-pick, #organism-note) { display: none !important; }
 /* the legend: at the top right of the map and the second screen (below the line at the top on a
    narrow screen), at the bottom left of GRAPH above its window's size, as there under Bounce Gas II */
 #cube-legend { position: absolute; right: 74px; top: 12px; max-width: min(320px, calc(100% - 86px)); display: none; color: var(--space-ink); pointer-events: none;
@@ -564,10 +552,11 @@ body[data-cube="1"] :is(#organism-fate, #organism-name, #organism-pick, #organis
   body[data-view="donut"] #cube-legend { top: 112px; }
 }
 body[data-cube="1"] #cube-legend { display: block; }
-body[data-cube="1"][data-view="organism"] #cube-legend { left: 12px; right: auto; top: auto; bottom: 118px; max-width: min(420px, calc(100% - 24px)); text-align: left; }
+/* (none on GRAPH since 2026-12-06, the developer: "such texts should not be shown"; its marks are in
+   What this is, #graph-cube) */
+body[data-cube="1"][data-view="organism"] #cube-legend { display: none; }
 body[data-cube-shows="map"] #cube-legend [data-cube-for]:not([data-cube-for="map"]),
-body[data-cube-shows="donut"] #cube-legend [data-cube-for]:not([data-cube-for="donut"]),
-body[data-cube-shows="organism"] #cube-legend [data-cube-for]:not([data-cube-for="organism"]) { display: none; }
+body[data-cube-shows="donut"] #cube-legend [data-cube-for]:not([data-cube-for="donut"]) { display: none; }
 #cube-legend p { margin: 4px 0 0; }
 #cube-legend i { display: inline-block; vertical-align: middle; margin: 0 6px 0 2px; }
 #cube-legend .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
@@ -577,16 +566,14 @@ body[data-cube-shows="organism"] #cube-legend [data-cube-for]:not([data-cube-for
 body[data-theme="kuroi"] #cube-legend .line.odd { border-top-style: dashed; }
 #cube-turn { color: var(--accent); display: flex; justify-content: flex-end; }
 @media (max-width: 699px) { #cube-turn { justify-content: flex-start; } }
-body[data-view="organism"] #cube-turn { justify-content: flex-start; }
 #cube-turn .px { height: 11px; }
 /* on the map only whose turn it is, in pixel letters (2026-12-02: no explaining lines there) */
 body[data-cube-shows="map"] #cube-turn-says { display: none; }
-@media (orientation: landscape) and (max-height: 560px) { body[data-cube="1"][data-view="organism"] #cube-legend { width: 260px; } }
 /* the mode WOLFRAM (round 48, app-universe.js): a universe on the map (#universe), drawn in space by
    cube.js; the map of cells and the pictures of the cube are not shown, the world of cells waits */
 #universe { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline-offset: -4px; }
 body[data-universe="1"][data-view="map"] #universe { display: block; }
-body[data-universe="1"] :is(#view, #cube, #cube-graph, #cube-legend, #blocks-legend) { visibility: hidden !important; pointer-events: none !important; }
+body[data-universe="1"] :is(#view, #cube, #cube-graph, #cube-legend) { visibility: hidden !important; pointer-events: none !important; }
 body[data-universe="1"][data-view="map"] .hud-line.donut-only { display: flex; }  /* its nodes, on the line under steps and relations */
 /* the universe's name on the map: a plate of one line (2026-12-02: the explanation of the picture
    is in the menu only, #universe-marks; on a phone it took the room of the picture) */
@@ -660,7 +647,7 @@ body[data-off="1"][data-view="donut"] #cube { visibility: hidden; }
   grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) minmax(260px, 360px); grid-template-rows: minmax(0, 1fr);
   gap: 10px; padding: 92px 10px 10px; --rule-kept: var(--space-ink); --rule-removed: var(--seal); --rule-added: var(--accent); }
 body[data-view="rules"] #rules { display: grid; }
-body[data-view="rules"] :is(#view, #donut, #organism, #organism-graph, #cube, #cube-graph, #cube-legend, #blocks-legend) { visibility: hidden; pointer-events: none; }
+body[data-view="rules"] :is(#view, #donut, #organism, #organism-graph, #cube, #cube-graph, #cube-legend) { visibility: hidden; pointer-events: none; }
 body[data-view="rules"] :is(#cube, #cube-graph) { display: none !important; }
 #rules-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding-right: 4px; }
 .rules-family { margin: 0 0 6px; }
@@ -689,6 +676,13 @@ body[data-theme="kuroi"] #rules-card { border-radius: 10px; border-width: 1px; b
 #rules-walk-again { min-height: 40px; padding: 4px 10px; }
 #rules-walk-again .px { height: 11px; }
 #rules-walk-says { margin: 6px 0 0; }
+/* which rule of how many, the rules' count and the edge: in the rule's card, not in the card at the top
+   (2026-12-06, the developer: the card of GRAPH RULES "only with the text e.g. "Conway's life / Graph
+   Rules"", the counts "somewhere else"; they chose the rule's card) */
+#rules-where { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 6px; color: var(--accent); }
+#rules-where .px { height: 11px; }
+#rules-where > :not(:first-child) { color: var(--dim); }
+body[data-view="rules"]:not([data-universe="1"]) .hud-line { display: none !important; }
 #rules-family { color: var(--dim); }
 #rules-family .px { height: 11px; }
 #rules-name { color: var(--accent); margin: 4px 0 6px; }
@@ -767,8 +761,22 @@ body[data-theme="kuroi"] #rules-name .plain { font-size: 15px; white-space: norm
 .rules-graph .node { cursor: pointer; pointer-events: all; }
 /* a phone held upright: the chooser a strip at the top that a finger moves (never by itself),
    the picture below it, the card under the picture */
+/* (its card at the top much smaller, words only: 2026-12-06, the developer: "in the graph rules vie won
+   mobile, the top onigiri part is too big, make it much smaller and only with the text e.g. "Conway's
+   lifeGraph Rules"") */
+@media (orientation: portrait) and (max-width: 760px), (orientation: landscape) and (max-height: 599px) {
+  body[data-view="rules"]:not([data-split="1"]) #hud { top: 6px; left: 8px; padding: 4px 8px; gap: 0; }
+  body[data-view="rules"]:not([data-split="1"]) #mascot { display: none; }
+  body[data-view="rules"]:not([data-split="1"]) .hud-text { gap: 3px; }
+  body[data-view="rules"]:not([data-split="1"]) .hud-title .px { height: 14px; }
+  body[data-theme="kuroi"][data-view="rules"]:not([data-split="1"]) .hud-title .plain { font-size: 14px; }
+  body[data-view="rules"]:not([data-split="1"]) .hud-world .px { height: 9px; }
+  body[data-view="rules"]:not([data-split="1"]) #view-kana { display: none; }
+}
 @media (orientation: portrait) and (max-width: 760px) {
-  #rules { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 38%); gap: 6px; padding: 112px 8px 8px; }
+  #rules { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 38%); gap: 6px; padding: 56px 8px 8px; }
+  /* (the hint over the picture, above the rule's card: 2026-12-06) */
+  body[data-view="rules"] #hint { bottom: calc(38% + 70px); }
   #rules-list { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 0 0 4px; }
   .rules-family { flex: none; margin: 0; }
   .rules-family .row { flex-wrap: nowrap; margin: 2px 0 0; }
@@ -776,11 +784,12 @@ body[data-theme="kuroi"] #rules-name .plain { font-size: 15px; white-space: norm
 /* a phone held sideways: the chooser at the left below the card at the top, the card narrower */
 @media (orientation: landscape) and (max-height: 560px) {
   #rules { grid-template-columns: 150px minmax(0, 1fr) minmax(220px, 300px); padding: 8px; }
-  #rules-list { margin-top: 74px; }
-  /* (below the menu's button at the top right, round 50) */
-  #rules-card { font-size: 12px; margin-top: 56px; }
+  #rules-list { margin-top: 48px; }  /* (below the card at the top, one line since 2026-12-06) */
+  #rules-card { font-size: 12px; }
+  /* (the hint over the top of the picture, not on the rule's card: 2026-12-06) */
+  body[data-view="rules"]:not([data-split="1"]) #hint { top: 8px; bottom: auto; left: calc(158px + (100% - 474px) / 2); max-width: calc(100% - 490px); }
 }
-body[data-off="1"] :is(#donut, #organism, #organism-graph, #organism-ways, #organism-pick, #organism-name, #organism-fate, #organism-note, #blocks-legend, #ring-forms, .donut-only) { display: none !important; }
+body[data-off="1"] :is(#donut, #organism, #organism-graph, #organism-ways, #organism-pick, #organism-name, #organism-fate, #organism-note, #ring-forms, .donut-only) { display: none !important; }
 
 #hud { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 10px; pointer-events: none;
   padding: 6px 10px 6px 6px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); }
@@ -1003,6 +1012,13 @@ body[data-view="organism"]:not([data-mode="learn"]) #organism-name { display: fl
 #organism-name.top #organism-name-title .px { height: 10.5px; }
 #organism-name.top.long #organism-name-title .px { height: 7px; }
 #organism-name.top #organism-name-kind { display: none; }
+/* a screen held sideways: at the left under the card, small, beside nothing of the picture (2026-12-06,
+   app-book.js showName) */
+#organism-name.side { left: 10px; top: var(--plate-top, 120px); bottom: auto; transform: none; gap: 6px; padding: 3px 8px 3px 3px; max-width: none; }
+#organism-name.side:active { transform: translateY(var(--px)); }
+#organism-name.side #organism-name-picture { width: 28px; height: 28px; }
+#organism-name.side #organism-name-title .px { height: 10.5px; }
+#organism-name.side #organism-name-kind .px { height: 7px; }
 
 /* The book of organisms (いきもの ずかん): two pages side by side, a spine between them and
    a ribbon; one page under the other on a narrow screen. Pages turn at once, without a
@@ -1222,6 +1238,58 @@ body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px
 @media (max-height: 440px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 4; } }  /* (a Pixel 8 sideways) */
 @media (max-height: 400px) { body[data-split="1"][data-view] #hint { -webkit-line-clamp: 2; } }  /* (and with its browser's bars) */
 
+/* ---- the third screen (ORGANISMS, GRAPH) and GRAPH RULES on a desktop (2026-12-06, the developer:
+   "the map/graphics of graph view and graph rules should follow the desktop layout. on the left the
+   map/main graphichs should be rendered nicely with big space, on the right the controls should be
+   shown. The Onigiri top part could be made a bit smaller for these screens. In the graph rules page
+   the rule icons could stay on the very left"; logic.splitShown, not in the compact split of a low
+   window). The picture has its whole part (logic.organismRoom with split); in the column from its top:
+   the card (a smaller onigiri), the plate of the organism's name ("This element shouldn't cover the
+   map"), the hint, the legend of NUMBERS; at its bottom the small map with up and down, the zoom, and
+   the row of views. On GRAPH RULES: the tiles at the very left, the picture, and in the column the
+   card, up and down of the worlds ("on desktop view add the change between Worlds up and down buttons
+   to the Graph Rules view"), BEFORE / CHANGE / AFTER, the rule's card. */
+body[data-split="1"] :is(#organism, #organism-graph, #plain, #cube-graph) { right: auto; width: calc(100% - var(--side)); }
+body[data-split="1"]:is([data-view="organism"], [data-view="rules"]) #mascot { width: 32px; height: 30px; }
+body[data-split="1"]:is([data-view="organism"], [data-view="rules"]) .hud-title .px { height: 18px; }
+body[data-theme="kuroi"][data-split="1"]:is([data-view="organism"], [data-view="rules"]) .hud-title .plain { font-size: 17px; }
+body[data-split="1"]:is([data-view="organism"], [data-view="rules"]) :is(.hud-line, .hud-world) .px { height: 11px; }
+body[data-split="1"][data-view="organism"] .hud-line.donut-only { flex-direction: row; flex-wrap: wrap; }
+/* (the cards of a screen with nothing to show, in the middle of the picture's part) */
+body[data-split="1"] :is(#organism-note, #plain-off, #screen-off) { left: calc((100% - var(--side)) / 2); }
+body[data-split="1"][data-view="organism"] #organism-name {
+  left: auto; right: 12px; top: var(--below-card, 112px); bottom: auto; transform: none; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box;
+}
+body[data-split="1"][data-view="organism"] #organism-name:active { transform: translateY(var(--px)); }
+body[data-split="1"][data-view="organism"] #hint { top: calc(var(--below-card, 112px) + 76px); }
+body[data-split="1"][data-view="organism"] #organism-fate {
+  left: auto; right: 12px; bottom: 252px; width: calc(var(--side) - 24px); box-sizing: border-box; color: var(--ink);
+  grid-template-columns: auto auto; justify-content: start;
+}
+body[data-split="1"][data-view="organism"] #organism-fate .legend .mark, body[data-split="1"][data-view="organism"] .legend .mark { outline-color: var(--surface-2); }
+body[data-split="1"][data-view="organism"] #organism-ways { left: calc(100% - var(--side) + 12px); bottom: 14px; }
+body[data-split="1"][data-view="organism"] #organism-ways .zoom { color: var(--ink); }
+body[data-split="1"][data-view="organism"] #organism-pick { right: 12px; bottom: 122px; }  /* (above the zoom and the row of views, not beside them) */
+body[data-split="1"][data-view="organism"] #organism-map { width: 112px; }
+/* (PLAIN: no zoom, no small map; time at the right above the row of views) */
+body[data-split="1"][data-view="organism"][data-plain="1"] #time { right: 12px; bottom: 66px; }  /* (no zoom there: above the row of views) */
+/* GRAPH RULES: the screen's three columns, the last one in the column of the desktop; the picture's
+   row (BEFORE / CHANGE / AFTER) and the rule's card in it, below the card at the top and up and down */
+body[data-split="1"][data-view="rules"] #rules {
+  background: linear-gradient(to right, var(--space) calc(100% - var(--side)), transparent 0);
+  grid-template-columns: minmax(150px, 240px) minmax(0, 1fr) calc(var(--side) - 24px);
+  grid-template-rows: var(--rules-head, 116px) auto minmax(0, 1fr); column-gap: 10px; row-gap: 8px; padding: 12px;
+}
+body[data-split="1"][data-view="rules"] #rules-stage { display: contents; }
+body[data-split="1"][data-view="rules"] #rules-list { grid-column: 1; grid-row: 1 / -1; }
+body[data-split="1"][data-view="rules"] :is(#rules-graph, #rules-cube) { grid-column: 2; grid-row: 1 / -1; margin-right: 12px; }
+body[data-split="1"][data-view="rules"] #rules-views { grid-column: 3; grid-row: 2; justify-self: start; margin: 0; }
+body[data-split="1"][data-view="rules"] #rules-card { grid-column: 3; grid-row: 3; }
+body[data-split="1"][data-view="rules"] #world-steps { display: grid; left: calc(100% - var(--side) + 12px); right: auto; top: 76px; bottom: auto; grid-auto-flow: column; }
+body[data-split="1"][data-view="rules"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }  /* (over the foot of the picture, not on the rule's card) */
+/* GRAPH RULES of a universe: its column of rules in the picture's part, up and down in the column */
+body[data-split="1"][data-universe="1"][data-view="rules"] #wolfram-rules { right: var(--side); padding-top: 16px; }
+
 /* Big maps (bigmap.js): a huge pattern as a map only; the other canvases and controls give way */
 #bigmap { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline: none; image-rendering: pixelated; image-rendering: crisp-edges; }
 body[data-theme="kuroi"] #bigmap { image-rendering: auto; }
@@ -1343,26 +1411,19 @@ body[data-rpg] { overflow: hidden; }
       <button type="button" data-layout="space" aria-pressed="false" title="The places worked out in space: a drag turns it, two fingers or the wheel zoom" data-px="IN SPACE"></button>
     </div>
     <!-- (on the map only whose turn it is: what its shapes and lines mean is in the menu, What this
-         is, #cube-marks; 2026-12-02, the developer: it takes room on a phone) -->
+         is, #cube-marks; 2026-12-02, the developer: it takes room on a phone; on GRAPH none at all
+         since 2026-12-06: its marks are in What this is, #graph-cube) -->
     <div id="cube-legend" aria-label="How to read the picture of Bounce Gas 3D">
       <p data-cube-for="donut"><i class="dot" id="cube-lit"></i><span id="cube-points-says">a lit point: a cell with a particle (a faint one: empty)</span></p>
       <p data-cube-for="donut"><i class="line" id="cube-even"></i><i class="line odd" id="cube-odd"></i><span id="cube-links-says"></span></p>
-      <p data-cube-for="organism" id="cube-window"></p>
-      <p data-cube-for="organism"><i class="line" id="cube-graph-even"></i><i class="line odd" id="cube-graph-odd"></i>a line with a head at each end: two arrows, one each way along an edge of a block's cube, even or odd</p>
-      <p data-cube-for="organism"><i class="dot" id="cube-graph-particle"></i>a filled middle, its arrows pointing at both corners: a particle</p>
-      <p data-cube-for="organism" id="cube-graph-posts" hidden><i class="box" id="cube-graph-post"></i>an open square: a post of the wall; corner, post, post and back is one square of wall</p>
       <p><span id="cube-turn"></span><span id="cube-turn-says"></span></p>
     </div>
     <canvas id="organism" aria-label="One organism of the world on a piece of the grid of the ring. Tap for the next organism, or, zoomed in, a cell to go there; the row Normal, Numbers, Graph changes what the picture shows."></canvas>
     <svg id="organism-graph" role="img" aria-label="The cells of the window as a directed graph: every cell a ring of eight nodes, with the arrows between them."></svg>
-    <!-- the view PLAIN GRAPH of the third screen (round 47, app-plain.js): the world as its graph
-         alone, rewritten by the engine; a line under it, and the card of a world too large -->
-    <canvas id="plain" aria-label="The world as a plain graph: every node a circle, every arrow a line with a head, rewritten by the rules at every step. In a cube drag to turn it, two fingers or the wheel zoom."></canvas>
-    <div id="plain-legend" aria-label="What the plain graph shows">
-      <p id="plain-line"></p>
-      <p id="plain-step"></p>
-      <p id="plain-stop" hidden></p>
-    </div>
+    <!-- the view PLAIN GRAPH of the third screen (round 47, app-plain.js; the button PLAIN since
+         2026-12-06): the world as its graph alone, rewritten by the engine, with no words on it
+         (2026-12-06: a limit that stops it is said in the hint); the card of a world too large -->
+    <canvas id="plain" aria-label="The world as a plain graph: every node a circle, every arrow a line with a head, rewritten by the rules at every step. Drag to move it, two fingers or the wheel zoom, 0 fits it again; in a cube a drag turns it."></canvas>
     <div id="plain-off" role="status"><div id="plain-off-title" data-px="TOO LARGE"></div><p id="plain-off-text"></p><button type="button" id="plain-smaller" title="This world's middle on a size that plays as a plain graph (as a new size does)" hidden></button></div>
     <div id="organism-note" hidden><div id="organism-note-title"></div><p id="organism-note-text"></p></div>
     <!-- a screen not available with the edge set (round 37: Conway's Life with the open edge) -->
@@ -1373,27 +1434,22 @@ body[data-rpg] { overflow: hidden; }
       <div class="fate" title="Dead now, alive in the coming generation: a hollow tile"><i class="mark born" data-border="born"></i><span id="fate-born"></span></div>
       <div class="fate" title="The number on a node: how many of its eight neighbours are alive"><i class="mark count" data-px="3"></i><span data-px="ALIVE AROUND"></span></div>
     </div>
-    <!-- the legend of the screen GRAPH under Bounce Gas II (round 33, app-blockgraph.js) -->
-    <div id="blocks-legend" aria-label="How to read the graph of the rule">
-      <p id="blocks-piece"></p>
-      <p data-rule-only="bounce"><i class="ring" id="blocks-even"></i><i class="ring odd" id="blocks-odd"></i>a ring of four: a block, even or odd</p>
-      <p data-rule-only="critters" hidden><svg class="zigzag" id="blocks-zigzag" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 Q7 5.2 12 2 Q8.8 7 12 12 Q7 8.8 2 12 Q5.2 7 2 2 Z"/></svg>an even block: a zigzag square, its sides drawn in (two corners send, two receive)</p>
-      <p data-rule-only="critters" hidden><i class="ring odd" id="blocks-round"></i>an odd block: a round square, its arrows one way round</p>
-      <p><i class="dot" id="blocks-particle"></i>filled, its middle pointing at both corners: a particle</p>
-      <p id="blocks-walls" hidden><i class="ring odd" id="blocks-cut"></i><span id="blocks-cut-says">cut by a wall: a ring of two, or in a corner of three (two posts)</span></p>
-      <p><span id="blocks-turn"></span><span id="blocks-turn-says"></span></p>
-    </div>
+    <!-- (the screen GRAPH of the block rules has no legend on the picture since 2026-12-06, the
+         developer: "such texts should not be shown"; its marks are in the menu, What this is,
+         #graph-blocks and #graph-cube) -->
     <div id="organism-ways">
       <div class="zoom" role="group" aria-label="How much of the world the window shows">
         <button type="button" id="organism-out" title="Show more of the world (or turn the wheel, or pinch with two fingers)" aria-label="Show more of the world" data-icon="minus"></button>
         <span id="organism-size" title="The cells of the window: across, and down"></span>
         <button type="button" id="organism-in" title="Look closer (or turn the wheel, or spread two fingers)" aria-label="Look closer" data-icon="add"></button>
       </div>
+      <!-- (under Life NORMAL, NUMBERS, GRAPH, PLAIN, all four always at level 4; on a phone NUMBERS
+           is written NUM, 2026-12-06: "On mobile I think the 4 views ... won't fit -> write NUM") -->
       <div id="organism-views" class="row" role="group" aria-label="What the picture shows">
         <button type="button" data-mode="normal" aria-pressed="true" title="The organism as it is: faces, rocks and the lines that carry life" data-px="NORMAL"></button>
-        <button type="button" data-mode="numbers" aria-pressed="false" title="What the coming generation does: on every cell the number of its alive neighbours; who stays, who dies, who is born" data-px="NUMBERS"></button>
+        <button type="button" data-mode="numbers" aria-pressed="false" title="What the coming generation does: on every cell the number of its alive neighbours; who stays, who dies, who is born"><span class="label-long" data-px="NUMBERS"></span><span class="label-short" data-px="NUM"></span></button>
         <button type="button" data-mode="graph" aria-pressed="false" title="Every cell opened up into a ring of eight nodes, with the arrows between them (under a block rule: the rule's graph of a window)" data-px="GRAPH"></button>
-        <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph, rewritten by the rules at every step, drawn with forces" data-px="PLAIN GRAPH"></button>
+        <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
       </div>
     </div>
     <button type="button" id="organism-name" hidden title="This organism in the Lexicon">
@@ -1470,6 +1526,10 @@ body[data-rpg] { overflow: hidden; }
           <div class="rules-walk-head"><span id="rules-walk-step"></span><button type="button" id="rules-walk-again" title="The walk through the rules from its first step" data-px="FROM THE START"></button></div>
           <p id="rules-walk-says"></p>
         </div>
+        <!-- which rule of how many, and the edge (2026-12-06: out of the card at the top, which on a
+             phone is one line, the developer: "put the number of the rules and the current rule
+             number somewhere else") -->
+        <div id="rules-where"><span id="rules-number"></span><span id="rules-count"></span><span id="rules-edge"></span></div>
         <div id="rules-family"></div>
         <div id="rules-name"></div>
         <div id="rules-cells"></div>
@@ -2219,7 +2279,7 @@ body[data-rpg] { overflow: hidden; }
           <p>In such a graph a cell is not one node any more. It is a small graph of its own: <b>a ring of eight nodes</b>, its doors, one for each neighbour. The rings lie as the cells lie on the map.</p>
           <p><b>How to read it as the Game of Life:</b></p>
           <ul class="legend">
-            <li><span><b>A face in a ring</b> is an alive cell, the same face as on the map. In this view every alive cell has one colour, however old it is.</span></li>
+            <li><span><b>A ring in colour</b> is an alive cell: its eight nodes filled and its four cords stretched across it. Nothing else is drawn on it, only the graph. In this view every alive cell has one colour, however old it is.</span></li>
             <li><span><b>An empty ring</b> is a dead cell.</span></li>
             <li><span><b>A coloured line between two rings</b> carries life: an alive cell tells each of its eight neighbours "I am alive". Every such line is drawn alike, wherever it lies; all other lines are grey.</span></li>
             <li><span><b>Count the coloured lines that arrive at a cell</b> and you have the rule of Life: a dead cell with exactly 3 is born; an alive cell with 2 or 3 stays alive; every other cell is dead in the next generation. The view Numbers counts them for you.</span></li>
@@ -2230,7 +2290,7 @@ body[data-rpg] { overflow: hidden; }
           <ul class="legend">
             <li><span>An <b>arrow</b> joins two nodes and points from the first to the second. The eight arrows from door to door are the <b>rim</b> of a ring.</span></li>
             <li><span>Between the doors that face each other in two neighbouring cells run two arrows, one each way: the <b>lines</b> along which the two cells tell each other their state.</span></li>
-            <li><span>Every cell has four more arrows, its <b>cords</b>. In a <b>dead</b> cell they rest along the rim: grey, four sides of the ring are double. In an <b>alive</b> cell they are stretched across the ring, each to the door opposite, behind the face, in a lighter tint of the cell's colour, so that they can be told from the face. Being born and dying make and remove nothing: four arrows swing across, or back.</span></li>
+            <li><span>Every cell has four more arrows, its <b>cords</b>. In a <b>dead</b> cell they rest along the rim: grey, four sides of the ring are double. In an <b>alive</b> cell they are stretched across the ring, each to the door opposite, in a lighter tint of the cell's colour. Being born and dying make and remove nothing: four arrows swing across, or back.</span></li>
             </ul>
         </div>
       </article>
@@ -2282,7 +2342,7 @@ body[data-rpg] { overflow: hidden; }
           <p><b>How a block acts.</b> A rule takes a ring of four only when all four cross arrows of its cells leave it: then it is that block's turn. It puts the particles of the block where the table of Bounce Gas II says and turns the four cross arrows round, so that they point into the ring: for each of the four cells the turn passes to its other block. So all even blocks act in one step and all odd blocks in the next, and nothing outside the graph says which step it is. Six rules do this, one for each kind of block (empty, one particle, two side by side, two across, three, four). Nothing is made and nothing is removed: a step only turns arrows, so no node here ever moves. Tests hold that what this screen draws is exactly that model's graph for the cells and the step shown, also after steps played by the rewriting engine.</p>
         </div>
         <div class="book-page">
-          <p><b>The window.</b> The picture shows a window of whole blocks of the world; the line under it says which rows and columns, and the small map marks it when it is at most half the world each way. It stays where it is while the world plays. Drag the picture to move it a block at a time, or tap the small map to move it there; minus and plus show fewer or more cells. While the world rests the rings of the kind whose turn is next are drawn stronger; while it plays they stay as they are, so that the picture does not flicker, and the legend says whose turn it is. The line at the top counts the nodes and arrows drawn: those of the window's cells and of the rings it cuts. Tap an arrow to hear what it is. The world plays at one step a second at most here. This screen changes no cell: a piece added from here (the plus) is laid on the map.</p>
+          <p><b>The window.</b> The picture shows a window of whole blocks of the world; the small map marks it when it is at most half the world each way (no words on the picture say which rows and columns since 2026-12-06: the picture keeps that room). It stays where it is while the world plays. Drag the picture to move it a block at a time, or tap the small map to move it there; minus and plus show fewer or more cells. While the world rests the rings of the kind whose turn is next are drawn stronger; while it plays they stay as they are, so that the picture does not flicker, and the cross arrows say whose turn it is: every one leaves its corner in a ring of the kind that acts next. The line at the top counts the nodes and arrows drawn: those of the window's cells and of the rings it cuts. Tap an arrow to hear what it is. The world plays at one step a second at most here. This screen changes no cell: a piece added from here (the plus) is laid on the map.</p>
           <p>How much of the world the window shows, in whole blocks: from 2 to 24 cells across its shorter side; never the whole world when it wraps round, and with walls or the open edge at most all of it, since the window stops at the edge (minus and plus on that screen, the wheel and two fingers do the same). Fit goes back to 8 across.</p>
         </div>
       </article>
@@ -2361,13 +2421,13 @@ body[data-rpg] { overflow: hidden; }
           <div class="group" data-world-only="critters" data-px="CRITTERS"></div>
           <div class="title" data-px="PLAIN GRAPH"></div>
           <p><b>Plain graph</b> <span lang="ja">(グラフだけ)</span> shows the whole world as nothing but its graph: the same nodes and arrows as Graph, for every cell at once, with no faces, rings, colours or cells. Every node is a circle and every arrow a line with a head. The page wrote this graph down from the cells once; from then on one generation, or start, hands it to the rewriting engine, which finds where the rules fit and rewrites it, step by step, as the Wolfram model does. Nothing is computed from the cells while this view is on: when the graph is again the graph of a world at rest, the map, the other screens and the counts take that world.</p>
-          <p>Under Conway's Life a generation is ten steps of the graph: a cell sends a message to each neighbour (new nodes appear), reads the eight messages one by one, and decides; then the graph is at rest again. Under the block rules every step of the graph is a step of the world. The line under the picture counts the nodes and arrows and says which rules changed something in the last step, and how many times.</p>
+          <p>Under Conway's Life a generation is ten steps of the graph: a cell sends a message to each neighbour (new nodes appear), reads the eight messages one by one, and decides; then the graph is at rest again. Under the block rules every step of the graph is a step of the world. The picture has no words on it: the card at the top counts the nodes and arrows, the map shows the last generation at rest.</p>
           <p>Plain graph: the whole world as nothing but its graph, every node a circle and every arrow a line with a head. One generation and start/stop let the rewriting rules change the graph, step by step (under Conway's Life a generation is ten steps of the graph); back goes to the steps kept. Whenever the graph is again the graph of a world at rest, the map takes that world. Tidy works the places out anew.</p>
         </div>
         <div class="book-page">
-          <p>Where the nodes lie is worked out once, before the picture is shown: first tidy, as on Graph, then by forces (arrows pull their two nodes together, all nodes push each other away). After a step a node keeps its place; a node a rule makes is put where that rule's picture on Graph rules has it. Tidy in the menu works the places out anew. Where the world wraps round, an arrow across the edge is drawn at both sides, leaving the picture and coming back, as the map's edges join. In a cube a drag turns the picture.</p>
+          <p>Where the nodes lie is worked out once, before the picture is shown: first tidy, as on Graph, then by forces (arrows pull their two nodes together, all nodes push each other away). After a step a node keeps its place; a node a rule makes is put where that rule's picture on Graph rules has it. Tidy in the menu works the places out anew. Where the world wraps round, an arrow across the edge is drawn at both sides, leaving the picture and coming back, as the map's edges join. The picture opens fitted and moves only by the hand: a drag (any mouse button, one finger) moves it, the wheel or two fingers zoom it, the key 0 (FIT) fits it again; a step never moves it. In a cube a drag turns the picture and the wheel or two fingers zoom.</p>
           <p><b>With rules edited freely</b> (GRAPH RULES, FREE EDIT) the world is played by them as a plain graph on every screen, and this screen is Plain graph whatever view was chosen. After every step the graph is read back as cells, by the rule's own model: while it reads as a world at rest, the map and the second screen show those cells; when it does not, they say so with a card, and back brings an earlier step. FREE EDIT off, or RESET TO THE RULE'S OWN, brings the rule's own rules back; a map or another rule or edge does too, and says so. Saving keeps the edited rules, as text, with the world.</p>
-          <p>Every node and arrow is rewritten and drawn, so the view plays a world only up to a size: Conway's Life up to 24 x 24, Bounce Gas II and Critters up to 64 x 64, Bounce Gas 3D up to 8 x 8 x 8. A larger world says so and offers its middle on a size that plays. Back goes to the steps of the graph kept in memory. If a step would take the engine over one of its limits, the world stops, nothing changes, and the line says which rule and which limit.</p>
+          <p>Every node and arrow is rewritten and drawn, so the view plays a world only up to a size: Conway's Life up to 24 x 24, Bounce Gas II and Critters up to 64 x 64, Bounce Gas 3D up to 8 x 8 x 8. A larger world says so and offers its middle on a size that plays. Back goes to the steps of the graph kept in memory. If a step would take the engine over one of its limits, the world stops, nothing changes, and the hint says which rule and which limit.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="life bounce bounce3d critters" data-title="Graph rules" data-screen="rules">
@@ -2508,18 +2568,18 @@ body[data-rpg] { overflow: hidden; }
       <h3 data-px="ORGANISMS" id="organisms-title"></h3>
       <div id="organisms-views" class="menu-group">
         <h4 data-px="VIEW"></h4>
-        <p class="note" data-rule-only="life">Normal shows the organism as it is, Numbers what the coming generation does, Graph every cell opened up into a ring of eight nodes, Plain graph the whole world as its graph.</p>
-        <p class="note" data-rule-only="bounce bounce3d critters" hidden>Graph: a window of whole blocks as the rule's graph; Plain graph: the whole world as its graph.</p>
+        <p class="note" data-rule-only="life">Normal shows the organism as it is, Numbers what the coming generation does, Graph every cell opened up into a ring of eight nodes, Plain the whole world as its graph (a plain graph).</p>
+        <p class="note" data-rule-only="bounce bounce3d critters" hidden>Graph: a window of whole blocks as the rule's graph; Plain: the whole world as its graph (a plain graph).</p>
         <div id="modes" class="row">
           <button type="button" data-mode="normal" aria-pressed="true" title="The organism as it is: faces, rocks and the lines that carry life" data-px="NORMAL"></button>
           <button type="button" data-mode="numbers" aria-pressed="false" title="What the coming generation does: on every cell the number of its alive neighbours; who stays, who dies, who is born" data-px="NUMBERS"></button>
           <button type="button" data-mode="graph" aria-pressed="false" title="Every cell opened up into a ring of eight nodes, with the arrows between them" data-px="GRAPH"></button>
-          <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph, rewritten by the rules at every step, drawn with forces" data-px="PLAIN GRAPH"></button>
+          <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
         </div>
-        <!-- the view PLAIN GRAPH (round 47): under a block rule a row of two, GRAPH and PLAIN GRAPH -->
+        <!-- the view PLAIN GRAPH (round 47; the button PLAIN since 2026-12-06): under a block rule a row of two, GRAPH and PLAIN -->
         <div id="plain-modes" class="row" role="group" aria-label="What the third screen shows">
           <button type="button" data-mode="graph" aria-pressed="true" title="The rule's graph for a window of whole blocks" data-px="GRAPH"></button>
-          <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph, rewritten by the rules at every step, drawn with forces" data-px="PLAIN GRAPH"></button>
+          <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
         </div>
         <div class="chips" id="plain-chips">
           <button type="button" id="plain-tidy" title="The places of the plain graph worked out anew: from the tidy places of the cells, by forces (the picture stands still otherwise)" data-px="TIDY"></button>
@@ -2638,6 +2698,44 @@ body[data-rpg] { overflow: hidden; }
         <p class="note">Start plays the rules on a small example, a picture a second; one step goes one picture on.</p>
         <div class="chips">
           <button type="button" id="rules-walk-start" title="The walk through the rules from its first step" data-px="WALK FROM THE START"></button>
+        </div>
+      </div>
+      <!-- how the rules are executed (the developer, 2026-12-06: "add a section in the menu of graph
+           rules: 'How are the rules executed?' Describe the algorithm in detail how the rules are
+           executed on a graph"; the full text in the menu, their choice). What it says is rewrite.js
+           (wolfram_physics: matching, evolution) and the models of wolframs_game_of_life. -->
+      <div id="rules-executing" class="menu-group">
+        <h4 data-px="HOW ARE THE RULES EXECUTED?"></h4>
+        <div id="rules-executed-says">
+          <p class="note"><b>A rule</b> has two sides. The left side (BEFORE) is a small pattern of arrows between letters; a letter stands for any node. The right side (AFTER) is the arrows put in their place. A letter on both sides is a node that stays; a letter only on the right is a node the rule makes; a node that no arrow holds any more is gone. A rule takes every arrow of its left side, also those it gives back unchanged: a thin line in CHANGE is an arrow taken away and put in again.</p>
+          <p class="note"><b>One step</b> of the rewriting engine, in four parts:</p>
+          <p class="note"><b>1. Find every match.</b> For each rule the engine looks for every way its left side fits the graph (a match). A letter stands for one node throughout: where it comes twice, both places hold the same node. Two letters may hold the same node, but an arrow is used at most once in a match, and an arrow from a letter to itself (a loop) fits only an arrow from a node to itself. The engine goes through the left side arrow by arrow, each next arrow, where it can, one that touches a node already found, so it mostly looks at the arrows out of or into nodes it knows.</p>
+          <p class="note"><b>2. Put the matches in order</b> (the standard order of the Wolfram model). Every arrow has a number by age: older is smaller. The match whose newest arrow is oldest comes first; on a tie its second newest decides, and so on; then the match whose arrows, read in the order of the left side, are older, arrow by arrow; then the rule earlier in the list.</p>
+          <p class="note"><b>3. Choose the changes.</b> Down that list, a match is taken unless one of its arrows is already taken by a match before it. So no two changes (events) share an arrow, and every match that overlaps none taken is taken: the rules act everywhere at once.</p>
+          <p class="note"><b>4. Make them</b>, in that order: the arrows of each change are removed, and the arrows of its right side added at the end, as the newest. A made node gets the next number, above every node there has been. All changes of a step were chosen before the first was made, so what one puts in can be taken only from the next step on.</p>
+          <p class="note">How the matches were found changes nothing; the order of part 2 alone decides which of two overlapping matches is taken. When nothing fits anywhere the graph rests.</p>
+
+          <div data-rule-only="life">
+            <p class="note"><b>Under Conway's Life</b> a generation is ten steps. Between two generations every cell is a ring of eight doors with 20 arrows: its rim, four cords (across: alive; along the rim: dead) and a line to each neighbour.</p>
+            <p class="note"><b>Step 1, send</b> (2 rules): every cell at once puts the message "alive" or "dead" on its eight lines, opens its rim and gets new nodes: a reader with the count 0 and an ear at every door. Each cell's send takes only its own arrows, so none overlap.</p>
+            <p class="note"><b>Steps 2 to 9, read</b> (6 rules): the reader takes a message that waits at one of its ears; the line is empty again, the message's nodes are gone, and an "alive" message counts one more. Every read rule takes the reader's loop, so two reads of one cell always overlap and the order lets one through a step: eight messages, eight steps. Which comes first does not matter; Life only counts.</p>
+            <p class="note"><b>Step 10, decide</b> (9 rules): all eight ears have heard. A count of 3 makes the cell alive, 2 leaves it as it was, any other count makes it dead: the cords lie across or along the rim. Reader, count and ears are removed and the rim closes; the graph is exactly the graph of the new cells.</p>
+            <p class="note">With walls a door towards the wall is closed. 7 rules more: six send for a cell with closed doors and put a wall ear at each, and one lets the reader hear a wall ear like a message. So every cell still decides at the tenth step.</p>
+          </div>
+          <div data-rule-only="bounce critters" hidden>
+            <p class="note"><b>Under the flat block rules</b> a step of the engine is a step of the map. Every cell is three nodes (two corners and a middle) and a triangle of three arrows; its cross arrow leaves the corner whose block acts next. Every block is a square of four arrows round its corners.</p>
+            <p class="note">A rule takes a whole block: a square whose four cross arrows all leave it, with its four triangles, 16 arrows on 12 nodes. It puts back 16 arrows on the same nodes: the square, the cross arrows turned to point at it, every middle as the table says. Nothing is made, nothing removed. So all even blocks act in one step and all odd ones in the next. A block may fit a rule in more than one way (starting at another corner); those matches share all their arrows, so one is taken.</p>
+            <p class="note" data-rule-only="bounce" hidden>Bounce Gas II has 6 rules, one per kind of block up to a quarter turn.</p>
+            <p class="note" data-rule-only="critters" hidden>Critters has two tables, so its two kinds of block have two shapes: 9 rules fit only the zigzag squares of the even blocks, the 6 rules of Bounce Gas II only the round squares of the odd ones. The shape alone tells which table plays.</p>
+            <p class="note">With walls a block cut by the wall is a ring of two (its two cells swap) or, in a corner, a ring of three with two posts (its cell stays): 5 rules more. The open edge has the same graph; its 5 rules empty what they take.</p>
+          </div>
+          <div data-rule-only="bounce3d" hidden>
+            <p class="note"><b>Under Bounce Gas 3D</b> a step of the engine is a step of the cube. Every cell is three nodes and a triangle, as in the flat block rules; every block of 2 x 2 x 2 is a cube of arrows, one each way along its 12 edges.</p>
+            <p class="note">A rule takes a cube whose eight cross arrows all leave it: 36 arrows in, 36 out on the same 24 nodes, the cross arrows turned round, the middles as the table says. Nothing is made, nothing removed. A block may fit in several of the 48 ways a cube can be turned or mirrored; those matches overlap, so one is taken, and 22 rules cover all 256 kinds of block. All even blocks act in one step, all odd ones in the next. With walls or the open edge, 11 rules more play the blocks the edge cuts.</p>
+          </div>
+
+          <p class="note"><b>Limits</b> (a budget): the search of a step may look at so many candidates per rule (partial matches) and take so many milliseconds; the walk 2,000,000 and 0.4 s, PLAIN GRAPH 20,000,000 and 2 s, and at most 600,000 nodes. A step that runs into a limit is not made: the walk stops there, PLAIN GRAPH stops and says which rule.</p>
+          <p class="note"><b>Where it plays</b>: the walk on the example and PLAIN GRAPH run exactly this engine with the rules shown here (also an edited table). Tests hold it equal to the project's rewriting engine in Python, step by step: the same arrows, the same node numbers. The map and the other screens compute the cells directly; tests hold that these rules give the same cells.</p>
         </div>
       </div>
       <div id="rules-editing" class="menu-group">
@@ -2857,7 +2955,7 @@ body[data-rpg] { overflow: hidden; }
       <h3 data-px="WHAT THIS IS"></h3>
       <div id="organisms-about-says">
       <div id="organisms-life" data-rule-only="life">
-        <p><b>Organisms</b> <span lang="ja">(いきもの)</span>: one organism close up, in a window on the grid of the surface. The row at the bottom shows it as it is (NORMAL), what the coming generation does (NUMBERS), every cell opened up into a ring of eight nodes (GRAPH), or the whole world as nothing but its graph (PLAIN GRAPH). The arrows and the small map choose an organism, minus and plus show more or less; the world plays one generation a second at most here.</p>
+        <p><b>Organisms</b> <span lang="ja">(いきもの)</span>: one organism close up, in a window on the grid of the surface. The row at the bottom shows it as it is (NORMAL), what the coming generation does (NUMBERS), every cell opened up into a ring of eight nodes (GRAPH), or the whole world as nothing but its graph (PLAIN, a plain graph). The arrows and the small map choose an organism, minus and plus show more or less; the world plays one generation a second at most here.</p>
         <div class="marks" id="organisms-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="marks-view" data-px="NORMAL"></p>
@@ -2874,17 +2972,18 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><text x="15" y="13.5" font-size="9" text-anchor="middle" font-family="sans-serif" data-fill="rock">1</text></svg><span><b>A grey number</b> or a rock: a dead cell that stays dead.</span></p>
           <p class="marks-view" data-px="GRAPH"></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="12,3 18,3 22,7 22,13 18,17 12,17 8,13 8,7" fill="none" stroke-width="1" data-stroke="star"/><g data-fill="space" data-stroke="star" stroke-width="0.8"><circle cx="12" cy="3" r="1.5"/><circle cx="18" cy="3" r="1.5"/><circle cx="22" cy="7" r="1.5"/><circle cx="22" cy="13" r="1.5"/><circle cx="18" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="8" cy="7" r="1.5"/></g></svg><span><b>A ring of eight nodes</b>: a cell, its doors, one for each neighbour. <b>An empty ring</b> is a dead cell; its four cords rest grey along the rim, so four sides look double.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="12,3 18,3 22,7 22,13 18,17 12,17 8,13 8,7" fill="none" stroke-width="1" data-stroke="star"/><path d="M12 3L18 17M18 3L12 17M8 7L22 13M22 7L8 13" fill="none" stroke-width="0.8" data-stroke="young"/><rect x="12" y="7" width="6" height="6" data-fill="young"/></svg><span><b>A face in a ring</b>: an alive cell, in one colour however old it is; its four cords are stretched across the ring, behind the face, in a lighter tint.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="12,3 18,3 22,7 22,13 18,17 12,17 8,13 8,7" fill="none" stroke-width="1" data-stroke="star"/><path d="M12 3L18 17M18 3L12 17M8 7L22 13M22 7L8 13" fill="none" stroke-width="0.8" data-stroke="young"/><g data-fill="young"><circle cx="12" cy="3" r="1.5"/><circle cx="18" cy="3" r="1.5"/><circle cx="22" cy="7" r="1.5"/><circle cx="22" cy="13" r="1.5"/><circle cx="18" cy="17" r="1.5"/><circle cx="12" cy="17" r="1.5"/><circle cx="8" cy="13" r="1.5"/><circle cx="8" cy="7" r="1.5"/></g></svg><span><b>A ring in colour</b>: an alive cell, its eight nodes filled, in one colour however old it is; its four cords are stretched across the ring, in a lighter tint. Nothing else is drawn on it: only the graph.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="6" x2="27" y2="6" stroke-width="2.2" data-stroke="born"/><line x1="3" y1="14" x2="27" y2="14" stroke-width="1.2" data-stroke="rock"/></svg><span><b>A coloured line between two rings</b>: it carries "alive" to a neighbour; <b>a grey line</b> carries nothing. Count the coloured lines that arrive at a cell and you have the rule of Life.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M6 15C10 3 20 3 24 15" fill="none" stroke-width="1.2" stroke-dasharray="3 2" data-stroke="star"/></svg><span><b>A dashed arrow in a ring</b>: its bridge, beside a wall, from the last open door to the first, past the closed ones.</span></p>
-          <p class="marks-view" data-px="PLAIN GRAPH"></p>
+          <p class="marks-view" data-px="PLAIN"></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span><b>A circle</b>: a node; <b>a line with a head</b>: an arrow (far out the nodes are small squares and the heads are left out).</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · N maps · 0 fit · drag with the right button or two fingers: move the window (it stays until another organism or 0)</p>
+        <p>On PLAIN a generation is ten steps of the graph: a cell sends to each neighbour (new nodes appear), reads the eight messages one by one, and decides; the map shows the last whole generation. The picture has no words: the card at the top counts the nodes and arrows, and if the engine stops at a limit the hint says which rule and which limit.</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ organisms · A add · S menu · N maps · 0 fit · drag with the right button or two fingers: move the window (it stays until another organism or 0) · on Plain: drag (any button, one finger) to move the picture, the wheel or two fingers zoom, 0 fits it again</p>
       </div>
       <!-- under Bounce Gas II and Critters (rounds 33 and 46) the third screen is GRAPH -->
       <div id="graph-blocks" data-rule-only="bounce critters" hidden>
-        <p><b>Graph</b> <span lang="ja">(グラフ)</span>: a window of whole blocks of the world as the rule's own graph of nodes and arrows, changed by rewriting rules; PLAIN GRAPH shows the whole world as its graph. Drag the picture or tap the small map to move the window, minus and plus show more or less, tap an arrow to hear what it is; the world plays one step a second at most here.</p>
+        <p><b>Graph</b> <span lang="ja">(グラフ)</span>: a window of whole blocks of the world as the rule's own graph of nodes and arrows, changed by rewriting rules; PLAIN shows the whole world as its graph. The small map marks the window when it is at most half the world each way. Drag the picture or tap the small map to move the window, minus and plus show more or less, tap an arrow to hear what it is; the world plays one step a second at most here.</p>
         <div class="marks" id="graph-blocks-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M7 15L23 15L15 5Z" fill="none" stroke-width="1" data-stroke="star"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="7" cy="15" r="2.2"/><circle cx="23" cy="15" r="2.2"/><circle cx="15" cy="5" r="2.2"/></g></svg><span><b>Three nodes and a triangle</b>: a cell, two corners (one in its even block, one in its odd block) and a middle.</span></p>
@@ -2893,24 +2992,24 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line" data-rule-only="bounce"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="old"/></svg><span><b>A ring of four in one colour</b>: an even block, four arrows round the corners of its four cells.</span></p>
           <p class="mark-line" data-rule-only="critters" hidden><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M9 4Q15 7 21 4Q18 10 21 16Q15 13 9 16Q12 10 9 4Z" fill="none" stroke-width="1.5" data-stroke="old"/></svg><span><b>A zigzag square</b>, drawn pinched: an even block under Critters, whose top left and bottom right corners send two arrows each and the other two receive two.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect class="odd" x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="born"/></svg><span><b>A ring of four in the other colour</b> (in Kuroi dashed): an odd block<span data-rule-only="critters" hidden>, a round square: four arrows one way round</span>.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the rings of the kind whose turn is next (the legend on the screen says whose).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path class="odd" d="M6 7H24M6 13H24" fill="none" stroke-width="1.2" data-stroke="born"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="6" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/></g></svg><span><b>A ring of two</b>, with walls or the open edge: a block the edge cuts at a side; at a corner of the world <b>a ring of three</b> through two <b>posts</b>, small nodes that are no cell.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN GRAPH: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the rings of the kind whose turn is next (while it plays both kinds stay as they are, so that nothing flickers). The cross arrows say it too: every one leaves its corner in a ring of the kind that acts next.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path class="odd" d="M6 7H24M6 13H24" fill="none" stroke-width="1.2" data-stroke="born"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="6" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/></g></svg><span><b>A ring of two</b>, with walls or the open edge: an odd block the edge cuts at a side, in the colour and marking of the odd blocks; at a corner of the world <b>a ring of three</b> through two <b>posts</b>, small nodes that are no cell. At a wall, when the cut block acts, its two cells swap (the wall is a mirror); at the open edge, at its turn, its particles leave the world.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow; every step of the graph is a step of the world, one turn of the blocks (no words on the picture; a limit that stops it is said in the hint).</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · N maps · 0 fit · drag (any button, or two fingers): move the window</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · S menu · N maps · 0 fit · drag (any button, or two fingers): move the window, on Plain the picture · the wheel or two fingers zoom Plain</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the rule's graph for a window of the cube -->
       <div id="graph-cube" data-rule-only="bounce3d" hidden>
-        <p><b>Graph</b> <span lang="ja">(グラフ)</span>: the rule's own graph for a window of whole blocks of the cube, in its middle or, with an edge, in its first corner; PLAIN GRAPH shows the whole cube as its graph. Drag to turn it, two fingers or the wheel to zoom, minus and plus for 2, 4 or 6 cells a side; the world plays one step a second at most here.</p>
+        <p><b>Graph</b> <span lang="ja">(グラフ)</span>: the rule's own graph for a window of whole blocks of the cube, in its middle or, with an edge, in its first corner; PLAIN shows the whole cube as its graph. Drag to turn it, two fingers or the wheel to zoom, minus and plus for 2, 4 or 6 cells a side; the world plays one step a second at most here.</p>
         <div class="marks" id="graph-cube-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="9" cy="10" r="2" data-fill="star"/><circle cx="21" cy="10" r="3" fill="none" stroke-width="1.2" data-stroke="star"/></svg><span><b>A dot</b>: a corner of a cell; <b>a ring</b>: its middle (filled, in the colour of a particle, where a particle is).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="9" y1="10" x2="21" y2="10" stroke-width="1.5" data-stroke="young"/><circle cx="21" cy="10" r="3" data-fill="young"/><circle cx="7" cy="10" r="2" data-fill="star"/></svg><span><b>Arrows to a middle</b>: in the colour of a particle where the cell has one, else in the ink.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="9" y1="10" x2="21" y2="10" stroke-width="1.5" data-stroke="young"/><circle cx="21" cy="10" r="3" data-fill="young"/><circle cx="7" cy="10" r="2" data-fill="star"/></svg><span><b>The two arrows of a middle</b>: where the cell holds a particle both leave the middle, pointing at both corners, in the colour of a particle; in an empty cell the middle lies on the way from one corner to the other, in the ink.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="5" y1="10" x2="25" y2="10" stroke-width="1.8" data-stroke="star"/><path d="M21 7L25 10L21 13Z" data-fill="star"/></svg><span><b>The cross arrow</b> of a cell: it leaves the corner whose block acts next.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="7" x2="22" y2="7" stroke-width="1.3" data-stroke="old"/><path d="M8 4.5L4 7L8 9.5ZM22 4.5L26 7L22 9.5Z" data-fill="old"/><line class="odd" x1="8" y1="15" x2="22" y2="15" stroke-width="1.3" data-stroke="born"/><path d="M8 12.5L4 15L8 17.5ZM22 12.5L26 15L22 17.5Z" data-fill="born"/></svg><span><b>A line with a head at each end</b>: an edge of the cube of a block, an arrow each way; even blocks in one colour, odd blocks in the other (in Kuroi dashed). While the world rests the kind whose turn is next is drawn stronger.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="7" x2="22" y2="7" stroke-width="1.3" data-stroke="old"/><path d="M8 4.5L4 7L8 9.5ZM22 4.5L26 7L22 9.5Z" data-fill="old"/><line class="odd" x1="8" y1="15" x2="22" y2="15" stroke-width="1.3" data-stroke="born"/><path d="M8 12.5L4 15L8 17.5ZM22 12.5L26 15L22 17.5Z" data-fill="born"/></svg><span><b>A line with a head at each end</b>: an edge of the cube of a block, an arrow each way; even blocks in one colour, odd blocks in the other (in Kuroi dashed). While the world rests the kind whose turn is next is drawn stronger; the cross arrows say it too: every one leaves its corner in a cube of the kind that acts next.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M8 14L15 5L22 14Z" fill="none" stroke-width="1" data-stroke="star"/><circle cx="8" cy="14" r="2" data-fill="star"/><rect x="13" y="3" width="4" height="4" fill="none" stroke-width="1" data-stroke="star"/><rect x="20" y="12" width="4" height="4" fill="none" stroke-width="1" data-stroke="star"/></svg><span><b>Small open squares</b> just outside the box: <b>posts</b>, two for every square of the wall, in <b>a ring of three</b> arrows with the corner behind it (with walls or the open edge).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="1.5" data-fill="rock"/><circle cx="20" cy="9" r="3.5" data-fill="star"/></svg><span><b>Nearer</b> is drawn larger and brighter.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN GRAPH: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow; every step of the graph is a step of the world (no words on the picture; a limit that stops it is said in the hint).</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · S menu · N maps · 0 fit</p>
       </div>
@@ -13644,8 +13743,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // card at the top and of what lies at the bottom: on an upright screen it stays above the
   // buttons and the legend, on a wide one between them. The room is the same whatever the
   // window shows: nothing moves when the view is changed.
+  // the margin round the picture of the third screen on a split desktop (2026-12-06)
+  const SPLIT_MARGIN = 12;
   /** @type {Logic["organismRoom"]} */
-  function organismRoom(box, card, pick, ways, legendRoom) {
+  function organismRoom(box, card, pick, ways, legendRoom, split = false) {
+    // (on a split desktop the card and the controls lie in the column beside the picture and take
+    // none of its room: 2026-12-06; a small margin all round instead)
+    if (split) return { left: SPLIT_MARGIN, top: SPLIT_MARGIN, right: box.width - SPLIT_MARGIN, bottom: box.height - SPLIT_MARGIN };
     let room = { left: 0, top: Math.max(0, card.bottom - box.top), right: box.width, bottom: box.height };
     if (pick.width) {
       // Three places it may have: above the buttons, across the whole screen (an upright
@@ -13896,13 +14000,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // of the screen (the onigiri), the explanations, up and down, and time (the developer: "there
   // should be a big screen on the left. That is the map graphic"; "move the box with the onigiri ...
   // to the right side"; "move the time changing menu also to the right"). On a desktop (`desk`), on
-  // the map and the surfaces of the game only (the developer chose "Map + Surfaces"): ORGANISMS and
-  // GRAPH RULES keep their own layouts, the tutorial and a big map theirs. `mode` as in timeShown.
+  // the map and the surfaces of the game (the developer chose "Map + Surfaces" on 2026-12-05), and
+  // since 2026-12-06 ORGANISMS (GRAPH) and GRAPH RULES too (the developer: "the map/graphics of graph
+  // view and graph rules should follow the desktop layout. on the left the map/main graphichs should
+  // be rendered nicely with big space, on the right the controls should be shown"), but those two not
+  // on a low window (`low`, LOW_QUERY: a phone held sideways, whose column has no room for their
+  // controls; the agents' choice). The tutorial and a big map keep theirs. `mode` as in timeShown.
   /** @type {Logic["splitShown"]} */
-  function splitShown(view, mode, desk) {
+  function splitShown(view, mode, desk, low) {
     if (mode !== "game" && mode !== "big" && mode !== "learn") throw new Error("splitShown: unknown mode " + mode);
-    return desk && mode === "game" && (view === "map" || view === "donut");
+    if (!desk || mode !== "game") return false;
+    if (view === "map" || view === "donut") return true;
+    return (view === "organism" || view === "rules") && !low;
   }
+  // A low window: the compact split (app.css, max-height: 599px).
+  const LOW_QUERY = "(max-height: 599px)";
 
   // Whether a finger (or the mouse) that moved by (dx, dy) pixels over the hint swiped it away
   // (2026-12-05): far enough any way; a tap, or a finger that shook a little, is not a swipe.
@@ -14186,6 +14298,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "rules-part", tab: "rules", place: "follow", screens: ["rules"], groups: [
       { id: "rules-pictures", title: "PICTURE", controls: [{ id: "rules-views-menu", worlds: CELLS }] },
       { id: "rules-walking", title: "THE RULES AT WORK", controls: [{ id: "rules-walk-start", worlds: CELLS }] },
+      // how the rewriting engine plays the rules, in detail (2026-12-06, the developer: "add a section
+      // in the menu of graph rules: 'How are the rules executed?'"; the full text, their choice)
+      { id: "rules-executing", title: "HOW ARE THE RULES EXECUTED?", controls: [{ id: "rules-executed-says", worlds: CELLS }] },
       // what a kind of block becomes: the editor knows the one table of Bounce Gas II and of Bounce
       // Gas 3D (edits.RULES); Conway's Life has no table of blocks, Critters two
       { id: "rules-editing", title: "EDIT THE TABLE", controls: [{ id: "rules-edit-lamp", worlds: ["bounce", "bounce3d"] }] },
@@ -15052,8 +15167,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // (a cell) needs for it; above or below, plain lines and dots (the agent's choice)
   const PLAIN_FULL_NODES = 6000;
   const PLAIN_FULL_FROM = 18;
-  // steps of the ring model in one generation of Life (wolframs_game_of_life.model_rings.STEPS_PER_GENERATION)
-  const RING_STEPS = 10;
   /** @type {Record<string, string>} */
   const RULE_NAMES = { life: "Conway's Life", bounce: "Bounce Gas II", critters: "Critters", bounce3d: "Bounce Gas 3D" };
 
@@ -15093,34 +15206,37 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["plainDetail"]} */
   const plainDetail = (nodes, unit) => (nodes <= PLAIN_FULL_NODES && unit >= PLAIN_FULL_FROM ? "full" : "light");
 
-  // Which step of a generation the plain graph is at, in words: under Life a generation is
-  // RING_STEPS steps of the ring model (`since`: steps since the last rest); under a block rule every
-  // step is one.
-  /** @type {Logic["plainStepWords"]} */
-  function plainStepWords(rule, since) {
-    if (ruleKind(rule) !== "life") return "Every step of the graph is a step of the world: one turn of the blocks.";
-    if (!since) return "At rest: a whole generation. A generation is " + RING_STEPS + " steps of the graph: send, eight reads, decide.";
-    return "Step " + since + " of " + RING_STEPS + " of a generation (the map shows the last whole one).";
-  }
+  // ---- a flat plain graph zoomed and moved by hand (2026-12-06, the developer: "the Plain Graph
+  // view should be also zoomable, and movable with the hand"): a camera {x, y, scale} as on the map
+  // (clampedCamera, zoomedCamera, pannedCamera, pinchedCamera), x and y a place counted from the
+  // corner of the fitted region (`origin`), at the middle of the room of the picture. Nothing moves
+  // by itself: the frame stays fitted until the hand zooms or moves it.
 
-  // The line under the picture: how many nodes and arrows, how they changed in the last step, and
-  // which rules made how many changes (`byRule`: [rule, changes]; `names` of the rules): the
-  // PLAIN_RULES_SAID rules that made most, in the order of the rules where they made as many, and
-  // how many more there were (the line has room for three lines of words on a phone).
-  const PLAIN_RULES_SAID = 3;
-  /** @type {Logic["plainLine"]} */
-  function plainLine(nodes, arrows, before, byRule, names) {
-    const n = (/** @type {number} */ v) => v.toLocaleString("en-US");
-    const delta = (/** @type {number} */ now, /** @type {number} */ was) => (now === was ? "" : now > was ? " (+" + n(now - was) + ")" : " (-" + n(was - now) + ")");
-    const counts = n(nodes) + " nodes" + (before ? delta(nodes, before.nodes) : "") + ", " + n(arrows) + " arrows" + (before ? delta(arrows, before.arrows) : "") + ".";
-    if (!byRule) return counts;
-    const total = byRule.reduce((sum, entry) => sum + entry[1], 0);
-    if (!total) return counts + " The last step changed nothing.";
-    const most = byRule.slice().sort((p, q) => q[1] - p[1] || p[0] - q[0]);
-    const said = most.slice(0, PLAIN_RULES_SAID).map(([rule, count]) => "“" + (names[rule] || "rule " + (rule + 1)) + "” " + n(count));
-    const more = most.length - said.length;
-    return counts + " Last step: " + n(total) + (total === 1 ? " change" : " changes") + " by " + n(most.length) + (most.length === 1 ? " rule: " : " rules: ") +
-      said.join(", ") + (more ? " and " + n(more) + (more === 1 ? " more rule" : " more rules") : "") + ".";
+  // the agent's choice, theirs to change: the hand zooms in to PLAIN_NEAR times the fitted frame,
+  // or to PLAIN_NEAR_PX pixels a cell where that is more (a ring of eight nodes is seen whole then),
+  // and not further out than the fitted frame (it shows everything already)
+  const PLAIN_NEAR = 4;
+  const PLAIN_NEAR_PX = 160;
+
+  // The limits of the camera of a flat plain graph: from the fitted frame (`fit` pixels a cell) to
+  // near; its middle stays on the fitted region (`width` x `height` in cells, margins included), so
+  // that the graph never leaves the picture.
+  /** @type {Logic["plainLimits"]} */
+  const plainLimits = (fit, width, height) => ({ min: fit, max: Math.max(fit * PLAIN_NEAR, PLAIN_NEAR_PX), width, height });
+
+  // The camera of the fitted frame: the middle of the fitted region, at the fitted scale.
+  /** @type {Logic["plainFitted"]} */
+  const plainFitted = (fit, width, height) => ({ x: width / 2, y: height / 2, scale: fit });
+
+  // Where a camera puts the picture: pixels a cell and where the place (0, 0) lies on the canvas,
+  // the camera's place (counted from `origin`) at the middle of `room` (pixels of the canvas).
+  /** @type {Logic["plainFrame"]} */
+  function plainFrame(camera, origin, room) {
+    return {
+      scale: camera.scale,
+      x: (room.left + room.right) / 2 - (origin.x + camera.x) * camera.scale,
+      y: (room.top + room.bottom) / 2 - (origin.y + camera.y) * camera.scale,
+    };
   }
 
   // Why the plain graph stopped: a limit of the engine run into (`over`: the rule and which limit),
@@ -15196,16 +15312,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   function freeOff(view, plays, readable) {
     if (!plays || readable || (view !== "map" && view !== "donut")) return null;
     return "The rules are edited freely (GRAPH RULES, FREE EDIT), so the world is played as a plain graph on the third screen, and after the last step that graph does not read as a world of cells: this screen would have nothing true to show. It shows the cells again as soon as the graph is a world at rest again. FREE EDIT off, or RESET TO THE RULE'S OWN (World), brings the rule's own rules back.";
-  }
-
-  // The line under the plain graph while freely edited rules play it: whether the graph is a world
-  // now (`read`: what the last step read back, or null before the first).
-  /** @type {Logic["plainFreeWords"]} */
-  function plainFreeWords(read) {
-    if (!read) return "Played by the rules edited freely. At the start the graph is the world's own: the map shows it.";
-    if (read.cells && read.rest) return "The graph reads as a world at rest: the map and the second screen show it.";
-    if (read.cells) return "The graph reads as cells, but not as a world between two steps: the map shows the last world at rest.";
-    return "The graph does not read as cells now (" + read.why + "): the map and the second screen say so.";
   }
 
   // What the card says to do while one edits freely: by the picture shown and what is chosen.
@@ -15481,19 +15587,19 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   root.RetroLife.logic = {
     TYPED_WORDS, typedWord, nextInRound,
     nearestAlive, sortedHas, nearestOf, organismMiddle, organismFate, majorityLabel, keepsName,
-    zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, tapAction, nearestMiddle,
+    zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
-    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, swipedAway, WORLD_ORDER, mapWords,
+    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, LOW_QUERY, swipedAway, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, ruleWords, screenOff, mapEdge, cubeWindowAt, viewAfter,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
     rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords, switchWords, trySide,
-    PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainStepWords, plainLine, plainStopWords, modePressed,
-    freeCheckWords, freeCountWords, freeSaysWords, freeOff, plainFreeWords,
+    PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
+    freeCheckWords, freeCountWords, freeSaysWords, freeOff,
     TAPPED, lessonFromHash, rpgFromHash, workerWanted, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
     bigMapsShown, deepRate, deepTint, deepCard,
     keyAction,
@@ -15765,10 +15871,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   root.RetroLife = root.RetroLife || {};
-  // signs of the fourth screen: a heart on a line that carries life, and the alive cell
-  // of a look without faces
+  // a sign of the fourth screen: a heart on a line that carries life (the alive cell of a look
+  // without faces, drawn in the view GRAPH, went with the faces there on 2026-12-06)
   const HEART = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."];
-  const PLAIN_CELL = [".XXXXXX.", "XXXXXXXX", "XXXXXXXX", "XXXXXXXX", "XXXXXXXX", "XXXXXXXX", "XXXXXXXX", ".XXXXXX."];
   // a padlock on a map that cannot be touched now (the tutorial): S its shackle, B its
   // body, k the keyhole
   const LOCK = [
@@ -15784,7 +15889,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // render.js turns it for each side). Open strokes, unlike the solid arrows of the Klein bottle.
   const OUT_UP = ["...#...", "..###..", ".##.##.", "##...##", "...#...", "..###..", ".##.##.", "##...##"];
 
-  root.RetroLife.pixel = { text, icon, smoothIcon, SMOOTH, sprite, waves, CELLS, RICE_BALL, GLYPHS, ICONS, HEART, PLAIN_CELL, LOCK, GLUE_UP, GLUE_DOWN, OUT_UP };
+  root.RetroLife.pixel = { text, icon, smoothIcon, SMOOTH, sprite, waves, CELLS, RICE_BALL, GLYPHS, ICONS, HEART, LOCK, GLUE_UP, GLUE_DOWN, OUT_UP };
 })(/** @type {any} */ (window));
 
 </script>
@@ -19453,12 +19558,13 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 //   2. arrows along the same two nodes, whichever way they point, lie side by side: each
 //      is bent a little to its own side, so that all of them can be seen and counted;
 //   3. a group of nodes that the view names (a cell: its sub-graph) gets a soft pad under
-//      it;
+//      it, unless the view says `pads: false` (the view GRAPH of Life: nothing but the graph,
+//      the developer, 2026-12-06);
 //   4. the nodes on top, small, all of one size; those of a group that the view calls
 //      alive are filled;
-//   5. a group may carry a sign, a small picture out of a table of pixels that the view
-//      brings (`view.signs`), in its middle, over its arrows. Signs are for the eye; they
-//      stand for no node and no arrow.
+//   5. a group the view marks `tap` gets, in full detail, an area round its middle, over its
+//      arrows, that takes a tap for the group and is not drawn (the view GRAPH of Life: the
+//      cords of an alive cell cross its middle, and a tap there is the cell's, not a cord's).
 //
 // Every arrow of a kind is drawn alike, wherever it lies in the picture (the user,
 // 2026-11-22: "some outgoing edges ... are transparent, some are totally solidly shown
@@ -19470,9 +19576,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 // other; one that brings a colour lies on top), no nodes, pads only under alive groups.
 //
 // The view: {nodes: [{node, group}], places: [[x, y], ...] (one per node), groups:
-// [{colour, alive, sign}], arrows: [{nodes: [a, b], classes, colour}], signs: {name:
-// {rows: ["..X..", ...], colours: {X: css}}}}. Places are in units of their own (about
-// the length of an arrow); y grows downwards.
+// [{colour, alive, tap}], arrows: [{nodes: [a, b], classes, colour}], pads (false: none)}.
+// Places are in units of their own (about the length of an arrow); y grows downwards.
 //
 // `relaxed` places nodes by forces, the way the Wolfram project places its graphs.
 //
@@ -19487,7 +19592,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
   const LANE = 0.17;     // between two arrows side by side, at their middle
   const PAD = 0.3;       // how far the pad of a group reaches beyond its nodes
   const MARGIN = 0.55;   // room round the outermost nodes, when the picture is fitted into a box
-  const GROUP_SIGN = 1.02;  // the side of a sign in a group, in mean distances of its nodes from its middle
+  const GROUP_TAP = 0.58;   // the radius of the area that takes a tap for a group, in mean distances of its nodes from its middle
 
   const f = (value) => value.toFixed(1);
 
@@ -19507,31 +19612,6 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       x: box.left + box.width / 2 - ((x0 + x1) / 2) * scale,
       y: box.top + box.height / 2 - ((y0 + y1) / 2) * scale,
     };
-  }
-
-  // A sign as SVG marks in a box of one unit a side: one rectangle per run of equal
-  // pixels in a row.
-  function signMarks(sign) {
-    const rows = sign.rows;
-    const size = Math.max(rows.length, rows[0].length);
-    const pixel = 1 / size;
-    const left = (size - rows[0].length) / 2;
-    const top = (size - rows.length) / 2;
-    let marks = "";
-    rows.forEach((row, y) => {
-      let x = 0;
-      while (x < row.length) {
-        const mark = row[x];
-        let end = x + 1;
-        while (end < row.length && row[end] === mark) end++;
-        if (sign.colours[mark]) {
-          marks += '<rect x="' + ((left + x) * pixel).toFixed(4) + '" y="' + ((top + y) * pixel).toFixed(4) + '" width="' +
-            ((end - x) * pixel + 0.004).toFixed(4) + '" height="' + (pixel + 0.004).toFixed(4) + '" fill="' + sign.colours[mark] + '"/>';
-        }
-        x = end;
-      }
-    });
-    return marks;
   }
 
   // One arrow as SVG: from `start` to `end`, bent by `shift` pixels to the left of the
@@ -19591,7 +19671,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
   // In full detail the SVG gets one <g class="arrow" data-arrow="i"> per arrow (i: its
   // number in view.arrows), one <g class="group" data-group="g"> per group and one
   // <circle class="node"> per node; in light detail one <g class="arrow"> per kind and
-  // colour of arrow. A sign is a <use class="sign" data-group="g">.
+  // colour of arrow. The area that takes a tap for a group is a <circle class="tap"
+  // data-group="g"> (full detail only).
   function draw(svg, view, options) {
     const light = options.detail === "light";
     const frame = options.frame || fitted(view.places, options.box);
@@ -19607,15 +19688,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
     const middles = members.map((mine) => [0, 1].map((axis) => mine.reduce((sum, k) => sum + where[k][axis], 0) / mine.length));
     const far = members.map((mine, g) => mine.reduce((sum, k) => sum + Math.hypot(where[k][0] - middles[g][0], where[k][1] - middles[g][1]), 0) / mine.length);
 
-    let defs = "";
-    for (const [name, sign] of Object.entries(view.signs || {})) defs += '<g id="cell-sign-' + name + '" shape-rendering="crispEdges">' + signMarks(sign) + "</g>";
-    const worn = [];
-    view.groups.forEach((group, g) => {
-      if (!group.sign || !view.signs[group.sign]) return;
-      const side = GROUP_SIGN * far[g];
-      worn.push('<use class="sign" data-group="' + g + '" href="#cell-sign-' + group.sign + '" transform="translate(' +
-        f(middles[g][0] - side / 2) + "," + f(middles[g][1] - side / 2) + ") scale(" + side.toFixed(2) + ')"/>');
-    });
+    const pads = view.pads !== false;
+    let taps = "";
     const corners = (g) => members[g].map((k) => f(where[k][0]) + "," + f(where[k][1])).join(" ");
 
     let groups = "";
@@ -19623,13 +19697,13 @@ void main() { outColour = vec4(vColour, 1.0); }`;
     let nodes = "";
     if (light) {
       // the pads of the alive groups, one shape per colour
-      const pads = new Map();
+      const shapes = new Map();
       view.groups.forEach((group, g) => {
-        if (!group.alive) return;
+        if (!group.alive || !pads) return;
         const key = group.colour || "";
-        pads.set(key, (pads.get(key) || "") + "M" + members[g].map((k) => f(where[k][0]) + "," + f(where[k][1])).join("L") + "Z");
+        shapes.set(key, (shapes.get(key) || "") + "M" + members[g].map((k) => f(where[k][0]) + "," + f(where[k][1])).join("L") + "Z");
       });
-      for (const [colour, d] of pads) {
+      for (const [colour, d] of shapes) {
         groups += '<g class="group alive"' + (colour ? ' style="color:' + colour + '"' : "") + '><path class="pad" d="' + d + '" stroke-width="' + f(2 * PAD * unit) + '"/></g>';
       }
       // the arrows, one path per kind and colour; those that bring a colour on top
@@ -19649,6 +19723,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
       arrows = plain.join("") + coloured.join("");
     } else {
       view.groups.forEach((group, g) => {
+        if (group.tap) taps += '<circle class="tap" data-group="' + g + '" cx="' + f(middles[g][0]) + '" cy="' + f(middles[g][1]) + '" r="' + f(GROUP_TAP * far[g]) + '"/>';
+        if (!pads) return;
         groups += '<g class="group' + (group.alive ? " alive" : "") + '" data-group="' + g + '"' +
           (group.colour ? ' style="color:' + group.colour + '"' : "") + '><polygon class="pad" points="' + corners(g) +
           '" stroke-width="' + f(2 * PAD * unit) + '"/></g>';
@@ -19707,8 +19783,8 @@ void main() { outColour = vec4(vColour, 1.0); }`;
     svg.classList.remove("lit");
     // lines grow with the picture, within bounds
     svg.style.setProperty("--line", Math.max(0.8, Math.min(3, unit * 0.035)).toFixed(2) + "px");
-    svg.innerHTML = "<defs>" + defs + '</defs><g class="groups">' + groups + '</g><g class="arrows">' + arrows +
-      '</g><g class="signs">' + worn.join("") + '</g><g class="nodes">' + nodes + "</g>";
+    svg.innerHTML = '<g class="groups">' + groups + '</g><g class="arrows">' + arrows +
+      '</g><g class="taps">' + taps + '</g><g class="nodes">' + nodes + "</g>";
     svg.dataset.arrows = String(view.arrows.length);
     svg.dataset.nodes = String(view.nodes.length);
     svg.dataset.unit = f(unit);
@@ -23005,7 +23081,7 @@ window.RetroLife.app.organism = function (ctx) {
   const MODES = [
     { key: "normal", says: "Normal: the organism as it is. A face is an alive cell, a rock a dead one. The coloured lines carry life to the neighbours." },
     { key: "numbers", says: "Numbers: on every cell, how many of its neighbours are alive. Light tiles stay alive, red ones die, a hollow frame is born." },
-    { key: "graph", says: "Graph: every cell opened up into a ring of eight nodes. A face in a ring is alive; a coloured line between rings carries life. Plus looks closer." },
+    { key: "graph", says: "Graph: every cell opened up into a ring of eight nodes. A ring in colour, its cords across it, is alive; a coloured line between rings carries life. Plus looks closer." },
     // (round 47, app-plain.js; under a block rule the row is GRAPH and PLAIN GRAPH)
     { key: "plain", says: "Plain graph: the whole world as nothing but its graph. One generation lets the rewriting rules change it, step by step; a node keeps its place." },
   ];
@@ -23169,6 +23245,7 @@ window.RetroLife.app.organism = function (ctx) {
   // 0: as the organism needs it; otherwise the step nearest to `across`
   /** @type {OrganismPart["setAcross"]} */
   function setAcross(across) {
+    if (ctx.plainOn() && !across) return ctx.fitPlain();  // (FIT, key 0, on PLAIN: the picture as it opened, 2026-12-06)
     if (ctx.blocksOn() && !across) return ctx.fitBlocks();  // (FIT on GRAPH under Bounce Gas II)
     if (ctx.cubeOn()) return ctx.fitCube();  // (FIT on GRAPH under Bounce Gas 3D: its window and view as it opens)
     state.across = logic.snapAcross(zoomSteps(), across);
@@ -23216,6 +23293,7 @@ window.RetroLife.app.organism = function (ctx) {
   // organism: the next step from what that window shows.
   /** @type {OrganismPart["zoomBy"]} */
   function zoomBy(by) {
+    if (ctx.plainOn()) return ctx.zoomPlain(by);  // (PLAIN, 2026-12-06: the picture, minus and plus of the menu)
     if (ctx.blocksOn()) return ctx.zoomBlocks(by);  // GRAPH under Bounce Gas II: its own window
     if (ctx.cubeOn()) return ctx.zoomCube(by);  // GRAPH under Bounce Gas 3D: a window of 2, 4 or 6 cells a side
     const steps = zoomSteps();
@@ -23236,6 +23314,7 @@ window.RetroLife.app.organism = function (ctx) {
     const room = logic.organismRoom(
       organismCanvas.getBoundingClientRect(), $("hud").getBoundingClientRect(),
       $("organism-pick").getBoundingClientRect(), $("organism-ways").getBoundingClientRect(), LEGEND_ROOM,
+      document.body.dataset.split === "1",  // (a split desktop: the controls lie in the column, 2026-12-06)
     );
     const most = Math.max(state.world.width, state.world.height);
     return {
@@ -23399,7 +23478,7 @@ window.RetroLife.app.organism = function (ctx) {
         hand = null;
         // (a finger left over moves nothing until a second one comes down again)
       };
-      // (the rings of the view GRAPH lie over the canvas: a finger may come down on a face or
+      // (the rings of the view GRAPH lie over the canvas: a finger may come down on the middle of an alive ring or
       // on an arrow of theirs, so both listen)
       for (const element of /** @type {HTMLElement[]} */ ([organismCanvas, graphSvg])) {
         element.addEventListener("pointerdown", (event) => {
@@ -23566,12 +23645,33 @@ window.RetroLife.app.book = function (ctx) {
     // left, the small map on the right)
     plate.hidden = false;
     plate.classList.remove("top");
+    // (a split desktop: in the column under the card, never on the picture, 2026-12-06, the
+    // developer: "This element shouldn't cover the map"; app.css places it)
+    if (document.body.dataset.split === "1") return;
+    // A screen held sideways (not split): at the left under the card, above the zoom and the row of
+    // views, where the picture never lies (logic.organismRoom keeps it right of them); at the bottom in
+    // the middle it lay on the picture (2026-12-06, the developer: "try to make GUI elements not
+    // overlap each other. Also on phone")
+    plate.classList.remove("side");
+    plate.style.removeProperty("--plate-top");
+    const sideways = window.innerWidth > window.innerHeight;
+    if (sideways) {
+      const card = $("hud").getBoundingClientRect();
+      const ways = $("organism-ways").getBoundingClientRect();
+      const stage = $("stage").getBoundingClientRect();
+      plate.style.setProperty("--plate-top", Math.round(card.bottom - stage.top + 8) + "px");
+      plate.classList.add("side");
+      plate.classList.toggle("long", (page ? page.title : "AN ORGANISM").length > 8);
+      const side = plate.getBoundingClientRect();
+      if (side.width && side.bottom <= ways.top - 6 && side.right <= Math.max(ways.right, 0) + 1) return;
+      plate.classList.remove("side");
+    }
     let box = plate.getBoundingClientRect();
     const clear = ["organism-ways", "organism-pick"].every((id) => {
       const other = $(id).getBoundingClientRect();
       return !other.width || box.right + 8 <= other.left || box.left >= other.right + 8 || box.bottom <= other.top - 8;
     });
-    if (clear && box.width) return;
+    if (clear && box.width && !sideways) return;  // (sideways it would lie on the picture)
     // Where the corners leave no room at the bottom (a phone held upright): at the top
     // right, beside the words of the card and no lower than the card, so that the picture,
     // which keeps clear of the card, does not move for it (the user, 2026-11-23: "on my
@@ -23984,7 +24084,7 @@ window.RetroLife.app.worlds = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.rings = function (ctx) {
-  const { $, cellGraph, data, flash, graph, graphSvg, hint, logic, organismCanvas, picture, pixel, renderer, requestDraw, savePrefs, state } = ctx;
+  const { $, cellGraph, data, flash, graph, graphSvg, hint, logic, organismCanvas, picture, renderer, requestDraw, savePrefs, state } = ctx;
   const FULL_FROM = 44;       // pixels from cell to cell, from which the view GRAPH draws every arrow with its head ...
   const FULL_CELLS = 400;     // ... and the cells of the window up to which it does
   const FORCES_NODES = 60000; // nodes up to which the view GRAPH places by forces (about a second of work, once)
@@ -24140,11 +24240,13 @@ window.RetroLife.app.rings = function (ctx) {
     const theme = renderer.theme();
     // In this view every alive cell has one colour, whatever its age (the user,
     // 2026-11-22: "Living cells should have one color. Life edges and inner living edges
-    // maybe could have different color"): the colour of a young cell for the cell and its
-    // face, the colour of the just born for the lines that carry life. The cords across
-    // the face are a lighter tint of the cell's colour (the user, the same day: "the
-    // edges going trough the cell's face are red, just like the face ... make the edges
-    // slightly different color").
+    // maybe could have different color"): the colour of a young cell for its nodes (the
+    // beads), the colour of the just born for the lines that carry life. The cords across
+    // are a lighter tint of the cell's colour (the user, the same day: "the edges going
+    // trough the cell's face are red, just like the face ... make the edges slightly
+    // different color"). No face and no pad since 2026-12-06 (the developer: "Remove the
+    // 'face', and just keep the graph representation. But keep the coloring of the
+    // sub-graph, to signal that it is alive"): the graph alone, its colours say alive.
     const looks = picture.looksFor(theme);
     /** @param {number[]} rgb */
     const css = (rgb) => "rgb(" + rgb.join(",") + ")";
@@ -24163,9 +24265,10 @@ window.RetroLife.app.rings = function (ctx) {
     const made = cellGraph.draw(graphSvg, {
       nodes: seen.nodes.map((node, k) => ({ node, group: Math.floor(k / graph.DOORS) })),
       places,
-      // an alive cell wears a face in its ring, as on the map (a plain square in a look without faces)
-      signs: { face: { rows: theme.plain ? pixel.PLAIN_CELL : pixel.CELLS.young, colours: { X: aliveColour, h: theme.light, o: theme.face } } },
-      groups: held.map((k) => seen.alive[k]).map((alive) => ({ colour: alive ? aliveColour : "", alive, sign: alive ? "face" : "" })),
+      // no pad under a ring; the middle of an alive ring takes a tap for its cell, as its face
+      // did until 2026-12-06 (its cords cross there: a tap there is the cell's, not a cord's)
+      pads: false,
+      groups: held.map((k) => seen.alive[k]).map((alive) => ({ colour: alive ? aliveColour : "", alive, tap: Boolean(alive) })),
       // a line out of an alive cell will carry "alive" when the next generation begins:
       // it has the colour of life
       arrows: seen.arrows.map((arrow) => {
@@ -24269,7 +24372,8 @@ window.RetroLife.app.rings = function (ctx) {
 // the screen GRAPH of the second rule, Bounce Gas II (round 33): a window of the world drawn as
 // the graph of wolframs_game_of_life.model_blocks, every cell three nodes and its triangle, every
 // block a ring of four; its window (where it lies, how much it shows, moved by a drag or a tap
-// on the small map), its legend and its counts
+// on the small map) and its counts (no legend on the picture since 2026-12-06: its marks are in
+// the menu, What this is, #graph-blocks)
 //
 // A section of the page (see app.js): window.RetroLife.app.blockgraph(ctx) makes its functions
 // and returns the ones other sections call; `init` binds its events once all sections exist.
@@ -24350,15 +24454,13 @@ window.RetroLife.app.blockgraph = function (ctx) {
     return which === 0 ? [x + POST * outX, y - POST * 0.5 * outY] : [x - POST * 0.5 * outX, y + POST * outY];
   }
 
-  // the room of the picture: clear of the card at the top, the small map and the zoom at the
-  // bottom, and the legend
+  // the room of the picture: clear of the card at the top and of the small map and the zoom at
+  // the bottom (no legend on the picture since 2026-12-06: its room is the picture's)
   function room() {
     const box = organismCanvas.getBoundingClientRect();
     const pick = $("organism-pick").getBoundingClientRect();
     const ways = $("organism-ways").getBoundingClientRect();
-    const legend = $("blocks-legend").getBoundingClientRect();
-    const above = legend.height ? Math.max(0, Math.min(pick.top, ways.top) - legend.top) + 6 : 6;
-    return { box, room: logic.organismRoom(box, $("hud").getBoundingClientRect(), pick, ways, above) };
+    return { box, room: logic.organismRoom(box, $("hud").getBoundingClientRect(), pick, ways, 6, document.body.dataset.split === "1") };
   }
 
   /** @type {BlockgraphPart["drawBlockGraph"]} */
@@ -24391,7 +24493,6 @@ window.RetroLife.app.blockgraph = function (ctx) {
       const seen = blocks.windowGraph(world.cells, width, height, phase, top, left, size.rows, size.columns, edge, world.rule);
       last = { top, left, rows: size.rows, columns: size.columns, pitch: size.pitch, nodes: seen.nodes.length, arrows: seen.arrows.length, window: seen };
       draw(seen, top, left, size, space, box, theme, mark);
-      showLegend(top, left, size, phase, theme, mark);
     }
     setPixels("hud-nodes", number(last.nodes) + " NODES");
     setPixels("hud-relations", number(last.arrows) + " ARROWS");
@@ -24464,8 +24565,8 @@ window.RetroLife.app.blockgraph = function (ctx) {
     const css = (rgb) => "rgb(" + rgb.join(",") + ")";
     const particle = css(/** @type {number[]} */ (looks.shades[2]));  // the one colour of a particle (the young colour, as on the map)
     const kinds = donut.squareColours(theme, mark);
-    const groups = seen.cells.map((cell) => ({ colour: world.cells[cell] ? particle : "", alive: Boolean(world.cells[cell]), sign: "" }));
-    for (let k = 3 * inWindow; k < seen.nodes.length; k++) groups.push({ colour: "", alive: false, sign: "" });
+    const groups = seen.cells.map((cell) => ({ colour: world.cells[cell] ? particle : "", alive: Boolean(world.cells[cell]) }));
+    for (let k = 3 * inWindow; k < seen.nodes.length; k++) groups.push({ colour: "", alive: false });
     const arrows = seen.arrows.map((arrow) => {
       // a ring of four, and with walls what is left of an odd block that a wall cuts (a ring of
       // two, or in a corner of three): the same colour and marking as the rings of their kind
@@ -24489,45 +24590,9 @@ window.RetroLife.app.blockgraph = function (ctx) {
     // the window in the middle of the room, every node on its place for good
     const x0 = space.left + (space.right - space.left - size.columns * size.pitch) / 2;
     const y0 = space.top + (space.bottom - space.top - size.rows * size.pitch) / 2;
-    cellGraph.draw(graphSvg, { nodes, places, groups, arrows, signs: {} }, { width: box.width, height: box.height, detail: "full", frame: { scale: unit, x: x0, y: y0 } });
+    cellGraph.draw(graphSvg, { nodes, places, groups, arrows }, { width: box.width, height: box.height, detail: "full", frame: { scale: unit, x: x0, y: y0 } });
     graphSvg.dataset.blocks = "1";
     graphSvg.dataset.window = [top, left, size.rows, size.columns].join(",");
-  }
-
-  // the legend beside the picture: which piece of the world, what a ring of four and a particle
-  // look like, whose turn it is (the developer is not a physicist: plain words)
-  /**
-   * @param {number} top
-   * @param {number} left
-   * @param {{ columns: number, rows: number }} size
-   * @param {number} phase
-   * @param {Theme} theme
-   * @param {{ next: number, marked: boolean }} mark
-   */
-  function showLegend(top, left, size, phase, theme, mark) {
-    const { width, height } = state.world;
-    // (from 1; a window over the border of the world, which wraps round, in two runs)
-    const span = (/** @type {number} */ first, /** @type {number} */ count, /** @type {number} */ all) =>
-      first + count <= all ? (first + 1) + " to " + (first + count) : (first + 1) + " to " + all + " and 1 to " + (first + count - all);
-    $("blocks-piece").textContent = "Rows " + span(top, size.rows, height) + ", columns " + span(left, size.columns, width) +
-      " of " + width + " x " + height;
-    const kinds = donut.squareColours(theme, mark);
-    $("blocks-even").style.color = "rgb(" + kinds.even.join(",") + ")";
-    $("blocks-odd").style.color = "rgb(" + kinds.odd.join(",") + ")";
-    $("blocks-zigzag").style.color = "rgb(" + kinds.even.join(",") + ")";  // (Critters, round 46)
-    $("blocks-round").style.color = "rgb(" + kinds.odd.join(",") + ")";
-    $("blocks-cut").style.color = "rgb(" + kinds.odd.join(",") + ")";
-    // (what the edge makes of a block: only with walls and at the open edge, the same rings)
-    const edge = edgeNow();
-    $("blocks-walls").hidden = !blocks.cut(edge);
-    if (blocks.cut(edge)) {
-      $("blocks-cut-says").textContent = edge === "open"
-        ? "cut by the open edge: a ring of two, or in a corner of three (two posts); at its turn its particles leave the world"
-        : "cut by a wall: a ring of two, or in a corner of three (two posts)";
-    }
-    $("blocks-particle").style.color = "rgb(" + /** @type {number[]} */ (picture.looksFor(theme).shades[2]).join(",") + ")";
-    setPixels("blocks-turn", logic.blockTurnWords(phase));
-    $("blocks-turn-says").textContent = "every cross arrow leaves its corner in an " + (phase ? "odd" : "even") + " ring";
   }
 
   // ---- moving the window: in whole blocks, by a drag on the picture or a tap on the small map
@@ -25142,22 +25207,21 @@ window.RetroLife.app.cube = function (ctx) {
   }
 
   // the legend beside the picture, in plain words (on the map only whose turn it is since
-  // 2026-12-02: what its shapes and lines mean is in the menu, #cube-marks)
+  // 2026-12-02: what its shapes and lines mean is in the menu, #cube-marks; on GRAPH none since
+  // 2026-12-06, the developer: "such texts should not be shown": its marks are in the menu,
+  // #graph-cube, and app.css hides the legend there)
   /**
    * @param {Theme} theme
    * @param {{ next: number, marked: boolean }} mark
    */
   function showLegend(theme, mark) {
     document.body.dataset.cubeShows = state.view;
+    if (state.view === "organism") return;
     const kinds = donut.squareColours(theme, mark);
     const css = (/** @type {number[]} */ c) => "rgb(" + c.join(",") + ")";
     $("cube-lit").style.color = theme.young;
     $("cube-even").style.color = css(kinds.even);
     $("cube-odd").style.color = css(kinds.odd);
-    $("cube-graph-even").style.color = css(kinds.even);
-    $("cube-graph-odd").style.color = css(kinds.odd);
-    $("cube-graph-particle").style.color = theme.young;
-    $("cube-graph-post").style.color = theme.star;
     const phase = ctx.life.phaseOf(state.world);
     const side = state.world.width;
     const edge = edgeNow();
@@ -25168,16 +25232,8 @@ window.RetroLife.app.cube = function (ctx) {
       ? "the edges of the blocks' cubes, drawn for the blocks round the " + LINK_WINDOW + " x " + LINK_WINDOW + " x " + LINK_WINDOW + " cells in the middle (all of them would be a solid mass)"
       : "the edges of the blocks' cubes, every block") +
       (blocks3d.ends(edge) ? "; a block the edge cuts keeps the edges between its cells" : "");
-    if (shown && shown.window) {
-      const { from, n, place, posts } = shown.window;
-      $("cube-window").textContent = "The window: layers, rows and columns " + (from + 1) + " to " + (from + n) + " of " + side +
-        (place === "corner" ? ", in the first corner of the cube, at the walls" : ", in the middle of the cube");
-      $("cube-graph-posts").hidden = posts === 0;
-    }
     setPixels("cube-turn", logic.blockTurnWords(phase));
-    $("cube-turn-says").textContent = state.view === "organism"
-      ? "every cross arrow leaves its corner in an " + (phase ? "odd" : "even") + " cube"
-      : "the " + (phase ? "odd" : "even") + " blocks act in the next step";
+    $("cube-turn-says").textContent = "the " + (phase ? "odd" : "even") + " blocks act in the next step";
   }
 
   // The row MIDDLE / CORNER of the menu (round 40): which is pressed; the corner can be chosen
@@ -27211,6 +27267,14 @@ window.RetroLife.app.rules = function (ctx) {
       ? "The rules: " + model.counts[0] + " of the model and " + model.counts[1] + " that its edge adds"
       : "The rules of the model";
     $("hud-relations").title = "The rule shown, in the order of the chooser";
+    // (the same in the rule's card, where it is seen since 2026-12-06: the card at the top says the
+    // world and the screen only)
+    setPixels("rules-number", "RULE " + (at + 1) + " OF " + rulesShown().length);
+    setPixels("rules-count", logic.rulesCountWords(model.counts));
+    setPixels("rules-edge", model.edgeTitle);
+    $("rules-number").title = $("hud-relations").title;
+    $("rules-count").title = $("hud-nodes").title;
+    $("rules-edge").title = $("hud-alive").title;
     return performance.now() - begin;
   }
 
@@ -27297,7 +27361,7 @@ window.RetroLife.app.rules = function (ctx) {
         };
       }),
       places: nodes.map((k) => rule.nodes[k][2]),
-      groups: [{ colour: "", alive: false, sign: "" }],
+      groups: [{ colour: "", alive: false }],
       arrows: arrows.map((k) => {
         const [a, b, kindAt, st, bend] = rule.arrows[k];
         const kind = partsNow().arrowParts[kindAt][0];
@@ -27417,7 +27481,7 @@ window.RetroLife.app.rules = function (ctx) {
           (full.has(node[0]) ? " full" : "") + (lit.node === node[0] ? " on" : ""),
       })),
       places: picture.nodes.map((node) => [/** @type {number} */ (node[2]), /** @type {number} */ (node[3])]),
-      groups: [{ colour: "", alive: false, sign: "" }],
+      groups: [{ colour: "", alive: false }],
       arrows: picture.arrows.map(([a, b, mark, angle]) => ({
         // (a loop's direction, or the bend of an arrow of a zigzag square of Critters, round 46)
         nodes: [/** @type {number} */ (a), /** @type {number} */ (b)], bend: a === b || angle !== null ? /** @type {number} */ (angle) : undefined,
@@ -28012,7 +28076,8 @@ window.RetroLife.app.rules = function (ctx) {
 // graph the game writes down from the cells handed once to the rewriting engine with the rule's
 // rules, and from then on rewritten by the engine alone (plaingraph.js); one generation and
 // start/stop step it, back takes kept steps; drawn with forces, standing still; every node a
-// circle, every arrow a line with a head, one look for all
+// circle, every arrow a line with a head, one look for all; no words on the picture (2026-12-06)
+// but a limit that stops it, in the hint; zoomed and moved by the hand alone (2026-12-06)
 //
 // A section of the page (see app.js): window.RetroLife.app.plain(ctx) makes its functions and
 // returns the ones other sections call; `init` binds its events once all sections exist.
@@ -28024,11 +28089,17 @@ window.RetroLife.app.rules = function (ctx) {
 // every time it reads back as a world at rest, that world is taken as the next generation
 // (life.adopt), so the map and the other screens stay true; nothing is computed from cells while
 // the view is on.
+//
+// The developer (2026-12-06): "the Plain Graph view should be also zoomable, and movable with the
+// hand. The Plain Graph shouldn't contain texts either what is hapenning." A flat picture is fitted
+// until the hand zooms (the wheel, two fingers, minus and plus of the menu) or moves it (a drag
+// with any button or one finger; two fingers move it too); FIT (key 0) or TIDY fit it again. A
+// step never moves it. In space a drag turns the graph and the wheel or two fingers zoom, as before.
 "use strict";
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.plain = function (ctx) {
-  const { $, TAP, data, forms, hint, life, logic, number, render, renderer, requestDraw, setPixels, state } = ctx;
+  const { $, TAP, data, flash, forms, hint, life, logic, number, render, renderer, requestDraw, setPixels, state } = ctx;
   const plainApi = window.RetroLife.plain;
   const edits = window.RetroLife.edits;
   const canvas = /** @type {HTMLCanvasElement} */ ($("plain"));
@@ -28039,10 +28110,16 @@ window.RetroLife.app.plain = function (ctx) {
   const NODE = 0.05;    // the radius of a node, in cells
   const LANE = 0.08;    // two arrows along the same two nodes lie this far apart at their middle, in cells
   const MARGIN = 0.6;   // cells of room round the world in the picture
+  const ZOOM_STEP = 1.5;  // minus and plus of the menu (ORGANISMS, WINDOW) zoom by this
 
-  /** @type {{ plain: PlainGraph, world: World, version: number, key: string, since: number, frame: { key: string, scale: number, x: number, y: number } | null, before: { nodes: number, arrows: number } | null, stop: string, names: string[], drawMs: number, stepMs: number, rest: boolean, read: PlainRead | null } | null} */
+  /** @typedef {{ key: string, scale: number, x0: number, y0: number, width: number, height: number }} PlainFit */
+  /** @type {{ plain: PlainGraph, world: World, version: number, key: string, since: number, fit: PlainFit | null, frame: { scale: number, x: number, y: number } | null, stop: string, names: string[], drawMs: number, stepMs: number, rest: boolean } | null} */
   let shown = null;
   const camera = { ...START };
+  // the camera of a flat picture where the hand left it (2026-12-06), for worlds of one shape; null:
+  // fitted (another shape of world, TIDY and FIT fit it again)
+  /** @type {{ key: string, camera: Camera } | null} */
+  let held = null;
   let cardKey = "";
 
   // (round 47, part 3: while the world plays freely edited rules the third screen is PLAIN GRAPH
@@ -28085,7 +28162,7 @@ window.RetroLife.app.plain = function (ctx) {
     const { key, model, rules } = rulesNow();
     if (shown && shown.world === world && shown.version === world.version && shown.key === key) return shown;
     const plain = plainApi.create(world, rules, { space: model.space });
-    shown = { plain, world, version: world.version, key, since: 0, frame: null, before: null, stop: "", names: rules.map((rule) => rule.name), drawMs: 0, stepMs: 0, rest: true, read: null };
+    shown = { plain, world, version: world.version, key, since: 0, fit: null, frame: null, stop: "", names: rules.map((rule) => rule.name), drawMs: 0, stepMs: 0, rest: true };
     return shown;
   }
 
@@ -28098,20 +28175,18 @@ window.RetroLife.app.plain = function (ctx) {
     }
     const now = ensure();
     const begin = performance.now();
-    const counted = plainApi.counts(now.plain);
     const done = plainApi.step(now.plain);
     now.stepMs = performance.now() - begin;
     if (done.over || done.finished) {
       ctx.pause();
+      // (limits are said, round 47: since 2026-12-06 in the hint alone, the picture has no words)
       now.stop = logic.plainStopWords(done.over, done.over ? now.names[done.over.rule] || "" : "");
       hint(now.stop, 6400);
       requestDraw();
       return;
     }
-    now.before = counted;
     now.since++;
     const read = done.read;
-    now.read = read;
     now.rest = Boolean(read && read.rest && read.cells);
     if (read && read.rest && read.cells) {
       // a whole generation: the world takes it (every screen and back go on from it)
@@ -28133,9 +28208,8 @@ window.RetroLife.app.plain = function (ctx) {
       return;
     }
     shown.stop = "";
-    shown.before = null;
-    shown.read = plainApi.read(shown.plain);
-    shown.rest = Boolean(shown.read.rest && shown.read.cells);
+    const read = plainApi.read(shown.plain);
+    shown.rest = Boolean(read.rest && read.cells);
     if (went.adopted) {
       life.back(state.world);
       shown.version = state.world.version;
@@ -28154,12 +28228,62 @@ window.RetroLife.app.plain = function (ctx) {
     if (!plainOn() || !fitsNow()) return;
     const now = ensure();
     plainApi.tidy(now.plain);
-    now.frame = null;
-    camera.yaw = START.yaw;
-    camera.pitch = START.pitch;
-    camera.zoom = START.zoom;
-    ctx.flash("plain-tidy");
+    now.fit = null;
+    held = null;
+    Object.assign(camera, START);
+    flash("plain-tidy");
     requestDraw();
+  }
+
+  // ---- the hand: a flat picture zoomed and moved (2026-12-06), a picture in space turned and zoomed
+
+  /** the shape of the world shown: a camera the hand left is kept for worlds of this shape */
+  const shapeKey = () => [state.world.rule, state.world.width, state.world.height, state.world.depth].join("|");
+
+  /** @param {PlainFit} fit */
+  const limitsOf = (fit) => logic.plainLimits(fit.scale, fit.width, fit.height);
+
+  // the camera of a flat picture: where the hand left it, else fitted
+  /** @param {PlainFit} fit */
+  function cameraOf(fit) {
+    if (held && held.key === shapeKey()) return logic.clampedCamera(held.camera, limitsOf(fit));
+    return logic.plainFitted(fit.scale, fit.width, fit.height);
+  }
+
+  // the hand put the camera here: kept (or forgotten where it is the fitted one) and drawn
+  /** @param {PlainFit} fit @param {Camera} moved */
+  function hold(fit, moved) {
+    const fitted = logic.plainFitted(fit.scale, fit.width, fit.height);
+    const same = moved.x === fitted.x && moved.y === fitted.y && moved.scale === fitted.scale;
+    held = same ? null : { key: shapeKey(), camera: moved };
+    requestDraw();
+  }
+
+  // what the hand works on now in a flat picture: the room, its fitted region, the camera; null
+  // where no flat picture is shown
+  function handHere() {
+    if (!shown || !plainOn() || !fitsNow() || shown.plain.dims === 3) return null;
+    const space = room();
+    const fit = fitOf(shown, space);
+    return { space, fit, limits: limitsOf(fit), camera: cameraOf(fit), view: { width: space.right - space.left, height: space.bottom - space.top } };
+  }
+
+  /** @type {PlainPart["fitPlain"]} */
+  function fitPlain() {
+    held = null;
+    Object.assign(camera, START);
+    requestDraw();
+  }
+
+  /** @type {PlainPart["zoomPlain"]} */
+  function zoomPlain(by) {
+    if (shown && shown.plain.dims === 3) {
+      camera.zoom = Math.max(ZOOM.least, Math.min(ZOOM.most, camera.zoom * ZOOM_STEP ** by));
+      requestDraw();
+      return;
+    }
+    const hand = handHere();
+    if (hand) hold(hand.fit, logic.zoomedCamera(hand.camera, hand.view, hand.view.width / 2, hand.view.height / 2, ZOOM_STEP ** by, hand.limits));
   }
 
   /** @type {PlainPart["showModes"]} */
@@ -28178,15 +28302,16 @@ window.RetroLife.app.plain = function (ctx) {
   /** @param {string} hex */
   const rgbOf = (hex) => render.rgbOf(hex);
 
-  // the room of the picture: clear of the card at the top and of the legend and buttons at the bottom
-  // (the legend has one height whatever it says, app.css: the room does not follow a text)
+  // the room of the picture: clear of the card at the top and of the buttons at the bottom (no words
+  // under it since 2026-12-06)
   function room() {
     const box = canvas.getBoundingClientRect();
     const hud = $("hud").getBoundingClientRect();
-    const legend = $("plain-legend").getBoundingClientRect();
     const ways = $("organism-ways").getBoundingClientRect();
+    // (a split desktop: the card and the controls lie in the column, the picture has its part, 2026-12-06)
+    if (document.body.dataset.split === "1") return { box, left: logic.SPLIT_MARGIN, right: box.width - logic.SPLIT_MARGIN, top: logic.SPLIT_MARGIN, bottom: box.height - logic.SPLIT_MARGIN };
     const top = Math.max(8, hud.bottom - box.top + 6);
-    const below = Math.min(legend.height ? legend.top : box.bottom, ways.height ? ways.top : box.bottom);
+    const below = ways.height ? ways.top : box.bottom;
     const bottom = Math.max(top + 40, below - box.top - 6);
     return { box, left: 8, right: box.width - 8, top, bottom };
   }
@@ -28194,38 +28319,54 @@ window.RetroLife.app.plain = function (ctx) {
   /** @type {PlainPart["drawPlain"]} */
   function drawPlain() {
     const begin = performance.now();
-    const world = state.world;
     const fits = fitsNow();
     document.body.dataset.plainOff = fits ? "0" : "1";
+    setPixels("organism-size", "");
+    setPixels("zoom-size", "");
     if (!fits) {
       showCard();
       const c = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
       c.clearRect(0, 0, canvas.width, canvas.height);
       setPixels("hud-nodes", "");
       setPixels("hud-relations", "");
+      for (const id of ["zoom-in", "zoom-out", "zoom-fit"]) $(id).disabled = true;
       return performance.now() - begin;
     }
     const now = ensure();
     const theme = renderer.theme();
     const counted = plainApi.counts(now.plain);
-    // (the words first, then the picture in the room they leave)
+    // (the counts on the card at the top; no words on the picture, 2026-12-06)
     setPixels("hud-nodes", number(counted.nodes) + " NODES");
     setPixels("hud-relations", number(counted.arrows) + " ARROWS");
     $("hud-nodes").title = "The nodes of the world's graph, every one drawn";
     $("hud-relations").title = "The arrows of the world's graph, every one drawn";
-    setPixels("organism-size", "");
-    $("plain-line").textContent = logic.plainLine(counted.nodes, counted.arrows, now.before, now.plain.last, now.names);
-    // (round 47, part 3: played by freely edited rules, whether the graph is a world now)
-    $("plain-step").textContent = ctx.freePlays()
-      ? logic.plainFreeWords(now.read ? { cells: Boolean(now.read.cells), rest: now.read.rest, why: now.read.why } : null)
-      : logic.plainStepWords(world.rule, now.since);
-    $("plain-stop").textContent = now.stop;
-    $("plain-stop").hidden = !now.stop;
     const detail = now.plain.dims === 3 ? "full" : drawFlat(now, theme, counted.nodes);
     if (now.plain.dims === 3) drawSpace(now, theme);
     canvas.dataset.detail = detail;
+    showZoom(now);
     now.drawMs = performance.now() - begin;
     return now.drawMs;
+  }
+
+  // minus, plus and FIT of the menu (ORGANISMS, WINDOW) for the picture shown: greyed out at the
+  // ends of the zoom, FIT where the picture is as it opened
+  /** @param {NonNullable<typeof shown>} now */
+  function showZoom(now) {
+    let closest, furthest, opened;
+    if (now.plain.dims === 3) {
+      closest = camera.zoom >= ZOOM.most;
+      furthest = camera.zoom <= ZOOM.least;
+      opened = camera.yaw === START.yaw && camera.pitch === START.pitch && camera.zoom === START.zoom;
+    } else {
+      const fit = /** @type {PlainFit} */ (now.fit);
+      const seen = cameraOf(fit), limits = limitsOf(fit);
+      closest = seen.scale >= limits.max;
+      furthest = seen.scale <= limits.min;
+      opened = !held || held.key !== shapeKey();
+    }
+    $("zoom-in").disabled = closest;
+    $("zoom-out").disabled = furthest;
+    $("zoom-fit").disabled = opened;
   }
 
   // the card of a world too large: why, and a button that opens its middle on a size that plays
@@ -28244,13 +28385,13 @@ window.RetroLife.app.plain = function (ctx) {
     if (side) setPixels("plain-smaller", words.button);
   }
 
-  // the frame of a flat picture: the world (where it wraps round) or every node, fitted into the
-  // room once, kept until TIDY, another graph or another size of the screen (nothing moves when a
-  // node is made or a word changes)
+  // the fitted region of a flat picture: the world (where it wraps round) or every node, with a
+  // margin, fitted into the room once, kept until TIDY, another graph or another size of the screen
+  // (nothing moves when a node is made)
   /** @param {NonNullable<typeof shown>} now @param {{ box: DOMRect, left: number, right: number, top: number, bottom: number }} space */
-  function frameOf(now, space) {
+  function fitOf(now, space) {
     const key = space.box.width + "|" + space.box.height;
-    if (now.frame && now.frame.key === key) return now.frame;
+    if (now.fit && now.fit.key === key) return now.fit;
     const plain = now.plain;
     let x0 = 0, y0 = 0, x1 = plain.shape.width, y1 = plain.shape.height;
     if (!plain.period) {
@@ -28260,12 +28401,17 @@ window.RetroLife.app.plain = function (ctx) {
         x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
       }
     }
-    const scale = Math.min((space.right - space.left) / (x1 - x0 + 2 * MARGIN), (space.bottom - space.top) / (y1 - y0 + 2 * MARGIN));
-    now.frame = {
-      key, scale,
-      x: (space.left + space.right) / 2 - ((x0 + x1) / 2) * scale,
-      y: (space.top + space.bottom) / 2 - ((y0 + y1) / 2) * scale,
-    };
+    const width = x1 - x0 + 2 * MARGIN, height = y1 - y0 + 2 * MARGIN;
+    const scale = Math.min((space.right - space.left) / width, (space.bottom - space.top) / height);
+    now.fit = { key, scale, x0: x0 - MARGIN, y0: y0 - MARGIN, width, height };
+    return now.fit;
+  }
+
+  // the frame of a flat picture: fitted, or where the hand put it (2026-12-06)
+  /** @param {NonNullable<typeof shown>} now @param {{ box: DOMRect, left: number, right: number, top: number, bottom: number }} space */
+  function frameOf(now, space) {
+    const fit = fitOf(now, space);
+    now.frame = logic.plainFrame(cameraOf(fit), { x: fit.x0, y: fit.y0 }, space);
     return now.frame;
   }
 
@@ -28319,6 +28465,14 @@ window.RetroLife.app.plain = function (ctx) {
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     c.fillStyle = theme.space;
     c.fillRect(0, 0, space.box.width, space.box.height);
+    // (zoomed or moved by the hand, the picture keeps to its room: the card at the top and the
+    // buttons at the bottom stay on the plain ground, readable)
+    c.save();
+    if (held && held.key === shapeKey()) {
+      c.beginPath();
+      c.rect(space.left, space.top, space.right - space.left, space.bottom - space.top);
+      c.clip();
+    }
     const ink = theme.star;
     const plain = now.plain;
     const px = (/** @type {number[]} */ p) => [frame.x + p[0] * unit, frame.y + p[1] * unit];
@@ -28340,11 +28494,17 @@ window.RetroLife.app.plain = function (ctx) {
     c.lineCap = "round";
     const head = Math.max(3, Math.min(9, unit * 0.09));
     const heads = new Path2D();
+    // (an arrow with both ends beyond the same side of the room is not drawn: zoomed in, most are)
+    const near = unit * 0.3 + head;
+    const side = (/** @type {number} */ x, /** @type {number} */ y) =>
+      (x < space.left - near ? 1 : 0) | (x > space.right + near ? 2 : 0) | (y < space.top - near ? 4 : 0) | (y > space.bottom + near ? 8 : 0);
     c.beginPath();
     piecesOf(plain, (from, to, a, b) => {
       const [sx, sy] = px(from);
       const [ex0, ey0] = px(to);
+      const away = side(sx, sy) & side(ex0, ey0);
       if (detail !== "full") {
+        if (away) return;
         c.moveTo(sx, sy);
         c.lineTo(ex0, ey0);
         return;
@@ -28353,6 +28513,7 @@ window.RetroLife.app.plain = function (ctx) {
       const count = total.get(key) || 1;
       const lane = taken.get(key) || 0;
       taken.set(key, lane + 1);
+      if (away) return;
       const dx = ex0 - sx, dy = ey0 - sy;
       const length = Math.hypot(dx, dy) || 1;
       const ux = dx / length, uy = dy / length;
@@ -28378,6 +28539,7 @@ window.RetroLife.app.plain = function (ctx) {
       c.beginPath();
       for (const p of plain.places.values()) {
         const [x, y] = px(p);
+        if (side(x, y)) continue;
         c.moveTo(x + radius, y);
         c.arc(x, y, radius, 0, 2 * Math.PI);
       }
@@ -28389,6 +28551,7 @@ window.RetroLife.app.plain = function (ctx) {
         c.fillRect(x - dot / 2, y - dot / 2, dot, dot);
       }
     }
+    c.restore();
     return detail;
   }
 
@@ -28410,19 +28573,22 @@ window.RetroLife.app.plain = function (ctx) {
   /** @type {PlainPart["plainView"]} */
   function plainView() {
     if (!plainOn()) return null;
-    if (!fitsNow() || !shown) return { nodes: 0, arrows: 0, steps: 0, kept: 0, detail: "", placedMs: 0, drawMs: 0, stepMs: 0, cells: null, rest: false, over: "", fits: fitsNow(), dims: 0, places: 0, frame: null };
+    if (!fitsNow() || !shown) return { nodes: 0, arrows: 0, steps: 0, since: 0, kept: 0, detail: "", placedMs: 0, drawMs: 0, stepMs: 0, cells: null, rest: false, over: "", fits: fitsNow(), dims: 0, places: 0, frame: null, held: false, zoom: 0 };
     const counted = plainApi.counts(shown.plain);
     const read = plainApi.read(shown.plain);
     return {
-      nodes: counted.nodes, arrows: counted.arrows, steps: shown.plain.steps, kept: shown.plain.history.length, detail: canvas.dataset.detail || "",
+      nodes: counted.nodes, arrows: counted.arrows, steps: shown.plain.steps, since: shown.since, kept: shown.plain.history.length, detail: canvas.dataset.detail || "",
       placedMs: shown.plain.placedMs, drawMs: shown.drawMs, stepMs: shown.stepMs, cells: read.cells ? Array.from(read.cells) : null, rest: read.rest,
       over: shown.stop, fits: true, dims: shown.plain.dims, places: shown.plain.places.size,
       frame: shown.frame ? [shown.frame.scale, shown.frame.x, shown.frame.y] : null,
+      held: Boolean(held && held.key === shapeKey()), zoom: camera.zoom,
     };
   }
 
   return {
     drawPlain,
+    fitPlain,
+    zoomPlain,
     plainBack,
     plainCanGoBack,
     plainOn,
@@ -28447,15 +28613,26 @@ window.RetroLife.app.plain = function (ctx) {
         });
       }
       // in space a drag turns the graph, two fingers or the wheel zoom (as the cube of app-cube.js);
-      // a flat picture takes no touch
+      // a flat picture (2026-12-06): a drag (any button, one finger) moves it, two fingers move and
+      // zoom it, the wheel zooms at the pointer; a move shorter than TAP moves nothing
       /** @type {Map<number, { x: number, y: number }>} */
       const fingers = new Map();
       /** @type {{ id: number, x: number, y: number, moved: boolean } | null} */
-      let held = null;
+      let press = null;
       let spread = 0, spreadZoom = 1;
+      // two fingers on a flat picture: the camera and the fingers when the second came down
+      /** @type {{ from: Camera, grip: { middle: { x: number, y: number }, distance: number } } | null} */
+      let pinch = null;
       const spreadNow = () => {
         const [a, b] = Array.from(fingers.values());
         return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+      // the fingers as a grip on the room of a flat picture: their middle (from the room's corner) and how far apart
+      /** @param {{ space: { left: number, top: number } }} hand */
+      const gripOf = (hand) => {
+        const [a, b] = Array.from(fingers.values());
+        const box = canvas.getBoundingClientRect();
+        return { middle: { x: (a.x + b.x) / 2 - box.left - hand.space.left, y: (a.y + b.y) / 2 - box.top - hand.space.top }, distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) };
       };
       const inSpace = () => plainOn() && Boolean(shown) && shown !== null && shown.plain.dims === 3;
       const turn = (/** @type {number} */ yaw, /** @type {number} */ pitch, /** @type {number} */ zoom) => {
@@ -28465,13 +28642,15 @@ window.RetroLife.app.plain = function (ctx) {
         requestDraw();
       };
       canvas.addEventListener("pointerdown", (event) => {
-        if (!inSpace()) return;
+        const hand = inSpace() ? null : handHere();
+        if (!inSpace() && !hand) return;
         canvas.setPointerCapture?.(event.pointerId);
         fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-        held = fingers.size === 1 ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false } : null;
+        press = fingers.size === 1 ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false } : null;
         if (fingers.size === 2) {
           spread = spreadNow();
           spreadZoom = camera.zoom;
+          pinch = hand ? { from: hand.camera, grip: gripOf(hand) } : null;
         }
       });
       canvas.addEventListener("pointermove", (event) => {
@@ -28479,24 +28658,45 @@ window.RetroLife.app.plain = function (ctx) {
         const before = /** @type {{ x: number, y: number }} */ (fingers.get(event.pointerId));
         fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
         if (fingers.size === 2 && spread) {
-          turn(camera.yaw, camera.pitch, spreadZoom * spreadNow() / spread);
+          if (inSpace()) turn(camera.yaw, camera.pitch, spreadZoom * spreadNow() / spread);
+          else {
+            const hand = handHere();
+            if (hand && pinch) hold(hand.fit, logic.pinchedCamera(pinch.from, pinch.grip, gripOf(hand), hand.view, hand.limits));
+          }
           return;
         }
-        if (!held || held.id !== event.pointerId) return;
-        if (Math.hypot(event.clientX - held.x, event.clientY - held.y) >= TAP) held.moved = true;
-        if (held.moved) turn(camera.yaw + (event.clientX - before.x) * TURN_PER_PIXEL, camera.pitch + (event.clientY - before.y) * TURN_PER_PIXEL, camera.zoom);
+        if (!press || press.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - press.x, event.clientY - press.y) >= TAP) press.moved = true;
+        if (!press.moved) return;
+        if (inSpace()) turn(camera.yaw + (event.clientX - before.x) * TURN_PER_PIXEL, camera.pitch + (event.clientY - before.y) * TURN_PER_PIXEL, camera.zoom);
+        else {
+          const hand = handHere();
+          if (hand) hold(hand.fit, logic.pannedCamera(hand.camera, event.clientX - before.x, event.clientY - before.y, hand.limits));
+        }
       });
       for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
         canvas.addEventListener(type, (event) => {
           fingers.delete(event.pointerId);
-          if (fingers.size < 2) spread = 0;
-          if (held && held.id === event.pointerId) held = null;
+          // (a finger left over moves nothing until it is lifted, as on the organism's window)
+          if (fingers.size < 2) {
+            spread = 0;
+            pinch = null;
+          }
+          if (press && press.id === event.pointerId) press = null;
         });
       }
       canvas.addEventListener("wheel", (event) => {
-        if (!inSpace()) return;
+        if (inSpace()) {
+          event.preventDefault();
+          turn(camera.yaw, camera.pitch, camera.zoom * Math.exp(-event.deltaY * 0.0015));
+          return;
+        }
+        const hand = handHere();
+        if (!hand) return;
         event.preventDefault();
-        turn(camera.yaw, camera.pitch, camera.zoom * Math.exp(-event.deltaY * 0.0015));
+        const box = canvas.getBoundingClientRect();
+        const factor = logic.wheelFactor(event.deltaY, event.deltaMode, event.ctrlKey);
+        hold(hand.fit, logic.zoomedCamera(hand.camera, hand.view, event.clientX - box.left - hand.space.left, event.clientY - box.top - hand.space.top, factor, hand.limits));
       }, { passive: false });
       canvas.addEventListener("contextmenu", (event) => event.preventDefault());
     },
@@ -28881,9 +29081,12 @@ window.RetroLife.app.world = function (ctx) {
   // (and anew when the window changes, entering full screen too: 2026-12-06, the developer saw the
   // phone's layout in full screen at 1280 x 800, which was only looked at on a change of screen)
   if (desk) desk.addEventListener("change", () => showSplit());
+  // (a low window splits the map and the surfaces only, 2026-12-06)
+  const low = window.matchMedia ? window.matchMedia(logic.LOW_QUERY) : null;
+  if (low) low.addEventListener("change", () => showSplit());
   /** @type {WorldPart["showSplit"]} */
   function showSplit() {
-    const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", Boolean(desk && desk.matches));
+    const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", Boolean(desk && desk.matches), Boolean(low && low.matches));
     const value = on ? "1" : "0";
     if (document.body.dataset.split !== value) document.body.dataset.split = value;
   }
