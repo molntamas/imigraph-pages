@@ -18693,7 +18693,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
             return [x / l, y / l];
           };
           const [tx, ty] = bend ? along(ex - mx, ey - my) : [ux, uy];
-          tip(ex, ey, tx, ty);
+          if (arrow.heads !== 0) tip(ex, ey, tx, ty);  // (0: the first piece of an arrow across the seam, PLAIN)
           if (arrow.heads === 2) {
             const [bx, by] = bend ? along(sx - mx, sy - my) : [-ux, -uy];
             tip(sx, sy, bx, by);
@@ -28574,6 +28574,7 @@ window.RetroLife.app.plain = function (ctx) {
   // line carries message nodes a few pixels apart, and dots of 1.5 pixels ran together like beads)
   const NODE = 0.02;    // the radius of a node, in cells
   const LANE = 0.08;    // two arrows along the same two nodes lie this far apart at their middle, in cells
+  const LOOP = 0.06;    // the radius of the circle of a loop, in cells (2026-12-07; GRAPH RULES' loopMarks)
   const MARGIN = 0.6;   // cells of room round the world in the picture
   const ZOOM_STEP = 1.5;  // minus and plus of the menu (ORGANISMS, WINDOW) zoom by this
   const CHUNK = 400;    // the pieces drawn in one path (drawFlat)
@@ -28886,27 +28887,48 @@ window.RetroLife.app.plain = function (ctx) {
     return now.frame;
   }
 
-  // The pieces of every arrow in the units of the places: [x0, y0 (, z0), x1, y1 (, z1)]; an
-  // arrow across the border of a world that wraps round twice, leaving its tail towards the
-  // nearest copy of its head and coming into its head from the nearest copy of its tail (as the
-  // map's own edges join; logic.seamPieces, which GRAPH of the block rules uses too).
-  /** @param {PlainGraph} plain @param {(from: number[], to: number[], a: number, b: number) => void} each */
-  function piecesOf(plain, each) {
+  // The pieces of every arrow in the units of the places, each with its kind: "whole" (the short way
+  // inside the picture); "leave" and "enter", an arrow across the border of a world that wraps round,
+  // drawn twice, leaving its tail towards the nearest copy of its head and coming into its head from
+  // the nearest copy of its tail (as the map's own edges join; logic.seamPieces, which GRAPH of the
+  // block rules uses too), its head on "enter" only; "loop", an arrow from a node to itself (the rules
+  // of Life make them within a generation), drawn as a small circle beside its node as GRAPH RULES
+  // draws it (2026-12-07, the developer: "on the conways life rules view I can see self loops ... but
+  // on the plain graph view I dont see such edges"; a line from a node to itself had no length).
+  // `tally` counts what is given to be drawn: PLAIN draws the graph, every arrow and node, and the
+  // browser check holds the count to the graph's (plainView, check_plain_graph; rules-organism-screen).
+  /** @typedef {{ arrows: number, loops: number, seam: number, unplaced: number, heads: number, circles: number, isolated: number, lone: number }} PlainTally */
+  /** @param {PlainGraph} plain @param {(from: number[], to: number[], a: number, b: number, kind: "whole" | "leave" | "enter" | "loop") => void} each @param {PlainTally} [tally] */
+  function piecesOf(plain, each, tally) {
     const flat = window.RetroLife.rewrite.arrowsOf(plain.graph);
     const period = plain.period;
     for (let k = 0; k < flat.length; k += 2) {
       const a = flat[k], b = flat[k + 1];
       const p = plain.places.get(a), q = plain.places.get(b);
-      if (!p || !q) continue;
-      const pieces = period ? logic.seamPieces(p, q, period) : null;
-      if (!pieces) {
-        each(p, q, a, b);
+      if (!p || !q) {
+        if (tally) tally.unplaced++;  // (never: every node has a place; the check holds it)
         continue;
       }
-      each(pieces[0][0], pieces[0][1], a, b);
-      each(pieces[1][0], pieces[1][1], a, b);
+      if (tally) tally.arrows++;
+      if (a === b) {
+        if (tally) tally.loops++;
+        each(p, p, a, b, "loop");
+        continue;
+      }
+      const pieces = period ? logic.seamPieces(p, q, period) : null;
+      if (!pieces) {
+        each(p, q, a, b, "whole");
+        continue;
+      }
+      if (tally) tally.seam++;
+      each(pieces[0][0], pieces[0][1], a, b, "leave");
+      each(pieces[1][0], pieces[1][1], a, b, "enter");
     }
   }
+  /** @returns {PlainTally} */
+  const freshTally = () => ({ arrows: 0, loops: 0, seam: 0, unplaced: 0, heads: 0, circles: 0, isolated: 0, lone: 0 });
+  /** @type {PlainTally | null} what the last picture was given to draw */
+  let lastTally = null;
 
   /** @param {NonNullable<typeof shown>} now @param {Theme} theme @returns {string} */
   function drawFlat(now, theme) {
@@ -28938,15 +28960,37 @@ window.RetroLife.app.plain = function (ctx) {
     const plain = now.plain;
     const px = (/** @type {number[]} */ p) => [frame.x + p[0] * unit, frame.y + p[1] * unit];
     const radius = Math.max(0.45, NODE * unit);
-    // two arrows along the same two nodes (whichever way) lie side by side
+    // two arrows along the same two nodes (whichever way) lie side by side; a node's loops lie on the
+    // side away from its neighbours ([x, y, loops]); a node no arrow touches is always seen
     /** @type {Map<string, number>} */
     const total = new Map();
-    if (detail === "full") {
-      piecesOf(plain, (from, to, a, b) => {
+    /** @type {Map<number, number[]>} */
+    const loopsAt = new Map();
+    /** @type {Set<number>} */
+    const touched = new Set();
+    piecesOf(plain, (from, to, a, b, kind) => {
+      touched.add(a);
+      touched.add(b);
+      if (kind === "loop") {
+        const at = loopsAt.get(a);
+        if (at) at[2]++; else loopsAt.set(a, [0, 0, 1]);
+        return;
+      }
+      if (detail === "full" && kind !== "enter") {
         const key = a < b ? a + "," + b : b + "," + a;
         total.set(key, (total.get(key) || 0) + 1);
+      }
+    });
+    if (loopsAt.size) {
+      piecesOf(plain, (from, to, a, b, kind) => {
+        if (kind === "loop") return;
+        const dx = to[0] - from[0], dy = to[1] - from[1], d = Math.hypot(dx, dy) || 1;
+        const at = loopsAt.get(a), bt = loopsAt.get(b);
+        if (at) { at[0] -= dx / d; at[1] -= dy / d; }
+        if (bt) { bt[0] += dx / d; bt[1] += dy / d; }
       });
     }
+    const tally = freshTally();
     /** @type {Map<string, number>} */
     const taken = new Map();
     c.strokeStyle = ink;
@@ -28970,7 +29014,9 @@ window.RetroLife.app.plain = function (ctx) {
     const side = (/** @type {number} */ x, /** @type {number} */ y) =>
       (x < space.left - near ? 1 : 0) | (x > space.right + near ? 2 : 0) | (y < space.top - near ? 4 : 0) | (y > space.bottom + near ? 8 : 0);
     c.beginPath();
-    piecesOf(plain, (from, to, a, b) => {
+    let seamLane = 0;  // (the lane of an arrow across the seam, for its second piece)
+    piecesOf(plain, (from, to, a, b, kind) => {
+      if (kind === "loop") return;  // (drawn below, by loopsAt)
       const [sx, sy] = px(from);
       const [ex0, ey0] = px(to);
       const away = side(sx, sy) & side(ex0, ey0);
@@ -28983,8 +29029,13 @@ window.RetroLife.app.plain = function (ctx) {
       }
       const key = a < b ? a + "," + b : b + "," + a;
       const count = total.get(key) || 1;
-      const lane = taken.get(key) || 0;
-      taken.set(key, lane + 1);
+      let lane = seamLane;
+      if (kind !== "enter") {
+        lane = taken.get(key) || 0;
+        taken.set(key, lane + 1);
+        seamLane = lane;
+      }
+      if (kind !== "leave") tally.heads++;  // (one head an arrow: where it comes into its head)
       if (away) return;
       const dx = ex0 - sx, dy = ey0 - sy;
       const length = Math.hypot(dx, dy) || 1;
@@ -28997,6 +29048,7 @@ window.RetroLife.app.plain = function (ctx) {
       c.moveTo(sx, sy);
       if (shift) c.quadraticCurveTo(mx, my, ex, ey); else c.lineTo(ex, ey);
       flush();
+      if (kind === "leave") return;  // (its head is where it comes in at the opposite edge)
       let hx = shift ? ex - mx : ux, hy = shift ? ey - my : uy;
       const reach = Math.hypot(hx, hy) || 1;
       hx /= reach;
@@ -29013,7 +29065,39 @@ window.RetroLife.app.plain = function (ctx) {
         c.fill(heads);
         heads = new Path2D();
       }
-    });
+    }, tally);
+    // the loops: a circle beside the node, away from its neighbours, round from the node and back into
+    // it, with a head where it comes back (cellgraph.loopMarks); a second loop on the same node a
+    // larger circle round the first
+    for (const [node, at] of loopsAt) {
+      const p = /** @type {number[]} */ (plain.places.get(node));
+      const [x, y] = px(p);
+      const angle = at[0] || at[1] ? Math.atan2(at[1], at[0]) : -Math.PI / 2;
+      for (let i = 0; i < at[2]; i++) {
+        tally.circles++;
+        if (detail === "full") tally.heads++;
+        if (side(x, y)) continue;
+        const r = Math.max(0.6, LOOP * unit) * (1 + 0.7 * i);
+        const cx = x + Math.cos(angle) * (radius + r), cy = y + Math.sin(angle) * (radius + r);
+        const back = angle + Math.PI, from = back + 0.75, to = back - 0.75;
+        c.moveTo(cx + r * Math.cos(from), cy + r * Math.sin(from));
+        c.arc(cx, cy, r, from, to, false);
+        flush();
+        if (detail !== "full") continue;
+        const tip = Math.min(head, r * 1.2);
+        if (tip < 1.2) continue;
+        const ex = cx + r * Math.cos(to), ey = cy + r * Math.sin(to);
+        const hx = -Math.sin(to), hy = Math.cos(to);
+        heads.moveTo(ex, ey);
+        heads.lineTo(ex - hx * tip - hy * tip * 0.36, ey - hy * tip + hx * tip * 0.36);
+        heads.lineTo(ex - hx * tip + hy * tip * 0.36, ey - hy * tip - hx * tip * 0.36);
+        heads.closePath();
+        if (++headCount % CHUNK === 0) {  // (CHUNK at a time, as the other heads: one long path is slow)
+          c.fill(heads);
+          heads = new Path2D();
+        }
+      }
+    }
     c.stroke();
     if (detail === "full") {
       c.fill(heads);
@@ -29022,7 +29106,11 @@ window.RetroLife.app.plain = function (ctx) {
       // (no dots while one would be under a pixel and a half across: so many nodes lie in a cell at
       // the send step that they ran together; the lines show where they are, and zoomed in the dots
       // come, 2026-12-07)
-      if (radius >= 0.75) for (const p of plain.places.values()) {
+      for (const [node, p] of plain.places) {
+        const lone = !touched.has(node);
+        if (lone) tally.isolated++;
+        if (radius < 0.75 && !lone) continue;
+        if (lone) tally.lone++;
         const [x, y] = px(p);
         if (side(x, y)) continue;
         c.moveTo(x + radius, y);
@@ -29037,12 +29125,18 @@ window.RetroLife.app.plain = function (ctx) {
       // (far out a node is a small square; where a cell is only a few pixels the nodes lie closer
       // than a dot, and the lines alone show where they meet: no dots, 2026-12-07)
       const dot = Math.min(1, unit * 0.025);
-      if (dot >= 0.6) for (const p of plain.places.values()) {
+      for (const [node, p] of plain.places) {
+        const lone = !touched.has(node);
+        if (lone) tally.isolated++;
+        if (dot < 0.6 && !lone) continue;
+        if (lone) tally.lone++;
         const [x, y] = px(p);
-        c.fillRect(x - dot / 2, y - dot / 2, dot, dot);
+        const size = lone ? Math.max(1, dot) : dot;
+        c.fillRect(x - size / 2, y - size / 2, size, size);
       }
     }
     c.restore();
+    lastTally = tally;
     return detail;
   }
 
@@ -29055,7 +29149,15 @@ window.RetroLife.app.plain = function (ctx) {
     for (const at of plain.places.values()) nodes.push({ at, r: NODE, fill: ink, ring: null });
     /** @type {{ from: number[], to: number[], colour: number[], heads: number, dashed: boolean, width: number, gap: number }[]} */
     const arrows = [];
-    piecesOf(plain, (from, to) => arrows.push({ from, to, colour: ink, heads: 1, dashed: false, width: 1, gap: NODE }));
+    const tally = freshTally();
+    // (one head an arrow across the seam, where it comes in; a loop is not drawn in space: the models
+    // in space have none, and the check holds it, tally.circles)
+    piecesOf(plain, (from, to, a, b, kind) => {
+      if (kind === "loop") return;
+      if (kind !== "leave") tally.heads++;
+      arrows.push({ from, to, colour: ink, heads: kind === "leave" ? 0 : 1, dashed: false, width: 1, gap: NODE });
+    }, tally);
+    lastTally = tally;
     const { width, height, depth } = plain.shape;
     const radius = Math.sqrt(width * width + height * height + depth * depth) / 2 + MARGIN;
     window.RetroLife.cube.drawArrows(canvas, { ground: rgbOf(theme.space), turn: camera, zoom: camera.zoom, radius, nodes, arrows });
@@ -29073,6 +29175,7 @@ window.RetroLife.app.plain = function (ctx) {
       over: shown.stop, fits: true, dims: shown.plain.dims, places: shown.plain.places.size,
       frame: shown.frame ? [shown.frame.scale, shown.frame.x, shown.frame.y] : null,
       held: Boolean(held && held.key === shapeKey()), zoom: camera.zoom,
+      tally: lastTally ? { ...lastTally } : null,
     };
   }
 
