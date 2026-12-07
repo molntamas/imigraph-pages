@@ -3112,7 +3112,7 @@ body[data-rpg] { overflow: hidden; }
       <div id="keys-list">
         <!-- (the compact form of the Keys lines of What this is, 2026-12-07: "Keep the hotkeys in
              such a compact format, with some clear separator inbetween") -->
-        <p id="keys-says" class="keys"><b>Space</b> start/stop (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture of the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Home</b> back to the start<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A the one before)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror the formation<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the whole graph)<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close the menu or a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> turn the pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Home W N M S as above, + − zoom, 0 all of it, ← or Esc back</p>
+        <p id="keys-says" class="keys"><b>Space</b> start/stop (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture of the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Home</b> back to the start<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map and WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A the one before)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror the formation<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the whole graph)<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close the menu or a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> turn the pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Home W N M S as above, + − zoom, 0 all of it, ← or Esc back</p>
       </div>
     </section>
 
@@ -15724,8 +15724,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const vertical = key === "ArrowUp" ? -1 : key === "ArrowDown" ? 1 : 0;
     if (vertical && s.view === "organism" && !s.shade) return ["step-organism", vertical];
     if (vertical && s.view === "donut" && !s.shade && !s.learn) return ["step-form", vertical];
-    // (the map, 2026-12-04: the world before or the next one, in the order of the row of the rule)
-    if (vertical && s.view === "map" && !s.shade && !s.learn) return ["step-world", vertical];
+    // (the map, 2026-12-04: the world before or the next one, in the order of the row of the rule;
+    // and GRAPH RULES of the mode WOLFRAM, where up and down have nothing else to choose, 2026-12-07,
+    // the developer: "when there are no other elements to trigger with up and down button on the
+    // Wolfram Graph Rules page then up and down keys should switch between worlds")
+    if (vertical && (s.view === "map" || (s.view === "rules" && s.universe)) && !s.shade && !s.learn) return ["step-world", vertical];
     if (key >= "1" && key <= String(s.views)) return ["set-view", Number(key) - 1];
     if (key === "a") return [s.formationsOpen ? "close-sheets" : "open-formations"];
     if (key === "m") return ["toggle-settings"];
@@ -28565,8 +28568,11 @@ window.RetroLife.app.plain = function (ctx) {
   const ZOOM = { least: 0.5, most: 6 };
   // (smaller since 2026-12-07, the developer: "in the graph view on conway's life, in the plain graph
   // mode, the nodes a re too big. especially on mobile, I cannot see stuff. make the node(vertex) dots
-  // smallr": 0.05 before, and heads, lines and the far dots smaller with it)
-  const NODE = 0.03;    // the radius of a node, in cells
+  // smallr": 0.05 before, and heads, lines and the far dots smaller with it; again the same day,
+  // "the nodes are still too big ... either zoom out a bit, or make the nodes smaller rendered": 0.02,
+  // and no least size that made a dot larger than its share of the picture: at the send step every
+  // line carries message nodes a few pixels apart, and dots of 1.5 pixels ran together like beads)
+  const NODE = 0.02;    // the radius of a node, in cells
   const LANE = 0.08;    // two arrows along the same two nodes lie this far apart at their middle, in cells
   const MARGIN = 0.6;   // cells of room round the world in the picture
   const ZOOM_STEP = 1.5;  // minus and plus of the menu (ORGANISMS, WINDOW) zoom by this
@@ -28931,7 +28937,7 @@ window.RetroLife.app.plain = function (ctx) {
     const ink = theme.star;
     const plain = now.plain;
     const px = (/** @type {number[]} */ p) => [frame.x + p[0] * unit, frame.y + p[1] * unit];
-    const radius = Math.max(0.75, NODE * unit);
+    const radius = Math.max(0.45, NODE * unit);
     // two arrows along the same two nodes (whichever way) lie side by side
     /** @type {Map<string, number>} */
     const total = new Map();
@@ -28945,9 +28951,9 @@ window.RetroLife.app.plain = function (ctx) {
     const taken = new Map();
     c.strokeStyle = ink;
     c.fillStyle = ink;
-    c.lineWidth = detail === "full" ? Math.max(0.6, Math.min(1.5, unit * 0.012)) : Math.max(0.4, Math.min(0.8, unit * 0.02));
+    c.lineWidth = detail === "full" ? Math.max(0.5, Math.min(1.2, unit * 0.01)) : Math.max(0.4, Math.min(0.8, unit * 0.02));
     c.lineCap = "round";
-    const head = Math.max(2, Math.min(7, unit * 0.06));
+    const head = Math.max(1.6, Math.min(6, unit * 0.05));
     // (lines, heads and nodes are drawn CHUNK at a time: one path of tens of thousands of pieces
     // costs time that grows faster than the pieces in Chromium, measured 2026-12-06: 13 s for
     // Life's 24,000 nodes after the send step in one path, and a zoomed picture that took over a
@@ -28995,9 +29001,13 @@ window.RetroLife.app.plain = function (ctx) {
       const reach = Math.hypot(hx, hy) || 1;
       hx /= reach;
       hy /= reach;
+      // (a head at most a third of its arrow, and none below a pixel or so: the short arrows of the
+      // messages, a few pixels long, were covered by their heads and read as big beads, 2026-12-07)
+      const tip = Math.min(head, length * 0.34);
+      if (tip < 1.2) return;
       heads.moveTo(ex, ey);
-      heads.lineTo(ex - hx * head - hy * head * 0.4, ey - hy * head + hx * head * 0.4);
-      heads.lineTo(ex - hx * head + hy * head * 0.4, ey - hy * head - hx * head * 0.4);
+      heads.lineTo(ex - hx * tip - hy * tip * 0.4, ey - hy * tip + hx * tip * 0.4);
+      heads.lineTo(ex - hx * tip + hy * tip * 0.4, ey - hy * tip - hx * tip * 0.4);
       heads.closePath();
       if (++headCount % CHUNK === 0) {
         c.fill(heads);
@@ -29009,7 +29019,10 @@ window.RetroLife.app.plain = function (ctx) {
       c.fill(heads);
       c.beginPath();
       let dots = 0;
-      for (const p of plain.places.values()) {
+      // (no dots while one would be under a pixel and a half across: so many nodes lie in a cell at
+      // the send step that they ran together; the lines show where they are, and zoomed in the dots
+      // come, 2026-12-07)
+      if (radius >= 0.75) for (const p of plain.places.values()) {
         const [x, y] = px(p);
         if (side(x, y)) continue;
         c.moveTo(x + radius, y);
@@ -29023,8 +29036,8 @@ window.RetroLife.app.plain = function (ctx) {
     } else {
       // (far out a node is a small square; where a cell is only a few pixels the nodes lie closer
       // than a dot, and the lines alone show where they meet: no dots, 2026-12-07)
-      const dot = Math.min(1.5, unit * 0.04);
-      if (dot >= 0.75) for (const p of plain.places.values()) {
+      const dot = Math.min(1, unit * 0.025);
+      if (dot >= 0.6) for (const p of plain.places.values()) {
         const [x, y] = px(p);
         c.fillRect(x - dot / 2, y - dot / 2, dot, dot);
       }
@@ -30894,10 +30907,17 @@ window.RetroLife.app.screens = function (ctx) {
     /** @type {string | null} */
     let viewBack = null;
     if (state.universe) {
+      const onRules = state.view === "rules";
       viewBack = ctx.leaveUniverse();
+      // (but a world chosen on GRAPH RULES of the mode opens on its own GRAPH RULES, 2026-12-07, the
+      // developer: "in Wolfram world Graph Rules view, when I switch worlds. It doesn't go to the
+      // Graph Rules view of other worlds")
+      if (onRules) viewBack = null;
       if (rule === state.world.rule) {
         if (viewBack && viewBack !== state.view) setView(viewBack);
-        hint((RULE_NAMES[rule] || rule) + ": the world as you left it, at " + (rule === "life" ? "generation " : "step ") + state.world.generation + ".", 5200);
+        // (said once a load for a world, 2026-12-07: "switch back and forth, and the info box is shown
+        // again and again")
+        explain((RULE_NAMES[rule] || rule) + ": the world as you left it, at " + (rule === "life" ? "generation " : "step ") + state.world.generation + ".", 5200, "back-" + rule);
         return true;
       }
     }
