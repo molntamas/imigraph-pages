@@ -631,7 +631,7 @@ body[data-universe="1"][data-view="map"] #universe-placings { display: flex; }
 #screen-off button .px { height: 12px; color: inherit; }
 body[data-off="1"]:is([data-view="donut"], [data-view="organism"], [data-view="rules"]) #screen-off { display: block; }
 body[data-off="1"] #rules { display: none !important; }
-/* (round 47, part 3: the map too, while freely edited rules play and the graph is no world at rest) */
+/* (the map too, should a screen ever be off there; round 47 for freely edited rules, taken out on 2026-12-07) */
 body[data-off="1"][data-view="map"] #screen-off { display: block; }
 body[data-off="1"][data-view="map"] :is(#view, #cube) { visibility: hidden; }
 body[data-off="1"][data-view="donut"] #cube { visibility: hidden; }
@@ -687,45 +687,6 @@ body[data-view="rules"]:not([data-universe="1"]) .hud-line { display: none !impo
 #rules-name .px { height: 15px; }
 body[data-theme="kuroi"] #rules-name .plain { font-size: 15px; white-space: normal; }
 #rules-cells svg { display: block; height: 54px; width: auto; max-width: 100%; margin: 4px 0; }
-/* the rule editor, step A (round 45): with EDIT on the AFTER picture is larger and takes taps; the
-   costs of an edit, what is given up told by a mark and weight (not by transparency) */
-#rules-cells svg.editing { height: 108px; }
-#rules-cells .rules-cell-tap { cursor: pointer; }
-#rules-cells .rules-edit-frame { stroke: var(--accent); }
-#rules-edit { margin: 4px 0 6px; }
-#rules-edit p { margin: 4px 0; }
-#rules-edit-why:empty { display: none; }
-#rules-edit-why { color: var(--accent); font-weight: 700; }
-#rules-outcomes { flex-wrap: wrap; margin: 4px 0; }
-#rules-outcomes button { min-height: 44px; min-width: 44px; padding: 3px; }
-#rules-outcomes button svg { width: 34px; height: 34px; display: block; }
-#rules-costs { margin: 6px 0; padding-left: 18px; }
-#rules-costs li { margin: 3px 0; }
-#rules-costs li.warn { font-weight: 700; list-style: "! "; }
-/* free editing of a rule's arrows (round 47, part 2): the box on the card, its checks marked by a
-   sign and weight; a tile of a rule edited freely in a dashed frame, one switched off with OFF on
-   it (told by shape and words, never by transparency); while one edits, the walk's words step aside */
-#rules-free { margin: 4px 0 8px; padding: 6px 0; border-top: var(--px) dashed var(--dim); border-bottom: var(--px) dashed var(--dim); }
-#rules-free p { margin: 4px 0; }
-#rules-free .chips { flex-wrap: wrap; margin: 4px 0; }
-#rules-free button { min-height: 40px; padding: 4px 8px; }
-#rules-free button .px { height: 11px; }
-#rules-checks { margin: 6px 0 0; padding-left: 18px; }
-#rules-checks li { margin: 3px 0; }
-#rules-checks li.warn { font-weight: 700; list-style: "! "; }
-#rules[data-free="1"] #rules-walk { display: none; }
-.rules-cells-note { margin: 4px 0; color: var(--dim); font-style: italic; }
-.rules-family .row button.free-edited { outline: 2px dashed var(--accent); outline-offset: -5px; }
-.rules-family .row button.free-off { position: relative; }
-.rules-tile-off { position: absolute; left: 2px; right: 2px; bottom: 2px; font-size: 9px; font-weight: 700; text-align: center; background: var(--surface); color: var(--ink); line-height: 1.2; }
-#rules-read-says { color: var(--accent); font-weight: 700; }
-#hud-edited { margin-left: 10px; color: var(--accent); }
-/* (while the rules are edited the kana gives its room to the mark on a narrow screen; while one
-   edits, the walk's words step aside so that the block's pictures come first on the card) */
-@media (max-width: 600px) { body[data-edited="1"] #view-kana { display: none; } }
-#rules[data-editing="1"] #rules-walk { display: none; }
-#hud-edited .px { height: 11px; }
-#rule-edited b { color: var(--accent); }
 #rules-meaning { margin: 6px 0; }
 #rules-facts { margin: 6px 0; color: var(--dim); }
 #rules-legend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
@@ -1549,7 +1510,6 @@ body[data-rpg] { overflow: hidden; }
         <p id="wolfram-walk-words"></p>
         <div class="chips"><button type="button" id="wolfram-walk-back" title="The picture before (key ,)" data-px="BACK"></button><button type="button" id="wolfram-walk-next" title="The next picture (key .)" data-px="NEXT"></button></div>
       </div>
-      <p class="note" id="wolfram-no-edit"><b>These rules cannot be edited here.</b> A universe is a stored run: every step and every place of a node were computed ahead from the rules as they are, so an edited rule would be another universe, which the page cannot compute.</p>
     </div>
     <div id="rules" aria-label="The rewriting rules of the graph of the third screen">
       <nav id="rules-list" aria-label="The rules, family by family: tap one to see it"></nav>
@@ -1574,35 +1534,8 @@ body[data-rpg] { overflow: hidden; }
         <div id="rules-family"></div>
         <div id="rules-name"></div>
         <div id="rules-cells"></div>
-        <!-- the rule editor, step A (round 45): what a kind of block becomes, with EDIT on (menu) -->
-        <div id="rules-edit" hidden>
-          <p id="rules-edit-says"></p>
-          <div id="rules-outcomes" role="group" aria-label="What this block may become"></div>
-          <p id="rules-edit-why"></p>
-        </div>
-        <!-- free editing of a rule's arrows (round 47, part 2), with FREE EDIT on (menu) -->
-        <div id="rules-free" hidden>
-          <p id="rules-free-says"></p>
-          <div class="chips" id="rules-free-arrow">
-            <button type="button" id="rules-free-turn" title="The arrow chosen turned round" data-px="TURN ROUND"></button>
-            <button type="button" id="rules-free-remove" title="The arrow chosen taken out of the rule (in BEFORE also where AFTER keeps it)" data-px="REMOVE"></button>
-            <button type="button" id="rules-free-takeout" title="The node chosen taken out of AFTER: the rule puts no arrow on it" data-px="TAKE OUT"></button>
-          </div>
-          <div class="chips">
-            <button type="button" id="rules-free-undo" title="The last edit undone" data-px="UNDO"></button>
-            <button type="button" id="rules-free-redo" title="The edit undone done again" data-px="REDO"></button>
-            <button type="button" id="rules-free-copy" title="A copy of this rule, as a rule of its own, to change" data-px="COPY THIS RULE"></button>
-            <button type="button" id="rules-free-drop" title="This copy removed" data-px="REMOVE THIS COPY"></button>
-            <button type="button" id="rules-free-plays" class="lamp" aria-pressed="true" title="Whether this rule plays: off, the engine leaves it out" data-px="THIS RULE PLAYS"></button>
-          </div>
-          <ul id="rules-checks"></ul>
-        </div>
         <p id="rules-meaning"></p>
         <p id="rules-facts"></p>
-        <ul id="rules-costs" hidden></ul>
-        <div class="chips" id="rules-reset-box" hidden>
-          <button type="button" id="rules-reset" title="Every rule as the rule's own table has it" data-px="RESET TO THE RULE'S OWN"></button>
-        </div>
         <ul id="rules-legend"></ul>
       </div>
     </div>
@@ -1643,7 +1576,7 @@ body[data-rpg] { overflow: hidden; }
       <canvas id="mascot" width="16" height="15" aria-hidden="true"></canvas>
       <div class="hud-text">
         <div class="hud-world" id="hud-world" hidden></div>
-        <div class="hud-title"><span id="view-name"></span><span id="view-kana" lang="ja"></span><span id="hud-edited" hidden title="The rules are edited (GRAPH RULES); World in the menu sets them back" data-px="EDITED"></span></div>
+        <div class="hud-title"><span id="view-name"></span><span id="view-kana" lang="ja"></span></div>
         <div class="hud-line"><span id="hud-generation" title="Generations played"></span><span id="hud-alive" title="Alive cells"></span></div>
         <div class="hud-line donut-only"><span id="hud-nodes" title="Every cell is a node of the hypergraph"></span><span id="hud-relations" title="20 relations per node: 1 neighbourhood, 9 of its round, 1 alive or dead, 1 ready, 8 lines"></span></div>
       </div>
@@ -2475,7 +2408,6 @@ body[data-rpg] { overflow: hidden; }
         </div>
         <div class="book-page">
           <p>Where the nodes lie is worked out once, before the picture is shown: first tidy, as on Graph, then by forces (arrows pull their two nodes together, all nodes push each other away). After a step a node keeps its place; a node a rule makes is put where that rule's picture on Graph rules has it. Tidy in the menu works the places out anew. Where the world wraps round, an arrow across the edge is drawn at both sides, leaving the picture and coming back, as the map's edges join. The picture opens fitted and moves only by the hand: a drag (any mouse button, one finger) moves it, the wheel or two fingers zoom it, the key 0 (FIT) fits it again; a step never moves it. In a cube a drag turns the picture and the wheel or two fingers zoom.</p>
-          <p><b>With rules edited freely</b> (GRAPH RULES, FREE EDIT) the world is played by them as a plain graph on every screen, and this screen is Plain graph whatever view was chosen. After every step the graph is read back as cells, by the rule's own model: while it reads as a world at rest, the map and the second screen show those cells; when it does not, they say so with a card, and back brings an earlier step. FREE EDIT off, or RESET TO THE RULE'S OWN, brings the rule's own rules back; a map or another rule or edge does too, and says so. Saving keeps the edited rules, as text, with the world.</p>
           <p>Every node and arrow is rewritten and drawn, so the view plays a world only up to a size: Conway's Life up to 24 x 24, Bounce Gas II and Critters up to 64 x 64, Bounce Gas 3D up to 8 x 8 x 8. A larger world says so and offers its middle on a size that plays. Back goes to the steps of the graph kept in memory. If a step would take the engine over one of its limits, the world stops, nothing changes, and the hint says which rule and which limit.</p>
         </div>
       </article>
@@ -2512,22 +2444,7 @@ body[data-rpg] { overflow: hidden; }
         </div>
         <div class="book-page">
           <p><b>The notation</b> (in the menu, Graph rules) is the rule as text: every pair {a,b} an arrow from a to b, the left side, an arrow, the right side. It is the way the Wolfram Physics Project writes rules, so a rule can be copied out and tried elsewhere.</p>
-          <p>The rule shown in notation, as the Wolfram Physics Project writes its rules: every pair {a,b} is an arrow from node a to node b, the left side is what the rule looks for and the right side what it puts in its place. To copy, or to try elsewhere; with FREE EDIT on, a rule written here is read in place of the rule shown.</p>
-        </div>
-      </article>
-      <article class="worlds-page" data-world="life bounce bounce3d critters" data-title="Editing the rules">
-        <div class="book-page">
-          <div class="group" data-world-only="life" data-px="CONWAY'S LIFE"></div>
-          <div class="group" data-world-only="bounce" data-px="BOUNCE GAS II"></div>
-          <div class="group" data-world-only="bounce3d" data-px="BOUNCE GAS 3D"></div>
-          <div class="group" data-world-only="critters" data-px="CRITTERS"></div>
-          <div class="title" data-px="EDITING"></div>
-          <p id="rules-edit-note">Edit the rules (Bounce Gas II and Bounce Gas 3D): with EDIT on, a tap on a cell of the picture on the right of a block's card (what the block becomes) changes what that kind of block becomes. The world then plays by the edited rules on every screen; RESET TO THE RULE'S OWN sets them back.</p>
-          <p data-world-only="critters" id="rules-edit-critters"><b>Not available under Critters yet.</b> Critters has two tables, one for the even blocks and one for the odd blocks, and the rules of its even blocks stand on zigzag squares, which can be laid on themselves in other ways than a round square: the editor knows one table and round squares only. The rules can be read and walked through here as under every rule.</p>
-        </div>
-        <div class="book-page">
-          <p><b>Free editing</b> (FREE EDIT, in the menu) changes the arrows of any rule. In <b>Before</b> a tap on a node, then on another, draws an arrow the rule looks for, and <b>After</b> keeps it; in After the same draws an arrow the rule puts in, and a tap on empty ground makes a node the rule makes. A tap on an arrow offers to turn it round or remove it. UNDO and REDO go back as far as the rule's own; COPY THIS RULE makes a rule of its own, THIS RULE PLAYS switches one off. A rule can also be written in the box in the menu and read in its place. While you edit, the card says what may be wrong (an empty left side, one that falls into pieces, arrows the model never has), what the rule makes and removes, how many places it fits in the world now (counted by the engine; 0: it will do nothing) and which rules can take the same arrows, and which of them goes first. The example on this screen plays the edited rules at once. Going left, the world is played by them as a plain graph (the third screen, Plain graph); the map and the second screen show it whenever the graph is again a world of cells at rest.</p>
-          <p id="rules-free-note">With FREE EDIT on, the world will no longer be cells: it is played as a plain graph. In BEFORE tap a node, then another, to draw an arrow between them (it goes into AFTER too); in AFTER the same draws an arrow the rule puts in, and a tap on empty ground makes a node. A tap on an arrow offers to turn it round or remove it. The example on this screen plays the edited rules at once.</p>
+          <p>The rule shown in notation, as the Wolfram Physics Project writes its rules: every pair {a,b} is an arrow from node a to node b, the left side is what the rule looks for and the right side what it puts in its place. To copy, or to try elsewhere.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="wolfram" data-title="Graph rules of a universe" data-screen="rules">
@@ -2536,9 +2453,6 @@ body[data-rpg] { overflow: hidden; }
           <div class="title" data-px="GRAPH RULES"></div>
           <p><b>Graph rules of a universe</b> <span lang="ja">(ルール)</span>: every rule of the universe shown, as a picture of the relations it looks for (left) and of what it puts in their place (right), drawn as the map draws them: lines from each node of a relation to the next, a square where a relation names a node twice, the large point where a relation holds one node, filled triangles with FACES on. The letters or numbers are the rule's own names for its nodes; a ring on the right is a node the rule makes. Below each picture the rule as the engine writes it, and what it does in plain words. <b>The plus</b> (bottom bar) shows the rules of the next universe of Maps, its name at the top, its walk from the start; going left, the map shows that universe.</p>
           <p><b>The first steps</b>: the walk shows the stored run from its start, two pictures a step, a picture at a press, nothing by itself: before a step, the relations it takes (thick); after it, the relations it put in (thick) and the nodes it made (rings). It reads the stored run; it computes nothing. Every step of the engine makes every change that fits at once, in its order (the standard order).</p>
-        </div>
-        <div class="book-page">
-          <p>In the mode WOLFRAM this screen shows the universe's rules and walks through its first stored steps. <b>The rule editor is not here</b>: a universe is a stored run, every step and every place computed ahead from the rules as they are, so an edited rule would be another universe that the page cannot compute.</p>
         </div>
       </article>
     </div>
@@ -2684,11 +2598,6 @@ body[data-rpg] { overflow: hidden; }
         <p class="note world-says" data-rule-only="critters" hidden><b>Critters</b>: blocks of 2 x 2 and two tables that take turns; four particles together fly as a glider. A switch to it opens its first map.</p>
         <p class="note world-says" data-rule-only="wolfram" hidden><b>Wolfram universes</b>: runs of a Wolfram model's rules that grow their own space, computed ahead and played back, read only. Your world of cells waits untouched: a rule of cells brings it back.</p>
       </div>
-      <div id="rule-edited" class="menu-group">
-        <h4 data-px="EDITED RULES"></h4>
-        <p class="note"><b>The rules are edited</b> (on the screen GRAPH RULES): the world plays by them on every screen, and a switch of the rule or a map sets them back.</p>
-        <div class="chips"><button type="button" id="rule-reset" title="Every rule as the rule's own table has it" data-px="RESET TO THE RULE'S OWN"></button></div>
-      </div>
       <div id="universe-ways" class="menu-group">
         <h4 data-px="HOW IT IS DRAWN"></h4>
         <div class="chips">
@@ -2749,30 +2658,13 @@ body[data-rpg] { overflow: hidden; }
           <button type="button" id="rules-walk-start" title="The walk through the rules from its first step" data-px="WALK FROM THE START"></button>
         </div>
       </div>
-      <div id="rules-editing" class="menu-group">
-        <h4 data-px="EDIT THE TABLE"></h4>
-        <p class="note">With EDIT on, a tap on a cell of the picture on the right of a block's card changes what that kind of block becomes; RESET TO THE RULE'S OWN sets it back.</p>
-        <div class="chips">
-          <button type="button" id="rules-edit-lamp" class="lamp" aria-pressed="false" title="Edit what a kind of block becomes (off at first, so that no tap changes the rules by accident)" data-px="EDIT"></button>
-        </div>
-      </div>
-      <!-- free editing of a rule's arrows (round 47, part 2) -->
-      <div id="rules-freeing" class="menu-group">
-        <h4 data-px="FREE EDIT"></h4>
-        <p class="note">With FREE EDIT on, taps draw, turn round and remove the arrows of any rule; the world is then played as a plain graph.</p>
-        <div class="chips">
-          <button type="button" id="rules-free-lamp" class="lamp" aria-pressed="false" title="Edit the arrows of any rule, freely (off at first, so that no tap changes the rules by accident)" data-px="FREE EDIT"></button>
-        </div>
-      </div>
       <div id="rules-written" class="menu-group">
         <h4 data-px="AS TEXT"></h4>
         <p class="note">The rule shown as the Wolfram Physics Project writes rules: {a,b} is an arrow from node a to node b.</p>
         <textarea id="rules-notation" rows="4" readonly spellcheck="false" aria-label="The rule shown in notation"></textarea>
         <div class="chips">
           <button type="button" id="rules-copy" data-px="COPY THE RULE"></button>
-          <button type="button" id="rules-read" hidden title="The rule in the box read in place of the rule shown (FREE EDIT)" data-px="READ THE RULE"></button>
         </div>
-        <p class="note" id="rules-read-says" hidden></p>
       </div>
     </section>
 
@@ -3101,7 +2993,7 @@ body[data-rpg] { overflow: hidden; }
         </div>
 
         <p class="note"><b>Limits</b> (a budget): the search of a step may look at so many candidates per rule (partial matches) and take so many milliseconds; the walk 2,000,000 and 0.4 s, PLAIN GRAPH 20,000,000 and 2 s, and at most 600,000 nodes. A step that runs into a limit is not made: the walk stops there, PLAIN GRAPH stops and says which rule.</p>
-        <p class="note"><b>Where it plays</b>: the walk on the example and PLAIN GRAPH run exactly this engine with the rules shown here (also an edited table). Tests hold it equal to the project's rewriting engine in Python, step by step: the same arrows, the same node numbers. The map and the other screens compute the cells directly; tests hold that these rules give the same cells.</p>
+        <p class="note"><b>Where it plays</b>: the walk on the example and PLAIN GRAPH run exactly this engine with the rules shown here. Tests hold it equal to the project's rewriting engine in Python, step by step: the same arrows, the same node numbers. The map and the other screens compute the cells directly; tests hold that these rules give the same cells.</p>
       </div>
       </div>
     </section>
@@ -5771,647 +5663,6 @@ body[data-rpg] { overflow: hidden; }
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
-<script id="script-edits">
-// Editing what a kind of block becomes (round 45, the plan 2026-11-25-rule-editor-safe-edits.md,
-// part 2), under Bounce Gas II ("bounce") and Bounce Gas 3D ("bounce3d"); the reference is
-// retro_game.edits and, for the rules made from a table, retro_game.graph_rules.edited_rules_data
-// with the model modules of wolframs_game_of_life (tests/test_edits.py holds them equal).
-//
-// A rule of the graph stands for a kind of block and its turned copies (in three dimensions also
-// its mirror images): the symmetries the models assume, the four quarter turns of a square and
-// the 48 of a cube. An outcome is allowed when every symmetry that leaves the block the same
-// leaves the outcome the same too; the edited table turns the block and its outcome together.
-// What an edit costs is counted from the table (`costs`).
-//
-// The rules of an edited table are made here as the screen GRAPH RULES shows them (sides, nodes
-// with kind and place, arrows kept / taken away / put in with their bends, the cells, the facts,
-// the notation), exactly as graph_rules makes them from model_blocks.block_rules(table) and
-// model_blocks_3d.block_rules(table) (with the cut rules of an edge: model_blocks_walls and
-// model_blocks_open keep theirs; model_blocks_3d_walls.cut_rules follows the table through
-// blocks_3d_walls.cut_table).
-//
-// No page in here (no drawing, no storage); the tests run it in Node (tests/harness.cjs).
-(function (root) {
-  "use strict";
-
-  const RULES = ["bounce", "bounce3d"];
-  const QUARTER = [1, 3, 0, 2];  // a quarter turn clockwise: bit i of a square to bit QUARTER[i] (edits.QUARTER)
-  const STATES = ["kept", "removed", "added"];
-
-  /** @param {string} rule */
-  function check(rule) {
-    if (!RULES.includes(rule)) throw new Error("no table to edit for the rule " + rule);
-  }
-
-  /** @param {number} block @param {ArrayLike<number>} perm */
-  function moved(block, perm) {
-    let out = 0;
-    for (let i = 0; i < perm.length; i++) if ((block >> i) & 1) out |= 1 << perm[i];
-    return out;
-  }
-
-  const bitCount = (/** @type {number} */ n) => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
-
-  // the 48 symmetries of a cube as permutations of its corners (blocks_3d._symmetries)
-  function cubeSymmetries() {
-    const out = [];
-    const axesAll = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
-    for (const axes of axesAll) {
-      for (let f = 0; f < 8; f++) {
-        const flips = [(f >> 2) & 1, (f >> 1) & 1, f & 1];
-        const perm = [];
-        for (let i = 0; i < 8; i++) {
-          const old = [i & 1, (i >> 1) & 1, (i >> 2) & 1];
-          const next = [0, 1, 2].map((k) => old[axes[k]] ^ flips[k]);
-          perm.push(next[0] + 2 * next[1] + 4 * next[2]);
-        }
-        out.push(perm);
-      }
-    }
-    return out;
-  }
-  const CUBE = cubeSymmetries();
-  /** @type {Record<string, number[][]>} */
-  const GROUPS = { bounce: [[0, 1, 2, 3]], bounce3d: CUBE };
-  for (let k = 0; k < 3; k++) GROUPS.bounce.push(GROUPS.bounce[k].map((i) => QUARTER[i]));
-
-  /** @param {string} rule */
-  const blocksOf = (rule) => (rule === "bounce" ? 16 : 256);
-
-  /** The symmetries the rule's model assumes. @param {string} rule */
-  function symmetries(rule) {
-    check(rule);
-    return GROUPS[rule];
-  }
-
-  /** The kinds of block (their smallest numbers, in the model's order). @param {string} rule */
-  function kinds(rule) {
-    const group = symmetries(rule);
-    const found = new Set();
-    for (let n = 0; n < blocksOf(rule); n++) found.add(Math.min(...group.map((p) => moved(n, p))));
-    return [...found].sort((a, b) => a - b);
-  }
-
-  /** @param {string} rule @param {number} kind */
-  const stabiliser = (rule, kind) => symmetries(rule).filter((p) => moved(kind, p) === kind);
-
-  /** The outcomes a kind may be given. @param {string} rule @param {number} kind */
-  function allowed(rule, kind) {
-    const keep = stabiliser(rule, kind);
-    const out = [];
-    for (let o = 0; o < blocksOf(rule); o++) if (keep.every((p) => moved(o, p) === o)) out.push(o);
-    return out;
-  }
-
-  // Why an outcome is refused: how many of the block's symmetries it breaks (0: allowed), the
-  // symmetries the block has, and for a square the fewest quarter turns (1 or 2) it breaks.
-  /** @param {string} rule @param {number} kind @param {number} outcome */
-  function refusal(rule, kind, outcome) {
-    const keep = stabiliser(rule, kind);
-    const breaks = keep.filter((p) => moved(outcome, p) !== outcome).length;
-    let turn = 0;
-    if (rule === "bounce" && breaks) {
-      for (const k of [1, 2, 3]) {
-        const p = GROUPS.bounce[k];
-        if (moved(kind, p) === kind && moved(outcome, p) !== outcome) { turn = Math.min(k, 4 - k); break; }
-      }
-    }
-    return { breaks, keeps: keep.length, turn };
-  }
-
-  /** The table with the kind's turned copies becoming the outcome's. @param {string} rule @param {ArrayLike<number>} table @param {number} kind @param {number} outcome */
-  function tableWith(rule, table, kind, outcome) {
-    if (!allowed(rule, kind).includes(outcome)) throw new Error("block " + kind + " cannot become " + outcome);
-    const out = Uint8Array.from(table);
-    for (const p of symmetries(rule)) out[moved(kind, p)] = moved(outcome, p);
-    return out;
-  }
-
-  /** The rule's own table. @param {string} rule */
-  function ownTable(rule) {
-    check(rule);
-    return rule === "bounce" ? root.RetroLife.blocks.BOUNCE_GAS_II : root.RetroLife.blocks3d.BOUNCE_GAS_3D;
-  }
-
-  /** @param {string} rule @param {ArrayLike<number> | null} table */
-  function isOwn(rule, table) {
-    if (!table) return true;
-    const own = ownTable(rule);
-    for (let n = 0; n < own.length; n++) if (own[n] !== table[n]) return false;
-    return true;
-  }
-
-  // Whether a table (a saved one, say) is one the rule's model can play: of the rule's size, every
-  // entry a block, the same after every symmetry of the block (model_blocks.turns_alike,
-  // blocks_3d.symmetric).
-  /** @param {string} rule @param {ArrayLike<number>} table */
-  function fits(rule, table) {
-    if (!RULES.includes(rule) || table.length !== blocksOf(rule)) return false;
-    for (let n = 0; n < table.length; n++) if (!Number.isInteger(table[n]) || table[n] < 0 || table[n] >= table.length) return false;
-    return symmetries(rule).every((p) => {
-      for (let n = 0; n < table.length; n++) if (table[moved(n, p)] !== moved(table[n], p)) return false;
-      return true;
-    });
-  }
-
-  // What a table keeps and gives up (retro_game.edits.costs).
-  /** @param {string} rule @param {ArrayLike<number>} table */
-  function costs(rule, table) {
-    const n = table.length;
-    let changing = 0;
-    const hit = new Int32Array(n);
-    let own = true;
-    for (let b = 0; b < n; b++) {
-      if (bitCount(b) !== bitCount(table[b])) changing++;
-      hit[table[b]]++;
-      if (table[table[b]] !== b) own = false;
-    }
-    let merged = 0;
-    for (let b = 0; b < n; b++) if (hit[b] > 1) merged++;
-    const base = ownTable(rule);
-    const edited = kinds(rule).filter((k) => table[k] !== base[k]).length;
-    return { kept: changing === 0, changing, back: own ? "own" : merged === 0 ? "inverse" : "kept", merged, empty: table[0] === 0, edited };
-  }
-
-  // ---- the rules of a table, as graph_rules shows them
-
-  const CORNER_BITS = [1, 2, 8, 4];  // model_blocks.CORNER_BITS: the corners of a square clockwise
-  const CLOCKWISE = [[0, 0], [0, 1], [1, 1], [1, 0]];
-  const VISIT = [0, 1, 2, 4, 3, 5, 6, 7];  // model_blocks_3d.VISIT
-  const EDGES = [];  // blocks_3d.EDGES
-  for (const bit of [1, 2, 4]) for (let i = 0; i < 8; i++) if (!(i & bit)) EDGES.push([i, i | bit]);
-  const CUTS = [["side", 4], ["edge", 6], ["corner", 7]];  // blocks_3d_walls.CUTS
-  const LANE = 0.17, CLEAR = 0.2, LANE_3D = 0.1;  // graph_rules
-  const BENDS = [0.35, -0.35, 0.6, -0.6, 0.85, -0.85, 1.1, -1.1];
-  const CORNER = 0.25, MIDDLE = 0.22, CUBE_CORNER = 0.25, CUBE_MIDDLE = 0.2 / Math.SQRT2, POST_OUT = 0.25, POST_SPREAD = 0.15;
-  const TURN_FLAT = " The four cross arrows turn round: the other blocks are next.";
-  const TURN_CUBE = " The eight cross arrows turn round: the other blocks are next.";
-  const TURN_CUT = " The cross arrows turn round: the other blocks are next.";
-
-  /** @param {boolean | number} alive @param {string} acting @param {string} other @param {string} mid */
-  const triangle = (alive, acting, other, mid) => (alive
-    ? [[acting, other], [mid, acting], [mid, other]]
-    : [[acting, other], [acting, mid], [mid, other]]);
-
-  // model_blocks._side
-  /** @param {number} block @param {boolean} toward */
-  function flatSide(block, toward) {
-    const q = [0, 1, 2, 3].map((i) => "q" + i);
-    const arrows = q.map((name, i) => [name, q[(i + 1) % 4]]);
-    for (let i = 0; i < 4; i++) {
-      const [acting, other] = toward ? ["p" + i, q[i]] : [q[i], "p" + i];
-      arrows.push(...triangle(Boolean(block & CORNER_BITS[i]), acting, other, "m" + i));
-    }
-    return arrows;
-  }
-
-  // model_blocks_3d._side
-  /** @param {number} block @param {boolean} toward */
-  function cubeSide(block, toward) {
-    const q = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => "q" + i);
-    const own = (/** @type {number} */ i) => {
-      const [acting, other] = toward ? ["p" + i, q[i]] : [q[i], "p" + i];
-      const t = triangle((block >> i) & 1, acting, other, "m" + i);
-      return [t[1], t[2], t[0]];
-    };
-    const arrows = own(VISIT[0]);
-    const seen = [VISIT[0]];
-    for (const i of VISIT.slice(1)) {
-      const reached = /** @type {number} */ (seen.find((j) => bitCount(i ^ j) === 1));
-      arrows.push([q[reached], q[i]]);
-      arrows.push(...own(i));
-      seen.push(i);
-    }
-    const has = (/** @type {string} */ a, /** @type {string} */ b) => arrows.some(([x, y]) => x === a && y === b);
-    for (const [a, b] of EDGES) {
-      if (!has(q[a], q[b]) && !has(q[b], q[a])) {
-        const [first, then] = VISIT.indexOf(a) < VISIT.indexOf(b) ? [a, b] : [b, a];
-        arrows.push([q[first], q[then]]);
-      }
-    }
-    return arrows;
-  }
-
-  /** @param {number} cut */
-  const keptCorners = (cut) => [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => !(i & cut));
-
-  // model_blocks_3d_walls._cut_side
-  /** @param {number} pattern @param {number} cut @param {boolean} toward */
-  function cutSide(pattern, cut, toward) {
-    const kept = keptCorners(cut);
-    const arrows = [];
-    kept.forEach((i, k) => {
-      const [acting, other] = toward ? ["p" + i, "q" + i] : ["q" + i, "p" + i];
-      const t = triangle((pattern >> k) & 1, acting, other, "m" + i);
-      arrows.push(t[1], t[2], t[0]);
-      for (const bit of [1, 2, 4]) {
-        if (cut & bit) arrows.push(["q" + i, "x" + i + bit], ["x" + i + bit, "y" + i + bit], ["y" + i + bit, "q" + i]);
-      }
-    });
-    for (const [a, b] of EDGES) if (kept.includes(a) && kept.includes(b)) arrows.push(["q" + a, "q" + b]);
-    return arrows;
-  }
-
-  // blocks_3d_walls.cut_table
-  /** @param {ArrayLike<number>} table @param {number} cut @param {string} edge */
-  function cutTable(table, cut, edge) {
-    if (edge !== "walls" && edge !== "open") throw new Error("a cut table is for walls or the open edge, not " + edge);
-    const kept = keptCorners(cut);
-    const out = [];
-    for (let pattern = 0; pattern < 1 << kept.length; pattern++) {
-      let block = 0;
-      for (let i = 0; i < 8; i++) {
-        const source = i & ~cut;
-        if ((edge === "walls" || i === source) && ((pattern >> kept.indexOf(source)) & 1)) block |= 1 << i;
-      }
-      const after = table[block];
-      let value = 0;
-      kept.forEach((i, k) => { if ((after >> i) & 1) value |= 1 << k; });
-      out.push(value);
-    }
-    return out;
-  }
-
-  // blocks_3d_walls.cut_kinds
-  /** @param {number} cut */
-  function cutKinds(cut) {
-    const kept = keptCorners(cut);
-    const perms = new Map();
-    for (const perm of CUBE) {
-      if ([0, 1, 2, 3, 4, 5, 6, 7].every((i) => (perm[i] & cut) === (i & cut))) {
-        const p = kept.map((i) => kept.indexOf(perm[i]));
-        perms.set(p.join(","), p);
-      }
-    }
-    const found = new Set();
-    for (let n = 0; n < 1 << kept.length; n++) found.add(Math.min(...[...perms.values()].map((p) => moved(n, p))));
-    return [...found].sort((a, b) => a - b);
-  }
-
-  // ---- words (model_blocks_3d._meaning, model_blocks_3d_walls._cut_meaning)
-
-  /** @param {number} block */
-  const opposite = (block) => { let out = 0; for (let i = 0; i < 8; i++) if ((block >> i) & 1) out |= 1 << (7 - i); return out; };
-  /** @param {number} block */
-  function sideDiagonal(block) {
-    if (bitCount(block) !== 2) return false;
-    const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => (block >> i) & 1);
-    return bitCount(a ^ b) === 2;
-  }
-  /** @param {number} block */
-  function turned(block) {
-    const [a, b] = [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => (block >> i) & 1);
-    const [d1, d2] = [1, 2, 4].filter((bit) => (a ^ b) & bit);
-    return opposite((1 << (a ^ d1)) | (1 << (a ^ d2)));
-  }
-  /** @param {number} before @param {number} after */
-  function cubeMeaning(before, after) {
-    if (after === before) {
-      if (opposite(before) === before && before > 0 && before < 255) return "Every particle jumps to the opposite corner; the block looks the same.";
-      if (before === 0 || before === 255) return "The block stays as it is.";
-      return "The block stays as it is for this step: the particles stand and bounce.";
-    }
-    if (after === opposite(before)) {
-      if (bitCount(before) === 1) return "A single particle jumps to the opposite corner.";
-      return "Every particle jumps to the opposite corner: they pass each other.";
-    }
-    if (sideDiagonal(before) && after === turned(before)) {
-      return "Two particles meet at an angle: they turn onto the other diagonal of their side and fly on across the block.";
-    }
-    return "Block " + before + " becomes block " + after + ".";
-  }
-  /** @type {Record<string, string>} */
-  const WHERE = {
-    side: "A block cut by one wall (a square of four cells on a side of the world)",
-    edge: "A block cut by two walls (two cells along an edge of the world)",
-    corner: "A block cut by three walls (the one cell in a corner of the world)",
-  };
-  /** @param {string} name @param {number} before @param {number} after @param {string} edge */
-  function cutMeaning(name, before, after, edge) {
-    const where = WHERE[name];
-    if (before === 0) return where + ", empty, stays empty.";
-    if (after === before) {
-      if (edge === "walls" && name === "side" && before === 6) return where + " with two particles across it: they pass each other at the wall and it looks the same.";
-      return edge === "walls"
-        ? where + ": its particles and their mirror images stand for this step; they come back the way they came."
-        : where + " with four particles filling it: they stand for this step.";
-    }
-    if (after === 0) return where + ": its particles fly beyond the edge and are gone.";
-    if (bitCount(before) === 1 && bitCount(after) === 1) return where + " with one particle: it goes to the opposite corner of the square, mirrored at the wall.";
-    return where + ": " + before + " becomes " + after + ".";
-  }
-
-  // ---- the picture of a rule (graph_rules._shown_block, _made_rule)
-
-  /** @param {string} name */
-  function nodeKind(name) {
-    const first = name[0];
-    if ("qac".includes(first)) return "corner";
-    if (first === "p") return "other corner";
-    if (first === "m") return "middle";
-    if ("xy".includes(first)) return "post";
-    throw new Error("a node of a block rule of no known kind: " + name);
-  }
-
-  /** @param {string[][]} side @param {boolean} cut @param {boolean} space */
-  function arrowKinds(side, cut, space) {
-    return side.map(([a, b]) => {
-      const ka = nodeKind(a), kb = nodeKind(b);
-      if (ka === "post" || kb === "post") return "post";
-      if (ka === "corner" && kb === "corner") return cut ? "cut" : space ? "cube" : "square";
-      if (ka === "middle" || kb === "middle") return "middle";
-      if ((ka === "corner" && kb === "other corner") || (ka === "other corner" && kb === "corner")) return "cross";
-      throw new Error("an arrow of a block rule of no known kind: " + a + ">" + b);
-    });
-  }
-
-  const round4 = (/** @type {number} */ v) => Math.round(v * 1e4) / 1e4 + 0;
-  // Python's round() rounds halves to even; the places and bends here never fall on a half
-  // (they are sums of quarters and of irrational shares), so Math.round gives the same
-
-  // graph_rules._cell_flat and block_place_flat for a whole block
-  /** @param {string} name */
-  function placeFlat(name) {
-    const first = name[0], i = Number(name.slice(1));
-    const [row, column] = CLOCKWISE[i];
-    const x = column + 0.5, y = row + 0.5;
-    const dx = column === 0 ? 1 : -1, dy = row === 0 ? 1 : -1;
-    if (first === "q") return [2 * (x + CORNER * dx), 2 * (y + CORNER * dy)];
-    if (first === "p") return [2 * (x - CORNER * dx), 2 * (y - CORNER * dy)];
-    return [2 * (x + MIDDLE * dx), 2 * (y - MIDDLE * dy)];
-  }
-
-  // graph_rules.block_place_space
-  /** @param {string} name */
-  function placeSpace(name) {
-    const first = name[0], tag = name.slice(1);
-    const c = Number(tag[0]);
-    const cell = [(c & 1) - 0.5, 0.5 - ((c >> 1) & 1), 0.5 - ((c >> 2) & 1)];
-    const toward = cell.map((v) => (v > 0 ? -1 : 1));
-    if (first === "q" || first === "p") {
-      const sign = first === "q" ? 1 : -1;
-      return cell.map((v, k) => v + sign * CUBE_CORNER * toward[k]);
-    }
-    if (first === "m") return [cell[0] + CUBE_MIDDLE * toward[1], cell[1] - CUBE_MIDDLE * toward[0], cell[2]];
-    const bit = Number(tag.slice(1));
-    const axis = bit === 1 ? 0 : bit === 2 ? 1 : 2;
-    const out = [1, -1, -1][axis];
-    const at = cell.slice();
-    at[axis] += out * (0.5 + POST_OUT);
-    at[(axis + 1) % 3] += first === "y" ? POST_SPREAD : -POST_SPREAD;
-    return at;
-  }
-
-  // graph_rules.union
-  /** @param {[number, number, string][]} left @param {[number, number, string][]} right */
-  function union(left, right) {
-    const key = (/** @type {[number, number, string]} */ a) => a.join("|");
-    /** @type {Map<string, number>} */
-    const waiting = new Map();
-    for (const a of right) waiting.set(key(a), (waiting.get(key(a)) || 0) + 1);
-    /** @type {[number, number, string, string][]} */
-    const out = [];
-    for (const a of left) {
-      const n = waiting.get(key(a)) || 0;
-      if (n) { waiting.set(key(a), n - 1); out.push([...a, "kept"]); } else out.push([...a, "removed"]);
-    }
-    /** @type {Map<string, number>} */
-    const taken = new Map();
-    for (const a of left) taken.set(key(a), (taken.get(key(a)) || 0) + 1);
-    for (const a of right) {
-      const n = taken.get(key(a)) || 0;
-      if (n) taken.set(key(a), n - 1); else out.push([...a, "added"]);
-    }
-    return out;
-  }
-
-  /** @param {number} n @param {string} one @param {string} more */
-  const plural = (n, one, more) => n + " " + (n === 1 ? one : more);
-  /** @param {string[]} parts */
-  const listed = (parts) => (parts.length === 1 ? parts[0] : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1]);
-
-  // graph_rules.facts_of
-  /** @param {[number, number, string, string][]} arrows @param {Set<number>} leftNodes @param {Set<number>} rightNodes */
-  function factsOf(arrows, leftNodes, rightNodes) {
-    const states = { kept: 0, removed: 0, added: 0 };
-    /** @type {Map<string, number>} */
-    const removed = new Map();
-    /** @type {Map<string, number>} */
-    const added = new Map();
-    for (const [a, b, , state] of arrows) {
-      /** @type {Record<string, number>} */ (states)[state]++;
-      if (state === "removed") removed.set(a + ">" + b, (removed.get(a + ">" + b) || 0) + 1);
-      if (state === "added") added.set(a + ">" + b, (added.get(a + ">" + b) || 0) + 1);
-    }
-    let turnedRound = 0;
-    for (const [pair, n] of removed) {
-      const [a, b] = pair.split(">");
-      if (a !== b) turnedRound += Math.min(n, added.get(b + ">" + a) || 0);
-    }
-    const takes = states.kept + states.removed, puts = states.kept + states.added;
-    const made = [...rightNodes].filter((n) => !leftNodes.has(n)).length;
-    const gone = [...leftNodes].filter((n) => !rightNodes.has(n)).length;
-    const same = made === 0 && gone === 0;
-    const after = same ? "the same " + rightNodes.size : String(rightNodes.size);
-    const head = "Takes " + plural(takes, "arrow", "arrows") + " on " + leftNodes.size + " nodes and puts back " + puts + " on " + after;
-    const parts = [];
-    if (states.kept) parts.push(plural(states.kept, "stays as it is", "stay as they are"));
-    if (turnedRound) parts.push(plural(turnedRound, "is turned round", "are turned round"));
-    if (states.removed - turnedRound) parts.push(plural(states.removed - turnedRound, "is taken away", "are taken away"));
-    if (states.added - turnedRound) parts.push(plural(states.added - turnedRound, "is put in", "are put in"));
-    const nodes = [];
-    if (made) nodes.push(plural(made, "node is made", "nodes are made"));
-    if (gone) nodes.push(plural(gone, "node is removed", "nodes are removed"));
-    const tail = nodes.length ? listed(nodes) : "no node is made or removed";
-    return {
-      takes, puts, kept: states.kept, turned: turnedRound, removed: states.removed - turnedRound, added: states.added - turnedRound,
-      made, gone, text: head + ": " + listed(parts) + "; " + tail + ".",
-    };
-  }
-
-  // graph_rules.curve and clearance (an arrow as cellgraph.js draws it)
-  /** @param {number[]} a @param {number[]} b @param {number} bend */
-  function curve(a, b, bend) {
-    const steps = 14;
-    const dx = b[0] - a[0], dy = b[1] - a[1];
-    const length = Math.hypot(dx, dy) || 1;
-    const cx = (a[0] + b[0]) / 2 - (dy / length) * 2 * bend, cy = (a[1] + b[1]) / 2 + (dx / length) * 2 * bend;
-    const out = [];
-    for (let k = 1; k < steps; k++) {
-      const t = k / steps;
-      out.push([(1 - t) ** 2 * a[0] + 2 * (1 - t) * t * cx + t ** 2 * b[0], (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * cy + t ** 2 * b[1]]);
-    }
-    return out;
-  }
-  /** @param {number[][]} places @param {number} tail @param {number} head @param {number} bend */
-  function clearance(places, tail, head, bend) {
-    const others = places.filter((_, k) => k !== tail && k !== head);
-    if (!others.length) return Infinity;
-    let best = Infinity;
-    for (const p of curve(places[tail], places[head], bend)) for (const o of others) best = Math.min(best, Math.hypot(p[0] - o[0], p[1] - o[1]));
-    return best;
-  }
-
-  // graph_rules.layout_flat (block rules have no loops) and layout_space
-  /** @param {number[][]} places @param {number[][]} arrows */
-  function layoutFlat(places, arrows) {
-    const bends = arrows.map(() => 0);
-    /** @type {Map<string, number[]>} */
-    const groups = new Map();
-    arrows.forEach(([a, b], k) => {
-      if (a === b) return;
-      const key = Math.min(a, b) + "," + Math.max(a, b);
-      if (!groups.has(key)) groups.set(key, []);
-      /** @type {number[]} */ (groups.get(key)).push(k);
-    });
-    for (const [key, members] of groups) {
-      const [low, high] = key.split(",").map(Number);
-      const lane = members.map((_, i) => (i - (members.length - 1) / 2) * LANE);
-      const worst = (/** @type {number} */ extra) => Math.min(...lane.map((shift) => clearance(places, low, high, shift + extra)));
-      let extra = 0;
-      if (worst(0) < CLEAR) {
-        const tried = BENDS.map((e) => [worst(e), e]);
-        const fits = tried.filter(([score]) => score >= CLEAR).map(([, e]) => e);
-        if (fits.length) extra = fits[0];
-        else extra = tried.reduce((m, t) => (t[0] > m[0] || (t[0] === m[0] && t[1] > m[1]) ? t : m))[1];
-      }
-      members.forEach((k, i) => {
-        const shift = lane[i] + extra;
-        bends[k] = arrows[k][0] === low ? shift : -shift;
-      });
-    }
-    return bends;
-  }
-  /** @param {number[][]} arrows */
-  function layoutSpace(arrows) {
-    const bends = arrows.map(() => 0);
-    /** @type {Map<string, number[]>} */
-    const groups = new Map();
-    arrows.forEach(([a, b], k) => {
-      const key = Math.min(a, b) + "," + Math.max(a, b);
-      if (!groups.has(key)) groups.set(key, []);
-      /** @type {number[]} */ (groups.get(key)).push(k);
-    });
-    for (const [key, members] of groups) {
-      const low = Number(key.split(",")[0]);
-      members.forEach((k, i) => {
-        const shift = (i - (members.length - 1) / 2) * LANE_3D;
-        bends[k] = arrows[k][0] === low ? shift : -shift;
-      });
-    }
-    return bends;
-  }
-
-  // A rule as the screen shows it, from its two sides (patterns of names).
-  /**
-   * @param {RulesModel} model @param {string} family @param {string} name @param {string} meaning
-   * @param {string[][]} left @param {string[][]} right @param {RulesCells} cells @param {boolean} cut
-   * @returns {RulesRule}
-   */
-  function shownRule(model, family, name, meaning, left, right, cells, cut) {
-    const space = model.space;
-    /** @type {string[]} */
-    const names = [];
-    for (const pair of [...left, ...right]) for (const v of pair) if (!names.includes(v)) names.push(v);
-    const index = (/** @type {string} */ v) => names.indexOf(v);
-    const anyCut = cut || names.some((n) => n.startsWith("a"));
-    const lk = arrowKinds(left, anyCut, space), rk = arrowKinds(right, anyCut, space);
-    /** @type {[number, number, string][]} */
-    const l = left.map(([a, b], k) => [index(a), index(b), lk[k]]);
-    /** @type {[number, number, string][]} */
-    const r = right.map(([a, b], k) => [index(a), index(b), rk[k]]);
-    const arrows = union(l, r);
-    const places = names.map((n) => (space ? placeSpace(n) : placeFlat(n)));
-    const pairs = arrows.map(([a, b]) => [a, b]);
-    const bends = space ? layoutSpace(pairs) : layoutFlat(places, pairs);
-    const leftNodes = new Set(l.flatMap(([a, b]) => [a, b]));
-    const rightNodes = new Set(r.flatMap(([a, b]) => [a, b]));
-    const nodeKinds = model.nodeParts.map((part) => part[0]);
-    const arrowKindsOf = model.arrowParts.map((part) => part[0]);
-    const text = (/** @type {string[][]} */ side) => "{" + side.map(([a, b]) => "{" + a + "," + b + "}").join(",") + "}";
-    return {
-      family, name, meaning, notation: text(left) + " -> " + text(right),
-      nodes: names.map((n, k) => [n, nodeKinds.indexOf(nodeKind(n)), places[k].map(round4), STATES.indexOf(leftNodes.has(k) && rightNodes.has(k) ? "kept" : leftNodes.has(k) ? "removed" : "added")]),
-      arrows: arrows.map(([a, b, kind, state], k) => [a, b, arrowKindsOf.indexOf(kind), STATES.indexOf(state), round4(bends[k])]),
-      cells,
-      facts: factsOf(arrows, leftNodes, rightNodes),
-    };
-  }
-
-  /** graph_rules._square_grid @param {number} block */
-  const squareGrid = (block) => {
-    const rows = [[0, 0], [0, 0]];
-    CLOCKWISE.forEach(([r, c], i) => { rows[r][c] = block & CORNER_BITS[i] ? 1 : 0; });
-    return rows;
-  };
-  /** graph_rules._cube_list @param {number} block @param {number[] | null} kept */
-  function cubeList(block, kept) {
-    if (!kept) return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (block >> i) & 1);
-    const out = new Array(8).fill(-1);
-    kept.forEach((i, k) => { out[i] = (block >> k) & 1; });
-    return out;
-  }
-
-  // The rules of a table for a model of GRAPH RULES (Bounce Gas II or 3D, any edge), in the model's
-  // order: the whole blocks made from the table, the cut rules of the edge (Bounce Gas II keeps its
-  // own; Bounce Gas 3D's follow the table through cutTable). A rule whose block becomes what it
-  // becomes in the model keeps the model's words.
-  /** @param {RulesModel} model @param {ArrayLike<number>} table @returns {RulesRule[]} */
-  function rulesFor(model, table) {
-    const rule = model.rule;
-    check(rule);
-    const out = model.rules.slice();
-    const whole = kinds(rule);
-    const own = ownTable(rule);
-    whole.forEach((before, k) => {
-      const after = table[before];
-      const shown = model.rules[k];
-      if (after === own[before]) return;  // (the model's own rule)
-      const prefix = shown.name.split(": ")[0];
-      const name = prefix + ": " + before + " -> " + after;
-      if (rule === "bounce") {
-        out[k] = shownRule(model, shown.family, name, "Block " + before + " becomes block " + after + "." + TURN_FLAT,
-          flatSide(before, false), flatSide(after, true), { type: "grid", edge: null, before: squareGrid(before), after: squareGrid(after) }, false);
-      } else {
-        out[k] = shownRule(model, shown.family, name, cubeMeaning(before, after) + TURN_CUBE,
-          cubeSide(before, false), cubeSide(after, true), { type: "cube", before: cubeList(before, null), after: cubeList(after, null) }, false);
-      }
-    });
-    if (rule === "bounce3d" && model.edge !== "wraps") {
-      let k = whole.length;
-      for (const [name, cut] of CUTS) {
-        const values = cutTable(table, /** @type {number} */ (cut), model.edge);
-        const kept = keptCorners(/** @type {number} */ (cut));
-        for (const before of cutKinds(/** @type {number} */ (cut))) {
-          const after = values[before];
-          const shown = model.rules[k];
-          const prefix = shown.name.split(": ")[0];
-          out[k] = shownRule(model, shown.family, prefix + ": " + before + " -> " + after, cutMeaning(/** @type {string} */ (name), before, after, model.edge) + TURN_CUT,
-            cutSide(before, /** @type {number} */ (cut), false), cutSide(after, /** @type {number} */ (cut), true), { type: "cube", before: cubeList(before, kept), after: cubeList(after, kept) }, true);
-          k++;
-        }
-      }
-    }
-    return out;
-  }
-
-  // Which rules of a model are of a whole block, and so can be edited: their numbers in the
-  // model's list are the kinds' (the whole blocks come first, in the order of kinds).
-  /** @param {RulesModel} model @param {number} k */
-  function editable(model, k) {
-    if (!RULES.includes(model.rule)) return false;
-    return k < kinds(model.rule).length;
-  }
-
-  root.RetroLife = root.RetroLife || {};
-  root.RetroLife.edits = {
-    RULES, moved, symmetries, kinds, allowed, refusal, tableWith, ownTable, isOwn, fits, costs, cutTable, cutKinds, rulesFor, editable,
-    // (round 47: free editing of a rule's arrows, freeedit.js, draws and counts with these)
-    union, factsOf, layoutFlat, layoutSpace,
-  };
-})(typeof window !== "undefined" ? window : globalThis);
-
-</script>
 <script id="script-plaingraph">
 // The world as a plain graph (round 47, the plan 2026-11-26-rule-editor-free-edits-and-plain-graph.md,
 // part 1): the start graph the game writes down from the cells (the ring graph of hypergraph.js for
@@ -7195,485 +6446,6 @@ body[data-rpg] { overflow: hidden; }
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
-<script id="script-freeedit">
-// Free editing of a rule's arrows (round 47, the plan 2026-11-26-rule-editor-free-edits-and-plain-graph.md,
-// part 2): a rule as two lists of arrows on named nodes, every edit a function from a rule to a new
-// rule (plain values, nothing changed in place), the rule as GRAPH RULES draws it, the checks said
-// in words, and the counts of where a rule fits and where two rules take the same arrows, made by
-// the rewriting engine (rewrite.js) on a graph.
-//
-// A free rule: { name, family, meaning, cells, origin (the number in the model's list of the rule it
-// was made from; a copy keeps its rule's), copy, off (switched off: it does not play), nodes: [{ name, at: [x, y] or [x, y, z], kind
-// (into the model's node parts; FREE_NODE for a node made here) }], left: [[a, b]], right: [[a,
-// b]] (node numbers), leftKinds, rightKinds (the kind of every arrow, into the model's arrow parts;
-// FREE_ARROW for an arrow drawn here), own (the notation of the rule it was made from) }.
-//
-// What an edit does, as the plan says it (the agent's choices, theirs to change):
-//   - an arrow drawn in BEFORE is on both sides (what is added in BEFORE appears in AFTER too); one
-//     drawn in AFTER is on the right side only (the rule puts it in);
-//   - turned round or removed in BEFORE, an arrow and the one the right side keeps of it are turned
-//     or removed together (the rule looks for something else, and still leaves it as it found it);
-//     in AFTER only the right side's;
-//   - a node made in AFTER is on the right side only once an arrow joins it ("made by the rule");
-//     taken out of AFTER, a node loses its arrows on the right side (a node made here goes);
-//   - nodes keep their places in all three pictures.
-// Written as text, the rule is the engine's notation (`{{x,y},{y,z}} -> {{x,z}}`); held to the
-// Python engine by tests/test_free_edits.py (random edits with a seed, read by both engines as the
-// same rule, played alike on the example graph).
-//
-// No page in here (no drawing, no storage); the tests run it in Node (tests/harness.cjs).
-(function (root) {
-  "use strict";
-
-  const edits = () => root.RetroLife.edits;      // edits.js (union, facts, layouts)
-  const rewrite = () => root.RetroLife.rewrite;  // rewrite.js
-
-  // the kinds a free rule adds to a model's parts (appended to its lists by `parts`)
-  const FREE_NODE = ["free", "A NODE", "A node of a freely edited rule."];
-  const FREE_ARROW = ["free", "AN ARROW", "An arrow drawn in a freely edited rule."];
-  const STATES = ["kept", "removed", "added"];  // graph_rules.STATES
-  const PLACE_AROUND = 0.9;  // units: a name new to a rule read from text lies on a circle this far round the rule's middle (flat)
-
-  const round4 = (/** @type {number} */ v) => Math.round(v * 1e4) / 1e4 + 0;
-
-  // The node and arrow parts of a model with those of free rules after them: [nodeParts, arrowParts].
-  /** @param {RulesModel} model */
-  function parts(model) {
-    return {
-      nodeParts: model.nodeParts.concat([/** @type {[string, string, string]} */ (FREE_NODE)]),
-      arrowParts: model.arrowParts.concat([/** @type {[string, string, string]} */ (FREE_ARROW)]),
-    };
-  }
-  /** @param {RulesModel} model */
-  const freeNode = (model) => model.nodeParts.length;
-  /** @param {RulesModel} model */
-  const freeArrow = (model) => model.arrowParts.length;
-
-  // A rule as GRAPH RULES shows it (data.graphRules, or a rule of an edited table) made a free rule:
-  // its two sides in the order of its notation (the order the engine puts arrows in), the kinds of
-  // their arrows from its picture.
-  /** @param {RulesRule} shown @param {number} origin @returns {FreeRule} */
-  function fromShown(shown, origin) {
-    const nodes = shown.nodes.map(([name, kind, at]) => ({ name, at: at.slice(), kind }));
-    const byName = new Map(nodes.map((node, k) => [node.name, k]));
-    const parsed = rewrite().parseRule(shown.notation);
-    // the kinds of the picture's arrows, by tail and head, of each side in turn
-    /** @type {Map<string, number[]>[]} */
-    const kinds = [new Map(), new Map()];
-    for (const [a, b, kind, st] of shown.arrows) {
-      for (const [s, skip] of /** @type {[number, string][]} */ ([[0, "added"], [1, "removed"]])) {
-        if (STATES[st] === skip) continue;
-        const key = a + ">" + b;
-        if (!kinds[s].has(key)) kinds[s].set(key, []);
-        /** @type {number[]} */ (kinds[s].get(key)).push(kind);
-      }
-    }
-    const sideOf = (/** @type {Int32Array} */ flat, /** @type {number} */ s) => {
-      const arrows = [], ofKind = [];
-      for (let i = 0; i < flat.length; i += 2) {
-        const a = /** @type {number} */ (byName.get(parsed.names[flat[i]])), b = /** @type {number} */ (byName.get(parsed.names[flat[i + 1]]));
-        arrows.push([a, b]);
-        ofKind.push(/** @type {number[]} */ (kinds[s].get(a + ">" + b)).shift());
-      }
-      return { arrows, kinds: /** @type {number[]} */ (ofKind) };
-    };
-    const l = sideOf(parsed.lhs, 0), r = sideOf(parsed.rhs, 1);
-    const left = l.arrows, leftKinds = l.kinds, right = r.arrows, rightKinds = r.kinds;
-    return {
-      name: shown.name, family: shown.family, meaning: shown.meaning, cells: shown.cells, origin, copy: false, off: false,
-      nodes, left, right, leftKinds, rightKinds, own: notationOf({ nodes, left, right }),
-    };
-  }
-
-  // The engine's notation of a rule: its left side, then its right side, by the names of its nodes.
-  /** @param {{ nodes: { name: string }[], left: number[][], right: number[][] }} rule */
-  function notationOf(rule) {
-    const side = (/** @type {number[][]} */ arrows) => "{" + arrows.map(([a, b]) => "{" + rule.nodes[a].name + "," + rule.nodes[b].name + "}").join(",") + "}";
-    return side(rule.left) + " -> " + side(rule.right);
-  }
-
-  // the names of the nodes some arrow of either side holds
-  /** @param {FreeRule} rule */
-  function usedBy(rule) {
-    const used = new Set();
-    for (const [a, b] of rule.left.concat(rule.right)) { used.add(rule.nodes[a].name); used.add(rule.nodes[b].name); }
-    return used;
-  }
-  // Whether its arrows or nodes differ from the rule it was made from (a switched-off rule is not
-  // changed in itself).
-  /** @param {FreeRule} rule */
-  const changed = (rule) => rule.copy || notationOf(rule) !== rule.own || rule.nodes.some((node) => !usedBy(rule).has(node.name));
-
-  // ---- the rule as the screen draws it
-
-  // A free rule as GRAPH RULES shows a rule (RulesRule): its nodes with their states, the arrows of
-  // both sides as one list (kept, taken away, put in) with their bends, the facts, the notation.
-  // Arrows the rule it was made from has, in a pair of nodes that did not change, keep its bends
-  // (`shown`, the rule it was made from); the others are laid out anew (edits.layoutFlat,
-  // layoutSpace). `refs` says for every arrow drawn which arrow of each side it is ([left, right],
-  // -1 where it is on one side only).
-  /**
-   * @param {FreeRule} rule @param {RulesModel} model @param {RulesRule | null} shown
-   * @returns {{ shown: RulesRule, refs: number[][] }}
-   */
-  function toShown(rule, model, shown) {
-    const p = parts(model);
-    const kindKey = (/** @type {number} */ k) => p.arrowParts[k][0];
-    /** @type {[number, number, string][]} */
-    const l = rule.left.map(([a, b], k) => [a, b, kindKey(rule.leftKinds[k])]);
-    /** @type {[number, number, string][]} */
-    const r = rule.right.map(([a, b], k) => [a, b, kindKey(rule.rightKinds[k])]);
-    const arrows = edits().union(l, r);
-    // which arrow of each side every arrow drawn is (union keeps the left's order, then the right's added)
-    const refs = [];
-    const usedRight = new Set();
-    let li = 0;
-    for (const [a, b, kind, state] of arrows) {
-      if (state === "added") {
-        let ri = -1;
-        for (let k = 0; k < r.length; k++) if (!usedRight.has(k) && r[k][0] === a && r[k][1] === b && r[k][2] === kind) { ri = k; break; }
-        usedRight.add(ri);
-        refs.push([-1, ri]);
-      } else {
-        let ri = -1;
-        if (state === "kept") {
-          for (let k = 0; k < r.length; k++) if (!usedRight.has(k) && r[k][0] === a && r[k][1] === b && r[k][2] === kind) { ri = k; break; }
-          usedRight.add(ri);
-        }
-        refs.push([li++, ri]);
-      }
-    }
-    // (the right side's kept arrows are matched in order, as union matches them: refs above take
-    // the first free one of the same arrow, which is the one union counted)
-    const places = rule.nodes.map((node) => node.at);
-    const pairs = arrows.map(([a, b]) => [a, b]);
-    const bends = model.space ? edits().layoutSpace(pairs) : edits().layoutFlat(places, pairs);
-    if (shown) keepBends(rule, shown, arrows, bends);
-    const leftNodes = new Set(rule.left.flat());
-    const rightNodes = new Set(rule.right.flat());
-    const kindIndex = (/** @type {string} */ key) => p.arrowParts.findIndex((part) => part[0] === key);
-    const edited = changed(rule);
-    return {
-      shown: {
-        family: rule.family,
-        name: rule.name,
-        meaning: edited ? "Edited freely" + (rule.copy ? " (a copy)" : "") + ". The rule it came from: " + rule.meaning : rule.meaning,
-        notation: notationOf(rule),
-        nodes: rule.nodes.map((node, k) => [node.name, node.kind, node.at.map(round4),
-          STATES.indexOf(leftNodes.has(k) && rightNodes.has(k) ? "kept" : leftNodes.has(k) ? "removed" : "added")]),
-        arrows: arrows.map(([a, b, kind, state], k) => [a, b, kindIndex(kind), STATES.indexOf(state), round4(bends[k])]),
-        cells: rule.cells,
-        facts: edits().factsOf(arrows, leftNodes, rightNodes),
-      },
-      refs,
-    };
-  }
-
-  // The bends of the rule it was made from, for every pair of nodes whose arrows are as they were
-  // there (the same arrows the same way, by the names of the nodes), and the directions of loops
-  // a node had there.
-  /**
-   * @param {FreeRule} rule @param {RulesRule} shown @param {[number, number, string, string][]} arrows
-   * @param {number[]} bends
-   */
-  function keepBends(rule, shown, arrows, bends) {
-    /** @type {Map<string, { arrows: string[], bends: number[] }>} */
-    const before = new Map();
-    const keyOf = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ? a + "|" + b : b + "|" + a);
-    for (const [a, b, kind, st, bend] of shown.arrows) {
-      const na = shown.nodes[a][0], nb = shown.nodes[b][0];
-      const key = keyOf(na, nb);
-      if (!before.has(key)) before.set(key, { arrows: [], bends: [] });
-      const group = /** @type {{ arrows: string[], bends: number[] }} */ (before.get(key));
-      group.arrows.push(na + ">" + nb + ">" + kind + ">" + st);
-      group.bends.push(bend);
-    }
-    /** @type {Map<string, number[]>} */
-    const now = new Map();
-    arrows.forEach(([a, b], k) => {
-      const key = keyOf(rule.nodes[a].name, rule.nodes[b].name);
-      if (!now.has(key)) now.set(key, []);
-      /** @type {number[]} */ (now.get(key)).push(k);
-    });
-    const states = (/** @type {string} */ s) => STATES.indexOf(s);
-    for (const [key, members] of now) {
-      const was = before.get(key);
-      if (!was || was.arrows.length !== members.length) continue;
-      const same = members.every((k, i) => {
-        const [a, b, , state] = arrows[k];
-        const [na, nb, , st] = was.arrows[i].split(">");
-        return rule.nodes[a].name === na && rule.nodes[b].name === nb && states(state) === Number(st);
-      });
-      if (same) members.forEach((k, i) => { bends[k] = was.bends[i]; });
-    }
-  }
-
-  // ---- edits: each returns a new rule
-
-  /** @param {FreeRule} rule @returns {FreeRule} */
-  const clone = (rule) => ({
-    ...rule, nodes: rule.nodes.map((node) => ({ ...node, at: node.at.slice() })),
-    left: rule.left.map((a) => a.slice()), right: rule.right.map((a) => a.slice()),
-    leftKinds: rule.leftKinds.slice(), rightKinds: rule.rightKinds.slice(),
-  });
-
-  // An arrow from node `a` to node `b`, drawn in BEFORE ("left": on both sides) or AFTER ("right").
-  /** @param {FreeRule} rule @param {RulesModel} model @param {string} side @param {number} a @param {number} b */
-  function addArrow(rule, model, side, a, b) {
-    checkSide(side);
-    const out = clone(rule);
-    if (side === "left") { out.left.push([a, b]); out.leftKinds.push(freeArrow(model)); }
-    out.right.push([a, b]);
-    out.rightKinds.push(freeArrow(model));
-    return out;
-  }
-
-  // The arrow drawn at `ref` ([left, right] of toShown) removed in BEFORE (with the one the right
-  // side keeps of it) or AFTER (the right side's only).
-  /** @param {FreeRule} rule @param {string} side @param {number[]} ref */
-  function removeArrow(rule, side, ref) {
-    checkSide(side);
-    const out = clone(rule);
-    const [li, ri] = ref;
-    if (side === "left") {
-      if (li < 0) throw new Error("this arrow is not in BEFORE");
-      if (ri >= 0) { out.right.splice(ri, 1); out.rightKinds.splice(ri, 1); }
-      out.left.splice(li, 1);
-      out.leftKinds.splice(li, 1);
-    } else {
-      if (ri < 0) throw new Error("this arrow is not in AFTER");
-      out.right.splice(ri, 1);
-      out.rightKinds.splice(ri, 1);
-    }
-    return out;
-  }
-
-  // The arrow drawn at `ref` turned round, in BEFORE (with the one the right side keeps of it) or AFTER.
-  /** @param {FreeRule} rule @param {string} side @param {number[]} ref */
-  function turnArrow(rule, side, ref) {
-    checkSide(side);
-    const out = clone(rule);
-    const [li, ri] = ref;
-    const turn = (/** @type {number[]} */ arrow) => [arrow[1], arrow[0]];
-    if (side === "left") {
-      if (li < 0) throw new Error("this arrow is not in BEFORE");
-      out.left[li] = turn(out.left[li]);
-      if (ri >= 0) out.right[ri] = turn(out.right[ri]);
-    } else {
-      if (ri < 0) throw new Error("this arrow is not in AFTER");
-      out.right[ri] = turn(out.right[ri]);
-    }
-    return out;
-  }
-
-  // A node made by the rule, at a place of the picture (AFTER): its name the first of n1, n2 ...
-  // that the rule does not have. Returns the rule and the node's number.
-  /** @param {FreeRule} rule @param {RulesModel} model @param {number[]} at */
-  function addNode(rule, model, at) {
-    const out = clone(rule);
-    const names = new Set(rule.nodes.map((node) => node.name));
-    let k = 1;
-    while (names.has("n" + k)) k++;
-    out.nodes.push({ name: "n" + k, at: at.map(round4), kind: freeNode(model) });
-    return { rule: out, node: out.nodes.length - 1 };
-  }
-
-  // A node taken out of AFTER: its arrows of the right side go; a node that is then in no arrow of
-  // either side goes too (and the numbers after it move down).
-  /** @param {FreeRule} rule @param {number} node */
-  function removeNode(rule, node) {
-    let out = clone(rule);
-    const keep = out.right.map(([a, b]) => a !== node && b !== node);
-    out.right = out.right.filter((_, k) => keep[k]);
-    out.rightKinds = out.rightKinds.filter((_, k) => keep[k]);
-    if (!out.left.some(([a, b]) => a === node || b === node)) out = dropNode(out, node);
-    return out;
-  }
-
-  /** @param {FreeRule} rule @param {number} node */
-  function dropNode(rule, node) {
-    const out = clone(rule);
-    const move = (/** @type {number} */ k) => (k > node ? k - 1 : k);
-    out.nodes.splice(node, 1);
-    out.left = out.left.map(([a, b]) => [move(a), move(b)]);
-    out.right = out.right.map(([a, b]) => [move(a), move(b)]);
-    return out;
-  }
-
-  // A copy of a rule to change: "COPY OF ..." (a number after it when the name is taken).
-  /** @param {FreeRule} rule @param {string[]} names the names of the rules there are */
-  function copyOf(rule, names) {
-    const out = clone(rule);
-    let name = "copy of " + rule.name.replace(/^copy( \d+)? of /, "");
-    if (names.includes(name)) {
-      let k = 2;
-      while (names.includes(name.replace(/^copy/, "copy " + k))) k++;
-      name = name.replace(/^copy/, "copy " + k);
-    }
-    return { ...out, name, copy: true, off: false };
-  }
-
-  /** @param {string} side */
-  function checkSide(side) {
-    if (side !== "left" && side !== "right") throw new Error("no side " + side);
-  }
-
-  // A rule read from the engine's notation (`text`), in place of `rule`: a name it had keeps its
-  // node, its place and kind; a new name is a new node, laid on a circle round the middle of the
-  // rule's places (flat) or beside it (in space). The kinds of arrows: of an arrow the rule had
-  // between the same two names, its kind; else a drawn one. Throws the engine's own words when the
-  // text cannot be read.
-  /** @param {FreeRule} rule @param {RulesModel} model @param {string} text */
-  function fromText(rule, model, text) {
-    const parsed = rewrite().parseRule(text);  // (the engine's words when it cannot be read)
-    const names = parsed.names;
-    const byName = new Map(rule.nodes.map((node, k) => [node.name, k]));
-    const out = clone(rule);
-    const fresh = names.filter((name) => !byName.has(name));
-    const dims = rule.nodes.length ? rule.nodes[0].at.length : model.space ? 3 : 2;
-    const middle = new Array(dims).fill(0);
-    for (const node of rule.nodes) node.at.forEach((v, d) => { middle[d] += v / Math.max(1, rule.nodes.length); });
-    fresh.forEach((name, i) => {
-      const angle = (2 * Math.PI * i) / Math.max(1, fresh.length);
-      const at = middle.slice();
-      at[0] += PLACE_AROUND * (dims === 3 ? 0.4 : 1) * Math.cos(angle);
-      at[1] += PLACE_AROUND * (dims === 3 ? 0.4 : 1) * Math.sin(angle);
-      byName.set(name, out.nodes.length);
-      out.nodes.push({ name, at: at.map(round4), kind: freeNode(model) });
-    });
-    const index = (/** @type {number} */ v) => /** @type {number} */ (byName.get(names[v]));
-    const kindOf = new Map();
-    rule.left.forEach(([a, b], k) => kindOf.set(rule.nodes[a].name + ">" + rule.nodes[b].name, rule.leftKinds[k]));
-    rule.right.forEach(([a, b], k) => kindOf.set(rule.nodes[a].name + ">" + rule.nodes[b].name, rule.rightKinds[k]));
-    const side = (/** @type {Int32Array} */ flat) => {
-      const arrows = [], kinds = [];
-      for (let i = 0; i < flat.length; i += 2) {
-        const a = index(flat[i]), b = index(flat[i + 1]);
-        arrows.push([a, b]);
-        const key = out.nodes[a].name + ">" + out.nodes[b].name;
-        kinds.push(kindOf.has(key) ? kindOf.get(key) : freeArrow(model));
-      }
-      return { arrows, kinds };
-    };
-    const left = side(parsed.lhs), right = side(parsed.rhs);
-    out.left = left.arrows;
-    out.leftKinds = left.kinds;
-    out.right = right.arrows;
-    out.rightKinds = right.kinds;
-    // (names the text no longer has, and that no arrow holds, go)
-    for (let k = out.nodes.length - 1; k >= 0; k--) {
-      if (!names.includes(out.nodes[k].name) && !out.left.concat(out.right).some(([a, b]) => a === k || b === k)) {
-        const dropped = dropNode(out, k);
-        Object.assign(out, dropped);
-      }
-    }
-    return out;
-  }
-
-  // ---- what is said while one edits
-
-  // What is worth saying about a rule, each as {what, ...}: "empty" (its left side has no arrow:
-  // it fits nowhere, the engine does not take it), "pieces" (its left side falls into `pieces`
-  // pieces), "loop" (an arrow from a node to itself, where the model has none), "double" (two
-  // arrows the same way between two nodes on one side, where the model has none), "alone" (nodes
-  // joined to nothing: not part of the rule), "made" (nodes the rule makes), "gone" (nodes it
-  // removes). `model`: whether the model's own rules have loops and double arrows.
-  /** @param {FreeRule} rule @param {{ loops: boolean, doubles: boolean }} model */
-  function checks(rule, model) {
-    const out = [];
-    if (!rule.left.length) out.push({ what: "empty", count: 0, names: [] });
-    else {
-      const pieces = piecesOf(rule.left);
-      if (pieces > 1) out.push({ what: "pieces", count: pieces, names: [] });
-    }
-    const loops = rule.left.concat(rule.right).filter(([a, b]) => a === b);
-    if (loops.length && !model.loops) out.push({ what: "loop", count: loops.length, names: [...new Set(loops.map(([a]) => rule.nodes[a].name))] });
-    const doubled = [];
-    for (const arrows of [rule.left, rule.right]) {
-      const seen = new Map();
-      for (const [a, b] of arrows) {
-        const key = a + ">" + b;
-        seen.set(key, (seen.get(key) || 0) + 1);
-        if (seen.get(key) === 2) doubled.push(rule.nodes[a].name + " to " + rule.nodes[b].name);
-      }
-    }
-    if (doubled.length && !model.doubles) out.push({ what: "double", count: doubled.length, names: doubled });
-    const used = usedBy(rule);
-    const alone = rule.nodes.filter((node) => !used.has(node.name)).map((node) => node.name);
-    if (alone.length) out.push({ what: "alone", count: alone.length, names: alone });
-    const leftNodes = new Set(rule.left.flat()), rightNodes = new Set(rule.right.flat());
-    const made = [...rightNodes].filter((k) => !leftNodes.has(k)).map((k) => rule.nodes[k].name);
-    const gone = [...leftNodes].filter((k) => !rightNodes.has(k)).map((k) => rule.nodes[k].name);
-    if (made.length) out.push({ what: "made", count: made.length, names: made });
-    if (gone.length) out.push({ what: "gone", count: gone.length, names: gone });
-    return out;
-  }
-
-  // The pieces of a side (joined by its arrows, whichever way).
-  /** @param {number[][]} arrows */
-  function piecesOf(arrows) {
-    /** @type {Map<number, number>} */
-    const up = new Map();
-    const find = (/** @type {number} */ v) => {
-      if (!up.has(v)) up.set(v, v);
-      while (up.get(v) !== v) v = /** @type {number} */ (up.get(v));
-      return v;
-    };
-    for (const [a, b] of arrows) up.set(find(a), find(b));
-    return new Set([...up.keys()].map(find)).size;
-  }
-
-  // Whether a model's own rules have loops, and two arrows the same way between two nodes on a side.
-  /** @param {RulesModel} model */
-  function modelHas(model) {
-    let loops = false, doubles = false;
-    for (const rule of model.rules) {
-      const sides = [new Map(), new Map()];
-      for (const [a, b, , st] of rule.arrows) {
-        if (a === b) loops = true;
-        const key = a + ">" + b;
-        if (STATES[st] !== "added") sides[0].set(key, (sides[0].get(key) || 0) + 1);
-        if (STATES[st] !== "removed") sides[1].set(key, (sides[1].get(key) || 0) + 1);
-      }
-      if (sides.some((side) => [...side.values()].some((n) => n > 1))) doubles = true;
-    }
-    return { loops, doubles };
-  }
-
-  // ---- counted by the engine on a graph
-
-  // How many places `rules[k]` fits in the graph `flat` (its matches), and of every other rule
-  // how many of its matches take an arrow that one of rule k takes; within `budget` (over it:
-  // `over`, the counts not known).
-  /** @param {string[]} texts @param {number} k @param {ArrayLike<number>} flat @param {RewriteBudget} budget */
-  function countIn(texts, k, flat, budget) {
-    const rules = texts.map((text) => rewrite().parseRule(text));
-    const graph = rewrite().createGraph(flat);
-    const found = rewrite().matchesOf(graph, rules, budget);
-    if (found.over) return { fits: -1, shared: [], over: found.over };
-    const mine = new Set();
-    let fits = 0;
-    for (const match of found.matches) {
-      if (match.rule !== k) continue;
-      fits++;
-      for (const id of match.arrows) mine.add(id);
-    }
-    const shared = new Array(rules.length).fill(0);
-    for (const match of found.matches) {
-      if (match.rule === k) continue;
-      if (Array.from(match.arrows).some((id) => mine.has(id))) shared[match.rule]++;
-    }
-    return { fits, shared, over: null };
-  }
-
-  root.RetroLife = root.RetroLife || {};
-  root.RetroLife.free = {
-    FREE_NODE, FREE_ARROW, parts, fromShown, notationOf, changed, toShown, addArrow, removeArrow, turnArrow, addNode, removeNode,
-    copyOf, fromText, checks, piecesOf, modelHas, countIn,
-  };
-})(typeof window !== "undefined" ? window : globalThis);
-
-</script>
 <script id="script-universe">
 // A Wolfram universe played back (round 48, plans/2026-11-27-wolfram-universes.md): a run of a
 // Wolfram model's rules from a start, computed ahead by the Python engine and stored as its changes
@@ -8081,19 +6853,15 @@ body[data-rpg] { overflow: hidden; }
       open: null,     // under Conway's Life with the open edge: the margin (openOf)
       blockHistory: [],  // under Bounce Gas II at the open edge: the cells before each step (blockStep)
       blockFloor: 0,     // ... and the generation below which nothing is kept
-      table: null,       // under a block rule: an edited table (round 45, setTable), or null for the rule's own
-      tableBack: null,   // ... the table that undoes it, where it has one (made with it)
     };
   }
 
-  // ---- the table of a block rule (round 45, the rule editor's part 2): the rule's own, or one
-  // edited on GRAPH RULES (edits.js). Asked for by the phase, so that a rule with a table per phase
-  // can come (Critters, being added elsewhere): today both phases have the same.
+  // ---- the table of a block rule: the rule's own (an edited one, the rule editor of round 45, was
+  // taken out on 2026-12-07; the git tag graph-edit-last keeps it)
 
   // The table the step of `phase` plays (0, 1). Critters (round 46) has one per phase: E on the
-  // even blocks, O (Bounce Gas II's) on the odd blocks (blocks.CRITTERS); it is not editable yet.
+  // even blocks, O (Bounce Gas II's) on the odd blocks (blocks.CRITTERS).
   function tableOf(world, phase) {
-    if (world.table) return world.table;
     switch (world.rule) {
       case "bounce": return blocks().BOUNCE_GAS_II;
       case "bounce3d": return blocks3d().BOUNCE_GAS_3D;
@@ -8102,32 +6870,6 @@ body[data-rpg] { overflow: hidden; }
     }
   }
 
-  // Whether the table of the world can be undone by computing (it is a permutation of the blocks).
-  function reversible(world) {
-    return !world.table || world.tableBack !== null;
-  }
-
-  // An edited table for the world under a block rule (null: the rule's own). The cells and the
-  // phase stay; the world goes on from here: its past is dropped, since a step back computed by the
-  // new table would not undo a step of the old one (going back reaches the moment of the edit).
-  function setTable(world, table) {
-    // (Critters has two tables, one per cut: not editable yet, round 46)
-    if (world.rule !== "bounce" && world.rule !== "bounce3d") throw new Error("the table of " + world.rule + " cannot be edited");
-    const size = world.rule === "bounce3d" ? 256 : 16;
-    if (table && table.length !== size) throw new Error("a table of this rule has " + size + " entries");
-    const phase = phaseOf(world);
-    world.table = table ? Uint8Array.from(table) : null;
-    world.tableBack = null;
-    if (world.table) {
-      const engine = world.rule === "bounce3d" ? blocks3d() : blocks();
-      try {
-        world.tableBack = engine.inverse(world.table);
-      } catch {
-        world.tableBack = null;  // (two blocks become one: back takes kept steps)
-      }
-    }
-    restart(world, phase);
-  }
 
   const forms = () => root.RetroLife.forms;  // forms.js, loaded before this file
   const blocks = () => root.RetroLife.blocks;  // blocks.js, loaded before this file
@@ -8174,8 +6916,6 @@ body[data-rpg] { overflow: hidden; }
       throw new Error("a world of " + world.width + " x " + world.height + (world.depth > 1 ? " x " + world.depth : "") + " as a " + world.form + " cannot play " + rule);
     }
     world.rule = rule;
-    world.table = null;  // (another rule plays its own table, round 45)
-    world.tableBack = null;
     world.open = null;  // (what was in the margin of the open edge is not carried over)
     restart(world, rule === "life" ? 0 : (phase || 0) & 1);
   }
@@ -8376,15 +7116,15 @@ body[data-rpg] { overflow: hidden; }
       default: throw new Error("Bounce Gas II has no rule for the edge " + edge);
     }
     if (back) world.generation--;
-    else if (leaves || !reversible(world)) keepBlockStep(world);
-    // (the rule's own table is its own inverse; an edited one is undone by its inverse, round 45)
-    const table = back ? (world.table ? /** @type {Uint8Array} */ (world.tableBack) : tableOf(world, phaseOf(world))) : tableOf(world, phaseOf(world));
+    else if (leaves) keepBlockStep(world);
+    // (the rule's own table is its own inverse)
+    const table = tableOf(world, phaseOf(world));
     blocks().step(cells, next, width, height, phaseOf(world), table, edge, forms().gluing(world.form));
     for (let i = 0; i < next.length; i++) shade[i] = next[i];
     world.cells = next;
     world.next = cells;
     if (!back) world.generation++;
-    if (leaves || world.table) world.population = count(next);
+    if (leaves) world.population = count(next);
     world.born = 0;
     world.died = 0;
     world.version++;
@@ -8397,7 +7137,6 @@ body[data-rpg] { overflow: hidden; }
     if (world.generation <= 0 || world.generation - 1 < world.blockFloor) return "none";
     const kept = world.blockHistory;
     if (kept.length && kept[kept.length - 1].generation === world.generation - 1) return "kept";
-    if (!reversible(world)) return "none";  // (an edited table that two blocks share: only kept steps)
     const edge = forms().edgeOf(world.form);
     switch (edge) {
       case "wraps": case "walls": return "computed";
@@ -8423,17 +7162,14 @@ body[data-rpg] { overflow: hidden; }
       default: throw new Error("Bounce Gas 3D has no rule for the edge " + edge);
     }
     if (back) world.generation--;
-    else if (leaves || !reversible(world)) keepBlockStep(world);
-    const own = back ? (cubeBack = cubeBack || blocks3d().inverse(blocks3d().BOUNCE_GAS_3D)) : blocks3d().BOUNCE_GAS_3D;
-    // (an edited table, round 45: undone by its inverse; with walls too, since it keeps the cube's
-    // mirror images, a mirror still loses nothing)
-    const table = world.table ? (back ? /** @type {Uint8Array} */ (world.tableBack) : tableOf(world, phaseOf(world))) : own;
+    else if (leaves) keepBlockStep(world);
+    const table = back ? (cubeBack = cubeBack || blocks3d().inverse(blocks3d().BOUNCE_GAS_3D)) : blocks3d().BOUNCE_GAS_3D;
     blocks3d().step(cells, next, width, height, depth, phaseOf(world), table, edge);
     for (let i = 0; i < next.length; i++) shade[i] = next[i];
     world.cells = next;
     world.next = cells;
     if (!back) world.generation++;
-    if (leaves || world.table) world.population = count(next);
+    if (leaves) world.population = count(next);
     world.born = 0;
     world.died = 0;
     world.version++;
@@ -9088,7 +7824,7 @@ body[data-rpg] { overflow: hidden; }
 
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.life = {
-    AGE_CAP, FADE, RULES, FLAT_BLOCKS, flatBlocks, OPEN_MARGIN, OPEN_KEPT_WITHIN, CUBE_FORMS, cubeForm, createWorld, setForm, setRule, ruleFits, phaseOf, tableOf, setTable, setCells, clear, setCell, reset, step, adopt, back, canGoBack, wideCells,
+    AGE_CAP, FADE, RULES, FLAT_BLOCKS, flatBlocks, OPEN_MARGIN, OPEN_KEPT_WITHIN, CUBE_FORMS, cubeForm, createWorld, setForm, setRule, ruleFits, phaseOf, tableOf, setCells, clear, setCell, reset, step, adopt, back, canGoBack, wideCells,
     pack, unpack, transform, stamp, parseRle, fromRows, toRle, bounds, trimmed, randomize, fillShare, randomFill, randomMaker, resized, resizedCube,
   };
 })(typeof window !== "undefined" ? window : globalThis);
@@ -14284,14 +13020,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // where the title is not "") and its notes and controls.
   // A control on is one that can be used in such a situation as a whole; one greyed out for a
   // passing reason (a surface that does not fit this size, an edge, a lamp a universe cannot draw
-  // now, READ THE RULE until FREE EDIT is on) is the page's business, not the table's.
+  // now) is the page's business, not the table's.
   //
   // The situation (menuPlan): `screen` the screen shown (state.view); `world` what the page calls
   // the shown rule, the rule of the world of cells or "wolfram" in the mode WOLFRAM (as showRule
   // sets body[data-world-rule]); `mode` "game" or "big" (a big map is open; the tutorial has no
   // menu since round 50: its lesson of the maps uses the map button); `fullscreen` whether the
-  // browser can show full screen; `edited` whether the rules of the world are edited
-  // (state.world.table, or freely edited rules that play).
+  // browser can show full screen.
   /** @type {MenuScreen[]} */
   const MENU_SCREENS = ["map", "donut", "organism", "rules"];
   /** @type {MenuWorld[]} */
@@ -14351,8 +13086,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "world-part", tab: "world", place: "world", groups: [
       // (the row of the rule from level 3, WORLDS: "You cannot switch worlds" before; 2026-12-05)
       { id: "world-rule", title: "", controls: [{ id: "rule-list", level: 3 }] },
-      // (in the mode WOLFRAM the world of cells waits: its edited rules are not what is shown)
-      { id: "rule-edited", title: "EDITED RULES", controls: [{ id: "rule-reset", worlds: CELLS, needs: "edited" }] },
       { id: "universe-ways", title: "HOW IT IS DRAWN", controls: [
         { id: "universe-faces-lamp", screens: ["map"], worlds: ["wolfram"] },
         { id: "universe-age-lamp", screens: ["map"], worlds: ["wolfram"] },
@@ -14383,10 +13116,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "rules-part", tab: "rules", place: "follow", screens: ["rules"], groups: [
       { id: "rules-pictures", title: "PICTURE", controls: [{ id: "rules-views-menu", worlds: CELLS }] },
       { id: "rules-walking", title: "THE RULES AT WORK", controls: [{ id: "rules-walk-start", worlds: CELLS }] },
-      // what a kind of block becomes: the editor knows the one table of Bounce Gas II and of Bounce
-      // Gas 3D (edits.RULES); Conway's Life has no table of blocks, Critters two
-      { id: "rules-editing", title: "EDIT THE TABLE", controls: [{ id: "rules-edit-lamp", worlds: ["bounce", "bounce3d"] }] },
-      { id: "rules-freeing", title: "FREE EDIT", controls: [{ id: "rules-free-lamp", worlds: CELLS }] },
+      // (EDIT THE TABLE and FREE EDIT were here until 2026-12-07: the rule editor was taken out,
+      // the git tag graph-edit-last keeps it)
       { id: "rules-written", title: "AS TEXT", controls: [
         { id: "rules-notation", worlds: CELLS },
         { id: "rules-copy", worlds: CELLS },
@@ -14469,17 +13200,15 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; edited: boolean; level: number }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; level: number }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
     const mode = /** @type {MenuMode} */ (menuKnown("mode", MENU_MODES, s.mode));
-    for (const flag of /** @type {const} */ (["fullscreen", "edited"])) {
-      if (typeof s[flag] !== "boolean") throw new Error("the flag " + flag + " of the menu is not true or false: " + String(s[flag]));
-    }
+    if (typeof s.fullscreen !== "boolean") throw new Error("the flag fullscreen of the menu is not true or false: " + String(s.fullscreen));
     // the level (2026-12-05): a plan made without one is that of level 4, where everything is shown
     const level = s.level === undefined ? 4 : levelKnown(s.level);
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, edited: s.edited, level };
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, level };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -15252,65 +13981,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return { at, done: true };
   }
 
-  // ---- the rule editor, step A (round 45, the plan 2026-11-25-rule-editor-safe-edits.md, part 2):
-  // the words of what an edit costs, each said from a fact edits.costs counted from the table, and
-  // what the edge does with the blocks it cuts; why an outcome is refused; what is said when an edit
-  // is set back. The agent's words, theirs to change.
-
-  const EDIT_MARK = "EDITED";  // the mark at the top of every screen (short: it shares the line with the screen's name on a phone)
-
-  /** @type {Logic["editCostWords"]} */
-  function editCostWords(rule, edge, costs) {
-    if (rule !== "bounce" && rule !== "bounce3d") throw new Error("no table to edit for the rule " + rule);
-    if (!costs.edited) return [{ text: "These are the rule's own rules.", warn: false }];
-    const out = [];
-    out.push(costs.kept
-      ? { text: "Particles are kept: every block has as many particles after the step as before.", warn: false }
-      : { text: "Particles are no longer kept: " + costs.changing + (costs.changing === 1 ? " block gains or loses" : " blocks gain or lose") + " particles, so their number changes.", warn: true });
-    switch (costs.back) {
-      case "own": out.push({ text: "Going back stays exact: the table undoes itself.", warn: false }); break;
-      case "inverse": out.push({ text: "Going back stays exact: every block comes from just one block, so a step is undone by the table that undoes it.", warn: false }); break;
-      case "kept": out.push({ text: "Going back is no longer computed: " + costs.merged + (costs.merged === 1 ? " block is" : " blocks are") + " what more than one block becomes, so a step cannot be undone; one step back takes the steps the game keeps.", warn: true }); break;
-      default: throw new Error("no words for going back " + costs.back);
-    }
-    if (!costs.empty) out.push({ text: "Careful: an empty block does not stay empty, so empty space flashes at every step. Try it on a small world, or edit it back.", warn: true });
-    switch (edge) {
-      case "wraps": break;
-      case "walls":
-        out.push({ text: rule === "bounce"
-          ? "At the walls a cut block keeps its own rule (its two cells swap), whatever the table says: the model's walls."
-          : "At the walls a cut block follows the table: its cells beyond the wall are their mirror images, and its rules change with the edit.", warn: false });
-        break;
-      case "open":
-        out.push({ text: rule === "bounce"
-          ? "At the open edge a cut block is emptied, whatever the table says: the model's open edge."
-          : "At the open edge a cut block follows the table: its cells beyond the edge are read as empty and what lands there is gone.", warn: false });
-        break;
-      default: throw new Error("no words for the edge " + edge);
-    }
-    return out;
-  }
-
-  /** @type {Logic["refusalWords"]} */
-  function refusalWords(rule, refusal) {
-    if (!refusal.breaks) return "";
-    const offer = " The row below offers what it may become.";
-    if (rule === "bounce") {
-      return "This block looks the same after a " + (refusal.turn === 2 ? "half" : "quarter") + " turn, so what it becomes must too." + offer;
-    }
-    return "This block looks the same after " + (refusal.keeps - 1) + (refusal.keeps === 2 ? " turn or mirror image" : " turns and mirror images") + " of the cube, so what it becomes must look the same after each of them too." + offer;
-  }
-
-  /** @type {Logic["editResetWords"]} */
-  function editResetWords(why) {
-    switch (why) {
-      case "rule": return " The edited rules belonged to the rule before: every rule plays its own table.";
-      case "map": return " The edited rules are the rule's own again: a map opens with the rule's own rules.";
-      case "reset": return "The rules are the rule's own again.";
-      default: throw new Error("no words for " + why);
-    }
-  }
-
   // ---- the view PLAIN GRAPH of the third screen (round 47): the world as nothing but its graph,
   // rewritten by the engine (plaingraph.js)
 
@@ -15431,69 +14101,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   function modePressed(button, mode, rule) {
     if (ruleKind(rule) === "life") return button === mode;
     return button === "plain" ? mode === "plain" : button === "graph" && mode !== "plain";
-  }
-
-  // ---- free editing of a rule's arrows on GRAPH RULES (round 47, part 2)
-
-  // A check of a free rule (freeedit.checks) in words: { text, warn } (warn: the rule cannot play
-  // as it stands, or plays in a way the pictures of the game do not draw well).
-  /** @type {Logic["freeCheckWords"]} */
-  function freeCheckWords(check) {
-    const list = (/** @type {string[]} */ names) => names.slice(0, 4).join(", ") + (names.length > 4 ? " and " + (names.length - 4) + " more" : "");
-    switch (check.what) {
-      case "empty": return { text: "The left side is empty: the rule looks for nothing and fits nowhere. The engine leaves it out until it has an arrow.", warn: true };
-      case "pieces": return { text: "The left side falls into " + check.count + " pieces: the rule fits wherever each piece fits, however far apart they are, which can be very many places.", warn: true };
-      case "loop": return { text: "An arrow from a node to itself (at " + list(check.names) + "), which this rule's model has none of. It is allowed, but the pictures of the game do not draw it well.", warn: true };
-      case "double": return { text: "Two arrows the same way between two nodes (" + list(check.names) + "), which this rule's model has none of. It is allowed, but the pictures of the game do not draw them well.", warn: true };
-      case "alone": return { text: "Joined to nothing: " + list(check.names) + ". A node is part of the rule only once an arrow holds it.", warn: false };
-      case "made": return { text: "The rule makes " + check.count + (check.count === 1 ? " node: " : " nodes: ") + list(check.names) + ".", warn: false };
-      case "gone": return { text: "The rule removes " + check.count + (check.count === 1 ? " node: " : " nodes: ") + list(check.names) + ".", warn: false };
-      default: throw new Error("no words for the check " + check.what);
-    }
-  }
-
-  // Where the rule shown fits and which rules take the same arrows, counted by the engine on a
-  // graph (`where`: "world", the world as it is, or "example", the example of this screen when the
-  // world is too large to count here): { fits n places ... } and a sentence per rule it shares
-  // arrows with, saying which comes first (the engine's standard order).
-  /** @type {Logic["freeCountWords"]} */
-  function freeCountWords(count, where, names, k) {
-    const here = where === "world" ? "in the world now" : "in the example of this screen (the world is too large to count here)";
-    if (count.over) return [{ text: "Where it fits " + here + " is not known: counting ran into the engine's limit.", warn: true }];
-    const out = [{
-      text: count.fits === 0 ? "Fits 0 places " + here + ": this rule will do nothing there." : "Fits " + count.fits.toLocaleString("en-US") + (count.fits === 1 ? " place " : " places ") + here + ".",
-      warn: count.fits === 0,
-    }];
-    count.shared.forEach((n, other) => {
-      if (!n || other === k) return;
-      const first = Math.min(other, k);
-      out.push({
-        text: "“" + names[other] + "” can take the same arrows (" + n.toLocaleString("en-US") + (n === 1 ? " place" : " places") +
-          "). Then the engine's order decides: the change on the oldest arrows first, and on the same arrows the rule earlier in the list, “" + names[first] + "”.",
-        warn: false,
-      });
-    });
-    return out;
-  }
-
-  // ---- going left with freely edited rules (round 47, part 3)
-
-  // Whether the map or the second screen is not available because the world is played by freely
-  // edited rules and its graph does not read as a world at rest now: the card's words, or null.
-  /** @type {Logic["freeOff"]} */
-  function freeOff(view, plays, readable) {
-    if (!plays || readable || (view !== "map" && view !== "donut")) return null;
-    return "The rules are edited freely (GRAPH RULES, FREE EDIT), so the world is played as a plain graph on the third screen, and after the last step that graph does not read as a world of cells: this screen would have nothing true to show. It shows the cells again as soon as the graph is a world at rest again. FREE EDIT off, or RESET TO THE RULE'S OWN (World), brings the rule's own rules back.";
-  }
-
-  // What the card says to do while one edits freely: by the picture shown and what is chosen.
-  /** @type {Logic["freeSaysWords"]} */
-  function freeSaysWords(show, chosen, space) {
-    if (show === "change") return "Edit in BEFORE (what the rule looks for) or AFTER (what it puts back); CHANGE shows the result.";
-    if (chosen === "node") return "A node is chosen: tap another node to draw an arrow from it to that one" + (show === "after" ? ", or take it out of AFTER." : ", or tap it again to let it go.");
-    if (chosen === "arrow") return "An arrow is chosen: turn it round or remove it" + (show === "before" ? " (in BEFORE also where AFTER keeps it)." : ".");
-    if (show === "before") return "Tap a node, then another, to draw an arrow between them: the rule looks for it, and AFTER keeps it. Tap an arrow to turn it round or remove it.";
-    return "Tap a node, then another, to draw an arrow the rule puts in; tap an arrow to turn it round or remove it" + (space ? "." : "; tap empty ground to make a node.");
   }
 
   // Which step and which of its two pictures a picture of the walk is: step 0 the example at rest
@@ -15782,9 +14389,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
-    rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, EDIT_MARK, editCostWords, refusalWords, editResetWords, switchWords, trySide,
+    rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, switchWords, trySide,
     PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainCellsSeen, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
-    freeCheckWords, freeCountWords, freeSaysWords, freeOff,
     TAPPED, lessonFromHash, rpgFromHash, workerWanted, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
     bigMapsShown, deepRate, deepTint, deepCard,
     keyAction,
@@ -23482,7 +22088,7 @@ window.RetroLife.app.camera = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.organism = function (ctx) {
-  const { $, TAP, data, flash, forms, graph, graphSvg, explain, hint, logic, number, organismCanvas, picture, renderer, requestDraw, savePrefs, setPixels, state } = ctx;
+  const { $, TAP, data, flash, forms, graph, graphSvg, explain, logic, number, organismCanvas, picture, renderer, requestDraw, savePrefs, setPixels, state } = ctx;
   // What the window of the third screen shows; `says` pops up when the view is changed
   // (the user, 2026-11-22: "when changing view a short description should pop up").
   const MODES = [
@@ -23636,9 +22242,7 @@ window.RetroLife.app.organism = function (ctx) {
     state.mode = MODES[at].key;
     document.body.dataset.shows = state.mode;
     ctx.showModes();  // (logic.modePressed: under a block rule GRAPH or PLAIN GRAPH, round 47)
-    // (while freely edited rules play, the third screen stays PLAIN GRAPH: round 47, part 3)
-    if (says && ctx.freePlays() && state.mode !== "plain") hint("The rules are edited freely, so the third screen plays the world as a plain graph. FREE EDIT off (GRAPH RULES) brings the other views back.", 6400);
-    else if (says) explain(MODES[at].says, 6400);  // (once a load, 2026-12-07)
+    if (says) explain(MODES[at].says, 6400);  // (once a load, 2026-12-07)
     requestDraw();
   }
 
@@ -25339,7 +23943,7 @@ window.RetroLife.app.cube = function (ctx) {
     if (particles.length < 3 * count) particles = new Float32Array(3 * count);
     if (onMap) {
       if (standingMask.length !== cells.length) standingMask = new Uint8Array(cells.length);
-      blocks3d.standing(cells, standingMask, side, side, side, phase, edge, world.table || null);  // (an edited table, round 45)
+      blocks3d.standing(cells, standingMask, side, side, side, phase, edge, null);
     }
     const empties = !onMap && side <= POINTS_ALL_UP_TO;
     if (empties && emptyPlaces.length < 3 * (cells.length - count)) emptyPlaces = new Float32Array(3 * (cells.length - count));
@@ -26893,19 +25497,9 @@ window.RetroLife.app.rules = function (ctx) {
   /** @type {{ nodes: number[], arrows: number[], places: number[][], scene: any, frame?: { scale: number, x: number, y: number } } | null} */
   let last = null;             // what was drawn: the rule's node and arrow behind each one drawn, and where
   let lit = { node: -1, arrow: -1 };
-  // free editing of a rule's arrows (round 47, part 2; freeedit.js): FREE EDIT (a lamp in the
-  // menu, off at first), the free rules of the model shown (made from the rules shown at the first
-  // free edit) with the steps for UNDO and REDO, and the node or arrow chosen by a tap
-  const free = window.RetroLife.free;
-  let freeOn = false;
-  /** @type {{ key: string, rules: FreeRule[], undo: FreeRule[][], redo: FreeRule[][], version: number } | null} */
-  let freeSet = null;
-  let chosen = { node: -1, arrow: -1 };
-  let readSays = "";           // what reading a rule from the box said ("" nothing)
-  let listFree = -1;         // ... and the version of the free rules they show
+  // (the rule editor, EDIT THE TABLE of round 45 and FREE EDIT of round 47, was taken out on
+  // 2026-12-07: the developer had never used it; the git tag graph-edit-last keeps it)
   let listTheme = "";        // the look the tiles of the chooser were drawn in
-  let listTable = "";        // ... and the table of the rules they show (round 45)
-  const tableKey = () => (state.world.table ? Array.from(state.world.table).join(",") : "");
 
   /** @type {RulesPart["rulesOn"]} */
   // (in the mode WOLFRAM, round 48, GRAPH RULES shows no world of cells: not yet a universe's rules)
@@ -26924,9 +25518,6 @@ window.RetroLife.app.rules = function (ctx) {
     const next = key ? data.graphRules.models[key] : null;
     if (next === model) return;
     model = next;
-    // (free rules belong to the model they were made from: another rule or edge starts from its own)
-    if (freeSet && (!model || freeSet.key !== model.key)) freeSet = null;
-    chosen = { node: -1, arrow: -1 };
     stopWalk();
     walk.at = -1;
     walk.done = false;
@@ -26947,17 +25538,9 @@ window.RetroLife.app.rules = function (ctx) {
     list.innerHTML = "";
     if (!model) return;
     listTheme = state.theme;
-    listTable = tableKey();
-    listFree = freeSet ? freeSet.version : -1;
     const theme = renderer.theme();
-    // (free editing, round 47: the copies of rules as a family of their own, after the model's)
-    const families = model.families.slice();
     const shown = rulesShown();
-    const own = model.rules.length;
-    if (shown.length > own) {
-      families.push({ key: "copies", name: "COPIES", says: "Rules copied to be changed freely (COPY THIS RULE)", rules: shown.slice(own).map((_, i) => own + i) });
-    }
-    families.forEach((family, f) => {
+    model.families.forEach((family, f) => {
       const box = document.createElement("div");
       box.className = "rules-family";
       const name = document.createElement("span");
@@ -26971,15 +25554,9 @@ window.RetroLife.app.rules = function (ctx) {
       row.setAttribute("aria-label", family.name);
       for (const k of family.rules) {
         const rule = shown[k];
-        // (a rule edited freely is marked by a dashed frame, one switched off by OFF: round 47)
-        const one = freeSet ? freeSet.rules[k] : null;
-        const edited = Boolean(one && free.changed(one));
-        const off = Boolean(one && one.off);
-        const tile = ctx.button("", cellsSvg(rule.cells, theme, true) + (off ? '<span class="rules-tile-off">OFF</span>' : ""));
+        const tile = ctx.button("", cellsSvg(rule.cells, theme, true));
         tile.dataset.rule = String(k);
-        tile.classList.toggle("free-edited", edited);
-        tile.classList.toggle("free-off", off);
-        tile.title = rule.name + (edited ? " (edited freely)" : "") + (off ? " (switched off)" : "") + ": " + rule.meaning;
+        tile.title = rule.name + ": " + rule.meaning;
         tile.setAttribute("aria-label", rule.name);
         tile.setAttribute("aria-pressed", String(k === at));
         row.appendChild(tile);
@@ -27002,9 +25579,6 @@ window.RetroLife.app.rules = function (ctx) {
     at = Math.max(0, Math.min(rulesShown().length - 1, k));
     if (byHand) leaveWalk();
     lit = { node: -1, arrow: -1 };
-    chosen = { node: -1, arrow: -1 };
-    readSays = "";
-    why = "";
     showChosen();
     // (the tile of the rule shown is scrolled into the strip's view, at once, without sliding)
     const tile = /** @type {HTMLElement | null} */ (document.querySelector('#rules-list [data-rule="' + at + '"]'));
@@ -27024,7 +25598,6 @@ window.RetroLife.app.rules = function (ctx) {
     show = key;
     if (byHand) leaveWalk();  // (the row shows the rule's own pictures: the walk is left)
     lit = { node: -1, arrow: -1 };
-    chosen = { node: -1, arrow: -1 };
     showRow();
     requestDraw();
   }
@@ -27064,483 +25637,20 @@ window.RetroLife.app.rules = function (ctx) {
     requestDraw();
   }
 
-  // the live example anew, at rest, playing the rules the screen shows (round 47: of free rules
-  // those that play: not switched off, a left side that has an arrow)
-  /** @type {number[]} */
-  let playedIndex = [];        // the number in rulesShown of every rule the example plays
+  // the live example anew, at rest, playing the rules the screen shows
   function newExample() {
     if (!model) return;
-    const played = rulesPlayed();
-    playedIndex = played.index;
-    live = window.RetroLife.live.start({ ...model, ...partsNow() }, played.rules);
+    live = window.RetroLife.live.start(model, model.rules);
     pictures = [window.RetroLife.live.rest(live)];
   }
 
-  // the kinds of node and arrow of the rules shown: the model's, and with free rules those of
-  // what is made and drawn freely after them (freeedit.parts)
-  function partsNow() {
-    const m = /** @type {RulesModel} */ (model);
-    return freeNow() ? free.parts(m) : { nodeParts: m.nodeParts, arrowParts: m.arrowParts };
-  }
-  // the free rules of the model shown, if there are any
-  const freeNow = () => (freeSet && model && freeSet.key === model.key ? freeSet : null);
-  // whether a free rule differs from its rule's own, or is a copy, or is switched off
-  const freeEdited = () => {
-    const set = freeNow();
-    return Boolean(set) && /** @type {NonNullable<typeof set>} */ (set).rules.some((rule) => free.changed(rule) || rule.off);
-  };
-
-  // the rules the example plays, and their numbers in rulesShown
-  function rulesPlayed() {
-    const shown = rulesShown();
-    const set = freeNow();
-    if (!set) return { rules: shown, index: shown.map((_, k) => k) };
-    const index = [];
-    for (let k = 0; k < shown.length; k++) if (!set.rules[k].off && set.rules[k].left.length) index.push(k);
-    return { rules: index.map((k) => shown[k]), index };
-  }
-
-  // the rules the screen shows and the example plays: the model's, or (round 45) those of the
-  // world's edited table, made by edits.js (once per table); or (round 47) the free rules
-  let freeKey = "";
-  /** @type {RulesRule[]} */
-  let freeShown = [];
-  /** @type {number[][][]} */
-  let freeRefs = [];
+  // the rules the screen shows and the example plays: the model's
   /** @returns {RulesRule[]} */
-  function rulesShown() {
-    const m = /** @type {RulesModel} */ (model);
-    const set = freeNow();
-    if (set) {
-      const key = m.key + "#" + set.version;
-      if (key !== freeKey) {
-        freeKey = key;
-        const base = baseRules();
-        const made = set.rules.map((rule) => free.toShown(rule, m, base[rule.origin] || null));
-        freeShown = made.map((one) => one.shown);
-        freeRefs = made.map((one) => one.refs);
-      }
-      return freeShown;
-    }
-    return baseRules();
-  }
+  const rulesShown = () => /** @type {RulesModel} */ (model).rules;
+  // the model's kinds of node and arrow (nodeParts, arrowParts)
+  const partsNow = () => /** @type {RulesModel} */ (model);
 
-  // ---- free editing (round 47, part 2): every edit a function of freeedit.js on plain values;
-  // the rules before each kept for UNDO, as far back as the rule's own
-
-  // the free rules of the model shown, made from the rules shown at the first free edit
-  function freeRules() {
-    const m = /** @type {RulesModel} */ (model);
-    if (!freeNow()) {
-      freeSet = { key: m.key, rules: baseRules().map((rule, k) => free.fromShown(rule, k)), undo: [], redo: [], version: 0 };
-    }
-    return /** @type {NonNullable<typeof freeSet>} */ (freeSet);
-  }
-
-  /** the free rules after an edit @param {FreeRule[]} rules @param {string} [says] */
-  function changeFree(rules, says) {
-    const set = freeRules();
-    set.undo.push(set.rules);
-    set.redo = [];
-    set.rules = rules;
-    afterFree(says);
-  }
-  /** @param {string} [says] */
-  function afterFree(says) {
-    const set = /** @type {NonNullable<typeof freeSet>} */ (freeSet);
-    set.version++;
-    chosen = { node: -1, arrow: -1 };
-    lit = { node: -1, arrow: -1 };
-    at = Math.min(at, set.rules.length - 1);
-    restartExample();
-    buildList();
-    if (says) hint(says, 5200);
-    requestDraw();
-  }
-  /** the rule shown after an edit @param {FreeRule} rule @param {string} [says] */
-  function changeRule(rule, says) {
-    const rules = freeRules().rules.slice();
-    rules[at] = rule;
-    changeFree(rules, says);
-  }
-
-  function undoFree() {
-    const set = freeNow();
-    if (!set || !set.undo.length) return;
-    set.redo.push(set.rules);
-    set.rules = /** @type {FreeRule[]} */ (set.undo.pop());
-    afterFree("Undone");
-  }
-  function redoFree() {
-    const set = freeNow();
-    if (!set || !set.redo.length) return;
-    set.undo.push(set.rules);
-    set.rules = /** @type {FreeRule[]} */ (set.redo.pop());
-    afterFree("Done again");
-  }
-
-  // the side of the rule the picture shown edits: BEFORE its left side, AFTER its right side
-  const sideNow = () => (show === "before" ? "left" : "right");
-  // whether a tap on the picture edits: FREE EDIT on, BEFORE or AFTER shown, not the live example
-  const freeTaps = () => freeOn && show !== "change" && !liveShown();
-
-  /** a tap on node `k` of the rule shown while editing freely @param {number} k */
-  function tapFreeNode(k) {
-    const m = /** @type {RulesModel} */ (model);
-    if (chosen.node < 0 || chosen.node === k) {
-      chosen = { node: chosen.node === k ? -1 : k, arrow: -1 };
-      lit = { node: chosen.node, arrow: -1 };
-      requestDraw();
-      return;
-    }
-    const rule = freeRules().rules[at];
-    const from = chosen.node;
-    changeRule(free.addArrow(rule, m, sideNow(), from, k),
-      show === "before" ? "An arrow the rule looks for, from " + rule.nodes[from].name + " to " + rule.nodes[k].name + "; AFTER keeps it." : "An arrow the rule puts in, from " + rule.nodes[from].name + " to " + rule.nodes[k].name + ".");
-  }
-
-  /** a tap on arrow `k` (of the rule as drawn) while editing freely @param {number} k */
-  function tapFreeArrow(k) {
-    chosen = { node: -1, arrow: chosen.arrow === k ? -1 : k };
-    lit = { node: -1, arrow: chosen.arrow };
-    requestDraw();
-  }
-
-  /** a tap on empty ground of AFTER, at a place of the picture (units): a node made by the rule @param {number[]} place */
-  function tapFreeGround(place) {
-    const m = /** @type {RulesModel} */ (model);
-    if (show !== "after" || m.space) return;
-    const made = free.addNode(freeRules().rules[at], m, place);
-    changeRule(made.rule, "A node made by the rule (" + made.rule.nodes[made.node].name + "): draw an arrow to join it.");
-    chosen = { node: made.node, arrow: -1 };
-    lit = { node: made.node, arrow: -1 };
-  }
-
-  // the arrow chosen turned round or removed, the node chosen taken out of AFTER
-  /** @param {string} what */
-  function freeAction(what) {
-    const set = freeNow();
-    if (!set) return;
-    const rule = set.rules[at];
-    if ((what === "turn" || what === "remove") && chosen.arrow >= 0) {
-      const ref = freeRefs[at][chosen.arrow];
-      const side = sideNow();
-      if (!ref || (side === "left" ? ref[0] : ref[1]) < 0) return;
-      if (what === "turn") changeRule(free.turnArrow(rule, side, ref), "Turned round");
-      else changeRule(free.removeArrow(rule, side, ref), "Removed");
-    } else if (what === "takeout" && chosen.node >= 0 && show === "after") {
-      changeRule(free.removeNode(rule, chosen.node), "Taken out of AFTER: the rule puts no arrow on it");
-    }
-  }
-
-  // COPY THIS RULE: a copy after the rules, shown at once; REMOVE THIS COPY
-  function copyRule() {
-    const set = freeRules();
-    const rules = set.rules.slice();
-    rules.push(free.copyOf(rules[at], rules.map((rule) => rule.name)));
-    changeFree(rules, "A copy of the rule, to change: it plays after the model's rules");
-    chooseRule(rules.length - 1, true);
-  }
-  function dropCopy() {
-    const set = freeNow();
-    if (!set || !set.rules[at].copy) return;
-    const rules = set.rules.filter((_, k) => k !== at);
-    changeFree(rules, "The copy is removed");
-    chooseRule(Math.min(at, rules.length - 1), true);
-  }
-  // THIS RULE PLAYS: a rule switched off or on
-  function togglePlays() {
-    takeModel();  // (the lamp may be pressed before the screen was drawn)
-    if (!model) return;
-    const set = freeRules();
-    const rule = set.rules[at];
-    changeRule({ ...rule, off: !rule.off }, rule.off ? "The rule plays again" : "The rule is switched off: the engine leaves it out");
-    $("rules-free-plays").setAttribute("aria-pressed", String(rule.off));  // (at once, as every lamp)
-  }
-
-  // READ THE RULE: the rule in the box read in place of the rule shown
-  function readRule() {
-    if (!freeOn || !model) return;
-    const text = /** @type {HTMLTextAreaElement} */ ($("rules-notation")).value;
-    try {
-      const read = free.fromText(freeRules().rules[at], model, text);
-      readSays = "";
-      changeRule(read, "The rule is read from the box");
-    } catch (error) {
-      readSays = "The engine cannot read it: " + /** @type {Error} */ (error).message;
-      requestDraw();
-    }
-  }
-
-  /** @param {boolean} on */
-  function setFree(on) {
-    freeOn = on;
-    chosen = { node: -1, arrow: -1 };
-    lit = { node: -1, arrow: -1 };
-    readSays = "";
-    $("rules-free-lamp").setAttribute("aria-pressed", String(on));
-    /** @type {HTMLTextAreaElement} */ ($("rules-notation")).readOnly = !on;
-    $("rules-read").hidden = !on;
-    if (on && show === "change") setShow("before", true);
-    requestDraw();
-  }
-
-  // ---- going left with freely edited rules (round 47, part 3): with FREE EDIT on and a rule edited,
-  // copied or switched off, the world plays the free rules as a plain graph (app-plain.js)
-
-  /** @type {RulesPart["freePlays"]} */
-  function freePlays() {
-    if (!freeOn || !freeSet || state.learn || state.big || state.universe) return false;
-    const key = keyNow();
-    return freeSet.key === key && freeEdited();
-  }
-
-  // the rules the world plays then: those not switched off, with a left side; a key that changes
-  // with every edit
-  /** @type {RulesPart["freeRulesPlayed"]} */
-  function freeRulesPlayed() {
-    if (!freePlays()) return null;
-    takeModel();
-    const played = rulesPlayed();
-    return { key: "free#" + /** @type {NonNullable<typeof freeSet>} */ (freeSet).key + "#" + /** @type {NonNullable<typeof freeSet>} */ (freeSet).version, rules: played.rules, space: /** @type {RulesModel} */ (model).space };
-  }
-
-  // (the free rules were saved with the world by SAVE and read back by LOAD until round 50, when
-  // the part Keep was taken out: freeSaved, loadFree)
-
-  // the free rules set back (a map, a switch of the rule or the edge): whether there were any played
-  /** @type {RulesPart["dropFree"]} */
-  function dropFree() {
-    const played = freePlays();
-    freeSet = null;
-    chosen = { node: -1, arrow: -1 };
-    live = null;
-    pictures = [];
-    walk.at = -1;
-    return played;
-  }
-
-  // the rules the model shows (the model's, or those of an edited table, made once per table)
-  let editedKey = "";
-  /** @type {RulesRule[]} */
-  let editedRules = [];
-  /** @returns {RulesRule[]} */
-  function baseRules() {
-    const m = /** @type {RulesModel} */ (model);
-    const table = state.world.table;
-    if (!table || !edits.RULES.includes(m.rule) || state.world.rule !== m.rule) return m.rules;
-    const key = m.key + "|" + Array.from(table).join(",");
-    if (key !== editedKey) {
-      editedKey = key;
-      editedRules = edits.rulesFor(m, table);
-    }
-    return editedRules;
-  }
-
-  // ---- the rule editor, step A (round 45, the plan 2026-11-25-rule-editor-safe-edits.md, part 2):
-  // with EDIT on (a lamp in the menu, off at first: no tap changes the rules by accident), a tap on
-  // a cell of the AFTER cells picture of a whole block's card changes what that kind of block
-  // becomes; an outcome its symmetry does not allow is refused with the reason, and a row offers
-  // the allowed ones where they are few. The world plays the edited table on every screen
-  // (life.setTable); the pictures, facts and notation of the rules follow (edits.rulesFor), and the
-  // card says what the edit costs (edits.costs, logic.editCostWords).
-  const edits = window.RetroLife.edits;
-  // a row of the allowed outcomes wherever not every block is allowed (then a tap on one cell can
-  // be refused, and some outcomes are reached only by the row): at most 64, under Bounce Gas 3D
-  // (counted: the 22 kinds allow 2 to 64 outcomes where the block has a symmetry; the agent's choice)
-  const OUTCOMES_UP_TO = 64;
-  let editing = false;
   let cellsShown = "";         // the cells picture on the card (made anew only when it changes)
-  let why = "";                // why the last outcome tapped was refused ("" none)
-  let outcomesKey = "";        // what the row of outcomes was built for
-
-  /** @param {number} k */
-  const canEdit = (k) => Boolean(model) && edits.editable(/** @type {RulesModel} */ (model), k);
-  const tableNow = () => ctx.life.tableOf(state.world, ctx.life.phaseOf(state.world));
-
-  /** @param {boolean} on */
-  function setEditing(on) {
-    editing = on;
-    why = "";
-    $("rules-edit-lamp").setAttribute("aria-pressed", String(on));
-    requestDraw();
-  }
-
-  // the world's table: the edited one, or null for the rule's own; the live example follows
-  /** @param {Uint8Array | null} table */
-  function applyTable(table) {
-    ctx.pause();
-    ctx.life.setTable(state.world, table);
-    // (free rules were made from the rules of the table before: they are set back, round 47)
-    if (freeEdited()) hint("The rules edited freely are set back: they were made from the table before.", 5200);
-    freeSet = null;
-    outcomesKey = "";
-    restartExample();
-    requestDraw();
-  }
-
-  /** @type {RulesPart["resetTable"]} */
-  function resetTable() {
-    if (!state.world.table && !freeEdited()) return;
-    if (state.world.table) applyTable(null);
-    // (and the rules edited freely, round 47)
-    if (freeSet) {
-      freeSet = null;
-      chosen = { node: -1, arrow: -1 };
-      at = Math.min(at, /** @type {RulesModel} */ (model).rules.length - 1);
-      restartExample();
-      buildList();
-    }
-    why = "";
-    hint(logic.editResetWords("reset"));
-    requestDraw();
-  }
-
-  // what the kind of the rule shown becomes, if the symmetry of the block allows it
-  /** @param {number} outcome */
-  function chooseOutcome(outcome) {
-    const m = /** @type {RulesModel} */ (model);
-    if (!editing || !canEdit(at) || liveShown()) return;
-    const kind = edits.kinds(m.rule)[at];
-    const refused = edits.refusal(m.rule, kind, outcome);
-    if (refused.breaks) {
-      why = logic.refusalWords(m.rule, refused);
-      requestDraw();
-      return;
-    }
-    why = "";
-    const next = edits.tableWith(m.rule, tableNow(), kind, outcome);
-    applyTable(edits.isOwn(m.rule, next) ? null : next);
-  }
-
-  /** a tap on cell `bit` of the AFTER picture @param {number} bit */
-  function tapCell(bit) {
-    const m = /** @type {RulesModel} */ (model);
-    if (!editing || !canEdit(at)) return;
-    chooseOutcome(tableNow()[edits.kinds(m.rule)[at]] ^ (1 << bit));
-  }
-
-  // the edit box of the card, the costs and the reset
-  /** @param {Theme} theme @param {LivePicture | null} picture */
-  function showEdit(theme, picture) {
-    const m = /** @type {RulesModel} */ (model);
-    const blocky = edits.RULES.includes(m.rule);
-    const edited = blocky && Boolean(state.world.table);
-    const box = canEdit(at) && editing && !picture;
-    $("rules-edit").hidden = !box;
-    $("rules").dataset.editing = box ? "1" : "0";
-    if (box) {
-      const kind = edits.kinds(m.rule)[at];
-      const options = edits.allowed(m.rule, kind);
-      const few = options.length <= OUTCOMES_UP_TO && options.length < (m.rule === "bounce" ? 16 : 256);
-      $("rules-edit-says").textContent = "Tap a cell of the picture on the right to choose what this kind of block becomes" +
-        (few ? ", or one of the " + options.length + " it may become below." : " (it may become any block).");
-      const now = tableNow()[kind];
-      const key = m.key + "|" + kind + "|" + now + "|" + state.theme;
-      if (key !== outcomesKey) {
-        outcomesKey = key;
-        const row = $("rules-outcomes");
-        row.innerHTML = "";
-        row.hidden = !few;
-        row.className = few ? "row" : "";  // (a row of joined buttons, one pressed, only when it has its outcomes)
-        if (few) {
-          for (const outcome of options) {
-            const button = ctx.button("", outcomeSvg(m.rule, outcome, theme));
-            button.dataset.outcome = String(outcome);
-            button.title = "Becomes block " + outcome;
-            button.setAttribute("aria-label", "Becomes block " + outcome);
-            button.setAttribute("aria-pressed", String(outcome === now));
-            row.appendChild(button);
-          }
-        }
-      }
-      $("rules-edit-why").textContent = why;
-    }
-    const costs = $("rules-costs");
-    costs.hidden = !(blocky && (edited || box));
-    if (!costs.hidden) {
-      const words = logic.editCostWords(m.rule, m.edge, edits.costs(m.rule, tableNow()));
-      const html = words.map((w) => "<li" + (w.warn ? ' class="warn"' : "") + ">" + escapeText(w.text) + "</li>").join("");
-      if (costs.innerHTML !== html) costs.innerHTML = html;
-    }
-    $("rules-reset-box").hidden = !(edited || freeEdited());
-  }
-
-  // the box of free editing on the card (round 47): what to do, the buttons for what is chosen,
-  // UNDO and REDO, copies and THIS RULE PLAYS, and what is said of the rule shown (its checks, where
-  // it fits, which rules take the same arrows)
-  let checksKey = "";
-  /** @param {LivePicture | null} picture */
-  function showFree(picture) {
-    const m = /** @type {RulesModel} */ (model);
-    const box = freeOn && !picture;
-    $("rules-free").hidden = !box;
-    $("rules").dataset.free = box ? "1" : "0";
-    if (!box) return;
-    const set = freeNow();
-    const rule = set ? set.rules[at] : null;
-    const ref = set && chosen.arrow >= 0 ? freeRefs[at][chosen.arrow] : null;
-    const arrowHere = Boolean(ref) && (sideNow() === "left" ? /** @type {number[]} */ (ref)[0] : /** @type {number[]} */ (ref)[1]) >= 0 && show !== "change";
-    $("rules-free-says").textContent = logic.freeSaysWords(show, chosen.node >= 0 ? "node" : chosen.arrow >= 0 ? "arrow" : "", m.space);
-    $("rules-free-turn").hidden = $("rules-free-remove").hidden = !arrowHere;
-    $("rules-free-takeout").hidden = !(chosen.node >= 0 && show === "after");
-    $("rules-free-arrow").hidden = !arrowHere && !(chosen.node >= 0 && show === "after");
-    /** @type {HTMLButtonElement} */ ($("rules-free-undo")).disabled = !set || !set.undo.length;
-    /** @type {HTMLButtonElement} */ ($("rules-free-redo")).disabled = !set || !set.redo.length;
-    $("rules-free-drop").hidden = !rule || !rule.copy;
-    $("rules-free-plays").setAttribute("aria-pressed", String(!rule || !rule.off));
-    // what is said: only of a rule edited, copied or switched off (the model's own rules are tested)
-    const key = [m.key, at, set ? set.version : -1, state.world.version, state.world.width].join("|");
-    if (key === checksKey) return;
-    checksKey = key;
-    /** @type {{ text: string, warn: boolean }[]} */
-    let words = [];
-    if (rule && (free.changed(rule) || rule.off)) {
-      words = free.checks(rule, free.modelHas(m)).map((check) => logic.freeCheckWords(check));
-      if (rule.off) words.unshift({ text: "Switched off: the engine leaves this rule out.", warn: false });
-      else if (rule.left.length) words.push(...countWords());
-    }
-    const html = words.map((w) => "<li" + (w.warn ? ' class="warn"' : "") + ">" + escapeText(w.text) + "</li>").join("");
-    if ($("rules-checks").innerHTML !== html) $("rules-checks").innerHTML = html;
-  }
-
-  // where the rule shown fits and which rules take the same arrows, counted by the engine on the
-  // world's graph as it is (a world the view PLAIN GRAPH plays), else on the example of this screen
-  function countWords() {
-    const m = /** @type {RulesModel} */ (model);
-    const played = rulesPlayed();
-    const k = played.index.indexOf(at);
-    if (k < 0) return [];
-    const world = state.world;
-    const fits = world.rule === m.rule && forms.edgeOf(world.form) === m.edge &&
-      logic.plainFits(world.rule, world.width, world.height, world.depth);
-    const flat = fits ? window.RetroLife.plain.startArrows(world) : m.example.arrows;
-    const counted = free.countIn(played.rules.map((rule) => rule.notation), k, flat, COUNT_BUDGET);
-    return logic.freeCountWords(counted, fits ? "world" : "example", played.rules.map((rule) => rule.name), k);
-  }
-  // the budget of counting (the agent's choice): a tenth of a second of search, so that an edit answers at once
-  const COUNT_BUDGET = { partials: 2000000, ms: 120 };
-
-  // a small picture of a block, for the row of outcomes
-  /** @param {string} rule @param {number} block @param {Theme} theme */
-  function outcomeSvg(rule, block, theme) {
-    const cells = rule === "bounce"
-      ? { type: "grid", edge: null, before: [[block & 1, (block >> 1) & 1], [(block >> 2) & 1, (block >> 3) & 1]], after: [] }
-      : { type: "cube", before: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (block >> i) & 1), after: [] };
-    return cellsSvg(/** @type {RulesCells} */ (cells), theme, true, false, true);
-  }
-
-  /** @type {RulesPart["showEditMark"]} */
-  function showEditMark() {
-    // (and the rules edited freely while the world plays them, round 47)
-    const edited = Boolean(state.world.table) || freePlays();
-    if ($("hud-edited").hidden === edited) {
-      setPixels("hud-edited", logic.EDIT_MARK);
-      document.body.dataset.edited = edited ? "1" : "0";
-      $("hud-edited").hidden = !edited;
-      ctx.showMenu();  // (RESET TO THE RULE'S OWN in World is there while the rules are edited: logic.menuPlan)
-    }
-  }
 
   // the picture `k` of the walk, made when first asked for (the engine goes on step by step); null
   // where the example ended or the engine ran over its budget
@@ -27562,10 +25672,10 @@ window.RetroLife.app.rules = function (ctx) {
   function ruleOfPicture(k) {
     const m = /** @type {RulesModel} */ (model);
     const { step } = logic.walkStage(k);
-    const named = freeEdited() ? undefined : m.walk.steps.find((one) => one.time === step);
+    const named = m.walk.steps.find((one) => one.time === step);
     if (named) return named.rule;
     const picture = pictures[k];
-    return picture && picture.rules.length ? playedIndex[picture.rules[0]] ?? at : at;
+    return picture && picture.rules.length ? picture.rules[0] : at;
   }
 
   /** the walk one picture on; false at its end */
@@ -27641,10 +25751,6 @@ window.RetroLife.app.rules = function (ctx) {
   /** @type {RulesPart["leaveRules"]} */
   function leaveRules() {
     pauseWalk();
-    // (an edit that makes empty space flash is said once more on the way to the world, round 45)
-    if (model && state.world.table && edits.RULES.includes(model.rule) && !edits.costs(model.rule, state.world.table).empty) {
-      hint(logic.editCostWords(model.rule, model.edge, edits.costs(model.rule, state.world.table)).filter((w) => w.text.includes("flashes"))[0]?.text ?? "", 6400);
-    }
   }
 
   // ---- the bar on this screen: start and one step walk; the plus is greyed out with its reason
@@ -27689,7 +25795,7 @@ window.RetroLife.app.rules = function (ctx) {
     const begin = performance.now();
     takeModel();
     if (!model) return 0;
-    if (listTheme !== state.theme || listTable !== tableKey() || listFree !== (freeSet ? freeSet.version : -1)) buildList();  // (the tiles in the colours of the look, of the rules shown)
+    if (listTheme !== state.theme) buildList();  // (the tiles in the colours of the look)
     const theme = renderer.theme();
     const looks = picture.looksFor(theme);
     const box = $("rules").style;
@@ -27704,7 +25810,7 @@ window.RetroLife.app.rules = function (ctx) {
     const area = (model.space ? canvas : svg).getBoundingClientRect();
     const shownLive = walk.at >= 0 ? pictureAt(walk.at) : null;
     document.getElementById("rules")?.setAttribute("data-live", shownLive ? "1" : "0");
-    const key = [model.key, at, show, state.theme, area.width.toFixed(0), area.height.toFixed(0), camera.yaw, camera.pitch, camera.zoom, lit.node, lit.arrow, walk.at, pictures.length, rule.notation, freeKey, freeOn].join("|");
+    const key = [model.key, at, show, state.theme, area.width.toFixed(0), area.height.toFixed(0), camera.yaw, camera.pitch, camera.zoom, lit.node, lit.arrow, walk.at, pictures.length].join("|");
     if (key !== drawn) {
       drawn = key;
       if (shownLive) {
@@ -28012,25 +26118,14 @@ window.RetroLife.app.rules = function (ctx) {
     setPixels("rules-family", family ? family.name : "");
     $("rules-family").title = family ? family.says : "";
     setPixels("rules-name", label(rule.name));
-    // (a rule edited freely, round 47: what it means for the cells is not drawn, it may no longer be about cells)
-    const set = freeNow();
-    const freeRule = set ? set.rules[at] : null;
-    const cellsHtml = freeRule && free.changed(freeRule)
-      ? '<p class="rules-cells-note">Edited freely: what it means for the cells is not drawn (it may no longer be about cells).</p>'
-      : cellsSvg(rule.cells, theme, false, editing && canEdit(at) && !picture);
+    const cellsHtml = cellsSvg(rule.cells, theme, false);
     if (cellsShown !== cellsHtml) {
       cellsShown = cellsHtml;
       $("rules-cells").innerHTML = cellsHtml;
     }
-    showEdit(theme, picture);
-    showFree(picture);
     $("rules-meaning").textContent = rule.meaning;
     $("rules-facts").textContent = rule.facts.text;
-    // (with FREE EDIT on the box is written in: it is not overwritten while one writes, round 47)
-    const box = /** @type {HTMLTextAreaElement} */ ($("rules-notation"));
-    if (!(freeOn && document.activeElement === box)) box.value = rule.notation;
-    $("rules-read-says").textContent = readSays;
-    $("rules-read-says").hidden = !readSays;
+    /** @type {HTMLTextAreaElement} */ ($("rules-notation")).value = rule.notation;
     // the walk: where it is and what it says, or what it does before it began
     const words = walkWords(m, picture);
     setPixels("rules-walk-step", words.head);
@@ -28040,7 +26135,7 @@ window.RetroLife.app.rules = function (ctx) {
     const items = [];
     if (picture) {
       const kinds = new Set(picture.nodes.map((node) => node[1]));
-      for (const part of partsNow().nodeParts) if (kinds.has(part[0])) items.push(legendItem(nodeSample(part[0]), part[1], part[2]));
+      for (const part of m.nodeParts) if (kinds.has(part[0])) items.push(legendItem(nodeSample(part[0]), part[1], part[2]));
       if (walk.at > 0) {
         const marks = new Set(picture.arrows.map((arrow) => arrow[2]));
         if (marks.has(0)) items.push(legendItem(lineSample("rest"), "NOT TOUCHED", "A grey line: no rule takes the arrow in this step."));
@@ -28053,10 +26148,10 @@ window.RetroLife.app.rules = function (ctx) {
     } else {
       const kindsOfNodes = new Set(rule.nodes.map((node) => node[1]));
       const kindsOfArrows = new Set(rule.arrows.map((arrow) => arrow[2]));
-      for (const [k, part] of partsNow().nodeParts.entries()) {
+      for (const [k, part] of m.nodeParts.entries()) {
         if (kindsOfNodes.has(k)) items.push(legendItem(nodeSample(part[0]), part[1], part[2]));
       }
-      for (const [k, part] of partsNow().arrowParts.entries()) {
+      for (const [k, part] of m.arrowParts.entries()) {
         if (kindsOfArrows.has(k)) items.push(legendItem(lineSample(part[0] === "loop" || part[0] === "zigzag" ? part[0] : "kind"), part[1], part[2]));
       }
     }
@@ -28090,26 +26185,18 @@ window.RetroLife.app.rules = function (ctx) {
     const head = "STEP " + step + " OF " + steps + "  " + (stage === "fits" ? "WHERE IT FITS" : "WHAT IT LEFT");
     // (under Life the line's ten steps are one generation: said with the first)
     const generation = m.rule === "life" && step === 1 ? "A generation of Life is ten steps of the rules: send, eight reads, decide. " : "";
-    // (the rules edited, round 45: the prepared words are of the rule's own rules, so they are left
-    // out and the line says only what the engine counts)
-    // (and the rules edited freely, round 47)
-    const edited = (Boolean(state.world.table) && edits.RULES.includes(m.rule)) || freeEdited();
-    const said = edited
-      ? "Edited rules at work (the walk's own words are for the rule's own rules)."
-      : generation + m.walk.steps.filter((one) => one.time === step).map((one) => one.says).join(" ");
+    const said = generation + m.walk.steps.filter((one) => one.time === step).map((one) => one.says).join(" ");
     /** @type {Map<number, number>} */
     const counted = new Map();
     for (const r of picture.rules) counted.set(r, (counted.get(r) || 0) + 1);
     const rules = rulesShown();
-    const played = rulesPlayed().rules;  // (the picture's rules are numbered among those that play)
-    const fired = [...counted].map(([r, n]) => played[r].name + (n > 1 ? " (" + n + " places)" : "")).join(", ");
+    const fired = [...counted].map(([r, n]) => rules[r].name + (n > 1 ? " (" + n + " places)" : "")).join(", ");
     if (stage === "fits") {
       const changes = picture.rules.length;
       return { head, says: said + " The engine finds " + changes + (changes === 1 ? " change" : " changes") + " for this step: " + fired + "." };
     }
-    const end = edited ? "That was the example under the edited rules: go left to see the world play by them." : m.walk.end;
-    if (walk.done || step === steps) return { head: walk.done ? "THE END" : head, says: (walk.done ? "" : "Done. ") + end };
-    const next = edited ? undefined : m.walk.steps.find((one) => one.time === step + 1);
+    if (walk.done || step === steps) return { head: walk.done ? "THE END" : head, says: (walk.done ? "" : "Done. ") + m.walk.end };
+    const next = m.walk.steps.find((one) => one.time === step + 1);
     return { head, says: "Done: the dashed arrows are gone and the thick ones are in." + (next ? " Next: " + rules[next.rule].name + "." : "") };
   }
 
@@ -28141,16 +26228,11 @@ window.RetroLife.app.rules = function (ctx) {
    * What a rule means for the cells, before and after, as a small SVG: a block of cells (with the
    * wall where the edge cuts it: a thick line for walls, a dashed one for the open edge), a block
    * of a cube drawn at a slant, or for Life a cell, the messages it sends or reads, the count.
-   * With `editable` (the rule editor, round 45) every cell of the AFTER picture takes a tap
-   * (data-cell: its bit) and the picture has a dashed frame; with `single` only the BEFORE side is
-   * drawn (a block alone, for the row of outcomes).
    * @param {RulesCells} cells
    * @param {Theme} theme
    * @param {boolean} tile
-   * @param {boolean} [editable]
-   * @param {boolean} [single]
    */
-  function cellsSvg(cells, theme, tile, editable, single) {
+  function cellsSvg(cells, theme, tile) {
     const particle = theme.young;
     const ink = "currentColor";
     /** @type {number} */
@@ -28178,19 +26260,8 @@ window.RetroLife.app.rules = function (ctx) {
         }));
         return out;
       };
-      if (single) {
-        body = grid(cells.before, 2);
-        w = 28;
-      } else {
-        body = grid(cells.before, 2) + arrowAt(30, 16) + grid(cells.after, 44);
-        w = 70;
-        if (editable) {
-          body += '<rect class="rules-edit-frame" x="41" y="1" width="30" height="30" fill="none" stroke="' + ink + '" stroke-width="1" stroke-dasharray="2 2"/>';
-          cells.after.forEach((row, r) => row.forEach((v, c) => {
-            if (v >= 0) body += '<rect class="rules-cell-tap" data-cell="' + (r * 2 + c) + '" x="' + (44 + c * s) + '" y="' + (4 + r * s) + '" width="' + s + '" height="' + s + '" fill="none" pointer-events="all"/>';
-          }));
-        }
-      }
+      body = grid(cells.before, 2) + arrowAt(30, 16) + grid(cells.after, 44);
+      w = 70;
     } else if (cells.type === "cube") {
       const s = 10;
       /** @param {number} i */
@@ -28217,21 +26288,8 @@ window.RetroLife.app.rules = function (ctx) {
         }
         return out;
       };
-      if (single) {
-        body = block(cells.before, 3);
-        w = 22;
-      } else {
-        body = block(cells.before, 3) + arrowAt(24, 15) + block(cells.after, 38);
-        w = 58;
-        if (editable) {
-          body += '<rect class="rules-edit-frame" x="35" y="2" width="22" height="22" fill="none" stroke="' + ink + '" stroke-width="0.8" stroke-dasharray="2 2"/>';
-          for (let i = 0; i < 8; i++) {
-            if (cells.after[i] < 0) continue;
-            const [x, y] = at(i);
-            body += '<circle class="rules-cell-tap" data-cell="' + i + '" cx="' + (38 + x) + '" cy="' + (y + 4) + '" r="3.6" fill="none" pointer-events="all"/>';
-          }
-        }
-      }
+      body = block(cells.before, 3) + arrowAt(24, 15) + block(cells.after, 38);
+      w = 58;
     } else {
       /** @param {LifeToken[]} tokens @param {number} left */
       const tokens = (tokens, left) => {
@@ -28266,7 +26324,7 @@ window.RetroLife.app.rules = function (ctx) {
       w = after.x + 2;
     }
     const h = cells.type === "life" ? 28 : 32;
-    return '<svg viewBox="0 0 ' + w + " " + h + '"' + (editable ? ' class="editing"' : "") + (tile ? ' preserveAspectRatio="xMidYMid meet"' : ' width="' + w * 1.7 + '" height="' + h * 1.7 + '"') + (editable ? "" : ' aria-hidden="true"') + ">" + body + "</svg>";
+    return '<svg viewBox="0 0 ' + w + " " + h + '"' + (tile ? ' preserveAspectRatio="xMidYMid meet"' : ' width="' + w * 1.7 + '" height="' + h * 1.7 + '"') + ' aria-hidden="true">' + body + "</svg>";
   }
 
   // ---- a tap: names a node or an arrow, and what it is for
@@ -28335,7 +26393,7 @@ window.RetroLife.app.rules = function (ctx) {
       const d = Math.hypot(p.x - x, p.y - y);
       if (d < near) { near = d; best = k; }
     }
-    if (best >= 0) return freeTaps() ? tapFreeNode(best) : light(best, -1);  // (FREE EDIT, round 47)
+    if (best >= 0) return light(best, -1);
     let arrow = -1, close = 9;
     for (const k of last.arrows) {
       const [a, b] = rule.arrows[k];
@@ -28346,10 +26404,7 @@ window.RetroLife.app.rules = function (ctx) {
       const d = Math.hypot(p.x + t * dx - x, p.y + t * dy - y);
       if (d < close) { close = d; arrow = k; }
     }
-    if (arrow >= 0) {
-      if (freeTaps()) tapFreeArrow(arrow);
-      else light(-1, arrow);
-    }
+    if (arrow >= 0) light(-1, arrow);
   }
 
   /** @param {number} node @param {number} arrow */
@@ -28369,15 +26424,7 @@ window.RetroLife.app.rules = function (ctx) {
       live: liveShown(),
       nodes: last ? last.nodes : [], arrows: last ? last.arrows : [], places: last ? last.places : [],
       lit: { ...lit }, space: model.space, camera: { ...camera },
-      // free editing (round 47): whether it is on, the rule shown as text, its sides, what is chosen,
-      // the steps kept for UNDO and REDO, what is said, which rules the example plays
-      free: {
-        on: freeOn, edited: freeEdited(), rules: rulesShown().length, notation: rulesShown()[at].notation,
-        rule: freeNow() ? /** @type {NonNullable<typeof freeSet>} */ (freeSet).rules[at] : null, chosen: { ...chosen },
-        undo: freeNow() ? /** @type {NonNullable<typeof freeSet>} */ (freeSet).undo.length : 0, redo: freeNow() ? /** @type {NonNullable<typeof freeSet>} */ (freeSet).redo.length : 0,
-        checks: $("rules-checks").textContent, played: rulesPlayed().index,
-        drawn: rulesShown()[at].arrows.map((arrow) => [arrow[0], arrow[1], arrow[3]]),
-      },
+      notation: rulesShown()[at].notation,
     };
   }
 
@@ -28390,15 +26437,10 @@ window.RetroLife.app.rules = function (ctx) {
   }
 
   return {
-    dropFree,
-    freePlays,
-    freeRulesPlayed,
     drawRules,
     leaveRules,
-    resetTable,
     restartExample,
     restsHere,
-    showEditMark,
     rulesOn,
     rulesView,
     showRulesBar,
@@ -28419,29 +26461,6 @@ window.RetroLife.app.rules = function (ctx) {
           if (button) setShow(/** @type {string} */ (button.dataset.rulesView), true);
         });
       }
-      // the rule editor (round 45): the lamp, a tap on a cell of AFTER, an outcome of the row, reset
-      $("rules-edit-lamp").addEventListener("click", () => setEditing(!editing));
-      $("rules-cells").addEventListener("click", (event) => {
-        const cell = /** @type {HTMLElement} */ (event.target).closest?.("[data-cell]");
-        if (cell) tapCell(Number(cell.dataset.cell));
-      });
-      $("rules-outcomes").addEventListener("click", (event) => {
-        const button = /** @type {HTMLElement} */ (event.target).closest("[data-outcome]");
-        if (button) chooseOutcome(Number(button.dataset.outcome));
-      });
-      // free editing (round 47): the lamp, the buttons of the card, reading the rule from the box
-      $("rules-free-lamp").addEventListener("click", () => setFree(!freeOn));
-      $("rules-free-turn").addEventListener("click", () => freeAction("turn"));
-      $("rules-free-remove").addEventListener("click", () => freeAction("remove"));
-      $("rules-free-takeout").addEventListener("click", () => freeAction("takeout"));
-      $("rules-free-undo").addEventListener("click", () => undoFree());
-      $("rules-free-redo").addEventListener("click", () => redoFree());
-      $("rules-free-copy").addEventListener("click", () => copyRule());
-      $("rules-free-drop").addEventListener("click", () => dropCopy());
-      $("rules-free-plays").addEventListener("click", () => togglePlays());
-      $("rules-read").addEventListener("click", () => readRule());
-      $("rules-reset").addEventListener("click", () => resetTable());
-      $("rule-reset").addEventListener("click", () => resetTable());
       $("rules-walk-again").addEventListener("click", () => restartWalk(true));
       $("rules-walk-start").addEventListener("click", () => {
         ctx.closeSheets();
@@ -28460,19 +26479,6 @@ window.RetroLife.app.rules = function (ctx) {
         if (!rulesOn() || !last) return;
         const target = /** @type {HTMLElement} */ (event.target);
         const node = target.closest("[data-node]");
-        // (FREE EDIT, round 47: in BEFORE and AFTER a tap edits: two nodes draw an arrow, an arrow
-        // is chosen, empty ground of AFTER makes a node)
-        if (freeTaps()) {
-          if (node) return tapFreeNode(last.nodes[Number(node.dataset.node)]);
-          const arrowTapped = target.closest(".arrow[data-arrow]");
-          if (arrowTapped) return tapFreeArrow(last.arrows[Number(arrowTapped.dataset.arrow)]);
-          if (last.frame) {
-            const box = svg.getBoundingClientRect();
-            const f = last.frame;
-            return tapFreeGround([(event.clientX - box.left - f.x) / f.scale, (event.clientY - box.top - f.y) / f.scale]);
-          }
-          return;
-        }
         if (node) {
           const k = last.nodes[Number(node.dataset.node)];
           return k === lit.node ? light(-1, -1) : light(k, -1);
@@ -28560,7 +26566,6 @@ window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 window.RetroLife.app.plain = function (ctx) {
   const { $, TAP, data, flash, forms, hint, life, logic, number, render, renderer, requestDraw, setPixels, state } = ctx;
   const plainApi = window.RetroLife.plain;
-  const edits = window.RetroLife.edits;
   const canvas = /** @type {HTMLCanvasElement} */ ($("plain"));
   // the agent's choices (round 47), theirs to change:
   const START = { yaw: -0.55, pitch: 0.42, zoom: 1.1 };  // a cube seen as the third screen opens it (app-cube.js)
@@ -28589,37 +26594,23 @@ window.RetroLife.app.plain = function (ctx) {
   let held = null;
   let cardKey = "";
 
-  // (round 47, part 3: while the world plays freely edited rules the third screen is PLAIN GRAPH
-  // whatever view was chosen, and the world is played by its graph on every screen)
   /** @type {PlainPart["plainOn"]} */
-  const plainOn = () => state.view === "organism" && (state.mode === "plain" || ctx.freePlays()) && !state.learn && !state.big && !state.universe &&
+  const plainOn = () => state.view === "organism" && state.mode === "plain" && !state.learn && !state.big && !state.universe &&
     !logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), "organism", forms.gluing(state.world.form));
   /** @type {PlainPart["plainPlays"]} */
-  const plainPlays = () => plainOn() || ctx.freePlays();
+  const plainPlays = () => plainOn();
   // whether the graph reads as a world at rest now (or has not been played: the world is its cells)
   /** @type {PlainPart["plainReadable"]} */
   const plainReadable = () => !shown || shown.world !== state.world || shown.version !== state.world.version || shown.rest;
 
   const fitsNow = () => logic.plainFits(state.world.rule, state.world.width, state.world.height, state.world.depth);
 
-  // the rules the world plays now, as GRAPH RULES shows them: the model's, or those of an edited table
-  let editedKey = "";
-  /** @type {RulesRule[]} */
-  let editedRules = [];
+  // the rules the world plays now, as GRAPH RULES shows them: the model's
   function rulesNow() {
     const world = state.world;
-    // (the rules edited freely, while the world plays them: round 47, part 3)
-    const played = ctx.freeRulesPlayed();
-    if (played) return { key: played.key, model: { space: played.space }, rules: played.rules };
     const key = /** @type {string} */ (logic.rulesKey(world.rule, forms.edgeOf(world.form), forms.gluing(world.form)).key);
     const model = data.graphRules.models[key];
-    if (!world.table || !edits.RULES.includes(world.rule)) return { key, model, rules: model.rules };
-    const tableKey = key + "|" + Array.from(world.table).join(",");
-    if (tableKey !== editedKey) {
-      editedKey = tableKey;
-      editedRules = edits.rulesFor(model, world.table);
-    }
-    return { key: tableKey, model, rules: editedRules };
+    return { key, model, rules: model.rules };
   }
 
   // the plain graph of the world shown: made anew (the places worked out at once) for another
@@ -28637,7 +26628,6 @@ window.RetroLife.app.plain = function (ctx) {
   function plainStep() {
     if (!fitsNow()) {
       ctx.pause();
-      if (ctx.freePlays()) hint("The rules are edited freely, so the world is played as a plain graph, and this world is too large for that: the third screen offers a smaller one.", 6400);
       return;
     }
     const now = ensure();
@@ -28758,9 +26748,7 @@ window.RetroLife.app.plain = function (ctx) {
     for (const element of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("button[data-mode]"))) {
       // (the menu's row of two belongs to the block rules whatever the rule: GRAPH or PLAIN GRAPH)
       const rule = element.closest("#plain-modes") ? "bounce" : state.world.rule;
-      // (while freely edited rules play, the third screen is PLAIN GRAPH whatever was chosen: round 47, part 3)
-      const mode = ctx.freePlays() ? "plain" : state.mode;
-      element.setAttribute("aria-pressed", String(logic.modePressed(/** @type {string} */ (element.dataset.mode), mode, rule)));
+      element.setAttribute("aria-pressed", String(logic.modePressed(/** @type {string} */ (element.dataset.mode), state.mode, rule)));
     }
   }
 
@@ -29395,7 +27383,6 @@ window.RetroLife.app.draw = function (ctx) {
       const begin = performance.now();
       let done = 0;
       // (the view PLAIN GRAPH, round 47: a step of the rewriting rules on the world's graph)
-      // (and on every screen while freely edited rules play, round 47, part 3)
       const plain = ctx.plainPlays();
       // (a universe, round 48: a step of its stored run; at its end the play stops, it never loops)
       const universe = ctx.universeOn();
@@ -29495,10 +27482,8 @@ window.RetroLife.app.draw = function (ctx) {
     const edge = forms.edgeOf(world.form);
     // a screen that is not available with this edge (logic.screenOff): its card says why, and
     // nothing of it is drawn (the tutorial and a big map wrap round or are one screen)
-    // (round 47, part 3: the map and the second screen while freely edited rules play and the graph
-    // is no world at rest, logic.freeOff)
     const off = state.learn || state.big ? null
-      : logic.screenOff(world.rule, edge, state.view, forms.gluing(world.form)) || logic.freeOff(state.view, ctx.freePlays(), ctx.plainReadable());
+      : logic.screenOff(world.rule, edge, state.view, forms.gluing(world.form));
     document.body.dataset.off = off ? "1" : "0";
     showOffButton(Boolean(off), false);
     // the fourth screen, GRAPH RULES (round 42): the rules, not the world (app-rules.js)
@@ -29558,7 +27543,6 @@ window.RetroLife.app.draw = function (ctx) {
       $("hud-relations").title = "20 relations per node: 1 neighbourhood, 9 of its round, 1 alive or dead, 1 ready, 8 lines";
     }
     ctx.showTime();  // back and back to the start, for the generation drawn
-    ctx.showEditMark();  // (the rules edited on GRAPH RULES, round 45: a mark at the top and in World)
     showMood();
     document.body.dataset.generation = String(world.generation);
     document.body.dataset.population = String(world.population);
@@ -29800,11 +27784,6 @@ window.RetroLife.app.world = function (ctx) {
       savePrefs();
     }
     const held = cube || crit || (state.learn ? undefined : gas);
-    // (a map opens with the rule's own rules: an edit of the rules is set back and said so, round 45)
-    // (and the rules edited freely, set back too: round 47, part 3)
-    const freed = !state.learn && ctx.dropFree();
-    const edited = !state.learn && (Boolean(state.world.table) || freed);
-    const unedit = (/** @type {string} */ words) => (edited ? words + logic.editResetWords("map") : words);
     const edge = held ? logic.mapEdge(held.edges || [], state.edge) : state.edge;
     if (edge !== state.edge) {
       state.edge = edge;
@@ -29813,7 +27792,7 @@ window.RetroLife.app.world = function (ctx) {
     pause();
     if (cube) {
       newWorld(cubeOf(cube.side, cube.rle, cube.top, cube.left, life.cubeForm(edge)));
-      if (!quietly) explain(unedit(entry.title + ": " + entry.note), 5200);
+      if (!quietly) explain(entry.title + ": " + entry.note, 5200);
       return;
     }
     const world = life.createWorld(entry.side, entry.side);
@@ -29824,7 +27803,7 @@ window.RetroLife.app.world = function (ctx) {
       life.stamp(world, life.parseRle(entry.rle), entry.top, entry.left);
     }
     newWorld(world);
-    if (!quietly) explain(unedit(entry.title + ": " + entry.note), 5200);  // (once a load, 2026-12-07)
+    if (!quietly) explain(entry.title + ": " + entry.note, 5200);  // (once a load, 2026-12-07)
   }
 
   // A cube of Bounce Gas 3D of `side` cells a side from a text of RLE of its cells laid layer
@@ -29872,9 +27851,7 @@ window.RetroLife.app.world = function (ctx) {
   function resizeWorld(side) {
     pause();
     // (under Bounce Gas 3D a cube of that side: the cells round its middle, on whole blocks)
-    const table = state.world.table || null;  // (an edit of the rules stays with a new size, round 45)
     const world = state.world.rule === "bounce3d" ? life.resizedCube(state.world, side) : life.resized(state.world, side, side);
-    if (table && world.rule === state.world.rule) life.setTable(world, table);
     newWorld(world);
   }
 
@@ -30976,13 +28953,10 @@ window.RetroLife.app.screens = function (ctx) {
       showForm();
       return changed;
     }
-    // (the rules edited freely belong to the edge they were made for: set back, round 47, part 3)
-    const freed = ctx.dropFree();
     life.setForm(state.world, form);
     showForm();
     const says = EDGE_SAYS[state.world.rule] && EDGE_SAYS[state.world.rule][edge];
-    if (freed) hint((says || "") + " The rules edited freely are set back: they were the rules of the edge before.", 6400);
-    else if (says) explain(says, 6400);  // (once a load, 2026-12-07)
+    if (says) explain(says, 6400);  // (once a load, 2026-12-07)
     requestDraw();
     return true;
   }
@@ -31037,11 +29011,6 @@ window.RetroLife.app.screens = function (ctx) {
     // is kept as it is (its cells, generation, past and edge), and the one switched to is its own
     // kept world, or the first time the rule's first map (logic.ruleStart), with the edge set where
     // that map's words hold for it. Kept while the page is open.
-    // (an edit of the rules belongs to the rule it was made for: it is set back, round 45; and the
-    // rules edited freely, round 47, part 3)
-    const freed = ctx.dropFree();
-    const unedit = world.table || freed ? logic.editResetWords("rule") : "";
-    if (world.table) life.setTable(world, null);
     keptWorlds.set(world.rule, world);
     const edgeWas = state.edge;
     const back = keptWorlds.get(rule);
@@ -31057,11 +29026,11 @@ window.RetroLife.app.screens = function (ctx) {
     if (rule === "bounce3d" && state.stamp) ctx.leaveStamping();  // (a shape is flat, the cube is not)
     const key = logic.ruleStart(rule, ctx.data);
     const title = [...ctx.data.cubeMaps, ...ctx.data.crittersMaps, ...ctx.data.gasMaps, ...ctx.data.maps].find((entry) => entry.key === key)?.title ?? key;
-    // (said once a load for a world, 2026-12-07; what the rules edited freely lose, every time)
-    (unedit ? hint : explain)(logic.switchWords(rule, {
+    // (said once a load for a world, 2026-12-07)
+    explain(logic.switchWords(rule, {
       back: Boolean(back), title, generation: state.world.generation,
       edge: state.edge !== edgeWas ? state.edge : "",
-    }) + unedit, 7200, "world-" + rule);
+    }), 7200, "world-" + rule);
     if (viewBack && viewBack !== state.view) setView(viewBack);
     requestDraw();
     return true;
@@ -31089,10 +29058,6 @@ window.RetroLife.app.screens = function (ctx) {
     // switch opens the first map of the rule (as a new world does) and says so; the edge stays
     // where that map's words hold for it (round 40: a cube has all three edges), else it is the
     // map's own, and the hint says so
-    // (an edit of the rules belongs to the rule it was made for: a switch sets it back, round 45)
-    // (and the rules edited freely, round 47, part 3: they were the rules of the rule before)
-    const freed = ctx.dropFree();
-    const unedit = world.table || freed ? logic.editResetWords("rule") : "";
     // Critters (round 46): the cells of another rule mean nothing as Critters (where a shape lies
     // against the blocks decides what it does), so a switch to it opens its first map, the blob that
     // sends gliders out, as the plan asks; a switch away from it keeps the cells, as every other
@@ -31107,7 +29072,7 @@ window.RetroLife.app.screens = function (ctx) {
         : rule === "critters"
           ? "Critters: blocks of 2 x 2 again, two tables that take turns. Four particles together can fly, a glider; a lone particle flies nowhere. Where a shape lies against the blocks decides what it does, so this is a start of the rule, " + title + "."
           : RULE_NAMES[rule] + ": a cube cannot be laid flat, so this is a new world, " + title + ".";
-      (unedit ? hint : explain)(says + (edgeWas !== state.edge ? " The edge is " + edgeLabel(state.edge) + " now: what this start says holds for it." : "") + unedit, 7200, "world-" + rule);
+      explain(says + (edgeWas !== state.edge ? " The edge is " + edgeLabel(state.edge) + " now: what this start says holds for it." : ""), 7200, "world-" + rule);
       requestDraw();
       return true;
     }
@@ -31128,7 +29093,7 @@ window.RetroLife.app.screens = function (ctx) {
     showRule();
     explain((rule === "bounce"
       ? "Bounce Gas II: blocks of 2 x 2, particles that fly diagonally and bounce. The same cells, from step 0."
-      : "Conway's Life: the same cells, from generation 0.") + said + unedit, 6400, said || unedit ? undefined : "world-" + rule);
+      : "Conway's Life: the same cells, from generation 0.") + said, 6400, said ? undefined : "world-" + rule);
     requestDraw();
     return true;
   }
@@ -31168,7 +29133,7 @@ window.RetroLife.app.screens = function (ctx) {
       element.title = element.dataset.title;
     }
     // (the big maps are hidden where they cannot be used: openSheet, logic.bigMapsShown, 2026-12-02;
-    // what the menu shows of each rule, the pattern text, life signals, EDIT: logic.menuPlan)
+    // what the menu shows of each rule, the pattern text, life signals: logic.menuPlan)
     const words = logic.ruleWords(rule, forms.edgeOf(state.world.form));
     $("hud-generation").title = words.timeTitle;
     $("hud-alive").title = words.aliveTitle;
@@ -31599,8 +29564,6 @@ window.RetroLife.app.stamps = function (ctx) {
     }
     if (state.stamp) leaveStamping();
     ctx.pause();
-    const freed = ctx.dropFree();
-    const edited = Boolean(state.world.table) || freed;
     const side = logic.trySide(entry.shape.width, entry.shape.height, ctx.data.sizes);
     ctx.newWorld(life.createWorld(side, side));
     state.stamp = { entry, turns: 0, flip: false, shape: entry.shape };
@@ -31618,8 +29581,7 @@ window.RetroLife.app.stamps = function (ctx) {
       case "open": edge = "its edge open"; break;
       default: throw new Error("no words for the edge " + state.edge);
     }
-    hint(entry.title + " on a new map of " + side + " x " + side + " cells, " + edge + ", as the edge is set. Press start to watch it." +
-      (edited ? logic.editResetWords("map") : ""), 6400);
+    hint(entry.title + " on a new map of " + side + " x " + side + " cells, " + edge + ", as the edge is set. Press start to watch it.", 6400);
     requestDraw();
   }
 
@@ -31999,7 +29961,7 @@ window.RetroLife.app.sheets = function (ctx) {
   // The menu (the developer, 2026-11-24, "the big menu restructure"; 2026-12-02: "if a section is
   // totally greyed out for a certain type of World, it should be hidden in the menu"): what it
   // shows is logic.menuPlan's, for the screen, the world, the mode, whether the browser has full
-  // screen and whether the rules are edited, and nothing else decides it (the parts, their groups
+  // screen, and nothing else decides it (the parts, their groups
   // and controls are the table logic.MENU). It opens at the top the first time on a screen, and
   // where it was closed when it is opened again on the same visit of that screen
   // (logic.menuScroll). The tutorial has no menu (round 50: its lesson of the maps uses the map
@@ -32031,7 +29993,6 @@ window.RetroLife.app.sheets = function (ctx) {
     world: ctx.universeOn() ? "wolfram" : state.world.rule,
     mode: state.big ? "big" : "game",
     fullscreen: ctx.canFullscreen(),
-    edited: Boolean(state.world.table) || ctx.freePlays(),
     level: state.level,
   });
 
@@ -32067,8 +30028,8 @@ window.RetroLife.app.sheets = function (ctx) {
     $("settings").scrollTop = 0;
   }
 
-  // The menu shown anew while it is open, when the world, the rule, the mode, the screen or the
-  // edited rules change (a press on WOLFRAM or on a rule in it, RESET TO THE RULE'S OWN): what
+  // The menu shown anew while it is open, when the world, the rule, the mode or the screen
+  // change (a press on WOLFRAM or on a rule in it): what
   // was pressed stays where it was on the screen, though parts above it come or go.
   /** @type {SheetsPart["showMenu"]} */
   function showMenu() {
@@ -32860,8 +30821,6 @@ window.RetroLife.app.probe = function (ctx) {
         chooseCell: ctx.chooseCell, setPlacing: ctx.setPlacing, tapOrganism: ctx.tapOrganism,
         // the view PLAIN GRAPH (round 47): what it shows now, a step, back, TIDY
         plainView: ctx.plainView, plainStep: ctx.plainStep, plainBack: ctx.plainBack, tidyPlain: ctx.tidyPlain,
-        // whether the world plays freely edited rules (round 47, part 3)
-        freePlays: ctx.freePlays,
         // the RPG's state (the model's, web/rpg.js; null before it was first opened)
         rpg: () => ctx.rpgGame.game(),
         // the tutorial: start it (at a lesson), leave it, and what it shows
