@@ -294,6 +294,32 @@
       opens: allow a few seconds for the start.</p>
     </li>
     <li class="page">
+      <h2><a href="line_automata.html">One-dimensional automata, and rule 90 as a graph</a></h2>
+      <p>A row of cells, each black or white; every generation each cell becomes what a
+      <b>rule</b> says for itself and its two neighbours. Drawn one row under the other, time
+      running downward as Stephen Wolfram draws them, the rows make pictures: a triangle of
+      triangles (rule 90), chaos from a single cell (rule 30), gliders on a background (rule 110),
+      traffic jams that drift back (rule 184). The page plays six of Wolfram's 256 rules and fifteen
+      named maps, as a <b>pyramid</b> (the light cone from the start, a triangle sized once that
+      fills from its tip) or at a <b>fixed width</b> (a ring or dead walls; when the picture is full
+      it jumps up once by a third, it never crawls). For <b>rule 90</b> the same row is also played
+      as a <b>directed graph</b>: every cell is two nodes, joined to its neighbours by a link and a
+      middle node, and three rewriting rules (five with walls, five in the light cone, where the
+      graph makes its own space) do what the rule does. The page checks after every generation
+      that both agree in every cell.</p>
+      <ul>
+        <li>Rules 90, 30, 110, 184, 150 and 60 with Wolfram's icon of eight cases; maps, or a rule,
+        a shape, an edge and a start of your own (one cell or random).</li>
+        <li>One generation, ten, start and stop, and <b>Back</b>; nothing moves by itself.</li>
+        <li>The graph rules as before-and-after pictures, how a join, the clock, the wall's post and
+        the growing edge work, and the graph's <b>causal graph</b> drawn as space and time: the
+        picture of the automaton again.</li>
+      </ul>
+      <p><a class="open" href="line_automata.html">Open the page</a></p>
+      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
+      opens: allow a few seconds for the start.</p>
+    </li>
+    <li class="page">
       <h2><a href="lean_and_graphs.html">Bounce Gas II, its graph, and Lean: a proof that the graph plays the automaton</a></h2>
       <p>The pages above check, step by step and on the world you set up, that a graph rewritten
       by rules does what a cellular automaton does. This page is about saying it once and for
