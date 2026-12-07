@@ -1199,6 +1199,9 @@ body[data-split="1"][data-view] #hint {
 }
 body[data-split="1"][data-cube="1"][data-view="donut"] #hint { top: 250px; }  /* (below the legend of the cube) */
 body[data-split="1"][data-view] #time { left: auto; right: 12px; bottom: 14px; gap: 6px; }
+/* RESTART beside one back (1D AUTOMATA, 2026-12-07, logic.timeButtons): one button more; in the
+   column the group leaves out its name TIME, so that it stays inside the column (the agents' choice) */
+body[data-split="1"][data-restart="1"][data-view] #time .time-name { display: none; }
 body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 12px; bottom: 104px; grid-auto-flow: column; }  /* (side by side: a low window keeps room for the hint) */
 body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px; }
 /* the split of a phone held sideways, or of a low window (round 53, the developer: "if my pixel 8 is
@@ -1234,6 +1237,10 @@ body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px
   body[data-split="1"][data-view] #time button { width: 40px; min-height: 40px; }
   body[data-split="1"][data-view] #time [data-icon] > .px { height: 18px; }
   body[data-split="1"][data-view] #time .time-name { display: none; }
+  /* (RESTART beside one back: the buttons a little closer, 40 pixels each as ever, so that the group
+     stays inside the column of about 300 pixels) */
+  body[data-split="1"][data-restart="1"][data-view] #time { gap: 3px; padding: 4px; }
+  body[data-split="1"][data-restart="1"][data-view] #time .speed { gap: 3px; }
   body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 8px; bottom: 66px; gap: 5px; }
   body[data-split="1"][data-view] :is(#world-steps, #ring-forms) button { width: 40px; min-height: 40px; }
   body[data-split="1"][data-view] #world-steps button { width: 56px; }
@@ -1523,6 +1530,12 @@ body[data-rpg] { overflow: hidden; }
       <!-- (back to the start has no button since 2026-12-05, the developer: "remove the 'Back to the
            Start' Button"; the key Home still does it) -->
       <button type="button" id="back" title="One generation back (key ,)" aria-label="One generation back" data-icon="back"></button>
+      <!-- RESTART, under 1D AUTOMATA only (2026-12-07, the developer: "we also need to add a restart
+           button. I would say add a restart/reset button on the desktop view, and on mobile phone the
+           back button should disappear and the restart/reset button should be shown instead"): the
+           first row at generation 0, not playing; beside one back, on a phone held upright in its place
+           (logic.timeButtons, app-world.js showTime) -->
+      <button type="button" id="restart" title="Restart: the first row again, generation 0 (key Home)" aria-label="Restart" data-icon="reset" hidden></button>
       <!-- one generation, beside one back and slower (2026-12-04, the developer: "Move the single step
            button next to the single back step button, and next to the "slower" button"); where the
            group of time is not shown (logic.timeShown) app-world.js puts it into the bar after start -->
@@ -2949,7 +2962,7 @@ body[data-rpg] { overflow: hidden; }
       </div>
       <!-- 1D AUTOMATA (2026-12-07): the rows of an elementary cellular automaton -->
       <div id="line-about" data-rule-only="line" hidden>
-        <p><b>Map</b> under 1D automata: one row of cells at the top, the first row, and under it every generation after it, the newest at the bottom: time runs down. Each cell becomes what the rule says for itself and its two neighbours in the row above (the icon of eight cases beside the picture). <b>Pyramid</b>: an endless row from one cell; the picture is the triangle its cells can reach, sized once for this screen; it fills from its tip and stops when full. <b>Fixed width</b>: a row that wraps round or ends at dead walls, from a full first row (FIRST ROW: one cell, a word, or random, thin, half or dense); when its picture is full it moves up by a third at once, never row by row. A tap on a cell of the first row turns it, and the rows are played again; no other row can be changed, it is the rule's. When every cell is dead, or the row stands still, play stops and says so: every later row would be the same. Back goes over the rows kept.</p>
+        <p><b>Map</b> under 1D automata: one row of cells at the top, the first row, and under it every generation after it, the newest at the bottom: time runs down. Each cell becomes what the rule says for itself and its two neighbours in the row above (the icon of eight cases beside the picture). <b>Pyramid</b>: an endless row from one cell; the picture is the triangle its cells can reach, sized once for this screen; it fills from its tip and stops when full. <b>Fixed width</b>: a row that wraps round or ends at dead walls, from a full first row (FIRST ROW: one cell, a word, or random, thin, half or dense); when its picture is full it moves up by a third at once, never row by row. A tap on a cell of the first row turns it, and the rows are played again; no other row can be changed, it is the rule's. When every cell is dead, or the row stands still, play stops and says so: every later row would be the same; start then plays it again from generation 0. RESTART goes back to the first row without playing; back goes over the rows kept (on a phone held upright RESTART takes its place: there is no way back there).</p>
         <p><b>Why some rows die and others never stop</b>: rule 90 adds up, so a row's fate is that of its single cells. On a ring of 64 or 128 cells, powers of two, the two halves of every triangle meet behind the seam and cancel: every row is dead within half the width. On 58, 122 or 250 cells only four rows ever die, and the map Rule 90 on a ring of 122 shows no repeat within 200,000 generations. Rule 184's cars leave between walls, so its road empties.</p>
         <div class="marks" id="line-marks">
           <p><b>What the shapes and colours mean</b></p>
@@ -2960,7 +2973,7 @@ body[data-rpg] { overflow: hidden; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="8" y="3" width="14" height="14" data-fill="lineDead"/><path d="M5 3V17M25 3V17" fill="none" stroke-width="1.5" stroke-dasharray="3 2" data-stroke="rock"/></svg><span><b>A dashed line at each side</b>: the row wraps round; the right neighbour of its last cell is its first (a seam).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="5" y="3" width="6" height="6" data-fill="border" data-stroke="rock"/><rect x="12" y="3" width="6" height="6" data-fill="lineDead" data-stroke="rock"/><rect x="19" y="3" width="6" height="6" data-fill="border" data-stroke="rock"/><rect x="12" y="11" width="6" height="6" data-fill="border" data-stroke="rock"/></svg><span><b>The icon of the rule</b>: for each of the eight cases of three cells (from 111 to 000), what the middle cell becomes; its answers read as a binary number, under them, are the rule's number.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · Home the start · + − speed · ← → screens (or 1 3 4) · ↑ ↓ the world before, the next · E the edge · M menu · S look · N maps · J the next map</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · Home restart · + − speed · ← → screens (or 1 3 4) · ↑ ↓ the world before, the next · E the edge · M menu · S look · N maps · J the next map</p>
       </div>
       <!-- the mode WOLFRAM (round 48): a universe -->
       <div id="universe-about" data-rule-only="wolfram" hidden>
@@ -13798,6 +13811,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return view === "map" || view === "donut" || (view === "organism" && plain);
   }
 
+  // Which of one back and RESTART the group of time shows (2026-12-07, the developer: "we also need
+  // to add a restart button. I would say add a restart/reset button on the desktop view, and on mobile
+  // phone the back button should disappear and the restart/reset button should be shown instead"):
+  // RESTART under 1D AUTOMATA only (`rule` "line", in the game: `mode` as in timeShown, and "wolfram"
+  // for the mode WOLFRAM, whose group of time is its universe's); there beside one back where the group
+  // has the room, and in its place on a phone held upright (`narrow`: below 700 pixels wide, not split;
+  // the group has one button more from 700 on, a tablet held upright too: the agents' choice, by the
+  // room). Every other world and mode as before: one back, no RESTART. An unknown mode throws.
+  /** @type {Logic["timeButtons"]} */
+  function timeButtons(rule, mode, narrow) {
+    if (!["game", "big", "learn", "wolfram"].includes(mode)) throw new Error("timeButtons: unknown mode " + mode);
+    if (mode !== "game" || rule !== "line") return { back: true, restart: false };
+    return { back: !narrow, restart: true };
+  }
+
   // ---- the layout of a desktop (2026-12-05, the developer: "Desktop and mobile will have somewhat
   // different layouts"; the strategic decision is in docs/rules-buttons-and-look.md)
 
@@ -15060,8 +15088,26 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // What the stop of a full pyramid says (as the end of a universe's run says it).
   /** @type {Logic["lineFullWords"]} */
-  const lineFullWords = (generations) => "The triangle is full: " + grouped(generations) + " generations, as many as this screen holds. " +
-    "Back goes over them; a map, RANDOM, CLEAR or FIXED WIDTH (the menu, World) start anew.";
+  // (`back`: whether one back is shown, timeButtons; on a phone held upright RESTART stands in its
+  // place and the words do not speak of it)
+  const lineFullWords = (generations, back = true) => "The triangle is full: " + grouped(generations) + " generations, as many as this screen holds. " +
+    "Start plays it again from generation 0; " + (back ? "back goes over the rows; " : "") + "a map, RANDOM, CLEAR or FIXED WIDTH (the menu, World) start anew.";
+
+  // What a press does to a run of 1D AUTOMATA that has ended (`ended`: the pyramid full, every cell
+  // dead, the row standing still: app-line.js lineStop gives its words): START ("play") plays it again
+  // from its first row at generation 0 ("restart"; 2026-12-07, the developer: "pressing play in the 1d
+  // automaton page should restart the automaton"); one step ("step") adds no row and says why again
+  // ("say"; the agents' choice: one generation is not a press of play, and RESTART is beside it); a run
+  // that has not ended goes on ("go"). An unknown press throws.
+  /** @type {Logic["lineEndPress"]} */
+  function lineEndPress(press, ended) {
+    if (press !== "play" && press !== "step") throw new Error("lineEndPress: unknown press " + press);
+    if (!ended) return "go";
+    return press === "play" ? "restart" : "say";
+  }
+  // What a restart says (START on a run that ended, RESTART, the key Home): in the place of the words of
+  // the end, which would stay otherwise.
+  const LINE_AGAIN = "From the first row again: generation 0.";
 
   // What a tap on the picture of a line hits: (x, y) device pixels from the picture's top left, the
   // picture `s` (its layout: cell, columns, rows; the shape, the pyramid's generations, the start
@@ -15214,8 +15260,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // since `at`). Playing on would add rows that are all alike, so the play stops there (the agent's
   // choice, theirs to change: the pyramid's stop is the model).
   /** @type {Logic["lineEndWords"]} */
-  function lineEndWords(kind, at, rule) {
-    const after = " Play stops here: every later row would be the same. Back goes over the rows; a map, a first row (World, in the menu) or a tap on the first row starts anew.";
+  function lineEndWords(kind, at, rule, back = true) {
+    const after = " Play stops here: every later row would be the same. Start plays it again from generation 0; " + (back ? "back goes over the rows; " : "") +
+      "a map, a first row (World, in the menu) or a tap on the first row starts anew.";
     switch (kind) {
       case "dies": return "Every cell is dead at generation " + grouped(at) + ". Rule " + rule + " keeps a dead row dead (000 gives a dead cell)." + after;
       case "freezes": return "The row stands still from generation " + grouped(at) + ": each row is the one before it." + after;
@@ -15823,14 +15870,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
-    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeControl,
+    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeButtons, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
     LINE_SCREENS, worldViews, LINE_NO_SURFACES, LINE_GRAPH_OFF, LINE_LEAST, LINE_MOST, lineLayout, lineWidths, lineFirst, lineFull, lineFullWords, lineTap,
-    lineShapeRules, lineRuleFor, lineFixedWidth, LINE_SWITCH_CELL, lineSwitchFits, lineMapOff, lineShapeStart, LINE_FULL_ROWS, lineNeedsFull, lineDensityName, lineSays, lineEndWords,
+    lineShapeRules, lineRuleFor, lineFixedWidth, LINE_SWITCH_CELL, lineSwitchFits, lineMapOff, lineShapeStart, LINE_FULL_ROWS, lineNeedsFull, lineDensityName, lineSays, lineEndWords, lineEndPress, LINE_AGAIN,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
     rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, switchWords, trySide,
     PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainCellsSeen, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
@@ -26294,10 +26341,13 @@ window.RetroLife.app.line = function (ctx) {
     if (!lineOn()) return null;
     // (round 2: a run whose every cell is dead, or whose row stands still, adds only rows alike; it
     // stops and says so, where the pyramid's stop is said)
+    // (back named only where one back is shown: on a phone held upright RESTART stands in its place,
+    // 2026-12-07)
+    const back = ctx.timeButtons().back;
     const kind = engine.ended(run());
-    if (kind) return logic.lineEndWords(kind, endedSince(kind), run().rule);
+    if (kind) return logic.lineEndWords(kind, endedSince(kind), run().rule, back);
     if (!shown || shapeNow() !== "pyramid") return null;
-    return logic.lineFull("pyramid", state.world.generation, shown.generations) ? logic.lineFullWords(shown.generations) : null;
+    return logic.lineFull("pyramid", state.world.generation, shown.generations) ? logic.lineFullWords(shown.generations, back) : null;
   }
 
   // ---- the rows of World
@@ -26609,7 +26659,8 @@ window.RetroLife.app.line = function (ctx) {
       return;
     }
     if (shown.shape === "fixed" && shown.first > 0) {
-      hint("The first row is above the picture now: back, or the key Home, shows it. Only the first row can be changed: every other row is the rule's.", 5200);
+      // (RESTART since 2026-12-07; one back where it is shown: not on a phone held upright)
+      hint("The first row is above the picture now: RESTART" + (ctx.timeButtons().back ? ", back" : "") + " or the key Home shows it. Only the first row can be changed: every other row is the rule's.", 5200);
       return;
     }
     hint(shown.shape === "pyramid" && hit.generation === 0
@@ -30360,6 +30411,13 @@ window.RetroLife.app.world = function (ctx) {
       if (logic.universePlayFrom(time.step, time.steps) !== time.step) ctx.universeReset();
     }
     if (state.learn && $("play").disabled) return;
+    // (1D AUTOMATA, 2026-12-07, the developer: "pressing play in the 1d automaton page should restart
+    // the automaton": a run that has ended plays again from its first row at generation 0)
+    // (the hint of the end gives way to one that says so)
+    if (logic.lineEndPress("play", ctx.lineStop() !== null) === "restart") {
+      life.reset(state.world);
+      hint(logic.LINE_AGAIN);
+    }
     state.playing = true;
     state.last = performance.now();
     state.owed = 1;  // the first generation at once
@@ -30390,8 +30448,10 @@ window.RetroLife.app.world = function (ctx) {
     }
     if (state.learn) return ctx.learnStep();
     if (ctx.plainPlays()) return ctx.plainStep();  // (PLAIN GRAPH, round 47: a step of the rules on the graph)
-    const full = ctx.lineStop();  // (1D AUTOMATA: the pyramid stops when its triangle is full)
-    if (full) return void hint(full, 6400);
+    // (1D AUTOMATA: the pyramid stops when its triangle is full, a run that died or stands still too;
+    // one step there adds no row and says why again, logic.lineEndPress: START and RESTART play it again)
+    const full = ctx.lineStop();
+    if (logic.lineEndPress("step", full !== null) === "say") return void hint(/** @type {string} */ (full), 6400);
     life.step(state.world);
     requestDraw();
   }
@@ -30422,6 +30482,9 @@ window.RetroLife.app.world = function (ctx) {
     if (ctx.universeOn() && state.view === "rules") return ctx.walkUniverse(-Infinity);  // (the walk's first picture)
     if (ctx.universeOn()) return ctx.universeReset();  // (a universe, round 48: step 0)
     life.reset(state.world);
+    // (1D AUTOMATA, RESTART or the key Home, 2026-12-07: said, so that a hint of the end it replaces
+    // does not stay)
+    if (ctx.lineOn()) hint(logic.LINE_AGAIN);
     requestDraw();
   }
 
@@ -30458,6 +30521,15 @@ window.RetroLife.app.world = function (ctx) {
     if (document.body.dataset.split !== value) document.body.dataset.split = value;
   }
 
+  // A phone held upright: below 700 pixels wide, not split (logic.NARROW_QUERY).
+  const narrow = window.matchMedia ? window.matchMedia(logic.NARROW_QUERY) : null;
+  if (narrow) narrow.addEventListener("change", () => showTime());
+  /** @type {WorldPart["timeButtons"]} */
+  function timeButtons() {
+    const mode = state.learn ? "learn" : state.big ? "big" : ctx.universeOn() ? "wolfram" : "game";
+    return logic.timeButtons(state.world.rule, mode, Boolean(narrow && narrow.matches) && document.body.dataset.split !== "1");
+  }
+
   // The group of time on the screen (#time): what its speed says and which of its buttons
   // can be pressed, decided by logic.timeControl.
   /** @type {WorldPart["showTime"]} */
@@ -30467,8 +30539,16 @@ window.RetroLife.app.world = function (ctx) {
     const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1");
     document.body.dataset.time = on ? "1" : "0";
     showSplit();
+    // one back and RESTART (1D AUTOMATA, 2026-12-07): RESTART beside one back where the group has the
+    // room, in its place on a phone held upright (logic.timeButtons)
+    const which = timeButtons();
+    $("back").hidden = !which.back;
+    $("restart").hidden = !which.restart;
+    // (beside one back the group is one button wider: in the column of a split screen it leaves out
+    // its name TIME, closer in the compact split; app.css, body[data-restart])
+    document.body.dataset.restart = which.restart && which.back ? "1" : "0";
     const step = $("step");
-    if (on && step.previousElementSibling !== $("back")) $("back").after(step);
+    if (on && step.previousElementSibling !== $("restart")) $("restart").after(step);
     if (!on && step.previousElementSibling !== $("play")) $("play").after(step);
     const shown = logic.timeControl({
       big: Boolean(state.big), speed: state.speed, speeds: SPEEDS, step: ctx.big.stepNow(), steps: ctx.big.steps(),
@@ -30485,6 +30565,7 @@ window.RetroLife.app.world = function (ctx) {
     $("slower").disabled = shown.slower;
     $("faster").disabled = shown.faster;
     $("back").disabled = shown.back;
+    $("restart").disabled = shown.reset;  // (at generation 0 there is nothing to restart)
   }
 
   // ---- worlds
@@ -30724,6 +30805,7 @@ window.RetroLife.app.world = function (ctx) {
     showPlaying,
     showTime,
     showSplit,
+    timeButtons,
     slowerOrFaster,
     stepOnce,
     worldText,
@@ -33200,7 +33282,9 @@ window.RetroLife.app.buttons = function (ctx) {
       // the menu: its button in the bar, beside the map button (2026-12-04; at the top right in round 50)
       $("settings-button").addEventListener("click", () => ctx.openSheet("settings"));
       $("back").addEventListener("click", ctx.goBack);
-      // (back to the start has no button since 2026-12-05: the key Home, "reset" of logic.keyActions)
+      // (back to the start has no button since 2026-12-05: the key Home, "reset" of logic.keyActions;
+      // under 1D AUTOMATA RESTART does it since 2026-12-07, shown where logic.timeButtons says)
+      $("restart").addEventListener("click", ctx.reset);
       $("slower").addEventListener("click", () => ctx.slowerOrFaster(-1));
       $("faster").addEventListener("click", () => ctx.slowerOrFaster(1));
       // (the key 0: the whole world; in the mode WOLFRAM, round 48, the universe as it opens, the
