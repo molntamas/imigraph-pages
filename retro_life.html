@@ -1316,6 +1316,21 @@ body[data-split="1"][data-view="organism"] #organism-pick { right: 12px; top: va
 body[data-split="1"][data-view="organism"] #organism-map { width: 112px; }
 /* (PLAIN: no zoom, no small map; time at the right above the row of views) */
 body[data-split="1"][data-view="organism"][data-plain="1"] #time { right: 12px; bottom: 66px; }  /* (no zoom there: above the row of views) */
+/* the legend of GRAPH and PLAIN GRAPH in the column (2026-12-08, the developer: "The "what the shapes and
+   colours mean" description should be also shown on the right of the desktop layout of the graph
+   view"): the lines of the world's "What this is", copied by showGraphLegend (app-organism.js), which
+   sets its top and its most height (logic.legendRoom): below what is at the column's top, above the row
+   of views and time; longer, it scrolls inside itself. No fade, nothing moves. While it shows, the hint
+   lies over the foot of the picture, as on GRAPH RULES (it would lie on the legend in the column). */
+#graph-legend {
+  position: absolute; right: 12px; width: calc(var(--side) - 24px); box-sizing: border-box; display: grid; gap: 6px; align-content: start;
+  overflow-y: auto; overscroll-behavior: contain; padding: 10px 12px; background: var(--surface); color: var(--ink);
+  border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 13px; line-height: 1.45;
+}
+#graph-legend[hidden] { display: none; }
+#graph-legend p { margin: 0; }
+body[data-theme="kuroi"] #graph-legend { border-radius: 10px; border-width: 1px; box-shadow: none; }
+body[data-split="1"][data-view="organism"][data-legend="1"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
 /* GRAPH RULES: the screen's three columns, the last one in the column of the desktop; the picture's
    row (BEFORE / CHANGE / AFTER) and the rule's card in it, below the card at the top and up and down */
 body[data-split="1"][data-view="rules"] #rules {
@@ -1537,6 +1552,9 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     <!-- (the screen GRAPH of the block rules has no legend on the picture since 2026-12-06, the
          developer: "such texts should not be shown"; its marks are in the menu, What this is,
          #graph-blocks and #graph-cube) -->
+    <!-- (on a split desktop, 2026-12-08, the column of GRAPH and PLAIN GRAPH shows the lines of that
+         world's "What this is", copied there by app-organism.js, showGraphLegend: nothing typed here) -->
+    <div id="graph-legend" class="marks" hidden aria-label="What the shapes and colours mean"></div>
     <div id="organism-ways">
       <!-- (no minus, size and plus here since 2026-12-06, the developer: "remove the zoom elements in the
            Graph view. Since the user can zoom with the finger or the mouse, it is not needed. And is not
@@ -3168,7 +3186,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect class="odd" x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="born"/></svg><span><b>A ring of four in the other colour</b> (Kuroi: dashed): an odd block<span data-rule-only="critters" hidden>, a round square</span>.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b> while the world rests: the rings whose turn is next.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path class="odd" d="M6 7H24M6 13H24" fill="none" stroke-width="1.2" data-stroke="born"/><g data-fill="space" data-stroke="star" stroke-width="1"><circle cx="6" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/></g></svg><span><b>A ring of two</b> (walls, open edge): an odd block the edge cuts at a side; at a corner <b>a ring of three</b> through two <b>posts</b>, nodes that are no cell.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
+          <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · M menu · S look · N maps · 0 fit · drag or two fingers: move the window, on Plain the picture · wheel or two fingers: zoom · tap an arrow: its name</p>
       </div>
@@ -3184,7 +3202,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="7" x2="22" y2="7" stroke-width="1.3" data-stroke="old"/><path d="M8 4.5L4 7L8 9.5ZM22 4.5L26 7L22 9.5Z" data-fill="old"/><line class="odd" x1="8" y1="15" x2="22" y2="15" stroke-width="1.3" data-stroke="born"/><path d="M8 12.5L4 15L8 17.5ZM22 12.5L26 15L22 17.5Z" data-fill="born"/></svg><span><b>A line with a head at each end</b>: an edge of a block's cube, an arrow each way; the blocks of one cut in one colour, of the other cut in the other (Kuroi: dashed), the cut whose turn is next stronger while the world rests.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M8 14L15 5L22 14Z" fill="none" stroke-width="1" data-stroke="star"/><circle cx="8" cy="14" r="2" data-fill="star"/><rect x="13" y="3" width="4" height="4" fill="none" stroke-width="1" data-stroke="star"/><rect x="20" y="12" width="4" height="4" fill="none" stroke-width="1" data-stroke="star"/></svg><span><b>Small open squares</b> outside the box: <b>posts</b>, two per square of the wall, in <b>a ring of three</b> with the corner behind it.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="1.5" data-fill="rock"/><circle cx="20" cy="9" r="3.5" data-fill="star"/></svg><span><b>Nearer</b> is drawn larger and brighter.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
+          <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="21" y2="10" stroke-width="1.2" data-stroke="star"/><path d="M18 7L22 10L18 13Z" data-fill="star"/><circle cx="5" cy="10" r="2.5" data-fill="star"/><circle cx="25" cy="10" r="2.5" data-fill="star"/></svg><span>On PLAIN: <b>a circle</b> is a node, <b>a line with a head</b> an arrow.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · M menu · S look · N maps · 0 fit · drag: turn · wheel or two fingers: zoom</p>
       </div>
@@ -14119,6 +14137,66 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return (view === "organism" || view === "rules") && !low;
   }
 
+  // ---- the legend of the graph view in the desktop's column (2026-12-08, the developer: "The "what the
+  // shapes and colours mean" description should be also shown on the right of the desktop layout of the
+  // graph view. ... On mobile phone it probably shouldnt be shown")
+
+  // Which list "What the shapes and colours mean" the column of the third screen shows: the id of the
+  // menu's marks ("What this is") it is copied from and the view whose lines it takes, "graph" or
+  // "plain"; null where none shows. `split` is splitShown's (on this screen never the compact split of
+  // a low window, never the picture alone, the tutorial or a big map); `world` a world of MENU_WORLDS;
+  // `mode` the view of the window (state.mode); `off` a card instead of the picture (logic.screenOff,
+  // GRAPH of 1D AUTOMATA under another rule than 90, PLAIN too large, the mode WOLFRAM). Every graph
+  // view that has such a list: GRAPH and PLAIN GRAPH (the agent's choice, 2026-12-08); not NORMAL and
+  // NUMBERS (NUMBERS has its own legend in the column).
+  /** @type {Logic["graphLegend"]} */
+  function graphLegend(split, view, world, mode, off) {
+    if (!split || view !== "organism" || off) return null;
+    const own = mode === "plain" ? "plain" : "graph";
+    switch (world) {
+      case "life": return mode === "graph" || mode === "plain" ? { marks: "organisms-marks", view: mode } : null;
+      case "bounce": case "critters": return { marks: "graph-blocks-marks", view: own };
+      case "bounce3d": return { marks: "graph-cube-marks", view: own };
+      case "line": return { marks: "graph-line-marks", view: "graph" };  // (no PLAIN in this world)
+      case "wolfram": return null;  // (the mode shows no third screen of cells)
+      default: throw new Error("graphLegend: no world " + world);
+    }
+  }
+
+  // Which children of the menu's marks the legend takes for `view`, by their place: `items` one per
+  // child, "title" (the line "What the shapes and colours mean"), "label:<view>" (a small label of a
+  // view above its lines, as under Life), or "line" / "line:<view>" (a mark-line, its own view in
+  // data-view, as the line of PLAIN under the block rules), "hidden" for one not shown under the world
+  // now. A line belongs to the view of the label above it, else to its own, else to GRAPH. The title
+  // first, then the lines in their order; the labels themselves are not taken.
+  /** @type {Logic["legendLines"]} */
+  function legendLines(items, view) {
+    /** @type {number[]} */
+    const taken = [];
+    let section = "graph";
+    items.forEach((item, k) => {
+      if (item === "title") taken.push(k);
+      else if (item.startsWith("label:")) section = item.slice(6);
+      else if (item === "line" ? section === view : item.startsWith("line:") && item.slice(5) === view) taken.push(k);
+      else if (item !== "hidden" && item !== "line" && !item.startsWith("line:")) throw new Error("legendLines: no item " + item);
+    });
+    return taken;
+  }
+
+  // Where the legend lies in the column: below what is at its top (the card, the small map with up and
+  // down, the plate of a name: their bottoms `above`) and above what is at its foot (the row of views,
+  // time: their tops `below`), `foot` the bottom of the column; all in pixels of the window. It takes
+  // the room left and scrolls inside itself when it is longer; shorter than LEGEND_LEAST (a heading
+  // and a line) it is not shown: the menu keeps it.
+  const LEGEND_GAP = 12;
+  const LEGEND_LEAST = 96;
+  /** @type {Logic["legendRoom"]} */
+  function legendRoom(above, below, foot) {
+    const top = Math.max(0, ...above) + LEGEND_GAP;
+    const bottom = Math.min(foot, ...below.filter((y) => y > top)) - LEGEND_GAP;
+    return bottom - top >= LEGEND_LEAST ? { top: Math.round(top), height: Math.floor(bottom - top) } : null;
+  }
+
   // ---- three switches of the tab SETTINGS, directly after LEVEL (2026-12-08)
 
   // THE PICTURE ALONE (the developer: "open the current main graphics, e.g. the map, or surface, graph
@@ -16488,7 +16566,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeButtons, timeControl,
-    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
+    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     // (the switches after LEVEL, 2026-12-08)
     ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses, SURFACES_OFF_WORDS, surfacesOff,
@@ -24558,6 +24636,48 @@ window.RetroLife.app.organism = function (ctx) {
     settled = null;
   }
 
+  // ---- the legend of a graph view in the desktop's column (2026-12-08, the developer: "The "what the
+  // shapes and colours mean" description should be also shown on the right of the desktop layout of
+  // the graph view"): the lines of the menu's "What this is" of the world and view, copied at run time
+  // (written once, in index.html), in the column below what is at its top; hidden where
+  // logic.graphLegend says none (a phone, the compact split, the picture alone, NORMAL, NUMBERS, a
+  // card). While it shows, the hint lies over the foot of the picture (app.css, body[data-legend]).
+  /** @type {OrganismPart["showGraphLegend"]} */
+  function showGraphLegend() {
+    const body = document.body.dataset;
+    const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
+    const world = ctx.universeOn() ? "wolfram" : state.world.rule;
+    const chosen = logic.graphLegend(body.split === "1", state.view, world, state.mode, off);
+    const legend = $("graph-legend");
+    if (chosen) {
+      // what is in the column at its top and at its foot, shown now
+      const shown = (/** @type {string} */ id) => {
+        const element = $(id);
+        return element.offsetParent !== null && getComputedStyle(element).display !== "none" && element.getBoundingClientRect().height > 0;
+      };
+      const stage = $("stage").getBoundingClientRect();
+      const above = ["hud", "organism-pick", "organism-map", "organism-name"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
+      const below = ["organism-ways", "time", "organism-fate"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
+      const room = logic.legendRoom(above, below, stage.bottom - 2);
+      if (room) {
+        const children = /** @type {HTMLElement[]} */ (Array.from($(chosen.marks).children));
+        const items = children.map((child) => child.hidden ? "hidden"
+          : child.classList.contains("mark-line") ? (child.dataset.view ? "line:" + child.dataset.view : "line")
+            : child.classList.contains("marks-view") ? "label:" + String(child.dataset.px).toLowerCase() : "title");
+        const html = logic.legendLines(items, chosen.view).map((k) => children[k].outerHTML).join("");
+        if (legend.innerHTML !== html) legend.innerHTML = html;
+        const top = room.top - stage.top + "px", height = room.height + "px";
+        if (legend.style.top !== top) legend.style.top = top;
+        if (legend.style.maxHeight !== height) legend.style.maxHeight = height;
+      }
+      legend.hidden = !room;
+    } else {
+      legend.hidden = true;
+    }
+    const on = legend.hidden ? "0" : "1";
+    if (body.legend !== on) body.legend = on;
+  }
+
   return {
     chooseCell,
     forgetOrganism,
@@ -24567,6 +24687,7 @@ window.RetroLife.app.organism = function (ctx) {
     setAcross,
     setMode,
     showAnother,
+    showGraphLegend,
     showOrganism,
     stepOrganism,
     zoomBy,
@@ -31560,6 +31681,7 @@ window.RetroLife.app.world = function (ctx) {
     const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : state.alone ? "alone" : "game", Boolean(desk && desk.matches), Boolean(low && low.matches));
     const value = on ? "1" : "0";
     if (document.body.dataset.split !== value) document.body.dataset.split = value;
+    ctx.showGraphLegend();  // (the legend of a graph view in the column, 2026-12-08: with the split)
   }
 
   // A phone held upright: below 700 pixels wide, not split (logic.NARROW_QUERY).
@@ -34806,6 +34928,7 @@ window.RetroLife.app.browser = function (ctx) {
         new ResizeObserver(() => {
           if (hud.offsetHeight === 0) return;  // (a card not shown keeps the last room)
           document.body.style.setProperty("--below-card", Math.ceil(hud.offsetTop + hud.offsetHeight + 8) + "px");
+          ctx.showGraphLegend();  // (the legend of a graph view lies below what moved with it, 2026-12-08)
         }).observe(hud);
       }
       window.addEventListener("resize", resized);
