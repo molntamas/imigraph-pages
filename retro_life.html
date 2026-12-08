@@ -15944,11 +15944,39 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // corner of the fitted region (`origin`), at the middle of the room of the picture. Nothing moves
   // by itself: the frame stays fitted until the hand zooms or moves it.
 
+  // The marks of a flat plain graph drawn at `unit` pixels a cell, in pixels (2026-12-08, the
+  // developer: "when zoomed in, I think the nodes should be drawn apart with bigger distance, so there
+  // is more space for everything. maybe less bold drawing would also help. like in the graph rules
+  // visualization"): far out a mark is a share of a cell, as the nodes are; from a zoom on it stops
+  // growing (PLAIN_MARKS_PX) while the nodes go on moving apart with the zoom, so that zoomed in there
+  // is room between them (research/plain-graph-drawing). `node` the radius of a dot, `line` the width
+  // of a line (thinner far out, "light"), `head` the length of an arrowhead, `loop` the radius of the
+  // circle of a loop (an arrow from a node to itself), `lane` how far two arrows along the same two
+  // nodes lie apart at their middle. The agent's choices, theirs to change: the shares of a cell
+  // (PLAIN_MARKS) and the most pixels (PLAIN_MARKS_PX). Under Life the nodes of a cell lie about 0.09
+  // of a cell apart in the middle of a generation (measured, a glider after the send): a loop of 0.025
+  // and a lane of 0.02 stay inside that room at every zoom.
+  const PLAIN_MARKS = { node: 0.02, line: 0.006, head: 0.035, loop: 0.025, lane: 0.02 };
+  const PLAIN_MARKS_PX = { node: 2.2, line: 1, head: 5, loop: 5, lane: 3 };
+  /** @type {Logic["plainMarks"]} */
+  function plainMarks(unit, detail) {
+    const mark = (/** @type {keyof typeof PLAIN_MARKS} */ name) => Math.min(PLAIN_MARKS_PX[name], PLAIN_MARKS[name] * unit);
+    return {
+      node: mark("node"),
+      line: detail === "full" ? Math.max(0.5, mark("line")) : Math.max(0.4, Math.min(0.8, unit * 0.02)),
+      head: Math.max(1.6, mark("head")),  // (the arrow draws it only where it is a third of the arrow or less)
+      loop: mark("loop"),
+      lane: mark("lane"),
+    };
+  }
+
   // the agent's choice, theirs to change: the hand zooms in to PLAIN_NEAR times the fitted frame,
-  // or to PLAIN_NEAR_PX pixels a cell where that is more (a ring of eight nodes is seen whole then),
-  // and not further out than the fitted frame (it shows everything already)
+  // or to PLAIN_NEAR_PX pixels a cell where that is more (160 until 2026-12-08, when a ring of eight
+  // nodes was seen whole; since then a cell of Life in the middle of a generation is spread out to
+  // some 45 pixels between its nodes, its marks no larger: plainMarks), and not further out than the
+  // fitted frame (it shows everything already)
   const PLAIN_NEAR = 4;
-  const PLAIN_NEAR_PX = 160;
+  const PLAIN_NEAR_PX = 480;
 
   // The limits of the camera of a flat plain graph: from the fitted frame (`fit` pixels a cell) to
   // near; its middle stays on the fitted region (`width` x `height` in cells, margins included), so
@@ -16287,7 +16315,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     lineShapeRules, lineRuleFor, lineFixedWidth, LINE_SWITCH_CELL, lineSwitchFits, lineMapOff, lineShapeStart, LINE_FULL_ROWS, lineNeedsFull, lineDensityName, lineSays, lineEndWords, lineEndPress, LINE_AGAIN,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
     rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, switchWords, trySide,
-    PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainCellsSeen, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
+    PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainCellsSeen, plainMarks, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
     TAPPED, lessonFromHash, rpgFromHash, workerWanted, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
     bigMapsShown, deepRate, deepTint, deepCard,
     keyAction,
@@ -30094,9 +30122,10 @@ window.RetroLife.app.plain = function (ctx) {
   // "the nodes are still too big ... either zoom out a bit, or make the nodes smaller rendered": 0.02,
   // and no least size that made a dot larger than its share of the picture: at the send step every
   // line carries message nodes a few pixels apart, and dots of 1.5 pixels ran together like beads)
+  // (since 2026-12-08 the marks of a flat picture are logic.plainMarks: a share of a cell far out,
+  // a few pixels at most zoomed in, so that the nodes move apart and the marks do not grow; this is
+  // the radius of a node in space)
   const NODE = 0.02;    // the radius of a node, in cells
-  const LANE = 0.08;    // two arrows along the same two nodes lie this far apart at their middle, in cells
-  const LOOP = 0.06;    // the radius of the circle of a loop, in cells (2026-12-07; GRAPH RULES' loopMarks)
   const MARGIN = 0.6;   // cells of room round the world in the picture
   const ZOOM_STEP = 1.5;  // minus and plus of the menu (ORGANISMS, WINDOW) zoom by this
   const CHUNK = 400;    // the pieces drawn in one path (drawFlat)
@@ -30435,6 +30464,8 @@ window.RetroLife.app.plain = function (ctx) {
   const freshTally = () => ({ arrows: 0, loops: 0, seam: 0, unplaced: 0, heads: 0, circles: 0, isolated: 0, lone: 0 });
   /** @type {PlainTally | null} what the last picture was given to draw */
   let lastTally = null;
+  /** @type {ReturnType<Logic["plainMarks"]> | null} the marks of the last flat picture (for the check) */
+  let lastMarks = null;
 
   /** @param {NonNullable<typeof shown>} now @param {Theme} theme @returns {string} */
   function drawFlat(now, theme) {
@@ -30465,7 +30496,9 @@ window.RetroLife.app.plain = function (ctx) {
     const ink = theme.star;
     const plain = now.plain;
     const px = (/** @type {number[]} */ p) => [frame.x + p[0] * unit, frame.y + p[1] * unit];
-    const radius = Math.max(0.45, NODE * unit);
+    // (the marks in pixels: thin, and no larger zoomed in, 2026-12-08)
+    const marks = logic.plainMarks(unit, detail);
+    const radius = Math.max(0.45, marks.node);
     // two arrows along the same two nodes (whichever way) lie side by side; a node's loops lie on the
     // side away from its neighbours ([x, y, loops]); a node no arrow touches is always seen
     /** @type {Map<string, number>} */
@@ -30501,9 +30534,9 @@ window.RetroLife.app.plain = function (ctx) {
     const taken = new Map();
     c.strokeStyle = ink;
     c.fillStyle = ink;
-    c.lineWidth = detail === "full" ? Math.max(0.5, Math.min(1.2, unit * 0.01)) : Math.max(0.4, Math.min(0.8, unit * 0.02));
+    c.lineWidth = marks.line;
     c.lineCap = "round";
-    const head = Math.max(1.6, Math.min(6, unit * 0.05));
+    const head = marks.head;
     // (lines, heads and nodes are drawn CHUNK at a time: one path of tens of thousands of pieces
     // costs time that grows faster than the pieces in Chromium, measured 2026-12-06: 13 s for
     // Life's 24,000 nodes after the send step in one path, and a zoomed picture that took over a
@@ -30546,9 +30579,11 @@ window.RetroLife.app.plain = function (ctx) {
       const dx = ex0 - sx, dy = ey0 - sy;
       const length = Math.hypot(dx, dy) || 1;
       const ux = dx / length, uy = dy / length;
-      // (the way from the smaller node to the larger, so that two arrows against each other part)
+      // (the way from the smaller node to the larger, so that two arrows against each other part;
+      // lanes a few pixels apart, and no more than an eighth of a short arrow, so that the two arrows
+      // of a pair stay close to each other and away from the arrows round them, 2026-12-08)
       const flip = a < b ? 1 : -1;
-      const shift = (lane - (count - 1) / 2) * LANE * unit * flip;
+      const shift = (lane - (count - 1) / 2) * Math.min(marks.lane, length * 0.125) * flip;
       const ex = ex0 - ux * radius, ey = ey0 - uy * radius;
       const mx = (sx + ex) / 2 - uy * shift * 2, my = (sy + ey) / 2 + ux * shift * 2;
       c.moveTo(sx, sy);
@@ -30583,7 +30618,7 @@ window.RetroLife.app.plain = function (ctx) {
         tally.circles++;
         if (detail === "full") tally.heads++;
         if (side(x, y)) continue;
-        const r = Math.max(0.6, LOOP * unit) * (1 + 0.7 * i);
+        const r = Math.max(0.6, marks.loop) * (1 + 0.7 * i);
         const cx = x + Math.cos(angle) * (radius + r), cy = y + Math.sin(angle) * (radius + r);
         const back = angle + Math.PI, from = back + 0.75, to = back - 0.75;
         c.moveTo(cx + r * Math.cos(from), cy + r * Math.sin(from));
@@ -30643,6 +30678,7 @@ window.RetroLife.app.plain = function (ctx) {
     }
     c.restore();
     lastTally = tally;
+    lastMarks = marks;
     return detail;
   }
 
@@ -30682,6 +30718,7 @@ window.RetroLife.app.plain = function (ctx) {
       frame: shown.frame ? [shown.frame.scale, shown.frame.x, shown.frame.y] : null,
       held: Boolean(held && held.key === shapeKey()), zoom: camera.zoom,
       tally: lastTally ? { ...lastTally } : null,
+      marks: shown.plain.dims === 3 || !lastMarks ? null : { ...lastMarks },
     };
   }
 
