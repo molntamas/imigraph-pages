@@ -15316,6 +15316,26 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return kept === newest ? null : kept;
   }
 
+  // At the speed MAX a fixed width turns whole pages (2026-12-08; the developer: "If the The Fixed width
+  // 1D CA view set to max speed, it shouldn't be rendered line by line, but "screen by screen" ... all
+  // visible rows should be displaced at once to have less flickering"; their answer: "A fixed hold per
+  // page"). The milliseconds a full page stays before the next is drawn, however fast it was made.
+  const LINE_PAGE_HOLD = 1000;
+
+  // The generations to make now at MAX, at generation t on pages of `rows` rows, `held` milliseconds
+  // after the page shown was made, `ended` where the run died or stands still. A page not yet full (the
+  // first page, a step back, MAX chosen in the middle of a page) is filled at once; a full page stays
+  // LINE_PAGE_HOLD, then the next is made whole (rows - 1 generations: its first row is the last of the
+  // page before); one redraw shows it. An ended run: one generation, which the stop refuses and says,
+  // at once (its last page, partly filled, was drawn whole; the play stops as at every speed).
+  /** @type {Logic["lineMaxSteps"]} */
+  function lineMaxSteps(t, rows, ended, held) {
+    if (ended) return 1;
+    const end = linePage(t, rows) + rows - 1;
+    if (t < end) return end - t;
+    return held >= LINE_PAGE_HOLD ? rows - 1 : 0;
+  }
+
   // The rows a pyramid keeps at most (the agent's choice, theirs to change, measured by the browser
   // check: rule 90's triangle is whole at a power of two; the rows as bits and their blocks take
   // 8.4 MB and 1.7 MB there): the run stops at its last generation, LINE_CAP - 1, and says so.
@@ -16262,7 +16282,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
     LINE_SCREENS, worldViews, LINE_NO_SURFACES, LINE_GRAPH_OFF, LINE_LEAST, LINE_MOST, lineLayout, lineWidths, lineTap,
     // (the view of 2026-12-07, late: pages, the pyramid's view, its blocks, its cap)
-    linePage, lineLook, LINE_CAP, LINE_OFF, LINE_FAR, LINE_NEAR, LINE_HIT, lineSnap, lineStartView, lineOffsets, lineDragView, lineZoomAt, lineShowAll,
+    linePage, lineLook, LINE_PAGE_HOLD, lineMaxSteps, LINE_CAP, LINE_OFF, LINE_FAR, LINE_NEAR, LINE_HIT, lineSnap, lineStartView, lineOffsets, lineDragView, lineZoomAt, lineShowAll,
     lineRowsShown, lineWhereWords, lineAllButton, LINE_KUROI, lineShade, lineWideStart, lineCapped, lineCapWords, LINE_GRAPH_RULES, lineGraphChoices, plateWorld,
     lineShapeRules, lineRuleFor, lineFixedWidth, LINE_SWITCH_CELL, lineSwitchFits, lineMapOff, lineShapeStart, LINE_FULL_ROWS, lineNeedsFull, lineDensityName, lineSays, lineEndWords, lineEndPress, LINE_AGAIN,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
@@ -26800,6 +26820,7 @@ window.RetroLife.app.line = function (ctx) {
         g.drawImage(cells, x, y, at.wide, at.high);
         drawEdge(g, x, y, at.wide, at.high, dpr, look);
       }
+      canvas.dataset.drawn = String(t);  // (the generation of the picture painted, for the page check)
     }
     // the line of where the run is, the button SHOW ALL / NEWEST, and the menu's copies (a phone)
     const where = $("line-where");
@@ -26855,6 +26876,18 @@ window.RetroLife.app.line = function (ctx) {
       }
       default: throw new Error("no mark for the edge " + edge);
     }
+  }
+
+  // ---- the speed MAX at a fixed width: a page at a time (2026-12-08, logic.lineMaxSteps)
+
+  let pageMade = -Infinity;  // when the page shown at MAX was made (the frame's time), for its hold
+
+  /** @type {LinePart["linePageSteps"]} */
+  function linePageSteps(now) {
+    if (!lineOn() || state.view !== "map" || !shown || shown.shape !== "fixed") return null;
+    const steps = logic.lineMaxSteps(state.world.generation, shown.rows, Boolean(engine.ended(run())), now - pageMade);
+    if (steps > 0) pageMade = now;
+    return steps;
   }
 
   // ---- the stops: the pyramid full, a run that died or stands still
@@ -27319,6 +27352,7 @@ window.RetroLife.app.line = function (ctx) {
     lineOn,
     drawLine,
     lineStop,
+    linePageSteps,
     showLine,
     setLineRule,
     setLineShape,
@@ -30862,7 +30896,10 @@ window.RetroLife.app.draw = function (ctx) {
       const elapsed = Math.min(250, now - state.last);
       state.last = now;
       const due = logic.stepsDue(state.owed, elapsed, rate);
-      const steps = due.steps;
+      // (1D AUTOMATA at a fixed width at MAX, 2026-12-08: a page made whole, past the frame's budget,
+      // and drawn in one redraw, then held; logic.lineMaxSteps)
+      const page = rate ? null : ctx.linePageSteps(now);
+      const steps = page === null ? due.steps : page;
       state.owed = due.owed;
       const begin = performance.now();
       let done = 0;
@@ -30870,7 +30907,7 @@ window.RetroLife.app.draw = function (ctx) {
       const plain = ctx.plainPlays();
       // (a universe, round 48: a step of its stored run; at its end the play stops, it never loops)
       const universe = ctx.universeOn();
-      while (state.playing && done < steps && (done === 0 || performance.now() - begin < FRAME_BUDGET)) {
+      while (state.playing && done < steps && (page !== null || done === 0 || performance.now() - begin < FRAME_BUDGET)) {
         if (universe) {
           if (!ctx.universeStep()) {
             ctx.pause();
