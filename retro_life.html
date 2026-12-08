@@ -1450,6 +1450,20 @@ body[data-mode="big"] #big-card { display: grid; }
 #rpg-research-frame { flex: 1; width: 100%; border: 3px solid var(--shadow); background: #fff; }
 body[data-rpg] { overflow: hidden; }
 
+/* ---- the picture alone (2026-12-08, the developer: "fills up the whole usable screen and all
+   controls are hidden"; app-browser.js setAlone): the bar and everything that lies on or beside the
+   picture hidden, the screen not split (logic.splitShown), GRAPH RULES its picture alone. The X shows
+   and goes at once (the attribute hidden, no transition: the developer gets motion sick). Last in the
+   file: it wins over the layouts above. */
+#alone-close { display: none; }
+body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
+body[data-alone="1"] :is(#bar, #hud, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
+  #universe-name, #universe-placings, #cube-legend, #line-key, #stamp-bar, #rules-list, #rules-views, #rules-card, #wolfram-walk .chips) { display: none !important; }
+body[data-alone="1"][data-view="rules"] #rules { display: block; padding: 0; }
+body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
+body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
+body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
+
 </style>
 </head>
 <body data-theme="yoru" data-view="map" data-playing="0">
@@ -1669,6 +1683,9 @@ body[data-rpg] { overflow: hidden; }
       <button type="button" id="stamp-done" title="Done: back to drawing (Esc)" aria-label="Done" data-icon="close"></button>
     </div>
     <div id="hint" role="status" aria-live="polite"></div>
+    <!-- the X of the picture alone (2026-12-08): shown while the pointer moves or a finger touches, gone
+         at once a little later (logic.aloneXShown, app-browser.js) -->
+    <button type="button" id="alone-close" title="Show the controls again (P or Esc)" aria-label="Show the controls again" data-icon="close" hidden></button>
   </main>
 
   <footer id="bar">
@@ -2907,10 +2924,26 @@ body[data-rpg] { overflow: hidden; }
         <div id="level-list" class="row" role="group" aria-label="The level">
           <button type="button" data-level="1" aria-pressed="true" title="Conway's Game of Life on its map, and nothing else" data-px="1 LIFE"></button>
           <button type="button" data-level="2" aria-pressed="false" title="Conway's Life on the surfaces in 3D too: the donut and the others" data-px="2 DONUT"></button>
-          <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: Critters, Bounce Gas II, Bounce Gas 3D" data-px="3 WORLDS"></button>
-          <button type="button" data-level="4" aria-pressed="false" title="Everything: the graphs, GRAPH RULES and the Wolfram universes" data-px="4 GRAPHS"></button>
+          <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: Critters, Bounce Gas II, Bounce Gas 3D, 1D automata and the Wolfram universes" data-px="3 WORLDS"></button>
+          <button type="button" data-level="4" aria-pressed="false" title="Everything: the graphs and GRAPH RULES" data-px="4 GRAPHS"></button>
         </div>
         <p class="note" id="level-says"></p>
+        <!-- (at level 4 only, logic.MENU; 2026-12-08, the developer: "check out the graph representation
+             of the 1D Automata, since that is the simplest one") -->
+        <p class="note" id="level-graphs-note">New to graphs? 1D AUTOMATA's GRAPH and GRAPH RULES (rule 90) are the simplest start.</p>
+      </div>
+    </section>
+
+    <!-- three switches directly after LEVEL (2026-12-08, the developer: "make the Surfaces view
+         removable with a checkbox in the settings. after the LEVEL settings"; "make the map and surface
+         screens read only"; the picture alone, "all controls are hidden"): lamps, their words in their
+         titles (logic.surfacesOff, readOnlyRefuses, aloneXShown) -->
+    <section id="options-part">
+      <h3 data-px="OPTIONS"></h3>
+      <div class="chips" id="options-lamps">
+        <button type="button" id="surfaces-lamp" class="lamp" aria-pressed="true" title="Show the second screen, the surfaces; off, left and right skip it" data-px="SURFACES"></button>
+        <button type="button" id="read-only-lamp" class="lamp" aria-pressed="false" title="Look without changing: no tap sets or unsets a cell; the plus still adds formations" data-px="READ ONLY"></button>
+        <button type="button" id="alone-lamp" class="lamp" aria-pressed="false" title="The picture alone in the window, every control hidden; the X, P or Esc bring them back (key P)" data-px="PICTURE ALONE"></button>
       </div>
     </section>
 
@@ -3248,7 +3281,7 @@ body[data-rpg] { overflow: hidden; }
       <div id="keys-list">
         <!-- (the compact form of the Keys lines of What this is, 2026-12-07: "Keep the hotkeys in
              such a compact format, with some clear separator inbetween") -->
-        <p id="keys-says" class="keys"><b>Space</b> start/stop (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture of the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> back to the start<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map and WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A the one before)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror the formation<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the whole graph)<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close the menu or a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> turn the pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all of it, ← or Esc back</p>
+        <p id="keys-says" class="keys"><b>Space</b> start/stop (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture of the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> back to the start<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map and WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A the one before)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror the formation<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the whole graph)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close the menu or a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> turn the pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all of it, ← or Esc back</p>
       </div>
     </section>
 
@@ -14067,14 +14100,44 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // view and graph rules should follow the desktop layout. on the left the map/main graphichs should
   // be rendered nicely with big space, on the right the controls should be shown"), but those two not
   // on a low window (`low`, LOW_QUERY: a phone held sideways, whose column has no room for their
-  // controls; the agents' choice). The tutorial and a big map keep theirs. `mode` as in timeShown.
+  // controls; the agents' choice). The tutorial and a big map keep theirs. `mode` as in timeShown, or
+  // "alone": the picture alone (2026-12-08) is never split, it takes the whole window.
   /** @type {Logic["splitShown"]} */
   function splitShown(view, mode, desk, low) {
-    if (mode !== "game" && mode !== "big" && mode !== "learn") throw new Error("splitShown: unknown mode " + mode);
+    if (mode !== "game" && mode !== "big" && mode !== "learn" && mode !== "alone") throw new Error("splitShown: unknown mode " + mode);
     if (!desk || mode !== "game") return false;
     if (view === "map" || view === "donut") return true;
     return (view === "organism" || view === "rules") && !low;
   }
+
+  // ---- three switches of the tab SETTINGS, directly after LEVEL (2026-12-08)
+
+  // THE PICTURE ALONE (the developer: "open the current main graphics, e.g. the map, or surface, graph
+  // view etc. so that it fills up the whole usable screen and all controls are hidden. when the user
+  // starts to move cursor or with the hand touches the screen, then the closing X should be shown,
+  // otherwise it should disapper like on a vide player"; its key is P, their answer of the same day:
+  // F keeps mirroring a formation). The X shows while the pointer moves or a finger touches and is
+  // gone ALONE_X_MS after the last of it, at once, without a fade (the developer gets motion sick).
+  const ALONE_X_MS = 2000;
+  // Whether the X shows at `now`, the pointer last moved (or a finger touched) at `movedAt` (ms of the
+  // same clock); `pause` the time it stays (ALONE_X_MS; the browser check may give a shorter one).
+  /** @type {Logic["aloneXShown"]} */
+  const aloneXShown = (movedAt, now, pause = ALONE_X_MS) => now >= movedAt && now - movedAt < pause;
+
+  // READ ONLY (the developer: "if checked, the user cannot add and remove cells by clicking on the
+  // visualuation. the user still can add formations with add (+, hotkey A)"; on every screen, their
+  // answer of the same day): what a tap or a drag that would set or unset a cell says instead, or null
+  // where it may (switched off, or in a lesson: the settings do not reach into the tutorial).
+  const READ_ONLY_WORDS = "READ ONLY is on (the menu, SETTINGS): a tap changes no cell. The plus (A) still adds formations.";
+  /** @type {Logic["readOnlyRefuses"]} */
+  const readOnlyRefuses = (readOnly, learning) => (readOnly && !learning ? READ_ONLY_WORDS : null);
+
+  // SURFACES (the developer: "make the Surfaces view removable with a checkbox"): switched off, the
+  // second screen is skipped as under the worlds that have none (worldViews leaves it out of left and
+  // right); its key, or a link to it, says why. null where it is shown.
+  const SURFACES_OFF_WORDS = "SURFACES is off (the menu, SETTINGS): the second screen, the surfaces, is skipped.";
+  /** @type {Logic["surfacesOff"]} */
+  const surfacesOff = (surfaces, view) => (!surfaces && view === "donut" ? SURFACES_OFF_WORDS : null);
   // A low window: the compact split (app.css, max-height: 599px).
   const LOW_QUERY = "(max-height: 599px)";
 
@@ -14109,8 +14172,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // 1 LIFE: Conway's Life on its map and nothing else (left and right, the buttons of the world
   // greyed out, no RPG). 2 DONUT: the surfaces too ("You can go right to Surfaces from the Map and
   // switch between all surfaces. You cannot got to graph view. You cannot switch between worlds"),
-  // and ORGANISMS with NORMAL and NUMBERS (the developer chose "From level 2"). 3 WORLDS: every world
-  // but WOLFRAM, still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES, WOLFRAM, the RPG.
+  // and ORGANISMS with NORMAL and NUMBERS (the developer chose "From level 2"). 3 WORLDS: every world,
+  // WOLFRAM too since 2026-12-08 (the developer: "If 3 WORLDS is selected, now Wolfram world should be
+  // selectable. But not it's graph rules view"; "the other worlds but WOLFRAM" until then), still no
+  // graph. 4 GRAPHS: everything: the graph views, GRAPH RULES (WOLFRAM's too), the RPG.
   // Level 2 is the start of someone new (2026-12-06, the developer: "make the default LEVEL to
   // level 2: 2 DONUT. Instead of the current default which is 1 LIFE"); the level is kept by the
   // browser and a link may set it (?level=1).
@@ -14122,8 +14187,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const LEVEL_WORDS = Object.freeze({
     1: Object.freeze({ name: "LIFE", says: "Level 1, LIFE: Conway's Game of Life on its map, and nothing else. Draw, start, watch what lives." }),
     2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces." }),
-    3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II, Bounce Gas 3D and 1D automata." }),
-    4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES; the Wolfram universes are there too." }),
+    3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II, Bounce Gas 3D and 1D automata, and to the Wolfram universes." }),
+    4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES, the Wolfram universes' too." }),
   });
 
   // A level from a stored value or the address (a number or its digits), or null.
@@ -14152,19 +14217,20 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return level;
   };
 
-  // The worlds of a level, in the order of WORLD_ORDER.
+  // The worlds of a level, in the order of WORLD_ORDER (from level 3 all of them, WOLFRAM too since
+  // 2026-12-08).
   /** @type {Logic["levelWorlds"]} */
   function levelWorlds(level) {
     switch (levelKnown(level)) {
       case 1: case 2: return ["life"];
-      case 3: return WORLD_ORDER.filter((world) => world !== "wolfram");
       default: return [...WORLD_ORDER];
     }
   }
 
   // The screens a level shows under a world (keys of VIEWS: map, donut, organism, rules). ORGANISMS
   // is Conway's Life's third screen from level 2 (its graph views only at level 4: levelModes); the
-  // third screen of the other worlds is their GRAPH, and GRAPH RULES is graphs too: level 4. 1D
+  // third screen of the other worlds is their GRAPH, and GRAPH RULES is graphs too: level 4 (the mode
+  // WOLFRAM's too: its map from level 3, 2026-12-08, "But not it's graph rules view"). 1D
   // AUTOMATA has no second screen at all (the developer: "no surfaces view is needed"; worldViews).
   /** @type {Logic["levelViews"]} */
   function levelViews(level, world) {
@@ -14425,7 +14491,28 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // the level, after Look (2026-12-05, the developer: "In the Settings menu, there is a new setting
     // in a section called Level. This should be added after the Look section")
     { id: "level-part", tab: "settings", place: "bottom", big: true, groups: [
-      { id: "level-choice", title: "", controls: [{ id: "level-list" }] },
+      { id: "level-choice", title: "", controls: [
+        { id: "level-list" },
+        // (2026-12-08, the developer: "when switching to level 4 GRAPHS, add a note below in the text,
+        // that if you want to start understanding Graph rules and graph representation, check out the
+        // graph representation of the 1D Automata, since that is the simplest one": words only, at
+        // level 4 only)
+        { id: "level-graphs-note", level: 4 },
+      ] },
+    ] },
+    // directly after LEVEL (2026-12-08, the developer: "make the Surfaces view removable with a
+    // checkbox in the settings. after the LEVEL settings"), with the two other switches of that day:
+    // READ ONLY ("make the map and surface screens read only") and THE PICTURE ALONE ("open the
+    // current main graphics ... so that it fills up the whole usable screen and all controls are
+    // hidden"); not on a big map (one screen, nothing of it to draw on)
+    { id: "options-part", tab: "settings", place: "bottom", groups: [
+      { id: "options-lamps", title: "", controls: [
+        // (the worlds with a second screen, from the level that opens it)
+        { id: "surfaces-lamp", worlds: CELLS, level: 2 },
+        // (the worlds of cells: a universe of WOLFRAM is read only as it is)
+        { id: "read-only-lamp", worlds: ROWS_TOO },
+        { id: "alone-lamp" },
+      ] },
     ] },
     // "What this is" of the screen shown: its words alone, a group without controls (since
     // 2026-12-04 the World Explanations has one button only, in its part above: "There are two
@@ -15163,13 +15250,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // (round 3 of the world) and show a card under every other rule (lineGraphOff).
   const LINE_SCREENS = ["map", "organism", "rules"];
   // The screens a world has, in their order (left and right go through these): the mode WOLFRAM the
-  // map and GRAPH RULES, 1D AUTOMATA the map, GRAPH and GRAPH RULES, every other world all four.
+  // map and GRAPH RULES, 1D AUTOMATA the map, GRAPH and GRAPH RULES, every other world all four; with
+  // SURFACES off (`surfaces` false, 2026-12-08) none has the second screen.
   /** @type {Logic["worldViews"]} */
-  const worldViews = (views, world) => {
+  const worldViews = (views, world, surfaces = true) => {
     if (world === "wolfram") return universeViews(views);
     if (world === "line") return views.filter((entry) => LINE_SCREENS.includes(entry.key));
     if (!MENU_WORLDS.includes(/** @type {MenuWorld} */ (world))) throw new Error("worldViews: no world " + world);
-    return views.slice();
+    return surfaces ? views.slice() : views.filter((entry) => entry.key !== "donut");
   };
   // Why there is no second screen under 1D AUTOMATA (a key or a link that asks for it).
   const LINE_NO_SURFACES = "1D automata have no surfaces screen: the world is one row of cells, and its picture is its history, row under row, on the map. To the right of the map is GRAPH.";
@@ -16223,7 +16311,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //   play, pause, step, back, reset, faster, slower, move-view (-1 or 1), step-organism,
   //   step-form (-1 or 1), step-world (-1 or 1), set-view (the number of the screen, from 0), turn-stamp,
   //   flip-stamp, across-fit, fit, next-theme (the next look), next-edge (the next edge of the world),
-  //   next-map (the next map of the world).
+  //   next-map (the next map of the world), show-alone, leave-alone (the picture alone; `alone`: it is shown).
   /** @type {Logic["keyAction"]} */
   function keyAction(key, s) {
     if (s.leaveAsk) {
@@ -16258,6 +16346,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       return ["big-key"];
     }
     if (s.learn && !["Escape", " ", ".", "ArrowLeft", "ArrowRight"].includes(key)) return null;
+    // the picture alone (2026-12-08): Esc and P leave it, P anywhere else shows it (F mirrors a
+    // formation, as before: the developer's answer); the other keys do as ever (the keys of time on the
+    // picture; M, N and A open their sheet, which the picture alone gives way to: app-sheets.js)
+    if (s.alone && (key === "Escape" || key === "p")) return ["leave-alone"];
+    if (key === "p") return ["show-alone"];
     if (key === "Escape") {
       if (s.shade) return ["close-sheets"];
       if (s.learn) return ["ask-leave"];
@@ -16357,6 +16450,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeButtons, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
+    // (the switches after LEVEL, 2026-12-08)
+    ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses, SURFACES_OFF_WORDS, surfacesOff,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
@@ -23728,6 +23823,7 @@ window.RetroLife.app.basics = function (ctx) {
       theme: state.theme, speed: state.speed, signals: state.signals, turning: state.spin,
       mode: state.mode, placing: state.placing, lesson: state.lessonAt || 0, edge: state.edge, rule: state.rule,
       level: state.level,  // (2026-12-05: "The level should be saved in the browser local data")
+      readOnly: state.readOnly, surfaces: state.surfaces,  // (2026-12-08; the picture alone is not kept)
       explained: state.explained, tutored: state.tutored, learned: Array.from(state.learned || []),
       // the mode WOLFRAM and its universe (round 48), or null
       universe: state.universe ? state.universe.key : null,
@@ -26699,12 +26795,14 @@ window.RetroLife.app.line = function (ctx) {
     // belongs in the menu or so for the mobile view": the menu's THE PICTURE has it, the picture takes
     // the room)
     const narrow = narrowNow();
-    const says = narrow ? "" : saysNow();
+    // (the picture alone, 2026-12-08: no icon and no sentence, the picture takes the whole room)
+    const alone = state.alone;
+    const says = narrow || alone ? "" : saysNow();
     const theme = state.theme;
     // (the width of a row of fixed width; the pyramid's row grows every generation and is not asked:
     // its frame is the room, whatever the run does)
     const key = [where.box.width, where.box.height, where.left, where.top, where.wide, where.high, where.split, dpr, shape, r.start.length,
-      shape === "fixed" ? state.world.width : 0, r.rule, theme, says, narrow].join("|");
+      shape === "fixed" ? state.world.width : 0, r.rule, theme, says, narrow, alone].join("|");
     if (key === laid && shown) return /** @type {LineShown} */ (shown);
     laid = key;
     const keyBox = $("line-key");
@@ -26741,7 +26839,7 @@ window.RetroLife.app.line = function (ctx) {
       kept = Math.min(SAYS_KEPT, Math.ceil(saysBox.getBoundingClientRect().height / lineHigh - 0.01)) * lineHigh + GAP;
       saysBox.hidden = true;
     }
-    const below = where.split ? 0 : keyHigh + GAP + kept;  // (on a phone the icon lies under the picture)
+    const below = where.split || alone ? 0 : keyHigh + GAP + kept;  // (on a phone the icon lies under the picture)
     const marks = shape === "fixed" ? 2 * MARK : 0;
     // (the pyramid: the cell it opens with and the generations whose triangle that shows whole, the
     // layout of round 1; its frame is the whole room, and the run goes on beyond it)
@@ -27415,6 +27513,9 @@ window.RetroLife.app.line = function (ctx) {
     }
     if (hit.generation < 0) return;  // (above the first row: nothing there)
     if (hit.start) {
+      // (READ ONLY, 2026-12-08: the first row changes no cell either)
+      const refused = logic.readOnlyRefuses(state.readOnly, Boolean(state.learn));
+      if (refused) return void hint(refused, 4200);
       const now = run().start[hit.index];
       const first = firstOf();
       life.lineSetStart(state.world, hit.index, now ? 0 : 1, state.world.generation);
@@ -31404,7 +31505,8 @@ window.RetroLife.app.world = function (ctx) {
   if (low) low.addEventListener("change", () => showSplit());
   /** @type {WorldPart["showSplit"]} */
   function showSplit() {
-    const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", Boolean(desk && desk.matches), Boolean(low && low.matches));
+    // (the picture alone, 2026-12-08: never split)
+    const on = logic.splitShown(state.view, state.learn ? "learn" : state.big ? "big" : state.alone ? "alone" : "game", Boolean(desk && desk.matches), Boolean(low && low.matches));
     const value = on ? "1" : "0";
     if (document.body.dataset.split !== value) document.body.dataset.split = value;
   }
@@ -32399,6 +32501,13 @@ window.RetroLife.app.screens = function (ctx) {
       hint(levelOff, 6400);
       return;
     }
+    // SURFACES off (2026-12-08): the second screen is skipped, and its key says why (after the level,
+    // which may not show it at all; not in a lesson, which the settings do not reach into)
+    const surfacesOff = state.learn || state.big ? null : logic.surfacesOff(state.surfaces, key);
+    if (surfacesOff) {
+      hint(surfacesOff, 6400);
+      return;
+    }
     if (ctx.universeOn() && key !== "map" && state.view === "map") ctx.pause();  // (a universe plays on its map)
     if (key !== state.view) state.visit++;  // another screen: the menu opens at its top (logic.menuScroll)
     // GRAPH RULES (round 42) shows the rules, not the world: a world that plays stops on the way in,
@@ -32489,10 +32598,18 @@ window.RetroLife.app.screens = function (ctx) {
       $("next").disabled = next === null;
       $("next").title = next ? "The screen to the right: GRAPH RULES (right arrow key)" : "The screen to the right (right arrow key)";
       $("next").setAttribute("aria-label", next ? "The screen to the right: GRAPH RULES" : "The screen to the right");
+      // (at level 3 the mode has its map only, 2026-12-08: its GRAPH RULES opens at level 4)
+      const off = next ? logic.levelOff(state.level, "wolfram", next) : null;
+      if (off) {
+        $("next").disabled = true;
+        $("next").title = off;
+        $("next").setAttribute("aria-label", "No screen to the right at this level");
+      }
       return;
     }
-    // (the screens of the world: under 1D AUTOMATA right goes from the map to GRAPH, 2026-12-07)
-    const views = logic.worldViews(VIEWS, state.world.rule);
+    // (the screens of the world: under 1D AUTOMATA right goes from the map to GRAPH, 2026-12-07; with
+    // SURFACES off from the map to the third screen, 2026-12-08)
+    const views = logic.worldViews(VIEWS, state.world.rule, state.surfaces);
     const after = views[views.findIndex((entry) => entry.key === state.view) + 1];
     $("next").disabled = !after;
     const next = after && (state.world.rule !== "life" || after.key === "rules") ? logic.viewWords(VIEWS, state.world.rule, after.key) : null;
@@ -32568,8 +32685,29 @@ window.RetroLife.app.screens = function (ctx) {
     // button should be hidden instead of disabled when the 1 Life or 2 Donut level is chosen"); the
     // keys up and down still say why (stepWorld)
     $("world-steps").dataset.off = worlds.length < 2 ? "1" : "0";
+    $("surfaces-lamp").setAttribute("aria-pressed", String(state.surfaces));
     if (!state.learn && !state.big) showNext();
     ctx.showMenu();
+  }
+
+  // ---- the switches after LEVEL (2026-12-08)
+
+  // SURFACES: off, the second screen is skipped as under the worlds that have none (logic.worldViews,
+  // logic.surfacesOff); a screen of it that is shown is left for the map. Kept by the browser.
+  /** @type {ScreensPart["setSurfaces"]} */
+  function setSurfaces(on) {
+    state.surfaces = Boolean(on);
+    $("surfaces-lamp").setAttribute("aria-pressed", String(state.surfaces));
+    if (!state.surfaces && state.view === "donut" && !state.learn && !state.big) setView("map");
+    if (!state.learn && !state.big) showNext();
+  }
+
+  // READ ONLY: on, a tap or a drag on a picture that would set or unset a cell does nothing and says so
+  // (logic.readOnlyRefuses; app-touch.js, app-line.js); the plus still lays formations. Kept by the browser.
+  /** @type {ScreensPart["setReadOnly"]} */
+  function setReadOnly(on) {
+    state.readOnly = Boolean(on);
+    $("read-only-lamp").setAttribute("aria-pressed", String(state.readOnly));
   }
 
   // The name at the top: the screen's (under Bounce Gas II the third is GRAPH), and on the
@@ -32773,8 +32911,8 @@ window.RetroLife.app.screens = function (ctx) {
   function setRule(rule) {
     // a world the level does not have is not taken (2026-12-05; its button is hidden, showLevel)
     if (!state.learn && !logic.levelWorlds(state.level).includes(rule)) {
-      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", does not have this world: " +
-        (rule === "wolfram" ? "the Wolfram universes open at level 4, GRAPHS" : "other worlds open at level 3, WORLDS") + " (the menu, SETTINGS, LEVEL).", 6400);
+      // (the Wolfram universes too since 2026-12-08)
+      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", does not have this world: other worlds open at level 3, WORLDS (the menu, SETTINGS, LEVEL).", 6400);
       return false;
     }
     // the fifth button, WOLFRAM (round 48): the mode of the universes, beside the world of cells
@@ -33103,7 +33241,7 @@ window.RetroLife.app.screens = function (ctx) {
     if (state.learn) return by < 0 ? ctx.lessonBefore() : ctx.nextLesson();
     // (the mode WOLFRAM, round 48: the map and GRAPH RULES, side by side; 1D AUTOMATA: the map, GRAPH
     // and GRAPH RULES)
-    const key = logic.viewAfter(logic.worldViews(VIEWS, worldShown()), state.view, by);
+    const key = logic.viewAfter(logic.worldViews(VIEWS, worldShown(), state.surfaces), state.view, by);
     if (key !== null) setView(key);
   }
 
@@ -33121,7 +33259,17 @@ window.RetroLife.app.screens = function (ctx) {
     nextEdge,
     setLevel,
     showLevel,
+    setSurfaces,
+    setReadOnly,
     init() {
+      $("surfaces-lamp").addEventListener("click", () => {
+        setSurfaces(!state.surfaces);
+        ctx.savePrefs();
+      });
+      $("read-only-lamp").addEventListener("click", () => {
+        setReadOnly(!state.readOnly);
+        ctx.savePrefs();
+      });
       $("rule-list").addEventListener("click", (event) => {
         const element = /** @type {HTMLElement} */ (event.target).closest("[data-rule]");
         if (element && setRule(/** @type {string} */ (element.dataset.rule))) ctx.savePrefs();
@@ -33489,6 +33637,8 @@ window.RetroLife.app.touch = function (ctx) {
 
       /** @param {Point} point */
       const cellUnder = (point) => renderer.cellAt(ctx.mapScene(), point.x, point.y);
+      // what READ ONLY says to a tap that would set or unset a cell, or null where it may (2026-12-08)
+      const refused = () => logic.readOnlyRefuses(state.readOnly, Boolean(state.learn));
 
       /**
        * @param {Extract<Gesture, { kind: "draw" }>} stroke
@@ -33574,6 +33724,10 @@ window.RetroLife.app.touch = function (ctx) {
           ctx.ghostAt(cell);
         } else if (!cell.inside) {
           gesture = { kind: "pan", last: point };  // beside the world there is nothing to draw on
+        } else if (refused()) {
+          // READ ONLY (2026-12-08): the tap or drag changes no cell and says so, once a press
+          gesture = { kind: "rest" };
+          ctx.hint(/** @type {string} */ (refused()), 4200);
         } else {
           gesture = { kind: "draw", value: state.world.cells[cell.index] ? 0 : 1, last: cell, changed: [] };
           paint(gesture, cell);
@@ -33706,6 +33860,8 @@ window.RetroLife.app.touch = function (ctx) {
           if (stamping()) {
             // a tap with a formation on the finger: laid on the cells under it
             ctx.placeOnRing(index, touch);
+          } else if (index >= 0 && refused()) {
+            ctx.hint(/** @type {string} */ (refused()), 4200);  // (READ ONLY, 2026-12-08)
           } else if (index >= 0) {
             // a tap: the node under the finger, its cell set or unset
             life.setCell(state.world, index, state.world.cells[index] ? 0 : 1);
@@ -33803,6 +33959,8 @@ window.RetroLife.app.sheets = function (ctx) {
   /** @type {SheetsPart["openSheet"]} */
   function openSheet(id) {
     if (state.learn && !ctx.learnOpens(id)) return;
+    // (a sheet never opens over the picture alone: M, N and A leave it first, 2026-12-08)
+    if (state.alone) ctx.setAlone(false);
     closeSheets();
     const sheet = $(id);
     sheet.hidden = false;
@@ -34305,6 +34463,7 @@ window.RetroLife.app.buttons = function (ctx) {
           // ("if RPG is pressed in this order (3 key presses) -> start RPG"; at level 4 only, where the
           // menu has it, as its link: R turns a formation on the finger, P and G are no other key's)
           typed = "";
+          ctx.setAlone(false);  // (the picture alone gives way, as to a sheet)
           if (state.level === 4) openRpg();
           else hint("The RPG opens at level 4, GRAPHS (the menu, SETTINGS, LEVEL).", 5200);
           event.preventDefault();
@@ -34314,6 +34473,7 @@ window.RetroLife.app.buttons = function (ctx) {
           // (2026-12-06: the RPG at its computer with the research pages, as RPG at level 4 only; a
           // hidden word, not in the menu's list of keys)
           typed = "";
+          ctx.setAlone(false);
           if (state.level === 4) {
             openRpg();
             rpgGame.research();
@@ -34332,7 +34492,7 @@ window.RetroLife.app.buttons = function (ctx) {
           leaveAsk: !$("leave-ask").hidden, explanation: !$("explanation").hidden, book: !$("book").hidden, worlds: !$("worlds").hidden, big: Boolean(state.big), learn: Boolean(state.learn),
           shade: !$("shade").hidden, stamp: Boolean(state.stamp), playing: ctx.rulesOn() ? ctx.walkPlaying() : state.playing,
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
-          view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey,
+          view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
         });
         if (!does) return;
         const what = does[0];
@@ -34379,6 +34539,9 @@ window.RetroLife.app.buttons = function (ctx) {
             "next-theme": () => ctx.nextTheme(),
             "next-edge": () => ctx.nextEdge(),
             "next-map": () => ctx.nextMap(),
+            // the picture alone (2026-12-08): P shows it, P or Esc leaves it
+            "show-alone": () => ctx.setAlone(true),
+            "leave-alone": () => ctx.setAlone(false),
           };
           acts[what]();
         }
@@ -34447,6 +34610,46 @@ window.RetroLife.app.browser = function (ctx) {
     } catch {
       refused();
     }
+  }
+
+  // ---- the picture alone (2026-12-08, the developer: "open the current main graphics, e.g. the map,
+  // or surface, graph view etc. so that it fills up the whole usable screen and all controls are
+  // hidden. when the user starts to move cursor or with the hand touches the screen, then the closing
+  // X should be shown, otherwise it should disapper like on a vide player"; the key P, F still mirrors
+  // a formation). Inside the page: FULL SCREEN (the browser's) stays its own switch. body[data-alone]
+  // hides every control (app.css) and the screen is not split (logic.splitShown), so the layout
+  // changes once; the X (#alone-close) shows and goes at once, without a fade (logic.aloneXShown).
+  // Not in a lesson or on a big map (the settings do not reach into them); never kept by the browser.
+  let movedAt = -Infinity;
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let xTimer;
+  // how long the X stays (logic.ALONE_X_MS; the browser check may make it shorter: retroLife.alonePause)
+  let pause = ctx.logic.ALONE_X_MS;
+  const showX = () => {
+    const shown = state.alone && ctx.logic.aloneXShown(movedAt, performance.now(), pause);
+    if ($("alone-close").hidden === shown) $("alone-close").hidden = !shown;
+    clearTimeout(xTimer);
+    if (shown) xTimer = setTimeout(showX, Math.max(0, movedAt + pause - performance.now()) + 1);
+  };
+  const moved = () => {
+    if (!state.alone) return;
+    movedAt = performance.now();
+    showX();
+  };
+  /** @type {BrowserPart["setAlone"]} */
+  function setAlone(on) {
+    const next = Boolean(on) && !state.learn && !state.big;
+    if (next === state.alone) return;
+    if (next) ctx.closeSheets();
+    state.alone = next;
+    document.body.dataset.alone = next ? "1" : "0";
+    $("alone-lamp").setAttribute("aria-pressed", String(next));
+    // (entered: the X shows for its pause, so that the way out is seen once)
+    movedAt = next ? performance.now() : -Infinity;
+    showX();
+    ctx.showSplit();
+    ctx.showTime();
+    resized();
   }
 
   // The address of the page, changed without a reload: "#learn" in the tutorial, "#rpg" in the
@@ -34523,6 +34726,11 @@ window.RetroLife.app.browser = function (ctx) {
     setIcon,
     toggleFullscreen,
     canFullscreen: () => canFullscreen,  // (the menu hides FULL SCREEN and its part without it: logic.menuPlan)
+    setAlone,
+    /** @type {BrowserPart["setAlonePause"]} */
+    setAlonePause(ms) {
+      pause = ms;
+    },
     init() {
       // (once the page has loaded: the start of the game comes first)
       if (document.readyState === "complete") registerWorker();
@@ -34551,6 +34759,12 @@ window.RetroLife.app.browser = function (ctx) {
       }
       window.addEventListener("resize", resized);
 
+      // the picture alone: its lamp in the menu, its X, and the pointer or a finger that shows the X
+      document.body.dataset.alone = "0";
+      $("alone-lamp").addEventListener("click", () => setAlone(!state.alone));
+      $("alone-close").addEventListener("click", () => setAlone(false));
+      window.addEventListener("pointermove", moved, true);
+      window.addEventListener("pointerdown", moved, true);
       showFullscreen();
       $("fullscreen").addEventListener("click", toggleFullscreen);
       document.addEventListener("fullscreenchange", showFullscreen);
@@ -34787,6 +35001,9 @@ window.RetroLife.app.probe = function (ctx) {
           requestDraw();
         },
         sunPhase: ctx.sunPhase,
+        // the switches after LEVEL (2026-12-08): the picture alone (and how long its X stays), READ ONLY, SURFACES
+        setAlone: ctx.setAlone, alone: () => state.alone, setAlonePause: ctx.setAlonePause,
+        setReadOnly: ctx.setReadOnly, readOnly: () => state.readOnly, setSurfaces: ctx.setSurfaces, surfaces: () => state.surfaces,
         // the rule: the setting; setRule takes it on the cells shown (ruleOnCells), switchWorld as the
         // row in the menu and up and down do (every world its own map, 2026-12-06)
         rule: () => state.rule,
@@ -34957,6 +35174,9 @@ window.RetroLife.app.probe = function (ctx) {
     big: null,           // set while a big map is open (app-bigmode.js)
     universe: null,      // set while the mode WOLFRAM shows a universe (app-universe.js, round 48)
     level: 1,            // the level, 1 LIFE to 4 GRAPHS (2026-12-05; set from the address or the saved preferences below)
+    readOnly: false,     // READ ONLY: no tap on a picture changes a cell (2026-12-08; saved)
+    surfaces: true,      // SURFACES: the second screen is shown (2026-12-08; saved)
+    alone: false,        // the picture alone, every control hidden (2026-12-08; never saved)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
     explained: false,    // the explanation of the Game of Life was opened once (saved)
     tutored: false,      // the tutorial was opened once (saved)
@@ -35019,6 +35239,10 @@ window.RetroLife.app.probe = function (ctx) {
   // for everyone who never touched it, is not read)
   ctx.setSpin(prefs.turning === true);
   ctx.setPlacing(prefs.placing);
+  // (2026-12-08: an old storage without them starts with READ ONLY off and SURFACES on; the picture
+  // alone is never kept: a page always opens with its controls)
+  ctx.setReadOnly(prefs.readOnly === true);
+  state.surfaces = prefs.surfaces !== false;
   state.lessonAt = Number.isInteger(prefs.lesson) ? prefs.lesson : 0;
   state.learned = new Set(Array.isArray(prefs.learned) ? prefs.learned.filter((/** @type {string} */ key) => data.learn.lessons.some((/** @type {Lesson} */ lesson) => lesson.key === key)) : []);
   // (someone who solved a lesson before these were saved has opened the tutorial)
