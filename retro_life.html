@@ -517,7 +517,9 @@ body[data-blocks="1"] :is(#organism-fate, #organism-name, #organism-pick .steps,
 body[data-view="organism"][data-linegraph="1"] #organism-graph { display: block; }
 /* (rule 90's GRAPH is dragged along the row on #organism: the hand, as on every picture dragged) */
 body[data-view="organism"][data-linegraph="1"] #organism { cursor: grab; }
-body[data-line="1"] :is(#organism-fate, #organism-name, #organism-pick, #organism-note, #organism-ways) { display: none !important; }
+body[data-line="1"] :is(#organism-fate, #organism-name, #organism-pick, #organism-note, #organism-views) { display: none !important; }
+/* (its row of views since 2026-12-09: NORMAL and PLAIN, #line-views, in the place of the organisms' row) */
+body:not([data-line="1"]) #line-views { display: none !important; }
 /* (round 47: under a block rule the row of views is GRAPH and PLAIN;
    under Life the row shows PLAIN always since 2026-12-06: "Add the PLAIN button also to Conway's
    Game of Life world in the ORGANISM view", where the level shows the graph views) */
@@ -1572,6 +1574,12 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <button type="button" data-mode="numbers" aria-pressed="false" title="What the coming generation does: on every cell the number of its alive neighbours; who stays, who dies, who is born"><span class="label-long" data-px="NUMBERS"></span><span class="label-short" data-px="NUM"></span></button>
         <button type="button" data-mode="graph" aria-pressed="false" title="Every cell opened up into a ring of eight nodes, with the arrows between them (under a block rule: the rule's graph of a window)" data-px="GRAPH"></button>
         <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
+      </div>
+      <!-- 1D AUTOMATA, rule 90's GRAPH (2026-12-09): NORMAL, a window of the graph with alive filled;
+           PLAIN, the whole graph in one ink at the same places, sizes and shapes (app-linegraph.js) -->
+      <div id="line-views" class="row" role="group" aria-label="What the graph shows">
+        <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
+        <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled; the same places, sizes and shapes as Normal. Drag to move it, the wheel or two fingers zoom, 0 fits it" data-px="PLAIN"></button>
       </div>
     </div>
     <button type="button" id="organism-name" hidden title="This organism in the Lexicon">
@@ -2753,6 +2761,11 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <button type="button" data-mode="graph" aria-pressed="true" title="The rule's graph for a window of whole blocks" data-px="GRAPH"></button>
           <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
         </div>
+        <!-- under 1D AUTOMATA, rule 90's GRAPH (2026-12-09): NORMAL and PLAIN, as on the screen -->
+        <div id="line-modes" class="row" role="group" aria-label="What the graph shows">
+          <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
+          <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled; the same places, sizes and shapes as Normal" data-px="PLAIN"></button>
+        </div>
         <div class="chips" id="plain-chips">
           <button type="button" id="plain-tidy" title="The places of the plain graph worked out anew: from the tidy places of the cells, by forces (the picture stands still otherwise)" data-px="TIDY"></button>
         </div>
@@ -3151,18 +3164,19 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="organisms-about-says">
       <!-- 1D AUTOMATA (round 3 of the world, 2026-12-07, app-linegraph.js): rule 90 as a graph of two rows -->
       <div id="graph-line" data-rule-only="line" hidden>
-        <p><b>Graph</b> <span lang="ja">(グラフ)</span> under rule 90: a window of the row as its graph (no PLAIN in this world).</p>
+        <p><b>Graph</b> <span lang="ja">(グラフ)</span> under rule 90: a window of the row's graph; PLAIN: the whole graph.</p>
         <div class="answers" data-answers="line"><p class="answer"><b class="q">What is a cell in the graph?</b> Two nodes in a column, one above, one below. Only one holds the cell's state at a time; the other waits for the next.</p><p class="answer"><b class="q">How do cells talk?</b> Through joins to the neighbours' other nodes. A join is a link and a middle node that says the sender's state.</p><p class="answer"><b class="q">What does one generation do?</b> The rows swap. Every waiting node reads its two middles, becomes alive if exactly one says alive, and turns its joins round.</p><p class="answer"><b class="q">What is the clock?</b> The links: each points at the node whose turn it is. A node acts when both point at it, and acting turns them round.</p></div>
         <div class="marks" id="graph-line-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="10" r="3.5" data-fill="young"/><circle cx="22" cy="10" r="3.5" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span><b>A large node</b> holds its cell's state now: <b>filled</b> alive, <b>hollow</b> dead.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="2.2" data-fill="space" stroke-width="1.2" data-stroke="rock"/></svg><span><b>A small grey ring</b>: a node that waits; its turn is next.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="2.2" data-fill="space" stroke-width="1.2" data-stroke="rock"/></svg><span><b>A small grey ring</b>: a node whose turn is next.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="4" x2="23" y2="15" stroke-width="1" data-stroke="star"/><path d="M26 17L21 16.2L23 12.8Z" data-fill="star"/></svg><span><b>A link</b>: an arrow to the node whose turn it is.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 4L12 8.5M12 8.5L25 16" fill="none" stroke-width="0.8" data-stroke="rock"/><circle cx="12" cy="8" r="2" data-fill="young"/><circle cx="20" cy="8" r="2" data-fill="space" stroke-width="1" data-stroke="rock"/></svg><span><b>A middle node</b> beside a link: <b>filled</b> when the sender is alive.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="6" y="6" width="7" height="7" data-fill="space" stroke-width="1.2" data-stroke="star"/><path d="M14 8Q19 6 22 9M14 12Q19 14 22 11" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="22" y="8.5" width="3.5" height="3.5" data-fill="rock"/></svg><span><b>A square</b>: a node at the end of the row; <b>a small grey square</b>: its <b>post</b>.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="6" y="6" width="7" height="7" data-fill="space" stroke-width="1.2" data-stroke="star"/><path d="M14 8Q19 6 22 9M14 12Q19 14 22 11" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="22" y="8.5" width="3.5" height="3.5" data-fill="rock"/></svg><span><b>A square</b>: an end node of the row; <b>a small grey square</b>: its <b>post</b>.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="15" y1="2" x2="15" y2="18" stroke-width="1.2" stroke-dasharray="2 2" data-stroke="rock"/></svg><span><b>A dashed line</b>: the seam of a row that wraps round.</span></p>
+          <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="10" x2="20" y2="10" stroke-width="1" data-stroke="star"/><path d="M17 7.5L21 10L17 12.5Z" data-fill="star"/><circle cx="6" cy="10" r="3.5" data-fill="space" stroke-width="1.2" data-stroke="star"/><circle cx="24" cy="10" r="2.2" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On PLAIN: the whole graph, one ink, <b>nothing filled</b>.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: along the row · wheel or two fingers: zoom · tap a node: its name</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: move · wheel or two fingers: zoom · tap a node: its name</p>
       </div>
       <div id="organisms-life" data-rule-only="life">
         <p><b>Organisms</b> <span lang="ja">(いきもの)</span>: one organism close up, as it is (NORMAL), what comes (NUMBERS), as rings of eight nodes (GRAPH), or the whole world as its graph alone (PLAIN).</p>
@@ -5584,8 +5598,23 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
   // seam: the column after which the ring's seam lies, or -1}.
   function windowGraph(run, left, count) {
     const graph = graphOfRun(run);
+    return cut(run, graph, windowAt(run.edge, graph.width, graph.time, left, count));
+  }
+
+  // The whole graph of a run now (PLAIN of GRAPH, 2026-12-09): as windowGraph, with every position
+  // of the layout (low .. high: on a ring 0 .. width - 1, with walls and in the cone the wall cells
+  // or end nodes too), so every arrow and every node of graphOfRun; no seam (on a ring the joins
+  // from the last position to position 0 run across it).
+  function wholeGraph(run) {
+    const graph = graphOfRun(run);
+    const { low, high } = graph.layout;
+    const positions = Array.from({ length: high - low + 1 }, (_, i) => low + i);
+    return { ...cut(run, graph, { left: low, count: positions.length, positions }), seam: -1 };
+  }
+
+  // The nodes and arrows of `graph` (graphOfRun) with a node of a cell or a post at `shown.positions`.
+  function cut(run, graph, shown) {
     const edge = run.edge;
-    const shown = windowAt(edge, graph.width, graph.time, left, count);
     const { layout } = graph;
     /** @type {Map<number, number>} */
     const column = new Map();
@@ -5644,7 +5673,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.lineGraph = {
     FIRST_NODE, SLOTS, EVEN, ODD, MIN_RING, KINDS, GRAPH_RULE, MODEL_EDGE, hasGraph, layoutOf, nodeAt, middleAt, postAt, whatIs,
-    startArrows, graphOfRun, kindOf, structure, nodeStates, readRow, windowAt, windowGraph, counts,
+    startArrows, graphOfRun, kindOf, structure, nodeStates, readRow, windowAt, windowGraph, wholeGraph, counts,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -14212,7 +14241,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       case "life": return mode === "graph" || mode === "plain" ? { marks: "organisms-marks", view: mode } : null;
       case "bounce": case "critters": return { marks: "graph-blocks-marks", view: own };
       case "bounce3d": return { marks: "graph-cube-marks", view: own };
-      case "line": return { marks: "graph-line-marks", view: "graph" };  // (no PLAIN in this world)
+      case "line": return { marks: "graph-line-marks", view: own };  // (PLAIN since 2026-12-09)
       case "wolfram": return null;  // (the mode shows no third screen of cells)
       default: throw new Error("graphLegend: no world " + world);
     }
@@ -14542,6 +14571,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "organisms-views", title: "VIEW", controls: [
         { id: "modes", worlds: ["life"] },  // NORMAL, NUMBERS, GRAPH, PLAIN GRAPH
         { id: "plain-modes", worlds: ["bounce", "bounce3d", "critters"] },  // GRAPH, PLAIN GRAPH
+        { id: "line-modes", worlds: ["line"] },  // NORMAL, PLAIN (rule 90's GRAPH, 2026-12-09)
         { id: "plain-tidy", worlds: CELLS },
       ] },
       { id: "organisms-window", title: "WINDOW", controls: [
@@ -15513,6 +15543,37 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return { pitch, gap, left: (wide - (columns - 1) * pitch) / 2, top: (high - gap) / 2 };
   }
 
+  // ---- PLAIN of rule 90's GRAPH (2026-12-09, the developer: "Add a toggle between normal and plain
+  // (plain graph view) ... This should show the graph without coloring, and not changing the sizes of
+  // nodes and edges so much"; their answers: drawn as in the other worlds, "let's keep the sizes and
+  // shapes so that they stay"). The whole graph of the run, at GRAPH's places (two rows, a column a
+  // cell: laid out anew, as the other worlds' PLAIN by forces, the two rows would be lost and in the
+  // pyramid nodes would move), in one ink, nothing filled, moved and zoomed by the hand with a camera
+  // as every PLAIN (logic.plainLimits). A place: x the cell's position (in columns), y 0 the upper
+  // row and LINE_PLAIN_GAP the lower one (GRAPH's rows at their furthest).
+  const LINE_PLAIN_GAP = LINE_GRAPH_GAP_MOST;
+  // The region of the whole graph of the positions low .. high: the two rows with the margins of
+  // GRAPH's frame (the posts and the nodes just beyond inside it).
+  /** @type {Logic["linePlainRegion"]} */
+  function linePlainRegion(low, high) {
+    if (!(high >= low)) throw new Error("linePlainRegion: no positions " + low + " .. " + high);
+    return { left: low - LINE_GRAPH_MARGIN, right: high + LINE_GRAPH_MARGIN, top: -LINE_GRAPH_ROOM, bottom: LINE_PLAIN_GAP + LINE_GRAPH_ROOM };
+  }
+  // The camera that shows a region whole in a room `wide` x `high` (CSS pixels): its middle, and the
+  // pixels of a column, never more than GRAPH's opening column (LINE_GRAPH_COLUMN: the young pyramid
+  // of three cells opens as large as GRAPH, not blown up to the room).
+  /** @type {Logic["linePlainFitted"]} */
+  function linePlainFitted(region, wide, high) {
+    const scale = Math.min(LINE_GRAPH_COLUMN, Math.max(1, wide) / (region.right - region.left), Math.max(1, high) / (region.bottom - region.top));
+    return { x: (region.left + region.right) / 2, y: (region.top + region.bottom) / 2, scale };
+  }
+  // Full detail (every node its shape, every arrow its head) while at most LINE_PLAIN_FULL columns
+  // are in view; beyond, the arrows' lines only, as the other worlds' PLAIN far out (the agent's
+  // choice: a pyramid of thousands of generations stays a picture the browser draws at once).
+  const LINE_PLAIN_FULL = 600;
+  /** @type {Logic["linePlainDetail"]} */
+  const linePlainDetail = (columns) => (columns <= LINE_PLAIN_FULL ? "full" : "light");
+
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
   // state; 2026-12-08, GRAPH RULES drawn as GRAPH): the middles pointed at by both nodes of their join
   // (alive), and the sender of each, the node of the two whose link leaves it (an alive cell's node,
@@ -16328,11 +16389,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   // Which button of a row of views is pressed: under Life the view shown; under a block rule the
-  // row is GRAPH and PLAIN GRAPH, and GRAPH is pressed for every view but the plain graph.
+  // row is GRAPH and PLAIN GRAPH, and GRAPH is pressed for every view but the plain graph; under 1D
+  // AUTOMATA (2026-12-09) the row is NORMAL and PLAIN, NORMAL pressed for every view but PLAIN.
   /** @type {Logic["modePressed"]} */
   function modePressed(button, mode, rule) {
-    if (ruleKind(rule) === "life") return button === mode;
-    return button === "plain" ? mode === "plain" : button === "graph" && mode !== "plain";
+    const kind = ruleKind(rule);
+    if (kind === "life") return button === mode;
+    const own = kind === "line" ? "normal" : "graph";
+    return button === "plain" ? mode === "plain" : button === own && mode !== "plain";
   }
 
   // Which step and which of its two pictures a picture of the walk is: step 0 the example at rest
@@ -16661,6 +16725,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     keyAction,
     // (GRAPH and GRAPH RULES of 1D AUTOMATA, round 3 of the world, 2026-12-07)
     LINE_GRAPH_RULE, LINE_GRAPH_EDGES, lineReads, lineGraphOff, LINE_GRAPH_ACROSS, LINE_GRAPH_COLUMN, lineGraphFit, lineGraphZoom, LINE_GRAPH_GAP, LINE_GRAPH_MARGIN, lineGraphFrame,
+    LINE_PLAIN_GAP, linePlainRegion, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail,
     lineAlive,
   };
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
@@ -24832,7 +24897,8 @@ window.RetroLife.app.organism = function (ctx) {
             const used = panOrganism(now.x - hand.x, now.y - hand.y);
             hand = { x: hand.x + used.x, y: hand.y + used.y };
           }
-          if (fingers.size !== 2 || !spread) return;
+          // (PLAIN of rule 90's GRAPH zooms by the fingers themselves: app-linegraph.js)
+          if (fingers.size !== 2 || !spread || ctx.linePlainOn()) return;
           // two fingers: a step closer when they have spread, a step out when they have closed
           const now = spreadNow();
           if (now < spread * 0.72 || now > spread * 1.38) {
@@ -24863,18 +24929,21 @@ window.RetroLife.app.organism = function (ctx) {
       for (const element of /** @type {HTMLElement[]} */ ([organismCanvas, graphSvg])) {
         element.addEventListener("wheel", (event) => {
           event.preventDefault();
-          if (performance.now() - wheeled < 260 || !event.deltaY) return;
+          // (PLAIN of rule 90's GRAPH zooms at the pointer: app-linegraph.js)
+          if (performance.now() - wheeled < 260 || !event.deltaY || ctx.linePlainOn()) return;
           wheeled = performance.now();
           zoomBy(event.deltaY > 0 ? -1 : 1);
         }, { passive: false });
       }
 
-      for (const id of ["organism-views", "modes"]) {
+      for (const id of ["organism-views", "modes", "line-views", "line-modes"]) {
         $(id).addEventListener("click", (event) => {
           const chosen = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest("[data-mode]"));
           if (!chosen) return;
           const changed = chosen.dataset.mode !== state.mode;
-          setMode(/** @type {string} */ (chosen.dataset.mode), changed && state.view === "organism");
+          // (the row NORMAL / PLAIN of rule 90's GRAPH, 2026-12-09: its buttons' titles say what they
+          // show; the sentences of MODES are of Life's organisms and the other worlds' plain graph)
+          setMode(/** @type {string} */ (chosen.dataset.mode), changed && state.view === "organism" && !id.startsWith("line-"));
           savePrefs();
         });
       }
@@ -28012,6 +28081,14 @@ window.RetroLife.app.line = function (ctx) {
 // arrows are its clock). So the heads are small, the links thin, and what is alive is carried by the
 // fill of the nodes (the young colour of the look, as a particle on the other graphs), which stays
 // where it is when only the heads turn.
+//
+// PLAIN (2026-12-09, the row NORMAL / PLAIN; the developer: "This should show the graph without
+// coloring, and not changing the sizes of nodes and edges so much"): the whole graph of the run,
+// every node and every arrow, at GRAPH's places and with GRAPH's sizes and shapes, in one ink, no
+// node filled; moved and zoomed by the hand as every PLAIN (a drag, the wheel at the pointer, two
+// fingers, minus and plus of the menu; FIT, key 0). The frame stays where it was put: the pyramid
+// grows out of it at its ends, as on the map. On a ring an arrow across the seam is two pieces,
+// leaving at one end and coming in at the other (logic.seamPieces, as the other worlds' PLAIN).
 "use strict";
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
@@ -28037,9 +28114,16 @@ window.RetroLife.app.lineGraph = function (ctx) {
   let drawnChild = null;    // the first element drawn (another part drawing into the picture replaces it)
   /** @type {LineGraphLook | null} */
   let last = null;
+  // PLAIN: the camera where it was put (x, y the place at the room's middle, in columns; scale the
+  // pixels of a column), kept for one world, edge, width and room; null: fitted at the next drawing
+  /** @type {{ world: World, edge: string, width: number, wide: number, high: number, camera: Camera } | null} */
+  let held = null;
+  const ZOOM_STEP = 1.5;    // PLAIN: minus and plus of the menu zoom by this (as app-plain.js)
 
   /** @type {LineGraphPart["lineGraphOn"]} */
   const lineGraphOn = () => state.world.rule === "line" && !state.learn && !state.big && !state.universe;
+  /** @type {LineGraphPart["linePlainOn"]} */
+  const linePlainOn = () => lineGraphOn() && state.view === "organism" && state.mode === "plain";
   const run = () => /** @type {LineRun} */ (state.world.line);
 
   // The rule, edge, gluing and automaton's rule the screens are decided by (logic.screenOff,
@@ -28052,12 +28136,17 @@ window.RetroLife.app.lineGraph = function (ctx) {
     return { rule: "line", edge: life.lineEdge(world), gluing: undefined, lineRule: run().rule };
   }
 
-  // the room of the picture: below the card at the top (a split desktop: the part left of the column)
+  // the room of the picture: below the card at the top and, since the row NORMAL / PLAIN
+  // (2026-12-09), above that row at the foot (a split desktop: the part left of the column, where the
+  // row lies); the same in both views, so that nothing moves when the view changes
   function room() {
     const box = organismCanvas.getBoundingClientRect();
     const zero = /** @type {DOMRect} */ ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 });
-    const space = logic.organismRoom(box, $("hud").getBoundingClientRect(), zero, zero, 0, document.body.dataset.split === "1");
-    return { box, room: { left: space.left, top: space.top + 6, right: space.right, bottom: space.bottom - 8 } };
+    const split = document.body.dataset.split === "1";
+    const space = logic.organismRoom(box, $("hud").getBoundingClientRect(), zero, zero, 0, split);
+    const ways = $("organism-ways").getBoundingClientRect();
+    const foot = !split && ways.height ? Math.min(space.bottom, ways.top - box.top) : space.bottom;
+    return { box, room: { left: space.left, top: space.top + 6, right: space.right, bottom: foot - 8 } };
   }
 
   /** @param {string} hex */
@@ -28093,7 +28182,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
     state.organismView = null;
     state.ringsView = null;
     document.body.dataset.rings = "0";
-    const key = [world.version, time, width, edge, r.rule, where.left, across, box.width, box.height, space.left, space.top, state.theme].join("|");
+    if (state.mode === "plain") return drawPlainNow(begin, box, space, theme);
+    const key =[world.version, time, width, edge, r.rule, where.left, across, box.width, box.height, space.left, space.top, state.theme].join("|");
     if (key !== shown || !last || !drawnChild || graphSvg.firstElementChild !== drawnChild) {
       shown = key;
       const seen = engine.windowGraph(r, where.left, across);
@@ -28115,6 +28205,210 @@ window.RetroLife.app.lineGraph = function (ctx) {
     $("zoom-fit").disabled = across === logic.lineGraphFit(wide);
     look.drawMs = performance.now() - begin;
     return look.drawMs;
+  }
+
+  // ---- PLAIN (2026-12-09): the whole graph, one ink, nothing filled, GRAPH's places, sizes and shapes
+
+  // a camera counted from the region's corner (as logic.plainLimits and the moves of the hand take
+  // it) and back: the region of the pyramid grows to the left, a place does not move
+  /** @param {Camera} camera @param {Room} region */
+  const fromCorner = (camera, region) => ({ x: camera.x - region.left, y: camera.y - region.top, scale: camera.scale });
+  /** @param {Camera} camera @param {Room} region */
+  const toCorner = (camera, region) => ({ x: camera.x + region.left, y: camera.y + region.top, scale: camera.scale });
+  /** @param {Room} region @param {Camera} fitted */
+  const limitsOf = (region, fitted) => logic.plainLimits(fitted.scale, region.right - region.left, region.bottom - region.top);
+
+  // the camera now: where it was put (for this world, edge, width and room), else fitted and kept,
+  // so that the pyramid that grows never rescales the picture; inside its limits
+  /** @param {Room} region @param {Camera} fitted @param {number} wide @param {number} high */
+  function cameraNow(region, fitted, wide, high) {
+    const world = state.world, r = run();
+    const width = r.edge === "cone" ? 0 : r.rows[r.rows.length - 1].length;
+    if (!held || held.world !== world || held.edge !== r.edge || held.width !== width || held.wide !== wide || held.high !== high) {
+      held = { world, edge: r.edge, width, wide, high, camera: fitted };
+    }
+    held.camera = toCorner(logic.clampedCamera(fromCorner(held.camera, region), limitsOf(region, fitted)), region);
+    return held.camera;
+  }
+
+  /**
+   * @param {number} begin
+   * @param {DOMRect} box
+   * @param {Room} space
+   * @param {Theme} theme
+   */
+  function drawPlainNow(begin, box, space, theme) {
+    const world = state.world;
+    const r = run();
+    const wide = Math.max(1, space.right - space.left), high = Math.max(1, space.bottom - space.top);
+    const edge = r.edge;
+    const time = r.floor + r.rows.length - 1;
+    const width = r.rows[r.rows.length - 1].length;
+    const layout = engine.layoutOf(width, edge, edge === "cone" ? time : 0);
+    const region = logic.linePlainRegion(layout.low, layout.high);
+    const fitted = logic.linePlainFitted(region, wide, high);
+    const camera = cameraNow(region, fitted, wide, high);
+    const key = ["plain", world.version, time, width, edge, r.rule, camera.x, camera.y, camera.scale, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme].join("|");
+    if (key !== shown || !last || !drawnChild || graphSvg.firstElementChild !== drawnChild) {
+      shown = key;
+      last = drawPlain(engine.wholeGraph(r), region, camera, space, box, theme);
+      drawnChild = graphSvg.firstElementChild;
+    }
+    const look = /** @type {LineGraphLook} */ (last);
+    setPixels("hud-nodes", number(look.nodes) + " NODES");
+    setPixels("hud-relations", number(look.arrows) + " ARROWS");
+    $("hud-nodes").title = "The nodes of the whole graph (PLAIN): two of every cell, the middle node of every join" + (edge === "wraps" ? "" : ", and at each end of the row its two end nodes and the post");
+    $("hud-relations").title = "The arrows of the whole graph (PLAIN): three of every join (the link and the middle's two)" + (edge === "wraps" ? "" : ", and at each end the rings of two with the post");
+    setPixels("zoom-size", look.count + " CELLS");
+    const limits = limitsOf(region, fitted);
+    $("zoom-in").disabled = camera.scale >= limits.max;
+    $("zoom-out").disabled = camera.scale <= limits.min;
+    $("zoom-fit").disabled = camera.x === fitted.x && camera.y === fitted.y && camera.scale === fitted.scale;
+    look.drawMs = performance.now() - begin;
+    return look.drawMs;
+  }
+
+  /**
+   * The whole graph (linegraph.wholeGraph) under the camera: what lies in the room is drawn, every
+   * node with GRAPH's shape and size, every arrow with its head (far out the lines only,
+   * logic.linePlainDetail), all in the ink of the look on its ground.
+   * @param {LineWindow} seen
+   * @param {Room} region
+   * @param {Camera} camera
+   * @param {Room} space
+   * @param {DOMRect} box
+   * @param {Theme} theme
+   * @returns {LineGraphLook}
+   */
+  function drawPlain(seen, region, camera, space, box, theme) {
+    const ink = css(theme.star), ground = css(theme.space);
+    const p = camera.scale;
+    const gap = logic.LINE_PLAIN_GAP;
+    const wide = space.right - space.left, high = space.bottom - space.top;
+    const mx = space.left + wide / 2, my = space.top + high / 2;
+    /** @param {number[]} at a place in columns @returns {number[]} in pixels */
+    const px = (at) => [mx + (at[0] - camera.x) * p, my + (at[1] - camera.y) * p];
+    // what the room shows, in columns (a column's margin round it: a node partly in it is drawn)
+    const view = { left: camera.x - wide / 2 / p - 1, right: camera.x + wide / 2 / p + 1, top: camera.y - high / 2 / p - 1, bottom: camera.y + high / 2 / p + 1 };
+    const seenColumns = Math.max(0, Math.min(view.right - 1, region.right) - Math.max(view.left + 1, region.left));
+    const detail = logic.linePlainDetail(seenColumns);
+    // the places of GRAPH, in columns: a chain node in its row, a middle a third of the way from its
+    // join's upper node and a little below the straight way, a post beyond its wall cell half way down
+    /** @type {Map<number, number[]>} */
+    const at = new Map();
+    for (const node of seen.nodes) {
+      if (node.kind === "post") {
+        at.set(node.node, [node.position + (node.side === 0 ? -POST : POST), gap / 2]);
+      } else if (node.kind === "middle") {
+        const a = [node.position, node.parity * gap], b = [node.position + 1, (1 - node.parity) * gap];
+        const [upper, lower] = node.parity === 0 ? [a, b] : [b, a];
+        const dx = lower[0] - upper[0], dy = lower[1] - upper[1];
+        const length = Math.hypot(dx, dy) || 1;
+        let nx = dy / length, ny = -dx / length;
+        if (ny < 0 || (ny === 0 && nx < 0)) { nx = -nx; ny = -ny; }  // (below the way, as GRAPH)
+        at.set(node.node, [upper[0] + ALONG * dx + OFF * nx, upper[1] + ALONG * dy + OFF * ny]);
+      } else {
+        at.set(node.node, [node.position, node.parity * gap]);
+      }
+    }
+    const kindOf = new Map(seen.nodes.map((node) => [node.node, node]));
+    const radiusOf = (/** @type {number} */ n) => {
+      const node = /** @type {LineWindowNode} */ (kindOf.get(n));
+      if (node.kind === "middle") return R_MIDDLE * p;
+      if (node.kind === "post") return R_POST * p;
+      return (node.sends ? R_NODE : R_WAIT) * p;
+    };
+    const inView = (/** @type {number[]} */ place) => place[0] >= view.left && place[0] <= view.right && place[1] >= view.top && place[1] <= view.bottom;
+    const head = Math.max(1.6, HEAD * p);
+    const full = detail === "full";
+    // one piece of an arrow, from s to e (pixels), a bow `bend` pixels to its left; with a head at
+    // e (the arrow's end node, of radius `radius`) or, a piece leaving at the seam, none
+    /** @param {number[]} s @param {number[]} e @param {number} bend @param {number} radius @param {boolean} tipped */
+    const piece = (s, e, bend, radius, tipped) => {
+      const dx = e[0] - s[0], dy = e[1] - s[1];
+      const length = Math.hypot(dx, dy) || 1;
+      const c = [(s[0] + e[0]) / 2 - dy / length * bend, (s[1] + e[1]) / 2 + dx / length * bend];
+      let hx = e[0] - c[0], hy = e[1] - c[1];
+      const reach = Math.hypot(hx, hy) || 1;
+      hx /= reach; hy /= reach;
+      const tip = tipped && full ? [e[0] - hx * radius, e[1] - hy * radius] : e;
+      const base = tipped && full ? [tip[0] - hx * head, tip[1] - hy * head] : e;
+      const w = head * 0.42;
+      const line = bend ? "M" + f(s[0]) + "," + f(s[1]) + "Q" + f(c[0]) + "," + f(c[1]) + " " + f(base[0]) + "," + f(base[1]) : "M" + f(s[0]) + "," + f(s[1]) + "L" + f(base[0]) + "," + f(base[1]);
+      return {
+        line,
+        head: tipped && full ? "M" + f(tip[0]) + "," + f(tip[1]) + "L" + f(base[0] - hy * w) + "," + f(base[1] + hx * w) + "L" + f(base[0] + hy * w) + "," + f(base[1] - hx * w) + "Z" : "",
+      };
+    };
+    const paths = { link: ["", ""], middle: ["", ""], post: ["", ""] };
+    let drawnArrows = 0, pieces = 0;
+    const wraps = seen.edge === "wraps";
+    for (const one of seen.arrows) {
+      const [a, b] = one.nodes;
+      const kind = /** @type {"link" | "middle" | "post"} */ (one.kind);
+      const from = /** @type {number[]} */ (at.get(a)), to = /** @type {number[]} */ (at.get(b));
+      // (on a ring the joins of the last cell and the first run across the seam: two pieces)
+      const apart = wraps ? logic.seamPieces(from, to, [seen.width, Infinity]) : null;
+      const ways = apart ? [[apart[0][0], apart[0][1], false], [apart[1][0], apart[1][1], true]] : [[from, to, true]];
+      let drawn = false;
+      for (const [s, e, tipped] of /** @type {[number[], number[], boolean][]} */ (ways)) {
+        if (!inView(s) && !inView(e)) continue;
+        const marks = piece(px(s), px(e), kind === "post" ? (a < b ? LANE : -LANE) * p : 0, radiusOf(b), tipped);
+        paths[kind][0] += marks.line;
+        paths[kind][1] += marks.head;
+        pieces++;
+        drawn = true;
+      }
+      if (drawn) drawnArrows++;
+    }
+    const lineWidth = Math.max(0.5, Math.min(2.4, p * 0.026));
+    let svg = '<rect class="line-ground" x="0" y="0" width="' + f(box.width) + '" height="' + f(box.height) + '" fill="' + ground + '"/>';
+    const room = [space.left, space.top, space.right - space.left, space.bottom - space.top].map(f);
+    svg += '<svg class="line-room" x="' + room[0] + '" y="' + room[1] + '" width="' + room[2] + '" height="' + room[3] + '" viewBox="' + room.join(" ") + '" overflow="hidden"><g class="line-plain">';
+    for (const [kind, width] of /** @type {[keyof typeof paths, number][]} */ ([["middle", 0.8], ["post", 1], ["link", 1]])) {
+      const [lines, heads] = paths[kind];
+      if (!lines) continue;
+      svg += '<g class="line-' + kind + '"><path d="' + lines + '" stroke="' + ink + '" stroke-width="' + f(lineWidth * width) + '" fill="none" stroke-linecap="round"/>' +
+        (heads ? '<path d="' + heads + '" fill="' + ink + '"/>' : "") + "</g>";
+    }
+    // the nodes (full detail): GRAPH's shapes and sizes, hollow, in the ink; a post a small square
+    /** @type {LineGraphLook["places"]} */
+    const places = [];
+    let nodes = "";
+    for (const node of seen.nodes) {
+      const place = /** @type {number[]} */ (at.get(node.node));
+      if (!inView(place)) continue;
+      const [x, y] = px(place);
+      places.push({ node: node.node, kind: node.kind, position: node.position, parity: node.parity, x, y });
+      if (!full) continue;
+      const stroke = ' fill="' + ground + '" stroke="' + ink + '" stroke-width="' + f(lineWidth) + '"';
+      if (node.kind === "post") {
+        const s = 2 * R_POST * p;
+        nodes += '<rect class="line-node post" data-node="' + node.node + '" x="' + f(x - s / 2) + '" y="' + f(y - s / 2) + '" width="' + f(s) + '" height="' + f(s) + '" fill="' + ink + '"/>';
+      } else if (node.kind === "middle") {
+        nodes += '<circle class="line-node middle" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(R_MIDDLE * p) + '"' + stroke + "/>";
+      } else {
+        const sends = Boolean(node.sends);
+        const radius = (sends ? R_NODE : R_WAIT) * p;
+        const classes = "line-node " + node.kind + (sends ? " sends" : " waits");
+        nodes += node.kind === "wall"
+          ? '<rect class="' + classes + '" data-node="' + node.node + '" x="' + f(x - radius) + '" y="' + f(y - radius) + '" width="' + f(2 * radius) + '" height="' + f(2 * radius) + '"' + stroke + "/>"
+          : '<circle class="' + classes + '" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(radius) + '"' + stroke + "/>";
+      }
+    }
+    svg += nodes + "</g></svg>";
+    graphSvg.setAttribute("viewBox", "0 0 " + f(box.width) + " " + f(box.height));
+    graphSvg.classList.remove("cell-graph", "light", "lit", "rules-graph");
+    graphSvg.innerHTML = svg;
+    graphSvg.dataset.line = "1";
+    graphSvg.dataset.window = "plain";
+    graphSvg.dataset.arrows = String(drawnArrows);
+    graphSvg.dataset.nodes = String(full ? places.length : 0);
+    return {
+      left: seen.left, count: Math.round(seenColumns), positions: seen.positions, edge: seen.edge, time: seen.time, parity: seen.parity, width: seen.width,
+      nodes: seen.nodes.length, arrows: seen.arrows.length, pitch: p, room: { ...space }, places, window: seen, drawMs: 0,
+      plain: { camera: { ...camera }, region, detail, drawnNodes: full ? places.length : 0, drawnArrows, pieces },
+    };
   }
 
   /**
@@ -28247,6 +28541,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /** @type {LineGraphPart["zoomLineGraph"]} */
   function zoomLineGraph(by) {
+    // (PLAIN: minus and plus of the menu zoom the picture at its middle, as app-plain.js)
+    if (linePlainOn()) return void handPlain((camera, view, limits) => logic.zoomedCamera(camera, view, view.width / 2, view.height / 2, ZOOM_STEP ** by, limits));
     // (by 1: closer, fewer cells across; -1: more of the row)
     const next = logic.lineGraphZoom(across || logic.LINE_GRAPH_ACROSS[0], -by).across;
     if (next === across) return;
@@ -28257,8 +28553,26 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /** @type {LineGraphPart["fitLineGraph"]} */
   function fitLineGraph() {
+    if (linePlainOn()) {
+      held = null;  // (PLAIN: the whole graph fitted again)
+      requestDraw();
+      return;
+    }
     across = 0;
     where = null;  // (the window as it opened: in the middle of the row)
+    requestDraw();
+  }
+
+  // PLAIN: the camera moved by the hand (`change` takes and gives a camera counted from the region's
+  // corner, as logic.pannedCamera, zoomedCamera and pinchedCamera do) and kept where it was put
+  /** @param {(camera: Camera, view: { width: number, height: number }, limits: CameraLimits) => Camera} change */
+  function handPlain(change) {
+    if (!held || !last || !last.plain) return;
+    const { region } = last.plain;
+    const space = last.room;
+    const view = { width: space.right - space.left, height: space.bottom - space.top };
+    const fitted = logic.linePlainFitted(region, view.width, view.height);
+    held.camera = toCorner(change(fromCorner(held.camera, region), view, limitsOf(region, fitted)), region);
     requestDraw();
   }
 
@@ -28335,6 +28649,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   return {
     lineGraphOn,
+    linePlainOn,
     graphArgs,
     drawLineGraph,
     zoomLineGraph,
@@ -28346,33 +28661,77 @@ window.RetroLife.app.lineGraph = function (ctx) {
       // follows the hand); a tap names the nearest node. (Two fingers zoom: app-organism.js.)
       /** @type {Map<number, { x: number, y: number }>} */
       const touching = new Map();
-      /** @type {{ x: number, start: { x: number, y: number }, moved: boolean } | null} */
-      let held = null;
+      /** @type {{ x: number, y: number, start: { x: number, y: number }, moved: boolean } | null} */
+      let hand = null;
       const on = () => lineGraphOn() && state.view === "organism" && Boolean(last);
+      // PLAIN (2026-12-09): one hand moves the picture freely, two fingers zoom and move it (the place
+      // between them stays between them), the wheel zooms at the pointer: as every PLAIN
+      /** @type {{ from: Camera, middle: { x: number, y: number }, distance: number } | null} */
+      let grip = null;
+      const box = () => organismCanvas.getBoundingClientRect();
+      const fingers = () => {
+        const all = Array.from(touching.values());
+        const [a, b] = all;
+        const origin = box();
+        const space = last ? last.room : { left: 0, top: 0 };
+        return { middle: { x: (a.x + b.x) / 2 - origin.left - space.left, y: (a.y + b.y) / 2 - origin.top - space.top }, distance: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+      };
       organismCanvas.addEventListener("pointerdown", (event) => {
         if (!on()) return;
         touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
-        held = touching.size === 1 ? { x: event.clientX, start: { x: event.clientX, y: event.clientY }, moved: false } : null;
+        hand = touching.size === 1 ? { x: event.clientX, y: event.clientY, start: { x: event.clientX, y: event.clientY }, moved: false } : null;
+        grip = null;
+        if (touching.size === 2 && linePlainOn() && held) grip = { from: { ...held.camera }, ...fingers() };
       });
       window.addEventListener("pointermove", (event) => {
-        if (!held || !touching.has(event.pointerId) || touching.size !== 1 || !last) return;
-        const step = logic.dragSteps(event.clientX - held.x, 0, last.pitch).x;
-        if (!step) {
-          if (Math.hypot(event.clientX - held.start.x, event.clientY - held.start.y) >= TAP) held.moved = true;
+        if (!touching.has(event.pointerId) || !last) return;
+        touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (grip && touching.size === 2 && linePlainOn() && last.plain) {
+          const now = fingers();
+          const from = fromCorner(grip.from, last.plain.region);
+          const then = { middle: grip.middle, distance: grip.distance };
+          handPlain((_camera, view, limits) => logic.pinchedCamera(from, then, now, view, limits));
           return;
         }
-        held.moved = true;
-        held.x += step * last.pitch;
+        if (!hand || touching.size !== 1) return;
+        if (linePlainOn()) {
+          // (a move shorter than a tap moves nothing; then the picture follows the hand)
+          if (!hand.moved && Math.hypot(event.clientX - hand.start.x, event.clientY - hand.start.y) < TAP) return;
+          const dx = event.clientX - hand.x, dy = event.clientY - hand.y;
+          hand.moved = true;
+          hand.x = event.clientX;
+          hand.y = event.clientY;
+          handPlain((camera, _view, limits) => logic.pannedCamera(camera, dx, dy, limits));
+          return;
+        }
+        const step = logic.dragSteps(event.clientX - hand.x, 0, last.pitch).x;
+        if (!step) {
+          if (Math.hypot(event.clientX - hand.start.x, event.clientY - hand.start.y) >= TAP) hand.moved = true;
+          return;
+        }
+        hand.moved = true;
+        hand.x += step * last.pitch;
         moveBy(-step);
       });
       for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
         window.addEventListener(type, (event) => {
           if (!touching.has(event.pointerId)) return;
           touching.delete(event.pointerId);
-          const was = held;
-          held = null;
+          const was = hand;
+          hand = null;
+          grip = null;
           if (type === "pointerup" && was && !was.moved && on()) tapAt(event.clientX, event.clientY);
         });
+      }
+      // the wheel on PLAIN: a zoom at the pointer (app-organism.js leaves the wheel to this part there)
+      for (const element of /** @type {Element[]} */ ([organismCanvas, graphSvg])) {
+        element.addEventListener("wheel", (event) => {
+          const wheel = /** @type {WheelEvent} */ (event);
+          if (!linePlainOn() || !wheel.deltaY || !last) return;
+          const origin = box();
+          const x = wheel.clientX - origin.left - last.room.left, y = wheel.clientY - origin.top - last.room.top;
+          handPlain((camera, view, limits) => logic.zoomedCamera(camera, view, x, y, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey), limits));
+        }, { passive: true });
       }
     },
   };
@@ -30634,7 +30993,8 @@ window.RetroLife.app.plain = function (ctx) {
   let cardKey = "";
 
   /** @type {PlainPart["plainOn"]} */
-  // (not under 1D AUTOMATA: its GRAPH has one view, rule 90's graph of two rows, and no PLAIN GRAPH)
+  // (not under 1D AUTOMATA: its PLAIN, 2026-12-09, is rule 90's whole graph at GRAPH's places,
+  // drawn by app-linegraph.js, not laid out by forces and played here)
   const plainOn = () => state.view === "organism" && state.mode === "plain" && !state.learn && !state.big && !state.universe &&
     state.world.rule !== "line" && !logic.screenOff(state.world.rule, forms.edgeOf(state.world.form), "organism", forms.gluing(state.world.form));
   /** @type {PlainPart["plainPlays"]} */
@@ -30786,8 +31146,9 @@ window.RetroLife.app.plain = function (ctx) {
   /** @type {PlainPart["showModes"]} */
   function showModes() {
     for (const element of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("button[data-mode]"))) {
-      // (the menu's row of two belongs to the block rules whatever the rule: GRAPH or PLAIN GRAPH)
-      const rule = element.closest("#plain-modes") ? "bounce" : state.world.rule;
+      // (the menu's row of two belongs to the block rules whatever the rule: GRAPH or PLAIN GRAPH;
+      // the rows NORMAL / PLAIN of rule 90's GRAPH to 1D AUTOMATA, 2026-12-09)
+      const rule = element.closest("#plain-modes") ? "bounce" : element.closest("#line-views, #line-modes") ? "line" : state.world.rule;
       element.setAttribute("aria-pressed", String(logic.modePressed(/** @type {string} */ (element.dataset.mode), state.mode, rule)));
     }
   }
