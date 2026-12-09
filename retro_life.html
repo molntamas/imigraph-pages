@@ -447,11 +447,35 @@ body[data-view="organism"] #organism-ways { display: flex; }
 /* a narrow screen: the row beside the small map needs smaller letters */
 @media (max-width: 440px) {
   #organism-ways .row button { padding: 4px 6px; }
-  #organism-ways .row .px { height: 10.5px; }
+  #organism-ways .row .px, #graph-about .px { height: 10.5px; }
   body[data-theme="kuroi"] #organism-ways .row .plain { font-size: 11px; letter-spacing: 0.04em; }
   #organism-map { width: 84px; }
 }
+/* the controls of the graph views (2026-12-09, the developer: "add the change worlds button also to the
+   Graph View"; "add a button "WHAT IS THIS?""; "Move the TIME to the bottom of the page";
+   logic.graphControls, app-organism.js showControls). On a phone and a tablet (not split): WHAT IS THIS?
+   above the row of views at the bottom left (beside it on a screen held sideways); the buttons of the
+   world at the bottom right, where the map has them, stacked (side by side held sideways), and the small
+   map or the group of time beside them at their left. Nothing slides; a picture keeps clear of all of
+   them (footTop, pickBox). */
+#graph-about { min-height: 44px; padding: 4px 10px; align-self: flex-start; }
+#graph-about[hidden] { display: none; }
+@media (max-width: 440px) { #graph-about { padding: 4px 6px; } }
+body:not([data-split="1"]) #graph-about { order: -1; }
+body[data-view="organism"][data-graph-worlds="1"]:not([data-mode]) #world-steps { display: grid; }
+body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { left: auto; right: 82px; }
+@media (max-width: 380px) { body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { right: 71px; } }
+/* (held sideways under Life the button stays above its row of four views: beside it, it took the
+   organism's picture the room between the row and the small map) */
+@media (orientation: landscape) {
+  body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]) #organism-ways { flex-direction: row; align-items: flex-end; }
+  body[data-graph-worlds="1"]:not([data-split="1"]) #graph-about { order: 0; align-self: auto; }
+  body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]) #world-steps { grid-auto-flow: column; }
+  body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { right: 154px; }
+}
 #organism-fate { position: absolute; left: 12px; bottom: 66px; display: none; gap: 6px 16px; color: var(--space-ink); pointer-events: none; }
+/* (above WHAT IS THIS?, which lies above Life's row of views, 2026-12-09) */
+body[data-about="1"]:not([data-split="1"]) #organism-fate { bottom: 118px; }
 body[data-view="organism"][data-shows="numbers"] #organism-fate { display: grid; }
 @media (orientation: portrait) { #organism-fate { grid-template-columns: auto auto; justify-content: start; } }
 .fate { display: flex; align-items: center; gap: 8px; }
@@ -1313,17 +1337,23 @@ body[data-split="1"][data-view="organism"] #organism-name {
   left: auto; right: calc(12px + var(--pick-room)); top: var(--below-card, 112px); bottom: auto; transform: none; width: calc(var(--side) - 24px - var(--pick-room)); max-width: none; box-sizing: border-box;
 }
 body[data-split="1"][data-view="organism"] #organism-name:active { transform: translateY(var(--px)); }
-body[data-split="1"][data-view="organism"] #hint { top: calc(var(--below-card, 112px) + 124px); }
 body[data-split="1"][data-view="organism"] #organism-fate {
   left: auto; right: 12px; bottom: 70px; width: calc(var(--side) - 24px); box-sizing: border-box; color: var(--ink);
   grid-template-columns: auto auto; justify-content: start;
 }
 body[data-split="1"][data-view="organism"] #organism-fate .legend .mark, body[data-split="1"][data-view="organism"] .legend .mark { outline-color: var(--surface-2); }
-body[data-split="1"][data-view="organism"] #organism-ways { left: calc(100% - var(--side) + 12px); bottom: 14px; }
+/* the row of views and WHAT IS THIS? in the column under what is at its top (2026-12-09: the card,
+   the buttons of the world at the left and the small map at the right, alike GRAPH RULES; its top set
+   by showControls in app-organism.js), the legend under them, the group of time alone at the foot where
+   the map and the surfaces have it: PLAIN brings it and nothing else of the column moves */
+body[data-split="1"][data-view="organism"] #organism-ways { left: calc(100% - var(--side) + 12px); top: calc(var(--below-card, 112px) + 124px); bottom: auto; }
 body[data-split="1"][data-view="organism"] #organism-pick { right: 12px; top: var(--below-card, 112px); bottom: auto; align-items: flex-start; }
 body[data-split="1"][data-view="organism"] #organism-map { width: 112px; }
-/* (PLAIN: no zoom, no small map; time at the right above the row of views) */
-body[data-split="1"][data-view="organism"][data-plain="1"] #time { right: 12px; bottom: 66px; }  /* (no zoom there: above the row of views) */
+body[data-split="1"][data-view="organism"] #world-steps { left: calc(100% - var(--side) + 12px); right: auto; top: var(--below-card, 112px); bottom: auto; grid-auto-flow: column; }
+body[data-split="1"][data-view="organism"][data-plain="1"] #time { right: 12px; bottom: 14px; }  /* (the map's place) */
+/* (PLAIN has no small map: its place is kept, unseen, so that the row of views, the legend and WHAT IS
+   THIS? stay where GRAPH has them when the view changes) */
+body[data-split="1"][data-view="organism"][data-plain="1"]:not([data-cube="1"]) #organism-pick { display: flex !important; visibility: hidden; }
 /* the legend of GRAPH and PLAIN GRAPH in the column (2026-12-08, the developer: "The "what the shapes and
    colours mean" description should be also shown on the right of the desktop layout of the graph
    view"): the lines of the world's "What this is", copied by showGraphLegend (app-organism.js), which
@@ -1338,7 +1368,7 @@ body[data-split="1"][data-view="organism"][data-plain="1"] #time { right: 12px; 
 #graph-legend[hidden] { display: none; }
 #graph-legend p { margin: 0; }
 body[data-theme="kuroi"] #graph-legend { border-radius: 10px; border-width: 1px; box-shadow: none; }
-body[data-split="1"][data-view="organism"][data-legend="1"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
+body[data-split="1"][data-view="organism"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
 /* GRAPH RULES: the screen's three columns, the last one in the column of the desktop; the picture's
    row (BEFORE / CHANGE / AFTER) and the rule's card in it, below the card at the top and up and down */
 body[data-split="1"][data-view="rules"] #rules {
@@ -1579,8 +1609,13 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
            PLAIN, the whole graph in one ink at the same places, sizes and shapes (app-linegraph.js) -->
       <div id="line-views" class="row" role="group" aria-label="What the graph shows">
         <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
-        <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; the same places as Normal. Drag to move it, the wheel or two fingers zoom, 0 fits it" data-px="PLAIN"></button>
+        <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; it opens where Normal stands, at its size. Drag to move it, the wheel or two fingers zoom, 0 shows the whole graph" data-px="PLAIN"></button>
       </div>
+      <!-- WHAT IS THIS? (2026-12-09, the developer: "add a button "WHAT IS THIS?" ... If this is clicked
+           the menu opens with the detailed What is this section of the graph"): a one-time action on the
+           third screen of every world, the menu opened at the screen's "What this is" (logic.graphControls,
+           app-organism.js); under the row of views on a desktop, above it on a phone -->
+      <button type="button" id="graph-about" title="What this is: the menu opens at this screen's explanation (its graph, what its shapes and colours mean, its keys)" data-px="WHAT IS THIS?"></button>
     </div>
     <button type="button" id="organism-name" hidden title="This organism in the Lexicon">
       <canvas id="organism-name-picture" width="48" height="48" aria-hidden="true"></canvas>
@@ -2764,7 +2799,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <!-- under 1D AUTOMATA, rule 90's GRAPH (2026-12-09): NORMAL and PLAIN, as on the screen -->
         <div id="line-modes" class="row" role="group" aria-label="What the graph shows">
           <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
-          <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; the same places as Normal" data-px="PLAIN"></button>
+          <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; it opens where Normal stands, at its size" data-px="PLAIN"></button>
         </div>
         <div class="chips" id="plain-chips">
           <button type="button" id="plain-tidy" title="The places of the plain graph worked out anew: from the tidy places of the cells, by forces (the picture stands still otherwise)" data-px="TIDY"></button>
@@ -3341,7 +3376,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="keys-list">
         <!-- (the compact form of the Keys lines of What this is, 2026-12-07: "Keep the hotkeys in
              such a compact format, with some clear separator inbetween") -->
-        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map and WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
+        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map, GRAPH, WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
       </div>
     </section>
 
@@ -14282,6 +14317,34 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const own = SPEED_WORLDS.includes(world) ? rates.indexOf(SPEED_DEFAULTS[world]) : -1;
     return own >= 0 ? own : first;
   }
+  // The row of speeds a world offers (2026-12-09, the developer: "if the fixed width 1D Automata is
+  // running, it should have second max speed 30/s, if switching to higher speed from 30/s it should reach
+  // MAX immedietaly and it should show the same kind of frame by frame rendering"): the indices of `rates`
+  // (the page's row, generations a second, 0 for MAX) that `world` offers; under 1D AUTOMATA at a FIXED
+  // WIDTH (`fixed`) up to LINE_FIXED_FASTEST and then MAX (no 60, 120, 240), every other world and the
+  // pyramid the whole row.
+  const LINE_FIXED_FASTEST = 30;
+  /** @type {Logic["speedRow"]} */
+  function speedRow(world, fixed, rates) {
+    const all = rates.map((_rate, k) => k);
+    if (world !== "line" || !fixed) return all;
+    return all.filter((k) => rates[k] === 0 || rates[k] <= LINE_FIXED_FASTEST);
+  }
+  // The speed a kept index plays and reads as in a row: itself where offered, else the fastest offered
+  // below it (a kept 60, 120 or 240 reads 30/s at a fixed width; the kept value is written anew only by a
+  // press of faster or slower there: the agent's choice of 30/s over MAX, the plainer rule).
+  /** @type {Logic["speedOffered"]} */
+  function speedOffered(index, row) {
+    if (row.includes(index)) return index;
+    const below = row.filter((k) => k < index);
+    return below.length ? below[below.length - 1] : row[0];
+  }
+  // One faster (by 1) or slower (by -1) along a row, from the speed it plays at, kept inside the row.
+  /** @type {Logic["speedAfter"]} */
+  function speedAfter(index, by, row) {
+    const at = row.indexOf(speedOffered(index, row));
+    return row[Math.max(0, Math.min(row.length - 1, at + Math.sign(by)))];
+  }
   // a speed set: kept for the world shown, the other worlds' as they were
   /** @type {Logic["speedsWith"]} */
   const speedsWith = (kept, world, index) => ({ ...kept, [world]: index });
@@ -14302,6 +14365,25 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     }
     if (typeof old === "number" && Number.isInteger(old) && SPEED_WORLDS.includes(open)) kept[open] = old;
     return kept;
+  }
+
+  // Whether a world runs, kept for each world while the page is open (2026-12-09, the developer:
+  // "by default every world should start when switching to them. The Time state should stored, when
+  // switching back it should be stopped, if it was stopped and if it was running it should continue
+  // running the same speed"; and "It doesn't have to survive the reload, but when first time opening the
+  // worlds should be running."). On a change of the world: `running` the states kept (world -> true or
+  // false), `left` the world left (a world of SPEED_WORLDS, or null at the page's start) and whether it
+  // ran at that moment (`leftRan`), `entered` the world shown now, `canRun` whether anything can run there
+  // now (not on GRAPH RULES, in a lesson or on a big map, not a run of 1D AUTOMATA that ended, not a
+  // universe at its last stored step). Gives the states kept, the one left written in, and whether the
+  // world entered plays: as it was left, or, entered for the first time, yes; never where it cannot run.
+  /** @type {Logic["runOnSwitch"]} */
+  function runOnSwitch(running, left, leftRan, entered, canRun) {
+    if (!SPEED_WORLDS.includes(entered)) throw new Error("runOnSwitch: no world " + entered);
+    if (left !== null && !SPEED_WORLDS.includes(left)) throw new Error("runOnSwitch: no world " + left);
+    const kept = left === null ? { ...running } : { ...running, [left]: leftRan };
+    const wants = Object.prototype.hasOwnProperty.call(kept, entered) ? kept[entered] : true;
+    return { running: kept, play: Boolean(wants) && canRun };
   }
 
   // ---- time: the group of controls on the screen (back to the start, one generation back,
@@ -14509,6 +14591,48 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const bottom = Math.min(foot, ...below.filter((y) => y > top)) - LEGEND_GAP;
     return bottom - top >= LEGEND_LEAST ? { top: Math.round(top), height: Math.floor(bottom - top) } : null;
   }
+
+  // ---- the controls of the graph views (2026-12-09, the developer: "add the change worlds button also
+  // to the Graph View ... On the conway's game of life view there are maybe too many elements, you
+  // could skip it there"; "add a button "WHAT IS THIS?" ... If this is clicked the menu opens with the
+  // detailed What is this section of the graph"; "Move the TIME to the bottom of the page, below the
+  // "NORMAL" / "GRAPH" section ... or you can also redesign it differently")
+
+  // What the third screen shows beside its picture, for the world shown (`world` a world of
+  // MENU_WORLDS), whether a card stands instead of the picture (`off`, as graphLegend's) and whether
+  // the screen is split (`split`, splitShown's):
+  //   worlds: the two buttons of the world (#world-steps, the globe up and down) and the keys up and
+  //     down change the world, as on the map. The block worlds, the cube and 1D AUTOMATA (their up and
+  //     down chose nothing there: no organisms); not Conway's Life, whose up and down choose the
+  //     organism and whose column and phone row are full (the agent's choice, the developer's "you
+  //     could skip it there"); on a card too (the world can still be changed).
+  //   about: the block of the menu's "What this is" that WHAT IS THIS? opens (the part's heading at
+  //     the top of the menu), the same on every view of the screen so that nothing comes or goes when
+  //     the view changes; none on a card.
+  //   views: where the row of views lies. Split (a desktop), "top": in the column under the card and
+  //     the buttons of the world (the small map beside them), then WHAT IS THIS? and the legend, and
+  //     the group of time alone at the foot, where the map and the surfaces have it, so that nothing of
+  //     the column moves when PLAIN brings the group of time (the agent's arrangement, alike GRAPH
+  //     RULES, whose rows lie under the card and the globes). Else "foot": at the foot of the picture
+  //     at the left with WHAT IS THIS? above it (beside it on a screen held sideways), the small map or
+  //     the group of time at the right beside it, the buttons of the world at the very right, as on the
+  //     map of a phone.
+  // The mode WOLFRAM has no third screen of cells: nothing. An unknown world throws.
+  const GRAPH_ABOUT = Object.freeze({ life: "organisms-life", bounce: "graph-blocks", critters: "graph-blocks", bounce3d: "graph-cube", line: "graph-line" });
+  /** @type {Logic["graphControls"]} */
+  function graphControls(world, off, split) {
+    if (world === "wolfram") return { worlds: false, about: null, views: split ? "top" : "foot" };
+    const about = /** @type {Record<string, string>} */ (GRAPH_ABOUT)[world];
+    if (!about) throw new Error("graphControls: no world " + world);
+    return { worlds: world !== "life", about: off ? null : about, views: split ? "top" : "foot" };
+  }
+
+  // Where the menu is scrolled so that a part's heading lies at its top, right under its header (the
+  // header stays at the top while the menu scrolls): the scroll now, the heading's top and the
+  // header's bottom (pixels of the window). Never above the menu's top. At once: the menu does not
+  // animate (WHAT IS THIS?, 2026-12-09).
+  /** @type {Logic["menuScrollTo"]} */
+  const menuScrollTo = (scroll, heading, header) => Math.max(0, Math.round(scroll + heading - header));
 
   // ---- three switches of the tab SETTINGS, directly after LEVEL (2026-12-08)
 
@@ -15782,15 +15906,37 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // row and LINE_PLAIN_GAP the lower one (GRAPH's rows at their furthest).
   const LINE_PLAIN_GAP = LINE_GRAPH_GAP_MOST;
   // The region of the whole graph of the positions low .. high: the two rows with the margins of
-  // GRAPH's frame (the posts and the nodes just beyond inside it).
+  // GRAPH's frame (the posts and the nodes just beyond inside it); `gap` the rows' distance in columns
+  // (linePlainOpening's, NORMAL's; LINE_PLAIN_GAP where none is given).
   /** @type {Logic["linePlainRegion"]} */
-  function linePlainRegion(low, high) {
+  function linePlainRegion(low, high, gap = LINE_PLAIN_GAP) {
     if (!(high >= low)) throw new Error("linePlainRegion: no positions " + low + " .. " + high);
-    return { left: low - LINE_GRAPH_MARGIN, right: high + LINE_GRAPH_MARGIN, top: -LINE_GRAPH_ROOM, bottom: LINE_PLAIN_GAP + LINE_GRAPH_ROOM };
+    if (!(gap > 0)) throw new Error("linePlainRegion: the rows " + gap + " columns apart");
+    return { left: low - LINE_GRAPH_MARGIN, right: high + LINE_GRAPH_MARGIN, top: -LINE_GRAPH_ROOM, bottom: gap + LINE_GRAPH_ROOM };
+  }
+  // Where PLAIN opens (2026-12-09, the developer: "The PLAIN graph view of 1D CA zooms out to show the
+  // whole graph. This doesn't work well, nothing is visible kind of. Make it zoomed in, like the NORMAL
+  // view."): at NORMAL's scale and place, so that pressing NORMAL / PLAIN changes how the graph is drawn
+  // and not where the reader is. NORMAL's window (its first position `left`, `count` cells) in its room
+  // `wide` x `high` (CSS pixels) gives its frame (lineGraphFrame): the camera's scale is NORMAL's pixels
+  // of a column, its middle the window's middle column and the middle between the two rows, and the
+  // rows lie as far apart as NORMAL's (`gap`, in columns: GRAPH_GAP to GRAPH_GAP_MOST, by the room), so
+  // that no node moves on the switch. The whole graph stays drawn; what lies outside the room is reached
+  // by dragging and zooming out, and the key 0 fits the whole graph (linePlainFitted). On a ring
+  // (`ring` its cells, else 0) a window across the seam opens at its middle's own position: the
+  // positions on the middle's side of the seam stand where NORMAL has them, the others lie at the
+  // ring's other end, where PLAIN draws them (it draws the ring cut at the seam).
+  /** @type {Logic["linePlainOpening"]} */
+  function linePlainOpening(left, count, wide, high, ring = 0) {
+    const frame = lineGraphFrame(count, wide, high);
+    const gap = frame.gap / frame.pitch;
+    const middle = left + (count - 1) / 2;
+    return { camera: { x: ring > 0 ? ((middle % ring) + ring) % ring : middle, y: gap / 2, scale: frame.pitch }, gap };
   }
   // The camera that shows a region whole in a room `wide` x `high` (CSS pixels): its middle, and the
   // pixels of a column, never more than GRAPH's opening column (LINE_GRAPH_COLUMN: the young pyramid
-  // of three cells opens as large as GRAPH, not blown up to the room).
+  // of three cells opens as large as GRAPH, not blown up to the room). Since 2026-12-09 what the key 0
+  // shows on PLAIN (the whole graph), no longer how it opens (linePlainOpening).
   /** @type {Logic["linePlainFitted"]} */
   function linePlainFitted(region, wide, high) {
     const scale = Math.min(LINE_GRAPH_COLUMN, Math.max(1, wide) / (region.right - region.left), Math.max(1, high) / (region.bottom - region.top));
@@ -16961,7 +17107,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (key === "ArrowLeft") return ["move-view", -1];
     if (key === "ArrowRight") return ["move-view", 1];
     const vertical = key === "ArrowUp" ? -1 : key === "ArrowDown" ? 1 : 0;
-    if (vertical && s.view === "organism" && !s.shade) return ["step-organism", vertical];
+    // (the third screen: the organism before or the next one under Conway's Life; since 2026-12-09
+    // the world before or the next one where the screen shows the buttons of the world, the graph
+    // views of the other worlds, whose up and down chose nothing: logic.graphControls; `world` the
+    // world shown, none in the tutorial)
+    if (vertical && s.view === "organism" && !s.shade) {
+      return !s.learn && s.world && s.world !== "wolfram" && graphControls(s.world, false, false).worlds ? ["step-world", vertical] : ["step-organism", vertical];
+    }
     if (vertical && s.view === "donut" && !s.shade && !s.learn) return ["step-form", vertical];
     // (the map, 2026-12-04: the world before or the next one, in the order of the row of the rule;
     // and GRAPH RULES of the mode WOLFRAM, where up and down have nothing else to choose, 2026-12-07,
@@ -17014,8 +17166,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
-    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
-    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
+    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, runOnSwitch, LINE_FIXED_FASTEST, speedRow, speedOffered, speedAfter, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
+    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls, menuScrollTo, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     // (the switches after LEVEL, 2026-12-08)
     ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses, SURFACES_OFF_WORDS, surfacesOff,
@@ -17036,7 +17188,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     keyAction,
     // (GRAPH and GRAPH RULES of 1D AUTOMATA, round 3 of the world, 2026-12-07)
     LINE_GRAPH_RULE, LINE_GRAPH_EDGES, lineReads, lineGraphOff, LINE_GRAPH_ACROSS, LINE_GRAPH_COLUMN, lineGraphFit, lineGraphZoom, LINE_GRAPH_GAP, LINE_GRAPH_MARGIN, lineGraphFrame,
-    LINE_PLAIN_GAP, linePlainRegion, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
+    LINE_PLAIN_GAP, linePlainRegion, linePlainOpening, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
     lineAlive,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf,
@@ -25097,22 +25249,76 @@ window.RetroLife.app.organism = function (ctx) {
   // (written once, in index.html), in the column below what is at its top; hidden where
   // logic.graphLegend says none (a phone, the compact split, the picture alone, NORMAL, NUMBERS, a
   // card). While it shows, the hint lies over the foot of the picture (app.css, body[data-legend]).
+  // what is shown now (laid out, not display: none, not empty)
+  const shown = (/** @type {string} */ id) => {
+    const element = $(id);
+    return element.offsetParent !== null && getComputedStyle(element).display !== "none" && element.getBoundingClientRect().height > 0;
+  };
+
+  // ---- the controls of the third screen (2026-12-09, the developer: "add the change worlds button
+  // also to the Graph View"; "add a button "WHAT IS THIS?""; "Move the TIME to the bottom of the
+  // page"): logic.graphControls decides; here they are shown and laid out. The buttons of the world
+  // (#world-steps, the map's) on the graph views of the worlds without organisms (body[data-graph-
+  // worlds], app.css), WHAT IS THIS? on every view of the screen (not on a card, not in the tutorial,
+  // which has no menu), and on a split desktop the row of views with it in the column under what is at
+  // its top (the card, the buttons of the world, the small map, the plate of a name).
+  const COLUMN_GAP = 12;
+  function showControls() {
+    const body = document.body.dataset;
+    const off = body.off === "1";
+    const world = ctx.universeOn() ? "wolfram" : state.world.rule;
+    const third = state.view === "organism" && !state.learn && !state.big;
+    const controls = logic.graphControls(world, off, body.split === "1");
+    const worlds = third && controls.worlds ? "1" : "0";
+    if (body.graphWorlds !== worlds) body.graphWorlds = worlds;
+    const about = third && controls.about !== null;
+    $("graph-about").hidden = !about;
+    if (body.about !== (about ? "1" : "0")) body.about = about ? "1" : "0";
+    const ways = $("organism-ways");
+    let top = "";
+    if (third && controls.views === "top" && shown("hud")) {
+      const stage = $("stage").getBoundingClientRect();
+      const above = ["hud", "world-steps", "organism-pick", "organism-name"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
+      top = Math.round(Math.max(...above) + COLUMN_GAP - stage.top) + "px";
+    }
+    if (ways.style.top !== top) ways.style.top = top;
+  }
+
+  // The top of what lies at the foot of the third screen (a phone, a tablet, a screen held sideways:
+  // the row of views with WHAT IS THIS?, the small map, the group of time, the buttons of the world),
+  // for the room of a picture that keeps clear of it; null where nothing lies there.
+  /** @type {OrganismPart["footTop"]} */
+  function footTop() {
+    const tops = ["organism-ways", "organism-pick", "world-steps", "time"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
+    return tops.length ? Math.min(...tops) : null;
+  }
+
+  // The small map and the buttons of the world beside it, as one rectangle (what lies at the bottom
+  // right of a phone's third screen; logic.organismRoom keeps the picture clear of it).
+  /** @type {OrganismPart["pickBox"]} */
+  function pickBox() {
+    const pick = $("organism-pick").getBoundingClientRect();
+    if (!shown("world-steps") || document.body.dataset.split === "1") return pick;
+    const steps = $("world-steps").getBoundingClientRect();
+    if (!pick.width) return steps;
+    const left = Math.min(pick.left, steps.left), top = Math.min(pick.top, steps.top);
+    return new DOMRect(left, top, Math.max(pick.right, steps.right) - left, Math.max(pick.bottom, steps.bottom) - top);
+  }
+
   /** @type {OrganismPart["showGraphLegend"]} */
   function showGraphLegend() {
+    showControls();
     const body = document.body.dataset;
     const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
     const world = ctx.universeOn() ? "wolfram" : state.world.rule;
     const chosen = logic.graphLegend(body.split === "1", state.view, world, state.mode, off);
     const legend = $("graph-legend");
     if (chosen) {
-      // what is in the column at its top and at its foot, shown now
-      const shown = (/** @type {string} */ id) => {
-        const element = $(id);
-        return element.offsetParent !== null && getComputedStyle(element).display !== "none" && element.getBoundingClientRect().height > 0;
-      };
+      // what is in the column at its top and at its foot, shown now (since 2026-12-09 the row of
+      // views and WHAT IS THIS? at its top, the group of time alone at its foot)
       const stage = $("stage").getBoundingClientRect();
-      const above = ["hud", "organism-pick", "organism-map", "organism-name"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
-      const below = ["organism-ways", "time", "organism-fate"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
+      const above = ["hud", "world-steps", "organism-pick", "organism-map", "organism-name", "organism-ways"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
+      const below = ["time", "organism-fate"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
       const room = logic.legendRoom(above, below, stage.bottom - 2);
       if (room) {
         const children = /** @type {HTMLElement[]} */ (Array.from($(chosen.marks).children));
@@ -25135,8 +25341,10 @@ window.RetroLife.app.organism = function (ctx) {
 
   return {
     chooseCell,
+    footTop,
     forgetOrganism,
     lookAtOrganism,
+    pickBox,
     organismScene,
     pickOrganismAt,
     setAcross,
@@ -25265,6 +25473,11 @@ window.RetroLife.app.organism = function (ctx) {
       $("zoom-out").addEventListener("click", () => zoomBy(-1));
       $("zoom-fit").addEventListener("click", () => setAcross(0));
 
+      // WHAT IS THIS? (2026-12-09): the menu at this screen's "What this is" (logic.graphControls)
+      $("graph-about").addEventListener("click", () => {
+        const controls = logic.graphControls(ctx.universeOn() ? "wolfram" : state.world.rule, document.body.dataset.off === "1", document.body.dataset.split === "1");
+        if (controls.about) ctx.openMenuAt(controls.about);
+      });
       $("organism-up").addEventListener("click", () => stepOrganism(-1));
       $("organism-down").addEventListener("click", () => stepOrganism(1));
       $("organism-map").addEventListener("click", (event) => {
@@ -26175,7 +26388,8 @@ window.RetroLife.app.blockgraph = function (ctx) {
   // the bottom (no legend on the picture since 2026-12-06: its room is the picture's)
   function room() {
     const box = organismCanvas.getBoundingClientRect();
-    const pick = $("organism-pick").getBoundingClientRect();
+    // (the small map with the buttons of the world beside it on a phone, 2026-12-09)
+    const pick = ctx.pickBox();
     const ways = $("organism-ways").getBoundingClientRect();
     return { box, room: logic.organismRoom(box, $("hud").getBoundingClientRect(), pick, ways, 6, document.body.dataset.split === "1") };
   }
@@ -28431,9 +28645,11 @@ window.RetroLife.app.lineGraph = function (ctx) {
   /** @type {LineGraphLook | null} */
   let last = null;
   // PLAIN: the camera where it was put (x, y the place at the room's middle, in columns; scale the
-  // pixels of a column), kept for one world, edge, width and room; null: fitted at the next drawing
-  /** @type {{ world: World, edge: string, width: number, wide: number, high: number, camera: Camera } | null} */
+  // pixels of a column) and the rows' distance (columns), kept for one world, edge and width;
+  // null: opened where NORMAL stands at the next drawing (2026-12-09; fitted to the whole graph before)
+  /** @type {{ world: World, edge: string, width: number, wide: number, high: number, gap: number, least: number, camera: Camera } | null} */
   let held = null;
+  let wasPlain = false;     // the picture drawn last was PLAIN (a switch to PLAIN opens it anew)
   const ZOOM_STEP = 1.5;    // PLAIN: minus and plus of the menu zoom by this (as app-plain.js)
 
   /** @type {LineGraphPart["lineGraphOn"]} */
@@ -28460,8 +28676,9 @@ window.RetroLife.app.lineGraph = function (ctx) {
     const zero = /** @type {DOMRect} */ ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 });
     const split = document.body.dataset.split === "1";
     const space = logic.organismRoom(box, $("hud").getBoundingClientRect(), zero, zero, 0, split);
-    const ways = $("organism-ways").getBoundingClientRect();
-    const foot = !split && ways.height ? Math.min(space.bottom, ways.top - box.top) : space.bottom;
+    // (above everything at the foot: the row with WHAT IS THIS?, the buttons of the world, 2026-12-09)
+    const footAt = split ? null : ctx.footTop();
+    const foot = footAt !== null ? Math.min(space.bottom, footAt - box.top) : space.bottom;
     return { box, room: { left: space.left, top: space.top + 6, right: space.right, bottom: foot - 8 } };
   }
 
@@ -28471,22 +28688,33 @@ window.RetroLife.app.lineGraph = function (ctx) {
   const rgbCss = (rgb) => "rgb(" + rgb.join(",") + ")";
   const f = (/** @type {number} */ v) => v.toFixed(1);
 
+  // The picture, and once more at the next frame where the card at the top it wrote changed the room
+  // (2026-12-09: the first picture of the screen was measured under a card without its counts yet,
+  // and kept that room while PLAIN, drawn later, took the full card's: the switch moved the rows)
   /** @type {LineGraphPart["drawLineGraph"]} */
   function drawLineGraph() {
+    const took = drawLineGraphOnce();
+    const now = room().room;
+    if (last && (now.top !== last.room.top || now.bottom !== last.room.bottom)) requestDraw();
+    return took;
+  }
+
+  /** @returns {number} */
+  function drawLineGraphOnce() {
     const begin = performance.now();
     const world = state.world;
     const r = run();
     const theme = renderer.theme();
     const { box, room: space } = room();
     const wide = Math.max(1, space.right - space.left), high = Math.max(1, space.bottom - space.top);
-    if (!across) across = logic.lineGraphFit(wide);
     const edge = r.edge;
     const time = r.floor + r.rows.length - 1;
     const width = r.rows[r.rows.length - 1].length;
-    if (!where || where.world !== world || where.edge !== edge) {
-      const layout = engine.layoutOf(width, edge, edge === "cone" ? time : 0);
-      where = { world, edge, left: Math.floor((layout.low + layout.high + 1 - across) / 2) };
-    }
+    const place = ensureWhere(r, wide);
+    // PLAIN opens anew where NORMAL stands whenever it is switched to (2026-12-09)
+    const plainNow = state.mode === "plain";
+    if (plainNow && !wasPlain) held = null;
+    wasPlain = plainNow;
     // the ground (the picture of the organisms is not drawn under this world)
     const g = organismCanvas.getContext("2d");
     if (g) {
@@ -28498,12 +28726,12 @@ window.RetroLife.app.lineGraph = function (ctx) {
     state.organismView = null;
     state.ringsView = null;
     document.body.dataset.rings = "0";
-    if (state.mode === "plain") return drawPlainNow(begin, box, space, theme);
-    const key =[world.version, time, width, edge, r.rule, where.left, across, box.width, box.height, space.left, space.top, state.theme].join("|");
+    if (plainNow) return drawPlainNow(begin, box, space, theme);
+    const key =[world.version, time, width, edge, r.rule, place.left, across, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme].join("|");
     if (key !== shown || !last || !drawnChild || graphSvg.firstElementChild !== drawnChild) {
       shown = key;
-      const seen = engine.windowGraph(r, where.left, across);
-      where.left = seen.left;
+      const seen = engine.windowGraph(r, place.left, across);
+      place.left = seen.left;
       const frame = logic.lineGraphFrame(seen.count, wide, high);
       last = draw(seen, frame, space, box, theme);
       drawnChild = graphSvg.firstElementChild;
@@ -28532,19 +28760,46 @@ window.RetroLife.app.lineGraph = function (ctx) {
   /** @param {Camera} camera @param {Room} region */
   const toCorner = (camera, region) => ({ x: camera.x + region.left, y: camera.y + region.top, scale: camera.scale });
   /** @param {Room} region @param {Camera} fitted */
-  const limitsOf = (region, fitted) => logic.plainLimits(fitted.scale, region.right - region.left, region.bottom - region.top);
+  // (out as far as the whole graph fitted, or as PLAIN opened where that is further: NORMAL's column
+  // may be narrower than the young pyramid fitted, which is held at GRAPH's opening column)
+  const limitsOf = (region, fitted) => logic.plainLimits(Math.min(fitted.scale, held ? held.least : fitted.scale), region.right - region.left, region.bottom - region.top);
 
-  // the camera now: where it was put (for this world, edge, width and room), else fitted and kept,
-  // so that the pyramid that grows never rescales the picture; inside its limits
-  /** @param {Room} region @param {Camera} fitted @param {number} wide @param {number} high */
-  function cameraNow(region, fitted, wide, high) {
+  // The window NORMAL shows, kept for the world and the edge: as wide as reads well (lineGraphFit)
+  // and in the middle of the row when it opens (or when the world or the edge changed)
+  /** @param {LineRun} r @param {number} wide */
+  function ensureWhere(r, wide) {
+    if (!across) across = logic.lineGraphFit(wide);
+    if (!where || where.world !== state.world || where.edge !== r.edge) {
+      const time = r.floor + r.rows.length - 1;
+      const layout = engine.layoutOf(r.rows[r.rows.length - 1].length, r.edge, r.edge === "cone" ? time : 0);
+      where = { world: state.world, edge: r.edge, left: Math.floor((layout.low + layout.high + 1 - across) / 2) };
+    }
+    return where;
+  }
+
+  // PLAIN's camera now (2026-12-09, the developer: "Make it zoomed in, like the NORMAL view"): where it
+  // was put, kept for this world, edge and width (a new room keeps it too); else it opens where NORMAL stands, at its scale,
+  // its rows as far apart (logic.linePlainOpening; NORMAL's window as it is now: in the pyramid the cone
+  // in its middle while it is narrower, else where it was left), and then stays where it was put: the
+  // pyramid grows out of it, nothing moves by itself. Inside its limits (from the whole graph fitted in).
+  /** @param {number} low @param {number} high the positions of the graph @param {number} wide @param {number} tall the room */
+  function cameraNow(low, high, wide, tall) {
     const world = state.world, r = run();
     const width = r.edge === "cone" ? 0 : r.rows[r.rows.length - 1].length;
-    if (!held || held.world !== world || held.edge !== r.edge || held.width !== width || held.wide !== wide || held.high !== high) {
-      held = { world, edge: r.edge, width, wide, high, camera: fitted };
+    // (a new size of the room, a look whose card is another size, keeps the camera: 2026-12-09)
+    if (held && held.world === world && held.edge === r.edge && held.width === width) {
+      held.wide = wide;
+      held.high = tall;
     }
+    if (!held || held.world !== world || held.edge !== r.edge || held.width !== width) {
+      const seen = engine.windowGraph(r, ensureWhere(r, wide).left, across);
+      const opening = logic.linePlainOpening(seen.left, seen.count, wide, tall, r.edge === "wraps" ? seen.width : 0);
+      held = { world, edge: r.edge, width, wide, high: tall, gap: opening.gap, least: opening.camera.scale, camera: opening.camera };
+    }
+    const region = logic.linePlainRegion(low, high, held.gap);
+    const fitted = logic.linePlainFitted(region, wide, tall);
     held.camera = toCorner(logic.clampedCamera(fromCorner(held.camera, region), limitsOf(region, fitted)), region);
-    return held.camera;
+    return { camera: held.camera, region, fitted, gap: held.gap };
   }
 
   /**
@@ -28561,13 +28816,11 @@ window.RetroLife.app.lineGraph = function (ctx) {
     const time = r.floor + r.rows.length - 1;
     const width = r.rows[r.rows.length - 1].length;
     const layout = engine.layoutOf(width, edge, edge === "cone" ? time : 0);
-    const region = logic.linePlainRegion(layout.low, layout.high);
-    const fitted = logic.linePlainFitted(region, wide, high);
-    const camera = cameraNow(region, fitted, wide, high);
-    const key = ["plain", world.version, time, width, edge, r.rule, camera.x, camera.y, camera.scale, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme].join("|");
+    const { camera, region, fitted, gap } = cameraNow(layout.low, layout.high, wide, high);
+    const key = ["plain", world.version, time, width, edge, r.rule, camera.x, camera.y, camera.scale, gap, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme].join("|");
     if (key !== shown || !last || !drawnChild || graphSvg.firstElementChild !== drawnChild) {
       shown = key;
-      last = drawPlain(engine.wholeGraph(r), region, camera, space, box, theme);
+      last = drawPlain(engine.wholeGraph(r), region, camera, gap, space, box, theme);
       drawnChild = graphSvg.firstElementChild;
     }
     const look = /** @type {LineGraphLook} */ (last);
@@ -28591,15 +28844,15 @@ window.RetroLife.app.lineGraph = function (ctx) {
    * @param {LineWindow} seen
    * @param {Room} region
    * @param {Camera} camera
+   * @param {number} gap the rows' distance in columns (NORMAL's, logic.linePlainOpening)
    * @param {Room} space
    * @param {DOMRect} box
    * @param {Theme} theme
    * @returns {LineGraphLook}
    */
-  function drawPlain(seen, region, camera, space, box, theme) {
+  function drawPlain(seen, region, camera, gap, space, box, theme) {
     const ink = css(theme.star), ground = css(theme.space);
     const p = camera.scale;
-    const gap = logic.LINE_PLAIN_GAP;
     const wide = space.right - space.left, high = space.bottom - space.top;
     const mx = space.left + wide / 2, my = space.top + high / 2;
     /** @param {number[]} at a place in columns @returns {number[]} in pixels */
@@ -28853,7 +29106,12 @@ window.RetroLife.app.lineGraph = function (ctx) {
   /** @type {LineGraphPart["fitLineGraph"]} */
   function fitLineGraph() {
     if (linePlainOn()) {
-      held = null;  // (PLAIN: the whole graph fitted again)
+      // (PLAIN, the key 0: the whole graph fitted, since 2026-12-09 no longer how it opens; a second 0
+      // the same, as on the other worlds' PLAIN; the rows as far apart as they opened)
+      if (held && last && last.plain) {
+        const space = last.room;
+        held.camera = logic.linePlainFitted(last.plain.region, space.right - space.left, space.bottom - space.top);
+      }
       requestDraw();
       return;
     }
@@ -29161,10 +29419,16 @@ window.RetroLife.app.universe = function (ctx) {
     return placed;
   }
   const runNow = () => (state.universe ? runOf(state.universe.key) : null);
+  // The placing a universe's map opens with where none was chosen for it (2026-12-09, the developer: "the
+  // default view for Wolfram main MAP screen should be IN SPACE"; until then each universe's own,
+  // `flat` of retro_game.universes: four flat, four in space). A placing chosen is kept per universe, in
+  // the browser's storage too, and wins. The camera stands still unless dragged, as ever.
+  /** @type {"flat" | "space"} */
+  const OPENING_PLACING = "space";
   /** @returns {"flat" | "space"} */
   const placingNow = () => {
     const key = state.universe ? state.universe.key : lastKey;
-    return chosenPlacing.get(key) ?? (storedOf(key).flat ? "flat" : "space");
+    return chosenPlacing.get(key) ?? OPENING_PLACING;
   };
   const cameraNow = () => cameras[placingNow()];
 
@@ -31468,11 +31732,12 @@ window.RetroLife.app.plain = function (ctx) {
   function room() {
     const box = canvas.getBoundingClientRect();
     const hud = $("hud").getBoundingClientRect();
-    const ways = $("organism-ways").getBoundingClientRect();
     // (a split desktop: the card and the controls lie in the column, the picture has its part, 2026-12-06)
     if (document.body.dataset.split === "1") return { box, left: logic.SPLIT_MARGIN, right: box.width - logic.SPLIT_MARGIN, top: logic.SPLIT_MARGIN, bottom: box.height - logic.SPLIT_MARGIN };
     const top = Math.max(8, hud.bottom - box.top + 6);
-    const below = ways.height ? ways.top : box.bottom;
+    // (above everything at the foot: the row of views with WHAT IS THIS?, time, the buttons of the
+    // world, 2026-12-09)
+    const below = ctx.footTop() ?? box.bottom;
     const bottom = Math.max(top + 40, below - box.top - 6);
     return { box, left: 8, right: box.width - 8, top, bottom };
   }
@@ -32240,6 +32505,8 @@ window.RetroLife.app.draw = function (ctx) {
     const plain = !off && !rules && ctx.plainOn();
     document.body.dataset.plain = plain ? "1" : "0";
     ctx.showModes();
+    // (the controls of the screen in their places before its picture measures its room, 2026-12-09)
+    if (state.view === "organism") ctx.showPlaces();
     if (off) {
       if ($("screen-off-text").textContent !== off) $("screen-off-text").textContent = off;
       took = 0;
@@ -32428,9 +32695,11 @@ window.RetroLife.app.world = function (ctx) {
 
   /** @type {WorldPart["setSpeed"]} */
   function setSpeed(index) {
-    state.speed = logic.clampSpeed(index, SPEEDS.length);
+    const set = logic.clampSpeed(index, SPEEDS.length);
     // (kept for the world shown alone, 2026-12-09: another world keeps its own)
-    state.speeds = logic.speedsWith(state.speeds, shownWorld(), state.speed);
+    state.speeds = logic.speedsWith(state.speeds, shownWorld(), set);
+    // (as the row of the world shown offers it: a FIXED WIDTH of 1D AUTOMATA ends 30/s, MAX)
+    state.speed = logic.speedOffered(set, speedRow());
     state.owed = 0;
     showTime();
     savePrefs();
@@ -32445,14 +32714,59 @@ window.RetroLife.app.world = function (ctx) {
   // that was last configured by the user"): on every change of the world (showRule calls it), the
   // group of time shows it at once; a world that plays goes on or stops as before, only its speed is
   // its own.
+  // The row of speeds of the world shown (2026-12-09, the developer: "if the fixed width 1D Automata is
+  // running, it should have second max speed 30/s, if switching to higher speed from 30/s it should reach
+  // MAX immedietaly"): logic.speedRow, by the world and, under 1D AUTOMATA, its shape now.
+  const speedRow = () => logic.speedRow(shownWorld(), state.world.rule === "line" && !state.universe && life.lineEdge(state.world) !== "cone", SPEEDS);
+  // The speed the world shown plays at: the one kept for it (or its default), as its row offers it (a kept
+  // 60, 120 or 240 plays 30/s at a fixed width, and is written anew only by a press there).
+  const speedNow = () => logic.speedOffered(logic.worldSpeed(state.speeds, shownWorld(), SPEEDS, FIRST_SPEED), speedRow());
+
   /** @type {WorldPart["takeWorldSpeed"]} */
   function takeWorldSpeed() {
     // (a world never set: its own default, logic.SPEED_DEFAULTS, 2026-12-09)
-    const speed = logic.worldSpeed(state.speeds, shownWorld(), SPEEDS, FIRST_SPEED);
+    const speed = speedNow();
     if (speed === state.speed) return;
     state.speed = speed;
     state.owed = 0;
     showTime();
+  }
+
+  // ---- whether each world runs (2026-12-09, the developer: "by default every world should start when
+  // switching to them. The Time state should stored, when switching back it should be stopped, if it was
+  // stopped and if it was running it should continue running the same speed"): kept while the page is
+  // open, not across a reload ("It doesn't have to survive the reload, but when first time opening the
+  // worlds should be running"). logic.runOnSwitch decides; every change of the world goes through
+  // setRule (app-screens.js), which asks worldLeaving before and worldEntered after it.
+  /** @type {Record<string, boolean>} */
+  let running = {};
+
+  // The world shown and whether it runs now (the moment it is left).
+  /** @type {WorldPart["worldLeaving"]} */
+  const worldLeaving = () => ({ world: shownWorld(), ran: state.playing && !state.learn && !state.big });
+
+  // Whether anything can run on the screen shown: not on GRAPH RULES (the world rests there, start
+  // plays the walk), in a lesson or on a big map, not a run of 1D AUTOMATA that ended, not a universe at
+  // the end of its stored run (a press of start would play it again from step 0).
+  function canRun() {
+    if (state.learn || state.big || state.view === "rules") return false;
+    if (ctx.universeOn()) {
+      const time = ctx.universeTime();
+      return Boolean(time) && logic.universePlayFrom(/** @type {{ step: number, steps: number }} */ (time).step, /** @type {{ step: number, steps: number }} */ (time).steps) === /** @type {{ step: number }} */ (time).step;
+    }
+    return ctx.lineStop() === null;
+  }
+
+  // After a change of the world (`left` what worldLeaving said before it; null at the page's start): the
+  // state of the world left kept, and the world entered plays as it was left, the first time yes.
+  /** @type {WorldPart["worldEntered"]} */
+  function worldEntered(left) {
+    const entered = shownWorld();
+    if (left && left.world === entered) return;
+    const decided = logic.runOnSwitch(running, left ? left.world : null, left ? left.ran : false, entered, canRun());
+    running = decided.running;
+    if (decided.play) play();
+    else pause();
   }
 
   // Slower (by -1) or faster (by 1): the speed of the game, or on a big map how many
@@ -32460,7 +32774,7 @@ window.RetroLife.app.world = function (ctx) {
   /** @type {WorldPart["slowerOrFaster"]} */
   function slowerOrFaster(by) {
     if (state.big) ctx.big.chooseStep(logic.bigStepAfter(ctx.big.steps(), ctx.big.stepNow(), by));
-    else setSpeed(state.speed + by);
+    else setSpeed(logic.speedAfter(state.speed, by, speedRow()));
   }
 
   // A desktop has a layout of its own (2026-12-05): on the map and the surfaces the picture on the
@@ -32494,15 +32808,36 @@ window.RetroLife.app.world = function (ctx) {
     return logic.timeButtons(state.world.rule, mode, Boolean(narrow && narrow.matches) && !split, split);
   }
 
+  // Where the group of time and the controls of the screen are (not what they say): the group shown
+  // where logic.timeShown says, the split, the controls of the third screen (showGraphLegend). Also
+  // called before a picture is drawn (app-draw.js), so that its room is measured with the controls of
+  // the screen in their places (2026-12-09: the third screen's picture keeps clear of the buttons of the
+  // world and the group of time from its first frame on). Returns whether the group is shown.
+  /** @type {WorldPart["showPlaces"]} */
+  function showPlaces() {
+    // where the group is on the screen one step lies in it, beside one back and slower; elsewhere
+    // in the bar after start (2026-12-04, logic.timeShown)
+    const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1");
+    const value = on ? "1" : "0";
+    if (document.body.dataset.time !== value) document.body.dataset.time = value;
+    showSplit();
+    return on;
+  }
+
   // The group of time on the screen (#time): what its speed says and which of its buttons
   // can be pressed, decided by logic.timeControl.
   /** @type {WorldPart["showTime"]} */
   function showTime() {
-    // where the group is on the screen one step lies in it, beside one back and slower; elsewhere
-    // in the bar after start (2026-12-04, logic.timeShown)
-    const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1");
-    document.body.dataset.time = on ? "1" : "0";
-    showSplit();
+    const on = showPlaces();
+    // (the row of speeds follows the shape of 1D AUTOMATA: a switch to a FIXED WIDTH plays a kept 60/s
+    // at 30/s at once, back in the pyramid the kept one again, 2026-12-09)
+    if (!state.big && !state.learn) {
+      const speed = speedNow();
+      if (speed !== state.speed) {
+        state.speed = speed;
+        state.owed = 0;
+      }
+    }
     // one back and RESTART (1D AUTOMATA, 2026-12-07): RESTART beside one back where the group has the
     // room, in its place on a phone held upright (logic.timeButtons)
     const which = timeButtons();
@@ -32770,7 +33105,10 @@ window.RetroLife.app.world = function (ctx) {
     setSpeed,
     takeWorldSpeed,
     showPlaying,
+    showPlaces,
     showTime,
+    worldEntered,
+    worldLeaving,
     showSplit,
     timeButtons,
     slowerOrFaster,
@@ -33882,8 +34220,21 @@ window.RetroLife.app.screens = function (ctx) {
   // the worlds left, one per rule (setRule)
   /** @type {Map<string, World>} */
   const keptWorlds = new Map();
+  // Every change of the world comes here (the row of the rule in World, WOLFRAM, the buttons of the
+  // world and the keys up and down on the map, GRAPH RULES and the graph views, W, a big map's buttons
+  // of the world, a level that does not have the world, the check's switchWorld): the world left keeps
+  // whether it ran, the world entered runs as it was left, the first time yes (2026-12-09,
+  // app-world.js worldEntered, logic.runOnSwitch).
   /** @type {ScreensPart["setRule"]} */
   function setRule(rule) {
+    const left = ctx.worldLeaving();
+    const changed = setRuleNow(rule);
+    ctx.worldEntered(left);
+    return changed;
+  }
+
+  /** @param {string} rule */
+  function setRuleNow(rule) {
     // a world the level does not have is not taken (2026-12-05; its button is hidden, showLevel)
     if (!state.learn && !logic.levelWorlds(state.level).includes(rule)) {
       // (the Wolfram universes too since 2026-12-08)
@@ -34955,6 +35306,28 @@ window.RetroLife.app.sheets = function (ctx) {
     sheet.scrollTop = logic.menuScroll(state.menuKept, state.visit, 0);
   }
 
+  // The menu opened at a part (WHAT IS THIS? of the third screen, 2026-12-09, the developer: "If this
+  // is clicked the menu opens with the detailed What is this section of the graph"): `id` a block of
+  // a part (#graph-line, ...), shown in the part's tab, the part's heading right under the menu's
+  // header (logic.menuScrollTo), at once (the menu does not animate). Closed, it is kept there as any
+  // place the menu was left.
+  /** @type {SheetsPart["openMenuAt"]} */
+  function openMenuAt(id) {
+    const block = $(id);
+    const part = /** @type {HTMLElement} */ (block.closest("section"));
+    openSheet("settings");
+    const sheet = $("settings");
+    if (sheet.hidden) return;
+    const tab = logic.menuTabOf(part.id);
+    if (tab !== state.menuTab) {
+      state.menuTab = tab;
+      applyMenu();
+    }
+    const heading = /** @type {HTMLElement} */ (part.querySelector("h3") || part);
+    const header = /** @type {HTMLElement} */ (sheet.querySelector("header"));
+    sheet.scrollTop = logic.menuScrollTo(sheet.scrollTop, heading.getBoundingClientRect().top, header.getBoundingClientRect().bottom);
+  }
+
   /** @returns {MenuSituation} the situation of the menu, as logic.menuPlan reads it */
   const menuSituation = () => ({
     screen: state.view,
@@ -35247,6 +35620,7 @@ window.RetroLife.app.sheets = function (ctx) {
     nextTheme,
     closeSheets,
     openExplanation,
+    openMenuAt,
     openSheet,
     setTheme,
     showMenu,
@@ -35479,7 +35853,7 @@ window.RetroLife.app.buttons = function (ctx) {
           shade: !$("shade").hidden, stamp: Boolean(state.stamp), playing: ctx.rulesOn() ? ctx.walkPlaying() : state.playing,
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
-          inText,
+          inText, world: ctx.universeOn() ? "wolfram" : state.world.rule,
         });
         if (!does) return;
         const what = does[0];
@@ -35504,8 +35878,9 @@ window.RetroLife.app.buttons = function (ctx) {
             step: () => ctx.stepOnce(),
             back: () => ctx.goBack(),
             reset: () => ctx.reset(),
-            faster: () => ctx.setSpeed(state.speed + 1),
-            slower: () => ctx.setSpeed(state.speed - 1),
+            // (along the row the world offers: a FIXED WIDTH of 1D AUTOMATA ends 30/s, MAX; 2026-12-09)
+            faster: () => ctx.slowerOrFaster(1),
+            slower: () => ctx.slowerOrFaster(-1),
             "move-view": () => ctx.moveView(argument),
             "step-organism": () => ctx.stepOrganism(argument),
             "step-form": () => ctx.stepForm(argument),
@@ -36269,11 +36644,14 @@ window.RetroLife.app.probe = function (ctx) {
   if (state.rule === "line") ctx.lineRestore(prefs.line);
   document.body.dataset.universe = "0";
   ctx.takeUniversePrefs(prefs.universeWays);
-  // a page left in the mode WOLFRAM (round 48) opens in it, with the universe last shown, at its
-  // start and resting; the world of cells of the rule saved waits beside it
+  // a page left in the mode WOLFRAM (round 48) opens in it, with the universe last shown, finished
+  // (at its last stored step, where nothing runs); the world of cells of the rule saved waits beside it
   // (only at a level that has it: level 4)
   const universe = typeof prefs.universe === "string" && ctx.logic.levelWorlds(state.level).includes("wolfram");
-  if (!(universe && ctx.enterUniverse(prefs.universe, true))) ctx.play();
+  if (universe) ctx.enterUniverse(prefs.universe, true);
+  // the page opens running, as every world entered the first time (2026-12-09, the developer: "when
+  // first time opening the worlds should be running"; logic.runOnSwitch), where anything can run
+  ctx.worldEntered(null);
   ctx.showLevel();
   if (state.level !== ctx.logic.levelOf(prefs.level)) ctx.savePrefs();  // (a level of a link is kept too)
   // a link straight into the tutorial: retro_life.html#learn (where one stopped; the first
