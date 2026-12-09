@@ -95,12 +95,22 @@ body[data-theme="kuroi"] #bar { border-top-width: 1px; }
   display: grid; gap: 7px; padding: 10px 12px 11px; background: var(--surface); border: var(--px) solid var(--ink); box-shadow: 0 var(--px) 0 var(--shadow);
 }
 @media (orientation: portrait) { #lesson { width: calc(100% - 20px); } }
+/* the card fits its room without a scrollbar (2026-12-09, the developer: "on the first page of conways
+   game of life tutorial there shouldnt be a scrollbar on the right"): where a lesson's words and the
+   room kept for what a check says are higher than the card may be, its words are set smaller, step by
+   step (on a large screen the card grows wider first: below), (logic.cardFitAfter, keepRoom in
+   app-tutorial.js, body[data-card-fit]); decided when a lesson
+   opens and the window changes, so nothing changes while it is read */
+body[data-card-fit="1"] #lesson { --fit: 0.92; }
+body[data-card-fit="2"] #lesson { --fit: 0.84; }
+body[data-card-fit="3"] #lesson { --fit: 0.76; }
+body[data-card-fit="4"] #lesson { --fit: 0.68; }
 body[data-mode="learn"] #hud { display: none; }
 .lesson-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 #lesson-step { color: var(--dim); }
 #lesson-title { color: var(--accent); }
 #lesson-title .px { height: 21px; }
-#lesson p { margin: 0; font-size: 13.5px; line-height: 1.45; }
+#lesson p { margin: 0; font-size: calc(13.5px * var(--fit, 1)); line-height: 1.45; }
 #lesson-count { min-height: 14px; color: var(--accent); }
 /* the task of a lesson (its words, the colours, the count) and what a check says */
 #lesson-talk, #lesson-task { display: grid; gap: inherit; align-content: start; }
@@ -116,7 +126,7 @@ body[data-theme="kuroi"] #lesson-pips li { border-radius: 50%; }
    A solved lesson is a cheer: a rice ball that jumps for joy, a big word, the panel in the
    colour of the look (the user, 2026-11-22: "make it more visible that it was successfull"). */
 #lesson-result {
-  display: grid; align-content: start; gap: 5px; font-size: 14px;
+  display: grid; align-content: start; gap: 5px; font-size: calc(14px * var(--fit, 1));
   padding: 6px 8px; border: var(--px) solid transparent;
 }
 #lesson-result p { font-size: inherit; }
@@ -141,7 +151,7 @@ body[data-theme="kuroi"] #cheer-word .plain { font-size: 20px; letter-spacing: 0
 .lesson-ways .way .px { height: 12px; }
 body[data-theme="kuroi"] #lesson { border-radius: 10px; }
 /* the three colours of age, in the lesson that introduces them */
-#lesson-colours { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 13px; }
+#lesson-colours { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: calc(13px * var(--fit, 1)); }
 #lesson-colours li { gap: 6px; }
 /* A lesson on another screen: the ring and the picture of an organism are drawn beside or
    under the card, not behind it (fitLesson in app.js says which room the card leaves:
@@ -186,7 +196,7 @@ body[data-theme="kuroi"] #leave-ask h2 .plain { font-size: 18px; letter-spacing:
    description text bigger on mobile. on my phone I would have more space to read the
    text, it could be bigger") */
 @media (max-width: 480px) {
-  #lesson p, #lesson-result { font-size: 16px; line-height: 1.45; }
+  #lesson p, #lesson-result { font-size: calc(16px * var(--fit, 1)); line-height: 1.45; }
   .lesson-ways .way { display: none; }
   #cheer-face { width: 32px; height: 30px; }
   #cheer-word .px { height: 21px; }
@@ -203,9 +213,9 @@ body[data-theme="kuroi"] #leave-ask h2 .plain { font-size: 18px; letter-spacing:
 /* a low screen (a phone held sideways): the card smaller, without the reminders of the buttons */
 @media (max-height: 480px) {
   #lesson { gap: 4px; padding: 7px 10px 8px; width: min(300px, calc(100% - 20px)); }
-  #lesson p { font-size: 12px; line-height: 1.35; }
+  #lesson p { font-size: calc(12px * var(--fit, 1)); line-height: 1.35; }
   #lesson-title .px { height: 14px; }
-  #lesson-result { font-size: 12px; gap: 4px; padding: 3px 6px; }
+  #lesson-result { font-size: calc(12px * var(--fit, 1)); gap: 4px; padding: 3px 6px; }
   #cheer-face { width: 32px; height: 30px; }
   #cheer-word .px { height: 14px; }
   #lesson-pips li { width: 8px; height: 8px; }
@@ -218,11 +228,11 @@ body[data-theme="kuroi"] #leave-ask h2 .plain { font-size: 18px; letter-spacing:
    upright, the card keeps the whole width; held sideways, it is wider than on a phone. */
 @media (min-width: 700px) and (min-height: 560px) {
   #lesson { gap: 10px; padding: 14px 16px 15px; }
-  #lesson p, #lesson-result { font-size: 17px; line-height: 1.5; }
+  #lesson p, #lesson-result { font-size: calc(17px * var(--fit, 1)); line-height: 1.5; }
   #lesson-title .px { height: 28px; }
   #lesson-pips { gap: 5px; }
   #lesson-pips li { width: 13px; height: 13px; }
-  #lesson-colours { font-size: 16px; }
+  #lesson-colours { font-size: calc(16px * var(--fit, 1)); }
   .lesson-ways { font-size: 14px; }
   #cheer-face { width: 64px; height: 60px; }
   #cheer-word .px { height: 35px; }
@@ -245,7 +255,7 @@ body[data-theme="kuroi"] #leave-ask h2 .plain { font-size: 18px; letter-spacing:
     gap: 14px; padding: 20px 22px 22px;
   }
   body:not([data-theme="kuroi"]) :is(#lesson, #leave-ask) { --px: 4px; }
-  #lesson p, #lesson-result { font-size: clamp(18px, 0.55vw + 11px, 25px); }
+  #lesson p, #lesson-result { font-size: calc(clamp(18px, 0.55vw + 11px, 25px) * var(--fit, 1)); }
   #lesson-step .px, #lesson-count .px, #lesson button .px, .lesson-ways .way .px { height: 21px; }
   #lesson-count { min-height: 21px; }
   #lesson-title .px { height: 35px; }
@@ -267,6 +277,14 @@ body[data-theme="kuroi"] #leave-ask h2 .plain { font-size: 18px; letter-spacing:
   #leave-ask p { font-size: 20px; }
   #leave-ask button { min-height: 56px; padding: 6px 24px; }
   #leave-ask button .px { height: 21px; }
+}
+/* (the card without a scrollbar, 2026-12-09: on a large screen it first grows wider, which the world's
+   room beside it allows, so that its words keep the size asked for there; only then are they smaller) */
+@media (min-width: 1100px) and (min-height: 680px) {
+  body[data-card-fit="1"] #lesson { --fit: 1; width: clamp(560px, 40vw, 840px); }
+  body[data-card-fit="2"] #lesson { --fit: 1; width: clamp(640px, 46vw, 920px); }
+  body[data-card-fit="3"] #lesson { --fit: 0.9; width: clamp(640px, 46vw, 920px); }
+  body[data-card-fit="4"] #lesson { --fit: 0.8; width: clamp(640px, 46vw, 920px); }
 }
 /* a very large screen (a 27 inch monitor): larger still */
 @media (min-width: 1800px) and (min-height: 1000px) {
@@ -447,35 +465,27 @@ body[data-view="organism"] #organism-ways { display: flex; }
 /* a narrow screen: the row beside the small map needs smaller letters */
 @media (max-width: 440px) {
   #organism-ways .row button { padding: 4px 6px; }
-  #organism-ways .row .px, #graph-about .px { height: 10.5px; }
+  #organism-ways .row .px { height: 10.5px; }
   body[data-theme="kuroi"] #organism-ways .row .plain { font-size: 11px; letter-spacing: 0.04em; }
   #organism-map { width: 84px; }
 }
 /* the controls of the graph views (2026-12-09, the developer: "add the change worlds button also to the
    Graph View"; "add a button "WHAT IS THIS?""; "Move the TIME to the bottom of the page";
-   logic.graphControls, app-organism.js showControls). On a phone and a tablet (not split): WHAT IS THIS?
-   above the row of views at the bottom left (beside it on a screen held sideways); the buttons of the
-   world at the bottom right, where the map has them, stacked (side by side held sideways), and the small
-   map or the group of time beside them at their left. Nothing slides; a picture keeps clear of all of
-   them (footTop, pickBox). */
+   logic.graphControls, app-organism.js showControls). WHAT IS THIS? in the desktop's column only (since
+   2026-12-09, the developer: "should only be visible on desktop layout"). On a phone and a tablet (not
+   split): the row of views at the bottom left; the buttons of the world at the bottom right, where the
+   map has them, stacked (side by side held sideways), and the small map or the group of time beside them
+   at their left. Nothing slides; a picture keeps clear of all of them (footTop, pickBox). */
 #graph-about { min-height: 44px; padding: 4px 10px; align-self: flex-start; }
 #graph-about[hidden] { display: none; }
-@media (max-width: 440px) { #graph-about { padding: 4px 6px; } }
-body:not([data-split="1"]) #graph-about { order: -1; }
 body[data-view="organism"][data-graph-worlds="1"]:not([data-mode]) #world-steps { display: grid; }
 body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { left: auto; right: 82px; }
 @media (max-width: 380px) { body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { right: 71px; } }
-/* (held sideways under Life the button stays above its row of four views: beside it, it took the
-   organism's picture the room between the row and the small map) */
 @media (orientation: landscape) {
-  body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]) #organism-ways { flex-direction: row; align-items: flex-end; }
-  body[data-graph-worlds="1"]:not([data-split="1"]) #graph-about { order: 0; align-self: auto; }
   body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]) #world-steps { grid-auto-flow: column; }
   body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { right: 154px; }
 }
 #organism-fate { position: absolute; left: 12px; bottom: 66px; display: none; gap: 6px 16px; color: var(--space-ink); pointer-events: none; }
-/* (above WHAT IS THIS?, which lies above Life's row of views, 2026-12-09) */
-body[data-about="1"]:not([data-split="1"]) #organism-fate { bottom: 118px; }
 body[data-view="organism"][data-shows="numbers"] #organism-fate { display: grid; }
 @media (orientation: portrait) { #organism-fate { grid-template-columns: auto auto; justify-content: start; } }
 .fate { display: flex; align-items: center; gap: 8px; }
@@ -736,13 +746,12 @@ body[data-theme="kuroi"] .rules-family-name .plain { font-size: 11px; }
 #rules-cube { display: none; cursor: grab; }
 #rules[data-space="1"] #rules-cube { display: block; }
 #rules[data-space="1"] #rules-graph { display: none; }
-/* the row of the rule's pictures and NORMAL / PLAIN (2026-12-09) side by side, the second on a line
-   of its own where they do not fit side by side */
+/* the row of the rule's pictures (NORMAL / PLAIN, beside it for a day, is in the menu since 2026-12-09) */
 #rules-rows { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; margin: 6px 0 0; }
 #rules-rows > .row { margin: 0; }
 /* (on the live example the row of the rule's pictures does not apply: it keeps its room, so that
-   nothing moves, and a picture chosen in the menu's row leaves the walk; NORMAL / PLAIN stays, the
-   walk follows it) */
+   nothing moves, and a picture chosen in the menu's row leaves the walk; the menu's NORMAL / PLAIN
+   stays, the walk follows it) */
 #rules[data-live="1"] #rules-views { visibility: hidden; }
 /* PLAIN: the menu's line "Filled: alive" of rule 90 is not shown (its pictures fill nothing) */
 body[data-rules-paint="plain"] #rules-line-marks [data-alive-mark] { display: none; }
@@ -1368,6 +1377,33 @@ body[data-split="1"][data-view="organism"][data-plain="1"]:not([data-cube="1"]) 
 #graph-legend[hidden] { display: none; }
 #graph-legend p { margin: 0; }
 body[data-theme="kuroi"] #graph-legend { border-radius: 10px; border-width: 1px; box-shadow: none; }
+/* the rule as pictures in the desktop's column of the map and the surfaces, and Life's colours of age
+   (2026-12-09, the developer: "add the rules also on Conway's Life Map on the right on desktop, also on
+   other 2D CA maps -> Critter, bounce II ... But don't write explanation. And also explain the colors
+   there for Conway's life. Also add this to the Surfaces views."; logic.ruleKeyShown, app-rulekey.js):
+   under the card (and the stamp bar), its top set by showRuleKey, the hint below it (--below-key);
+   drawn once, nothing in it moves. The gap between its parts is logic.RULE_KEY_GAP's. */
+#rule-key { position: absolute; right: 12px; width: calc(var(--side, 420px) - 24px); box-sizing: border-box; display: none; gap: 10px; align-content: start;
+  padding: 10px 12px; background: var(--surface); color: var(--ink); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); pointer-events: none; }
+body[data-split="1"][data-rule-key="1"] #rule-key { display: grid; }
+body[data-theme="kuroi"] #rule-key { border-radius: 10px; border-width: 1px; box-shadow: none; }
+#rule-key [hidden] { display: none !important; }
+#rule-key-heading { color: var(--accent); }
+#rule-key-heading .px { height: 12px; }
+#rule-key-tables { display: grid; gap: 10px; }
+#rule-key-tables > [data-part] { display: grid; gap: 8px; }
+.rule-table { display: grid; gap: 4px; justify-items: start; }
+.rule-name { color: var(--dim); }
+.rule-name .px { height: 10.5px; }
+.rule-digits { display: flex; color: var(--dim); }
+.rule-digits > span { display: flex; justify-content: center; flex: none; }
+.rule-digits .px { height: 10.5px; }
+.rule-picture { display: block; }
+.age-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.age-legend .age { display: flex; align-items: center; gap: 6px; }
+.age-legend canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.age-legend .px { height: 10.5px; }
+body[data-split="1"][data-rule-key="1"][data-view] #hint { top: var(--below-key, 190px); }
 body[data-split="1"][data-view="organism"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
 /* GRAPH RULES: the screen's three columns, the last one in the column of the desktop; the picture's
    row (BEFORE / CHANGE / AFTER) and the rule's card in it, below the card at the top and up and down */
@@ -1519,7 +1555,7 @@ body[data-rpg] { overflow: hidden; }
 #alone-close { display: none; }
 body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
 body[data-alone="1"] :is(#bar, #hud, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
-  #universe-name, #universe-placings, #cube-legend, #line-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
+  #universe-name, #universe-placings, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
 body[data-alone="1"][data-view="rules"] #rules { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
 body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
@@ -1550,6 +1586,17 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <p id="line-where" aria-live="polite"></p>
       <button type="button" id="line-all" title="SHOW ALL: the whole run so far in the frame, once (key 0)" data-px="SHOW ALL"></button>
       <p id="line-says" hidden></p>
+    </div>
+    <!-- the rule as pictures in the desktop's column of the map and the surfaces, under Conway's Life,
+         Bounce Gas II and Critters, and Life's colours of age (2026-12-09, the developer: "add the
+         rules also on Conway's Life Map on the right on desktop, also on other 2D CA maps ... But don't
+         write explanation. And also explain the colors there for Conway's life. Also add this to the
+         Surfaces views."): drawn by app-rulekey.js from the engine's cases (life.ruleCases), no words
+         but a heading and the digits; logic.ruleKeyShown, ruleKeyParts -->
+    <div id="rule-key" role="img" aria-label="The rule as pictures: each case and what it becomes">
+      <span id="rule-key-heading"></span>
+      <div id="rule-key-tables"></div>
+      <div id="rule-key-legend" class="age-legend" data-part="legend" aria-label="The colours of age: just born, young, old"></div>
     </div>
     <!-- the mode WOLFRAM (round 48, app-universe.js): a universe on the map, a stored run played back -->
     <canvas id="universe" aria-label="A Wolfram universe in space, read only. Drag to turn it, zoom with two fingers or the wheel."></canvas>
@@ -1614,7 +1661,8 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <!-- WHAT IS THIS? (2026-12-09, the developer: "add a button "WHAT IS THIS?" ... If this is clicked
            the menu opens with the detailed What is this section of the graph"): a one-time action on the
            third screen of every world, the menu opened at the screen's "What this is" (logic.graphControls,
-           app-organism.js); under the row of views on a desktop, above it on a phone -->
+           app-organism.js); under the row of views in the desktop's column, and only there (2026-12-09: "should
+           only be visible on desktop layout") -->
       <button type="button" id="graph-about" title="What this is: the menu opens at this screen's explanation (its graph, what its shapes and colours mean, its keys)" data-px="WHAT IS THIS?"></button>
     </div>
     <button type="button" id="organism-name" hidden title="This organism in the Lexicon">
@@ -1685,18 +1733,14 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="rules-stage">
         <svg id="rules-graph" role="img" aria-label="The rule shown as a picture of nodes and arrows. Tap a node or an arrow to hear what it is."></svg>
         <canvas id="rules-cube" aria-label="The rule shown, in space. Drag to turn it, two fingers or the wheel to zoom; tap a node or an arrow to hear what it is."></canvas>
-        <!-- the row of the rule's pictures and, beside it, NORMAL / PLAIN (2026-12-09, the developer:
-             "Add a NORMAL / PLAIN toggle in the graph rules page. This should be visible in all
-             layouts"): PLAIN leaves out the colour that says alive, nothing else (logic.rulesMarkShown) -->
+        <!-- the row of the rule's pictures (NORMAL / PLAIN stood beside it from 2026-12-09 until the same
+             night, the developer: "remove for both desktop and mobile the NORMAL / PLAIN toggle from Graph
+             Rules, move this to the Menu instead of the main screen": it is the menu's #rules-paint-menu) -->
         <div id="rules-rows">
           <div id="rules-views" class="row" role="group" aria-label="Which picture of the rule">
             <button type="button" data-rules-view="before" aria-pressed="false" title="Before: what the rule looks for (its left side)" data-px="BEFORE"></button>
             <button type="button" data-rules-view="change" aria-pressed="true" title="Change: both at once. Thin: stays; dashed: taken away; thick: put in" data-px="CHANGE"></button>
             <button type="button" data-rules-view="after" aria-pressed="false" title="After: what the rule puts in its place (its right side)" data-px="AFTER"></button>
-          </div>
-          <div id="rules-paint" class="row" role="group" aria-label="The graph with or without the colour of alive">
-            <button type="button" data-rules-paint="normal" aria-pressed="true" title="Normal: nodes and arrows read as alive are coloured (pink in Yoru, filled in Kuroi), in BEFORE, AFTER and the walk" data-px="NORMAL"></button>
-            <button type="button" data-rules-paint="plain" aria-pressed="false" title="Plain: the graph as it is. The only difference from Normal: nodes and arrows read as alive are not coloured. Taken away and put in keep their colours" data-px="PLAIN"></button>
           </div>
         </div>
       </div>
@@ -2776,6 +2820,17 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <button type="button" id="spin" class="lamp" aria-pressed="false" title="While the world plays, the surface turns slowly round its own axis" data-px="TURN BY ITSELF"></button>
         </div>
       </div>
+      <!-- how the surfaces are drawn (2026-12-09, the developer: "implemented the same type of higher
+           resolution surface rendering, like on desktop, also on the phone. maybe keep the old
+           implementation also and make it configurable on settings"): FINE the screen's own pixels, PIXEL
+           the pixel art; not in Kuroi, which is always fine (logic.ringFine, app-draw.js) -->
+      <div id="surfaces-drawing" class="menu-group">
+        <h4 data-px="DRAWN"></h4>
+        <div id="ring-drawing" class="row" role="group" aria-label="How the surfaces are drawn">
+          <button type="button" data-ring-drawing="fine" aria-pressed="true" title="Fine: drawn with the screen's own pixels, smooth" data-px="FINE"></button>
+          <button type="button" data-ring-drawing="pixel" aria-pressed="false" title="Pixel: drawn as pixel art, a picture pixel of two screen pixels or more" data-px="PIXEL"></button>
+        </div>
+      </div>
     </section>
 
     <!-- the part of the third screen, the organisms (under the rules of blocks GRAPH: showRule names it) -->
@@ -2942,7 +2997,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <h3 data-px="GRAPH RULES"></h3>
       <div id="rules-pictures" class="menu-group">
         <h4 data-px="PICTURE"></h4>
-        <p class="note"><b>Before</b> what the rule looks for, <b>After</b> what it puts in its place, <b>Change</b> both at once (the row under the picture does the same).</p>
+        <p class="note"><b>Before</b> what the rule looks for, <b>After</b> what it puts in its place, <b>Change</b> both at once. <b>Plain:</b> no colour for alive.</p>
         <div id="rules-views-menu" class="row" role="group" aria-label="Which picture of the rule">
           <button type="button" data-rules-view="before" aria-pressed="false" title="Before: what the rule looks for (its left side)" data-px="BEFORE"></button>
           <button type="button" data-rules-view="change" aria-pressed="true" title="Change: both at once. Thin: stays; dashed: taken away; thick: put in" data-px="CHANGE"></button>
@@ -3000,7 +3055,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     <section id="screen-part">
       <h3 data-px="SCREEN"></h3>
       <div class="chips" id="screen-buttons">
-        <button type="button" id="fullscreen" class="lamp" aria-pressed="false" title="Hide the browser round the game" data-px="FULL SCREEN"></button>
+        <button type="button" id="fullscreen" class="lamp" aria-pressed="false" title="Hide the browser round the game (key Shift+F)" data-px="FULL SCREEN"></button>
       </div>
     </section>
     <section id="look-part">
@@ -3376,7 +3431,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="keys-list">
         <!-- (the compact form of the Keys lines of What this is, 2026-12-07: "Keep the hotkeys in
              such a compact format, with some clear separator inbetween") -->
-        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map, GRAPH, WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map of the world<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the organism's window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
+        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map, GRAPH, WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (ORGANISMS: the window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>Shift+F</b> full screen<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
       </div>
     </section>
 
@@ -8314,6 +8369,38 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     }
   }
 
+  // ---- the rule as cases, for its pictures (2026-12-09: the rule in the desktop's column of the map
+  // and the surfaces): what this engine plays, case by case, never written by hand.
+  // "life": a cell, dead and then alive, with 0 to 8 alive neighbours (filled in the order of
+  // CASE_NEIGHBOURS) and what step() makes of it, played on a world of 3 x 3 that wraps round, where the
+  // eight other cells are exactly the cell's neighbours: [{ alive, count, cells (9, row by row), to }].
+  // "bounce", "critters": the tables tableOf gives, one per phase (Bounce Gas II's twice: one table),
+  // each [{ from, to }] for the blocks 0 .. 15 (blocks.js: top left 1, top right 2, bottom left 4,
+  // bottom right 8). Another rule throws.
+  const CASE_NEIGHBOURS = [1, 5, 7, 3, 2, 6, 0, 8];  // above, right, below, left, then the corners
+  function ruleCases(rule) {
+    if (rule === "life") {
+      const cases = [];
+      for (const alive of [0, 1]) {
+        for (let count = 0; count <= 8; count++) {
+          const world = createWorld(3, 3);
+          const cells = new Uint8Array(9);
+          cells[4] = alive;
+          for (let k = 0; k < count; k++) cells[CASE_NEIGHBOURS[k]] = 1;
+          setCells(world, cells);
+          step(world);
+          cases.push({ alive, count, cells: Array.from(cells), to: world.cells[4] });
+        }
+      }
+      return { rule, cases };
+    }
+    if (!flatBlocks(rule)) throw new Error("no cases for the rule " + rule);
+    const world = { rule };
+    const tables = [tableOf(world, 0), tableOf(world, 1)];
+    const phases = tables[0] === tables[1] ? [tables[0]] : tables;
+    return { rule, tables: phases.map((table) => Array.from(table, (to, from) => ({ from, to }))) };
+  }
+
 
   const forms = () => root.RetroLife.forms;  // forms.js, loaded before this file
   const blocks = () => root.RetroLife.blocks;  // blocks.js, loaded before this file
@@ -9398,7 +9485,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
 
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.life = {
-    AGE_CAP, FADE, RULES, FLAT_BLOCKS, flatBlocks, OPEN_MARGIN, OPEN_KEPT_WITHIN, CUBE_FORMS, cubeForm, createWorld, setForm, setRule, ruleFits, phaseOf, tableOf, setCells, clear, setCell, reset, step, adopt, back, canGoBack, wideCells,
+    AGE_CAP, FADE, RULES, FLAT_BLOCKS, flatBlocks, OPEN_MARGIN, OPEN_KEPT_WITHIN, CUBE_FORMS, cubeForm, createWorld, setForm, setRule, ruleFits, phaseOf, tableOf, ruleCases, setCells, clear, setCell, reset, step, adopt, back, canGoBack, wideCells,
     pack, unpack, transform, stamp, parseRle, fromRows, toRle, bounds, trimmed, randomize, fillShare, randomFill, randomMaker, resized, resizedCube,
     LINE_FORMS, LINE_RANDOM_CONE, lineForm, createLine, lineEdge, lineSet, lineSetStart, lineResized,
   };
@@ -14609,7 +14696,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //     could skip it there"); on a card too (the world can still be changed).
   //   about: the block of the menu's "What this is" that WHAT IS THIS? opens (the part's heading at
   //     the top of the menu), the same on every view of the screen so that nothing comes or goes when
-  //     the view changes; none on a card.
+  //     the view changes; none on a card. Only where the screen is split, in the desktop's column
+  //     (2026-12-09, the developer: "the "What is this?" on Graph view should only be visible on desktop
+  //     layout"): none on a phone upright or sideways or a tablet upright, which have the phone's
+  //     layout; there the menu's "What this is" is reached through the menu.
   //   views: where the row of views lies. Split (a desktop), "top": in the column under the card and
   //     the buttons of the world (the small map beside them), then WHAT IS THIS? and the legend, and
   //     the group of time alone at the foot, where the map and the surfaces have it, so that nothing of
@@ -14625,7 +14715,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (world === "wolfram") return { worlds: false, about: null, views: split ? "top" : "foot" };
     const about = /** @type {Record<string, string>} */ (GRAPH_ABOUT)[world];
     if (!about) throw new Error("graphControls: no world " + world);
-    return { worlds: world !== "life", about: off ? null : about, views: split ? "top" : "foot" };
+    return { worlds: world !== "life", about: off || !split ? null : about, views: split ? "top" : "foot" };
   }
 
   // Where the menu is scrolled so that a part's heading lies at its top, right under its header (the
@@ -14634,6 +14724,90 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // animate (WHAT IS THIS?, 2026-12-09).
   /** @type {Logic["menuScrollTo"]} */
   const menuScrollTo = (scroll, heading, header) => Math.max(0, Math.round(scroll + heading - header));
+
+  // ---- the rule as pictures in the desktop's column (2026-12-09, the developer: "add the rules also on
+  // Conway's Life Map on the right on desktop, also on other 2D CA maps -> Critter, bounce II. The rules,
+  // explained similarly to 1D CA. Like the How it Works / Explanation section. But don't write
+  // explanation. And also explain the colors there for Conway's life. Also add this to the Surfaces
+  // views."; app-rulekey.js draws it, the cases are the engine's: life.ruleCases)
+
+  // The worlds that show it: the three flat worlds of cells (not Bounce Gas 3D, 1D AUTOMATA, which has
+  // its own key, or WOLFRAM: not asked).
+  const RULE_KEY_WORLDS = Object.freeze(["life", "bounce", "critters"]);
+  // Whether the column shows the rule's pictures: `world` a world of MENU_WORLDS, `view` the screen,
+  // `split` and `low` as splitShown's (the compact split of a low window, a phone held sideways, has no
+  // room: none there, nor on a phone upright, which is not split), `mode` "game", "big", "learn" or
+  // "alone" (a lesson, a big map and the picture alone show none). On the map and the surfaces only, at
+  // every level that shows them (the coordinating session's choice).
+  /** @type {Logic["ruleKeyShown"]} */
+  function ruleKeyShown(world, view, split, low, mode) {
+    menuKnown("world", MENU_WORLDS, world);
+    if (!["game", "big", "learn", "alone"].includes(mode)) throw new Error("ruleKeyShown: unknown mode " + mode);
+    return split && !low && mode === "game" && (view === "map" || view === "donut") && RULE_KEY_WORLDS.includes(world);
+  }
+
+  // A block of 2 x 2 (blocks.js: top left 1, top right 2, bottom left 4, bottom right 8) turned a
+  // quarter clockwise: the top left goes to the top right, the top right to the bottom right, ...
+  /** @param {number} block */
+  const turnedBlock = (block) => ((block & 1) ? 2 : 0) | ((block & 2) ? 8 : 0) | ((block & 8) ? 4 : 0) | ((block & 4) ? 1 : 0);
+
+  // The blocks a table's pictures show, [from, to] each, in the order of `from`: every block 0 .. 15
+  // (`folded` false), or one block of each kind alike by turning (`folded`: the least of the kind), but
+  // only where the table treats every turn of the kind alike (what a turned block becomes is the turned
+  // block of what it becomes); a kind the table treats otherwise keeps every block of it. Bounce Gas II
+  // and both of Critters' tables fold to six. A table that is not of 16 throws.
+  /** @type {Logic["ruleKeyBlocks"]} */
+  function ruleKeyBlocks(table, folded) {
+    if (table.length !== 16) throw new Error("ruleKeyBlocks: a table of 16, not " + table.length);
+    /** @type {number[][]} */
+    const shown = [];
+    for (let from = 0; from < 16; from++) {
+      if (folded) {
+        const kind = [from, turnedBlock(from), turnedBlock(turnedBlock(from)), turnedBlock(turnedBlock(turnedBlock(from)))];
+        const alike = kind.every((block) => table[turnedBlock(block)] === turnedBlock(table[block]));
+        if (alike && Math.min(...kind) !== from) continue;
+      }
+      shown.push([from, table[from]]);
+    }
+    return shown;
+  }
+
+  // What of the rule's pictures fits in the column: `heights` of the parts as drawn (`whole`: Life's
+  // cases or every block of a table; `folded`: the blocks folded by turning; `legend`: Life's colours of
+  // age, 0 where there is none, Kuroi), `room` the pixels below the heading down to the room kept for the
+  // hint. Life: the rule and the legend, else the rule alone (the legend is the least needed), else
+  // nothing; a block rule: every block, else one of each kind, else nothing. Never a scrollbar: a part
+  // that does not fit is left out. An unknown world throws.
+  const RULE_KEY_GAP = 10;  // pixels between two parts (app.css, #rule-key)
+  /** @type {Logic["ruleKeyParts"]} */
+  function ruleKeyParts(world, heights, room) {
+    /** @type {string[][]} */
+    let tries;
+    if (world === "life") tries = heights.legend > 0 ? [["whole", "legend"], ["whole"]] : [["whole"]];
+    else if (world === "bounce" || world === "critters") tries = [["whole"], ["folded"]];
+    else throw new Error("ruleKeyParts: no rule's pictures for " + world);
+    const high = (/** @type {string[]} */ parts) => parts.reduce((sum, part) => sum + /** @type {Record<string, number>} */ (heights)[part], 0) + RULE_KEY_GAP * (parts.length - 1);
+    return tries.find((parts) => high(parts) <= room) || [];
+  }
+
+  // The legend of the colours of age of Conway's Life's alive cells: just born, young, old, each with
+  // the face the map draws in that colour; the words of the menu's What this is. None in a plain look
+  // (Kuroi), which tells no age.
+  /** @type {readonly { age: "born" | "young" | "old"; words: string }[]} */
+  const AGE_LEGEND = Object.freeze([{ age: "born", words: "JUST BORN" }, { age: "young", words: "YOUNG" }, { age: "old", words: "OLD" }]);
+  /** @type {Logic["ageLegend"]} */
+  const ageLegend = (plain) => (plain ? null : AGE_LEGEND.map((one) => ({ ...one })));
+  // Whether the column of the third screen shows that legend (2026-12-09, the developer: "in game of
+  // life graphs view, the NORMAL mode should explain the colors: young,..., old with the faces as
+  // icon"): Conway's Life's ORGANISMS in the view NORMAL, where the graph views have their legend
+  // (graphLegend, which NORMAL has none of), on a split desktop only (a phone's foot holds the row of
+  // views and the small map: no room without lying on the picture), not on a card. `split`, `view`,
+  // `world`, `mode`, `off` as graphLegend's. NUMBERS shows its own (who stays, dies, is born).
+  /** @type {Logic["ageLegendShown"]} */
+  function ageLegendShown(split, view, world, mode, off) {
+    menuKnown("world", MENU_WORLDS, world);
+    return split && view === "organism" && world === "life" && mode === "normal" && !off;
+  }
 
   // ---- three switches of the tab SETTINGS, directly after LEVEL (2026-12-08)
 
@@ -14663,6 +14837,24 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const SURFACES_OFF_WORDS = "SURFACES is off (the menu, SETTINGS): the second screen, the surfaces, is skipped.";
   /** @type {Logic["surfacesOff"]} */
   const surfacesOff = (surfaces, view) => (!surfaces && view === "donut" ? SURFACES_OFF_WORDS : null);
+
+  // ---- how the surfaces are drawn (2026-12-09, the developer: "the surfaces, for instance for conway's
+  // life, look to pixelated. implemented the same type of higher resolution surface rendering, like on
+  // desktop, also on the phone. maybe keep the old implementation also and make it configurable on
+  // settings, so I can decide which i like more and which to keep"): the row FINE / PIXEL of the menu's
+  // part SURFACES (group DRAWN), kept by the browser, FINE by default on every device
+  const RING_DRAWINGS = Object.freeze(["fine", "pixel"]);
+  /** @type {Logic["ringDrawingAtStart"]} */
+  const ringDrawingAtStart = (kept) => (typeof kept === "string" && RING_DRAWINGS.includes(kept) ? kept : "fine");
+  // Whether the surfaces (donut.js) are drawn at the screen's own pixels (FINE: at most 2 a CSS pixel
+  // and donut.FINE_MOST in all, as on a desktop) or as pixel art (a picture pixel of 2 CSS pixels or
+  // more): a plain look (Kuroi) always FINE (round 50: it has no pixel art), else the choice, on a
+  // desktop too (so that both can be compared on every device). Another drawing throws.
+  /** @type {Logic["ringFine"]} */
+  function ringFine(plain, drawing) {
+    if (!RING_DRAWINGS.includes(drawing)) throw new Error("ringFine: no drawing " + drawing);
+    return plain || drawing === "fine";
+  }
   // A low window: the compact split (app.css, max-height: 599px).
   const LOW_QUERY = "(max-height: 599px)";
 
@@ -14919,6 +15111,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
         { id: "signals", worlds: ["life"] },  // (life signals are Life's: under a rule of blocks nothing is sent)
         { id: "spin", worlds: ["life", "bounce", "critters"] },
       ] },
+      // FINE / PIXEL (2026-12-09: "make it configurable on settings, so I can decide which i like
+      // more"): every flat world's surfaces, not in Kuroi (always fine: `pixels`)
+      { id: "surfaces-drawing", title: "DRAWN", controls: [{ id: "ring-drawing", worlds: ["life", "bounce", "critters"], needs: "pixels" }] },
     ] },
     // the third screen (GRAPH under the rules of blocks); not in the mode WOLFRAM
     { id: "organisms-part", tab: "organisms", place: "lead", screens: ["organism"], groups: [
@@ -15097,7 +15292,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -15105,7 +15300,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (typeof s.fullscreen !== "boolean") throw new Error("the flag fullscreen of the menu is not true or false: " + String(s.fullscreen));
     // the level (2026-12-05): a plan made without one is that of level 4, where everything is shown
     const level = s.level === undefined ? 4 : levelKnown(s.level);
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level };
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -17008,6 +17203,16 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return Math.max(2, Math.min(most, Math.floor(Math.min(roomX, roomY) / side)));
   }
 
+  // The card of a lesson without a scrollbar (2026-12-09, the developer: "on the first page of conways
+  // game of life tutorial there shouldnt be a scrollbar on the right"): its words are set smaller in
+  // CARD_FITS steps (app.css, body[data-card-fit]: 0.92, 0.84, 0.76, 0.68 of their size; on a large
+  // screen the card first grows wider, then 0.9 and 0.8) while the card is higher inside than its room
+  // (`over`). The step after `fit`, or null where it fits or no smaller
+  // step is left (then the card keeps its bar: the words are not cut).
+  const CARD_FITS = 4;
+  /** @type {Logic["cardFitAfter"]} */
+  const cardFitAfter = (fit, over) => (over && fit < CARD_FITS ? fit + 1 : null);
+
   // What the map marks in a lesson: the marked cell and the places round it, the guesses,
   // and after the check of a guess what was missed and what was too much. `lesson` has
   // `target` (a cell or -1) and `kind`.
@@ -17042,7 +17247,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //   play, pause, step, back, reset, faster, slower, move-view (-1 or 1), step-organism,
   //   step-form (-1 or 1), step-world (-1 or 1), set-view (the number of the screen, from 0), turn-stamp,
   //   flip-stamp, across-fit, fit, next-theme (the next look), next-edge (the next edge of the world),
-  //   next-map (the next map of the world), show-alone, leave-alone (the picture alone; `alone`: it is shown).
+  //   next-map (the next map of the world), show-alone, leave-alone (the picture alone; `alone`: it is shown),
+  //   toggle-fullscreen (Shift+F; `fullscreen`: the browser has full screen).
   /** @type {Logic["keyAction"]} */
   function keyAction(key, s) {
     // a text field keeps its keys (Space types a space, Backspace deletes one)
@@ -17053,6 +17259,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // sheet is open (the menu, the panel of the maps, the plus) does it press the focused button, as
     // Enter does everywhere (Enter is never the page's: the browser presses the button)
     if (key === " " && s.onButton && s.shade) return null;
+    // Shift+F, full screen in and out (2026-12-09, the developer: "add a hotkey for full screen mode"; F
+    // mirrors a formation, F11 is the browser's): on every screen with no sheet open, a lesson, a big
+    // map, WOLFRAM and the picture alone too; where the browser has none (`fullscreen` false: an
+    // iPhone) the key is not the page's and says nothing
+    if (key === "f" && s.shift && !s.shade && !s.leaveAsk && !s.explanation && !s.book && !s.worlds) return s.fullscreen ? ["toggle-fullscreen"] : null;
     if (s.leaveAsk) {
       // the question before leaving the lessons: Esc stays, the rest is for its two buttons
       return key === "Escape" ? ["close-sheets"] : null;
@@ -17192,10 +17403,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, runOnSwitch, LINE_FIXED_FASTEST, speedRow, speedOffered, speedAfter, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
-    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls, menuScrollTo, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
+    DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls, menuScrollTo, ruleKeyShown, ruleKeyBlocks, ruleKeyParts, ageLegend, ageLegendShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     // (the switches after LEVEL, 2026-12-08)
-    ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses, SURFACES_OFF_WORDS, surfacesOff,
+    ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses, SURFACES_OFF_WORDS, surfacesOff, RING_DRAWINGS, ringDrawingAtStart, ringFine,
     menuBlinker, menuScroll, formBlocked,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
@@ -17208,7 +17419,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeCanRun, universeChosenPlays, UNIVERSE_OPENING, universeOpening, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
     rulesKey, GRAPH_OFF_GLUINGS, graphOffWords, rulesCountWords, ruleAfter, restWords, WALK_STAGES, walkAfter, walkStage, RULES_PAINTS, rulesMarkShown, rulesPaintAtStart, switchWords, trySide,
     PLAIN_MOST, plainFits, plainSide, plainOffWords, plainDetail, plainCellsSeen, plainMarks, plainLimits, plainFitted, plainFrame, plainStopWords, modePressed,
-    TAPPED, lessonFromHash, rpgFromHash, workerWanted, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, lessonMarks,
+    TAPPED, lessonFromHash, rpgFromHash, workerWanted, learnRate, mapLocked, blinker, lessonRoom, roomInsets, lessonScale, CARD_FITS, cardFitAfter, lessonMarks,
     bigMapsShown, deepRate, deepTint, deepCard,
     keyAction,
     // (GRAPH and GRAPH RULES of 1D AUTOMATA, round 3 of the world, 2026-12-07)
@@ -17627,6 +17838,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       width: 1,
       height: 1,
       dpr: 1,
+      lockAt: null,    // where the padlock was last drawn (drawLock), or null
     };
 
     function setTheme(key) {
@@ -17893,28 +18105,32 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       course(x1, y0 + band, band, y1 - y0 - band, false);
     }
 
-    // The padlock of a locked map, beside the world's top right corner: above it or to its
-    // right where there is room (inside `room`, the part of the canvas the lesson's card
-    // leaves free), else inside the corner.
+    // The padlock of a locked map, beside the world's top left corner (2026-12-09, the developer:
+    // "the lock for non editable map should be one the top left corner instead of top right"; the
+    // top right until then): above it or to its left where there is room (inside `room`, the part
+    // of the canvas the lesson's card leaves free), else inside the corner. Where it was drawn is
+    // kept for the browser check (`lockAt`, CSS pixels of the canvas).
     function drawLock(c, frame, width, room) {
+      void width;  // (the corner is the left one: the world's width does not move it)
       const free = room || { left: 0, top: 0, right: state.width, bottom: state.height };
       const k = Math.max(2, Math.min(4, Math.floor(frame.s / 14)));
       const w = state.lock.width * k;
       const h = state.lock.height * k;
-      const right = frame.ox + width;
-      let x = right - w;
+      const left = frame.ox;
+      let x = left;
       let y = frame.oy - h - 8;
       if (y < free.top + 4) {
-        if (right + 10 + w <= free.right - 4) {
-          x = right + 10;
+        if (left - 10 - w >= free.left + 4) {
+          x = left - 10 - w;
           y = frame.oy;
         } else {
-          x = right - w - 6;
+          x = left + 6;
           y = frame.oy + 6;
         }
       }
       c.imageSmoothingEnabled = false;
       c.drawImage(state.lock, Math.round(x), Math.round(y), w, h);
+      state.lockAt = { left: Math.round(x), top: Math.round(y), width: w, height: h };
     }
 
     function resize() {
@@ -18176,6 +18392,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       }
       drawForm(c, scene, frame, width, height);
       drawOverlay(c, scene, frame);
+      state.lockAt = null;
       if (scene.locked) drawLock(c, frame, width, scene.room);
       return performance.now() - begin;
     }
@@ -18203,6 +18420,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       size: () => ({ width: state.width, height: state.height }),
       theme: () => state.theme,
       themeKey: () => state.key,
+      lockAt: () => state.lockAt,  // (where the padlock of a locked lesson's map was last drawn, or null)
     };
   }
 
@@ -18916,8 +19134,14 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     // app.css does for Kuroi). The pixel looks keep their pixel art where the screen is not large.
     // Asked at every picture, as the look can change; the smoothing of the context (antialias) is
     // chosen once, for a large screen only, so that a phone pays nothing for it.
-    function takeFine(theme) {
-      const wanted = Boolean(gl) && (fine || Boolean(theme && theme.plain));
+    // Since 2026-12-09 the page says it (`scene.fine`, logic.ringFine: FINE / PIXEL of the menu, FINE
+    // on every device by default; the developer: "implemented the same type of higher resolution
+    // surface rendering, like on desktop, also on the phone. maybe keep the old implementation also and
+    // make it configurable"); a scene without it (none today) keeps the rule above.
+    function takeFine(scene) {
+      const theme = scene.theme;
+      const asked = typeof scene.fine === "boolean" ? scene.fine : fine || Boolean(theme && theme.plain);
+      const wanted = Boolean(gl) && asked;
       if (wanted === state.fine) return;
       state.fine = wanted;
       canvas.classList.toggle("fine", wanted);
@@ -19578,7 +19802,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     // sun of the day has come on its way round, 0 to 1)}. Returns the milliseconds it took.
     function draw(scene) {
       const begin = performance.now();
-      takeFine(scene.theme);
+      takeFine(scene);
       prepare(scene.world);
       const camera = cameraOf(scene);
       if (gl) drawGl(scene, camera); else drawPlain(scene, camera);
@@ -19588,7 +19812,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     // The node under a point of the canvas (CSS pixels from its corner): the nearest to
     // the eye of those drawn there, or -1.
     function pick(scene, px, py) {
-      takeFine(scene.theme);
+      takeFine(scene);
       prepare(scene.world);
       const camera = cameraOf(scene);
       const x = px / state.pixel;
@@ -19609,7 +19833,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
 
     // where a node is drawn (CSS pixels from the corner of the canvas), and how near it is
     function pointOf(scene, index) {
-      takeFine(scene.theme);
+      takeFine(scene);
       prepare(scene.world);
       const at = seen(cameraOf(scene), index);
       return { x: at[0] * state.pixel, y: at[1] * state.pixel, near: at[2] };
@@ -19618,7 +19842,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     // where the line of the link between nodes a and b is drawn `t` of its way from a (0)
     // to b (1), bent or straight (CSS pixels from the corner of the canvas)
     function linkPoint(scene, a, b, t) {
-      takeFine(scene.theme);
+      takeFine(scene);
       prepare(scene.world);
       const camera = cameraOf(scene);
       const points = graph.bendOf(state.form, state.width, state.height, a, b);
@@ -24575,6 +24799,7 @@ window.RetroLife.app.basics = function (ctx) {
       level: state.level,  // (2026-12-05: "The level should be saved in the browser local data")
       readOnly: state.readOnly, surfaces: state.surfaces,  // (2026-12-08; the picture alone is not kept)
       rulesPaint: state.rulesPaint,  // (GRAPH RULES' NORMAL / PLAIN, 2026-12-09)
+      ringDrawing: state.ringDrawing,  // (the surfaces FINE / PIXEL, 2026-12-09)
       explained: state.explained, tutored: state.tutored, learned: Array.from(state.learned || []),
       // the mode WOLFRAM and its universe (round 48), or null
       universe: state.universe ? state.universe.key : null,
@@ -25337,15 +25562,26 @@ window.RetroLife.app.organism = function (ctx) {
     const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
     const world = ctx.universeOn() ? "wolfram" : state.world.rule;
     const chosen = logic.graphLegend(body.split === "1", state.view, world, state.mode, off);
+    // (Life's NORMAL: the colours of age with the faces, in the same place, 2026-12-09: "in game of life
+    // graphs view, the NORMAL mode should explain the colors: young,..., old with the faces as icon")
+    const ages = !chosen && logic.ageLegendShown(body.split === "1", state.view, world, state.mode, off);
     const legend = $("graph-legend");
-    if (chosen) {
+    if (chosen || ages) {
       // what is in the column at its top and at its foot, shown now (since 2026-12-09 the row of
       // views and WHAT IS THIS? at its top, the group of time alone at its foot)
       const stage = $("stage").getBoundingClientRect();
       const above = ["hud", "world-steps", "organism-pick", "organism-map", "organism-name", "organism-ways"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
       const below = ["time", "organism-fate"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
       const room = logic.legendRoom(above, below, stage.bottom - 2);
-      if (room) {
+      let drawn = Boolean(room);
+      if (room && !chosen) {
+        // the faces of the ages (app-rulekey.js, drawn once per look; none in Kuroi)
+        if (!document.getElementById("graph-ages")) legend.innerHTML = '<div id="graph-ages" class="age-legend"></div>';
+        drawn = ctx.drawAgeLegend(/** @type {HTMLElement} */ (document.getElementById("graph-ages")));
+        const top = room.top - stage.top + "px", height = room.height + "px";
+        if (legend.style.top !== top) legend.style.top = top;
+        if (legend.style.maxHeight !== height) legend.style.maxHeight = height;
+      } else if (room && chosen) {
         const children = /** @type {HTMLElement[]} */ (Array.from($(chosen.marks).children));
         const items = children.map((child) => child.hidden ? "hidden"
           : child.classList.contains("mark-line") ? (child.dataset.view ? "line:" + child.dataset.view : "line")
@@ -25356,7 +25592,7 @@ window.RetroLife.app.organism = function (ctx) {
         if (legend.style.top !== top) legend.style.top = top;
         if (legend.style.maxHeight !== height) legend.style.maxHeight = height;
       }
-      legend.hidden = !room;
+      legend.hidden = !drawn;
     } else {
       legend.hidden = true;
     }
@@ -29320,6 +29556,275 @@ window.RetroLife.app.lineGraph = function (ctx) {
 };
 
 </script>
+<script id="script-app-rulekey">
+// the rule as pictures in the desktop's column, and the legend of Life's colours of age
+//
+// A section of the page (see app.js): window.RetroLife.app.ruleKey(ctx) makes its functions and
+// returns the ones other sections call.
+//
+// (2026-12-09, the developer: "add the rules also on Conway's Life Map on the right on desktop, also
+// on other 2D CA maps -> Critter, bounce II. The rules, explained similarly to 1D CA. Like the How it
+// Works / Explanation section. But don't write explanation. And also explain the colors there for
+// Conway's life. Also add this to the Surfaces views.") On the map and the surfaces of a split desktop
+// (not the compact split of a low window), under Conway's Life, Bounce Gas II and Critters
+// (logic.ruleKeyShown): the cases the engine plays (life.ruleCases) drawn as small pictures, a heading
+// of a word or two, digits, an arrow; under Life a legend of the colours of age (logic.ageLegend), each
+// with the face the map draws. Laid in the column under the card (and the stamp bar), above up and down
+// and time, with room kept for the hint below it; what does not fit is left out by logic.ruleKeyParts.
+// Drawn once per world, look and room: nothing in it follows the run, nothing moves.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.ruleKey = function (ctx) {
+  const { $, life, logic, pixel, renderer, state } = ctx;
+
+  const GAP = 12;          // CSS pixels between the key and what lies above and below it
+  const HINT_ROOM = 130;   // CSS pixels kept for the hint under the key (a long hint, as on 1D AUTOMATA)
+  const CELL_MOST = 10;    // the largest cell of a picture, CSS pixels
+  const CELL_LEAST = 4;    // and the smallest
+  const FACE = 3;          // the face of the legend: its 8 x 8 pixels drawn 3 times as large
+  const DIGITS_HIGH = 11;  // the row of digits above Life's cases (app.css .rule-digits, 10.5 pixels)
+
+  const dprNow = () => window.devicePixelRatio || 1;
+
+  /** The colours of the pictures: a cell as the map has it (alive in the young colour, as the
+   * lessons before the colours of age, a particle has one colour), the lines of the cells, the ink. */
+  function colours() {
+    const theme = renderer.theme();
+    return { alive: theme.young, dead: theme.field === theme.bg ? theme.grid : theme.field, line: theme.rock, ink: theme.border };
+  }
+
+  /** A canvas of `width` x `height` CSS pixels, sharp at the screen's own pixels, cleared. */
+  /** @param {HTMLCanvasElement} canvas @param {number} width @param {number} height */
+  function sized(canvas, width, height) {
+    const dpr = dprNow();
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, width, height);
+    return g;
+  }
+
+  /** @param {CanvasRenderingContext2D} g @param {number} x @param {number} y @param {number} c @param {number} alive @param {ReturnType<typeof colours>} look */
+  function cell(g, x, y, c, alive, look) {
+    g.fillStyle = alive ? look.alive : look.dead;
+    g.fillRect(x, y, c, c);
+    g.strokeStyle = look.line;
+    g.lineWidth = 1;
+    g.strokeRect(x + 0.5, y + 0.5, c - 1, c - 1);
+  }
+
+  // ---- Life: a row of the dead cell and a row of the alive cell, 0 to 8 neighbours each, the
+  // neighbourhood of 3 x 3 (the cell framed in the ink) and under its middle what the cell becomes;
+  // the digits of the neighbours above the rows
+  /** @param {number} wide */
+  const lifeCells = (wide) => Math.max(CELL_LEAST, Math.min(CELL_MOST, Math.floor(wide / 35)));
+  /** @param {HTMLCanvasElement} canvas @param {RuleCases} cases @param {number} c */
+  function drawLife(canvas, cases, c) {
+    const look = colours();
+    const rowHigh = Math.round(4.5 * c);
+    const g = sized(canvas, 35 * c, 2 * rowHigh + c);
+    for (const one of cases.cases || []) {
+      const x = 4 * one.count * c;
+      const y = one.alive ? rowHigh + c : 0;
+      one.cells.forEach((alive, k) => cell(g, x + (k % 3) * c, y + Math.floor(k / 3) * c, c, alive, look));
+      g.strokeStyle = look.ink;
+      g.lineWidth = 2;
+      g.strokeRect(x + c + 1, y + c + 1, c - 2, c - 2);
+      cell(g, x + c, y + Math.round(3.5 * c), c, one.to, look);
+    }
+  }
+
+  // ---- a block rule: every block of 2 x 2 (or one of each kind alike by turning, logic.ruleKeyBlocks)
+  // and, after an arrow, the block it becomes; as many in a row as the column holds
+  const BLOCK_STEP = 7;  // cells of a case and the gap after it: 2, the arrow 1.5, 2, a gap 1.5
+  /** @param {number} wide */
+  const blockCells = (wide) => Math.max(CELL_LEAST, Math.min(CELL_MOST, Math.floor((wide + 1.5 * CELL_MOST) / (BLOCK_STEP * 6))));
+  /** @param {HTMLCanvasElement} canvas @param {number[][]} pairs @param {number} c @param {number} wide */
+  function drawBlocks(canvas, pairs, c, wide) {
+    const look = colours();
+    const across = Math.max(1, Math.floor((wide + 1.5 * c) / (BLOCK_STEP * c)));
+    const rows = Math.ceil(pairs.length / across);
+    const g = sized(canvas, Math.min(pairs.length, across) * BLOCK_STEP * c - Math.round(1.5 * c), rows * 3 * c - c);
+    /** @param {number} x @param {number} y @param {number} block */
+    const square = (x, y, block) => [1, 2, 4, 8].forEach((bit, k) => cell(g, x + (k % 2) * c, y + Math.floor(k / 2) * c, c, block & bit, look));
+    pairs.forEach(([from, to], k) => {
+      const x = (k % across) * BLOCK_STEP * c;
+      const y = Math.floor(k / across) * 3 * c;
+      square(x, y, from);
+      // the arrow: a line and its head, in the ink
+      g.strokeStyle = g.fillStyle = look.ink;
+      g.lineWidth = Math.max(1, c / 5);
+      const ax = x + 2.25 * c, bx = x + 3.25 * c, ay = y + c;
+      g.beginPath();
+      g.moveTo(ax, ay);
+      g.lineTo(bx - c * 0.3, ay);
+      g.stroke();
+      g.beginPath();
+      g.moveTo(bx, ay);
+      g.lineTo(bx - c * 0.45, ay - c * 0.35);
+      g.lineTo(bx - c * 0.45, ay + c * 0.35);
+      g.closePath();
+      g.fill();
+      square(x + 3.5 * c, y, to);
+    });
+  }
+
+  // ---- the legend of the colours of age (Life; plan of the same day: also ORGANISMS' NORMAL)
+  /** Fills `box` with the faces of the ages and their words (logic.ageLegend), or empties it (Kuroi). */
+  /** @type {RuleKeyPart["drawAgeLegend"]} */
+  function drawAgeLegend(box) {
+    const theme = renderer.theme();
+    const ages = logic.ageLegend(Boolean(theme.plain));
+    const key = ages ? state.theme : "";
+    if (box.dataset.drawn === key) return Boolean(ages);
+    box.dataset.drawn = key;
+    box.textContent = "";
+    if (!ages) return false;
+    for (const age of ages) {
+      const item = document.createElement("span");
+      item.className = "age";
+      item.dataset.age = age.age;
+      const face = /** @type {HTMLCanvasElement} */ (pixel.sprite(pixel.CELLS[age.age], { X: theme[age.age], h: theme.light, o: theme.face }));
+      const canvas = document.createElement("canvas");
+      const g = sized(canvas, 8 * FACE, 8 * FACE);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(face, 0, 0, 8 * FACE, 8 * FACE);
+      canvas.dataset.colour = theme[age.age];
+      const words = document.createElement("span");
+      words.innerHTML = pixel.text(age.words);
+      item.append(canvas, words);
+      box.append(item);
+    }
+    return true;
+  }
+
+  // ---- shown and laid out
+
+  let laid = "";
+  /** @type {RuleKeyPart["showRuleKey"]} */
+  function showRuleKey() {
+    const body = document.body.dataset;
+    const box = $("rule-key");
+    if (!state.world) return;  // (before the first world is made: the stamp bar's first showing)
+    const world = ctx.universeOn() ? "wolfram" : state.world.rule;
+    const mode = state.learn ? "learn" : state.big ? "big" : state.alone ? "alone" : "game";
+    const shown = logic.ruleKeyShown(world, state.view, body.split === "1", window.matchMedia(logic.LOW_QUERY).matches, mode);
+    if (!shown) {
+      if (body.ruleKey !== "0") body.ruleKey = "0";
+      laid = "";
+      return;
+    }
+    // what lies above (the card, the stamp bar) and below (up and down, the surfaces' buttons, time)
+    const stage = $("stage").getBoundingClientRect();
+    const seen = (/** @type {string} */ id) => {
+      const r = $(id).getBoundingClientRect();
+      return r.width > 0 && r.height > 0 ? r : null;
+    };
+    const tops = ["hud", "stamp-bar"].map(seen).filter((r) => r !== null).map((r) => /** @type {DOMRect} */ (r).bottom);
+    const bottoms = ["world-steps", "ring-forms", "time"].map(seen).filter((r) => r !== null).map((r) => /** @type {DOMRect} */ (r).top);
+    const top = Math.round(Math.max(stage.top, ...tops) + GAP - stage.top);
+    const bottom = Math.round(Math.min(stage.bottom, ...bottoms) - GAP - HINT_ROOM - stage.top);
+    const key = [world, state.theme, top, bottom, stage.width, dprNow()].join("|");
+    if (key === laid) return;
+    laid = key;
+    body.ruleKey = "1";
+    box.style.top = top + "px";
+    const inner = getComputedStyle(box);
+    const wide = box.clientWidth - parseFloat(inner.paddingLeft) - parseFloat(inner.paddingRight);
+    const cases = life.ruleCases(world);
+    // every part, built, then measured, then the ones that fit kept (logic.ruleKeyParts)
+    const parts = /** @type {HTMLElement[]} */ (Array.from(box.querySelectorAll("[data-part]")));
+    for (const part of parts) part.hidden = false;
+    const heading = $("rule-key-heading");
+    heading.hidden = false;
+    heading.innerHTML = pixel.text("RULE");
+    const tables = $("rule-key-tables");
+    tables.textContent = "";
+    const legend = $("rule-key-legend");
+    const hasLegend = world === "life" && drawAgeLegend(legend);
+    legend.hidden = !hasLegend;
+    // (the room below the heading: the column less the frame, the padding, the heading and its gap)
+    const gap = parseFloat(inner.rowGap) || 0;
+    const chrome = box.offsetHeight - box.clientHeight + parseFloat(inner.paddingTop) + parseFloat(inner.paddingBottom);
+    const room = bottom - top - chrome - heading.getBoundingClientRect().height - gap;
+    if (world === "life") {
+      // Life's cells as large as the width allows, smaller where the height asks (with the legend if
+      // it can stay, else alone); logic.ruleKeyParts then keeps what fits
+      const lifeHigh = (/** @type {number} */ c) => DIGITS_HIGH + 8 + 2 * Math.round(4.5 * c) + c;
+      const legendHigh = hasLegend ? legend.getBoundingClientRect().height + gap : 0;
+      let c = lifeCells(wide);
+      while (c > CELL_LEAST && lifeHigh(c) + legendHigh > room) c--;
+      if (lifeHigh(c) + legendHigh > room) {
+        c = lifeCells(wide);
+        while (c > CELL_LEAST && lifeHigh(c) > room) c--;
+      }
+      const block = document.createElement("div");
+      block.className = "rule-life";
+      block.dataset.part = "whole";
+      const digits = document.createElement("div");
+      digits.className = "rule-digits";
+      digits.innerHTML = Array.from({ length: 9 }, (_, n) => '<span style="width:' + (3 * c) + "px;margin-right:" + c + 'px">' + pixel.text(String(n)) + "</span>").join("");
+      const canvas = document.createElement("canvas");
+      canvas.className = "rule-picture";
+      // (what it shows, for the browser check: [alive, count, what it becomes] a case)
+      canvas.dataset.cases = JSON.stringify((cases.cases || []).map((one) => [one.alive, one.count, one.to]));
+      drawLife(canvas, cases, c);
+      block.append(digits, canvas);
+      tables.append(block);
+    } else {
+      const c = blockCells(wide);
+      const names = (cases.tables || []).length > 1 ? ["EVEN BLOCKS", "ODD BLOCKS"] : [""];
+      for (const folded of [false, true]) {
+        const block = document.createElement("div");
+        block.dataset.part = folded ? "folded" : "whole";
+        (cases.tables || []).forEach((table, k) => {
+          const one = document.createElement("div");
+          one.className = "rule-table";
+          one.dataset.phase = String(k);
+          if (names[k]) {
+            const name = document.createElement("span");
+            name.className = "rule-name";
+            name.innerHTML = pixel.text(names[k]);
+            one.append(name);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.className = "rule-picture";
+          const pairs = logic.ruleKeyBlocks(table.map((pair) => pair.to), folded);
+          canvas.dataset.pairs = JSON.stringify(pairs);
+          drawBlocks(canvas, pairs, c, wide);
+          one.append(canvas);
+          block.append(one);
+        });
+        tables.append(block);
+      }
+    }
+    // the heights, then the choice
+    const all = /** @type {HTMLElement[]} */ (Array.from(box.querySelectorAll("[data-part]")));
+    for (const part of all) part.hidden = part.id === "rule-key-legend" ? !hasLegend : false;
+    const high = (/** @type {string} */ name) => {
+      const part = all.find((one) => one.dataset.part === name && !one.hidden);
+      return part ? part.getBoundingClientRect().height : 0;
+    };
+    const chosen = logic.ruleKeyParts(world, { whole: high("whole"), folded: high("folded"), legend: high("legend") }, room);
+    for (const part of all) part.hidden = !chosen.includes(/** @type {string} */ (part.dataset.part));
+    heading.hidden = !chosen.some((name) => name === "whole" || name === "folded");
+    body.ruleKey = chosen.length ? "1" : "0";
+    box.dataset.parts = chosen.join(" ");
+    const end = chosen.length ? box.getBoundingClientRect().bottom - stage.top + GAP : top;
+    document.body.style.setProperty("--below-key", Math.ceil(end) + "px");
+  }
+
+  return { showRuleKey, drawAgeLegend };
+};
+
+</script>
 <script id="script-app-universe">
 // the mode WOLFRAM (round 48, plans/2026-11-27-wolfram-universes.md): a Wolfram universe on the map,
 // a stored run played back (universe.js), drawn flat or in space by cube.js; the world of cells
@@ -30527,7 +31032,7 @@ window.RetroLife.app.rules = function (ctx) {
     }
   }
 
-  // NORMAL / PLAIN (2026-12-09), on the screen and in the menu: one choice for every world, kept by
+  // NORMAL / PLAIN (2026-12-09), in the menu (on the screen too until the same night): one choice for every world, kept by
   // the browser; PLAIN leaves out the colour that says alive (logic.rulesMarkShown). The walk stays
   // where it is and is drawn anew at once.
   /** @param {string} paint */
@@ -31452,12 +31957,10 @@ window.RetroLife.app.rules = function (ctx) {
           if (button) setShow(/** @type {string} */ (button.dataset.rulesView), true);
         });
       }
-      for (const id of ["rules-paint", "rules-paint-menu"]) {
-        $(id).addEventListener("click", (event) => {
-          const button = /** @type {HTMLElement} */ (event.target).closest("[data-rules-paint]");
-          if (button) setPaint(/** @type {string} */ (button.dataset.rulesPaint));
-        });
-      }
+      $("rules-paint-menu").addEventListener("click", (event) => {
+        const button = /** @type {HTMLElement} */ (event.target).closest("[data-rules-paint]");
+        if (button) setPaint(/** @type {string} */ (button.dataset.rulesPaint));
+      });
       $("rules-walk-again").addEventListener("click", () => restartWalk(true));
       $("rules-walk-start").addEventListener("click", () => {
         ctx.closeSheets();
@@ -32358,6 +32861,8 @@ window.RetroLife.app.draw = function (ctx) {
       // Bounce Gas II (and Critters, round 46): whose turn it is, marked only while the world rests (logic.blockMark)
       blocks: life.flatBlocks(state.world.rule) ? logic.blockMark(life.phaseOf(state.world), state.playing) : null,
       ghost: ringGhost(),
+      // (the screen's own pixels or pixel art, 2026-12-09: logic.ringFine)
+      fine: logic.ringFine(Boolean(renderer.theme().plain), state.ringDrawing),
     };
   }
 
@@ -32510,6 +33015,7 @@ window.RetroLife.app.draw = function (ctx) {
       const took = off ? 0 : state.view === "rules" ? ctx.drawUniverseRules() : ctx.drawUniverse();
       document.body.dataset.drawMs = took.toFixed(2);
       ctx.showTime();
+      ctx.showRuleKey();  // (none in the mode: it hides itself)
       showMood();
       return;
     }
@@ -32599,9 +33105,26 @@ window.RetroLife.app.draw = function (ctx) {
       $("hud-relations").title = "20 relations per node: 1 neighbourhood, 9 of its round, 1 alive or dead, 1 ready, 8 lines";
     }
     ctx.showTime();  // back and back to the start, for the generation drawn
+    // the rule as pictures in the desktop's column (2026-12-09, app-rulekey.js): laid out after time and
+    // up and down are in their places; drawn anew only when the world, the look or the room changed
+    ctx.showRuleKey();
     showMood();
     document.body.dataset.generation = String(world.generation);
     document.body.dataset.population = String(world.population);
+  }
+
+  // FINE / PIXEL of the surfaces (2026-12-09, the developer: "implemented the same type of higher
+  // resolution surface rendering, like on desktop, also on the phone. maybe keep the old implementation
+  // also and make it configurable on settings"): the row of the menu, kept by the browser; what it means
+  // for a look is logic.ringFine, which ringScene hands to donut.js
+  /** @type {DrawPart["setRingDrawing"]} */
+  function setRingDrawing(drawing) {
+    if (!logic.RING_DRAWINGS.includes(drawing)) return;
+    state.ringDrawing = drawing;
+    for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("ring-drawing").querySelectorAll("[data-ring-drawing]"))) {
+      button.setAttribute("aria-pressed", String(button.dataset.ringDrawing === drawing));
+    }
+    requestDraw();
   }
 
   return {
@@ -32610,7 +33133,16 @@ window.RetroLife.app.draw = function (ctx) {
     mapScene,
     numbersShown,
     ringScene,
+    setRingDrawing,
     sunPhase,
+    init() {
+      $("ring-drawing").addEventListener("click", (event) => {
+        const button = /** @type {HTMLElement} */ (event.target).closest("[data-ring-drawing]");
+        if (!button) return;
+        setRingDrawing(/** @type {string} */ (button.dataset.ringDrawing));
+        ctx.savePrefs();
+      });
+    },
   };
 };
 
@@ -33422,8 +33954,22 @@ window.RetroLife.app.tutorial = function (ctx) {
   // The room of what a check says, kept free from the start of a lesson so that the card
   // keeps its height: as high as the highest of what this lesson can say (its cheer, and
   // in a lesson of the rule the reasons of a try that did not meet the goal), measured.
+  // (since 2026-12-09 also the size of the card's words: the card fits its room without a scrollbar,
+  // the developer: "on the first page of conways game of life tutorial there shouldnt be a scrollbar on
+  // the right"; logic.cardFitAfter, app.css body[data-card-fit]; when a lesson opens and the window
+  // changes, never while it is read)
   /** @type {TutorialPart["keepRoom"]} */
   function keepRoom() {
+    const card = $("lesson");
+    /** @type {number | null} */
+    let fit = 0;
+    while (fit !== null) {
+      document.body.dataset.cardFit = String(fit);
+      keepResultRoom();
+      fit = logic.cardFitAfter(fit, card.scrollHeight > card.clientHeight);
+    }
+  }
+  function keepResultRoom() {
     const lesson = lessonNow();
     const box = $("lesson-result");
     const says = $("lesson-says");
@@ -34705,6 +35251,7 @@ window.RetroLife.app.stamps = function (ctx) {
     for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("formations").querySelectorAll(".formation"))) {
       button.setAttribute("aria-pressed", String(on && button.dataset.key === /** @type {Stamp} */ (state.stamp).entry.key));
     }
+    ctx.showRuleKey();  // (the rule's pictures in the desktop's column lie under the stamp bar, 2026-12-09)
   }
 
   /** @type {StampsPart["leaveStamping"]} */
@@ -35375,6 +35922,8 @@ window.RetroLife.app.sheets = function (ctx) {
     // (a phone, upright or sideways in the compact split: 1D AUTOMATA's THE PICTURE, 2026-12-07)
     narrow: document.body.dataset.split === "1" ? window.matchMedia(logic.LOW_QUERY).matches : window.matchMedia(logic.NARROW_QUERY).matches,
     level: state.level,
+    // (the look has pixel art: FINE / PIXEL of the surfaces, not in Kuroi, 2026-12-09)
+    pixels: !ctx.renderer.theme().plain,
   });
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
@@ -35641,6 +36190,7 @@ window.RetroLife.app.sheets = function (ctx) {
     drawThumbs();
     requestDraw();
     ctx.big.redraw();
+    showMenu();  // (FINE / PIXEL of the surfaces is not in Kuroi, 2026-12-09: the open menu follows the look)
   }
 
   // The key S (2026-12-06, the developer: "S changes to the next style (default is Yoru, then Hiru
@@ -35891,7 +36441,7 @@ window.RetroLife.app.buttons = function (ctx) {
           shade: !$("shade").hidden, stamp: Boolean(state.stamp), playing: ctx.rulesOn() ? ctx.walkPlaying() : state.playing,
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
-          inText, world: ctx.universeOn() ? "wolfram" : state.world.rule,
+          inText, world: ctx.universeOn() ? "wolfram" : state.world.rule, fullscreen: ctx.canFullscreen(),
         });
         if (!does) return;
         const what = does[0];
@@ -35942,6 +36492,8 @@ window.RetroLife.app.buttons = function (ctx) {
             // the picture alone (2026-12-08): P shows it, P or Esc leaves it
             "show-alone": () => ctx.setAlone(true),
             "leave-alone": () => ctx.setAlone(false),
+            // Shift+F (2026-12-09: "add a hotkey for full screen mode"): the browser's full screen, in and out
+            "toggle-fullscreen": () => ctx.toggleFullscreen(),
           };
           acts[what]();
         }
@@ -36344,6 +36896,8 @@ window.RetroLife.app.probe = function (ctx) {
           view: state.view, blink: ctx.blinking(), oneColour: Boolean(ctx.lessonNow()) && !ctx.lessonNow()?.ages, rate: ctx.learnRate(),
           cheer: state.learn.cheer, learned: Array.from(state.learned), locked: ctx.mapLocked(), numbers: ctx.numbersShown(),
           home: state.learn.home.world === state.world ? "same" : "kept",
+          // (where the padlock of the locked map was last drawn, CSS pixels of the map's canvas; 2026-12-09)
+          lock: ctx.renderer.lockAt(),
         } : null),
         camera: () => ({ ...state.camera }),
         // the turn of the ring as its three rows (across, up, towards the eye), and its zoom
@@ -36584,6 +37138,7 @@ window.RetroLife.app.probe = function (ctx) {
     readOnly: false,     // READ ONLY: no tap on a picture changes a cell (2026-12-08; saved)
     surfaces: true,      // SURFACES: the second screen is shown (2026-12-08; saved)
     rulesPaint: "normal", // GRAPH RULES: NORMAL or PLAIN, one choice for every world (2026-12-09; saved)
+    ringDrawing: "fine", // the surfaces FINE or PIXEL (2026-12-09; saved)
     alone: false,        // the picture alone, every control hidden (2026-12-08; never saved)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
     explained: false,    // the explanation of the Game of Life was opened once (saved)
@@ -36618,7 +37173,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "ruleKey", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
     "screens", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
@@ -36658,6 +37213,7 @@ window.RetroLife.app.probe = function (ctx) {
   ctx.setReadOnly(prefs.readOnly === true);
   state.surfaces = prefs.surfaces !== false;
   state.rulesPaint = ctx.logic.rulesPaintAtStart(prefs.rulesPaint);
+  ctx.setRingDrawing(ctx.logic.ringDrawingAtStart(prefs.ringDrawing));  // (FINE by default, 2026-12-09)
   state.lessonAt = Number.isInteger(prefs.lesson) ? prefs.lesson : 0;
   state.learned = new Set(Array.isArray(prefs.learned) ? prefs.learned.filter((/** @type {string} */ key) => data.learn.lessons.some((/** @type {Lesson} */ lesson) => lesson.key === key)) : []);
   // (someone who solved a lesson before these were saved has opened the tutorial)
