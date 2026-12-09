@@ -14008,6 +14008,42 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["speedLabel"]} */
   const speedLabel = (rate) => (rate ? rate + "/s" : "MAX");  // (a small s, 2026-12-06: "Change the uppercase S to lowercase s")
 
+  // The speed belongs to the world it was set in (2026-12-09, the developer: "Keepy the Time
+  // configuration separate for each world ... some worlds and setups are interesting to watch when
+  // fast. Then I change to another world and it is disturbingly fast."): six worlds, each with its
+  // speed kept, on all its screens; a world never set has the one default of all (FIRST_SPEED).
+  const SPEED_WORLDS = ["life", "bounce", "bounce3d", "critters", "line", "wolfram"];
+  // the world whose speed the group of time shows: the mode WOLFRAM, else the world's rule
+  /** @type {Logic["speedWorld"]} */
+  const speedWorld = (rule, universe) => (universe ? "wolfram" : rule);
+  // the speed of a world: the one kept for it (inside the speeds), else the default
+  /** @type {Logic["worldSpeed"]} */
+  function worldSpeed(kept, world, first, count) {
+    const index = kept[world];
+    return Number.isInteger(index) ? clampSpeed(index, count) : first;
+  }
+  // a speed set: kept for the world shown, the other worlds' as they were
+  /** @type {Logic["speedsWith"]} */
+  const speedsWith = (kept, world, index) => ({ ...kept, [world]: index });
+  // the speeds read from the browser's storage: those of known worlds; an old storage, with one speed
+  // for the whole game, gives it to the world that was open with it, and the others start at the
+  // default (nobody is met by a fast world they never set)
+  /** @type {Logic["speedsAtStart"]} */
+  function speedsAtStart(stored, old, open) {
+    /** @type {Record<string, number>} */
+    const kept = {};
+    if (stored !== null && typeof stored === "object" && !Array.isArray(stored)) {
+      const read = /** @type {Record<string, unknown>} */ (stored);
+      for (const world of SPEED_WORLDS) {
+        const index = read[world];
+        if (typeof index === "number" && Number.isInteger(index)) kept[world] = index;
+      }
+      return kept;
+    }
+    if (typeof old === "number" && Number.isInteger(old) && SPEED_WORLDS.includes(open)) kept[open] = old;
+    return kept;
+  }
+
   // ---- time: the group of controls on the screen (back to the start, one generation back,
   // slower, the speed, faster; the developer, 2026-11-24: "Move time to the main Map screen")
 
@@ -16565,7 +16601,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
-    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, bigStepAfter, timeShown, timeButtons, timeControl,
+    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, speedWorld, worldSpeed, speedsWith, speedsAtStart, bigStepAfter, timeShown, timeButtons, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     // (the switches after LEVEL, 2026-12-08)
@@ -23939,7 +23975,8 @@ window.RetroLife.app.basics = function (ctx) {
   /** @type {BasicsPart["savePrefs"]} */
   function savePrefs() {
     store(PREFS, {
-      theme: state.theme, speed: state.speed, signals: state.signals, turning: state.spin,
+      // (the speed per world since 2026-12-09: `speeds`; the one `speed` before it is read once, app.js)
+      theme: state.theme, speeds: state.speeds, signals: state.signals, turning: state.spin,
       mode: state.mode, placing: state.placing, lesson: state.lessonAt || 0, edge: state.edge, rule: state.rule,
       level: state.level,  // (2026-12-05: "The level should be saved in the browser local data")
       readOnly: state.readOnly, surfaces: state.surfaces,  // (2026-12-08; the picture alone is not kept)
@@ -31544,7 +31581,7 @@ window.RetroLife.app.draw = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.world = function (ctx) {
-  const { $, SPEEDS, data, explain, forms, hint, life, logic, requestDraw, savePrefs, setPixels, state } = ctx;
+  const { $, FIRST_SPEED, SPEEDS, data, explain, forms, hint, life, logic, requestDraw, savePrefs, setPixels, state } = ctx;
 
   // ---- play
 
@@ -31652,9 +31689,29 @@ window.RetroLife.app.world = function (ctx) {
   /** @type {WorldPart["setSpeed"]} */
   function setSpeed(index) {
     state.speed = logic.clampSpeed(index, SPEEDS.length);
+    // (kept for the world shown alone, 2026-12-09: another world keeps its own)
+    state.speeds = logic.speedsWith(state.speeds, shownWorld(), state.speed);
     state.owed = 0;
     showTime();
     savePrefs();
+  }
+
+  // The world whose speed is shown: the mode WOLFRAM, else the rule of the world (the setting, which
+  // a lesson of the tutorial leaves as it is).
+  const shownWorld = () => logic.speedWorld(state.rule, Boolean(state.universe));
+
+  // The speed of the world shown (2026-12-09, the developer: "if in 1D Automaton time is set to MAX, and
+  // the user changes to the next world, the next world should have it's default TIME speed or the one
+  // that was last configured by the user"): on every change of the world (showRule calls it), the
+  // group of time shows it at once; a world that plays goes on or stops as before, only its speed is
+  // its own.
+  /** @type {WorldPart["takeWorldSpeed"]} */
+  function takeWorldSpeed() {
+    const speed = logic.worldSpeed(state.speeds, shownWorld(), FIRST_SPEED, SPEEDS.length);
+    if (speed === state.speed) return;
+    state.speed = speed;
+    state.owed = 0;
+    showTime();
   }
 
   // Slower (by -1) or faster (by 1): the speed of the game, or on a big map how many
@@ -31967,6 +32024,7 @@ window.RetroLife.app.world = function (ctx) {
     resizeWorld,
     nextMap,
     setSpeed,
+    takeWorldSpeed,
     showPlaying,
     showTime,
     showSplit,
@@ -33227,6 +33285,7 @@ window.RetroLife.app.screens = function (ctx) {
     const universe = ctx.universeOn();
     const shownRule = universe ? "wolfram" : rule;
     document.body.dataset.worldRule = shownRule;
+    ctx.takeWorldSpeed();  // (the speed of the world shown, its own: 2026-12-09)
     for (const element of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll("#rule-list [data-rule]"))) {
       element.setAttribute("aria-pressed", String(element.dataset.rule === (universe ? "wolfram" : state.rule)));
     }
@@ -35330,7 +35389,8 @@ window.RetroLife.app.probe = function (ctx) {
     view: "map",
     playing: false,
     speed: FIRST_SPEED,
-    owed: 0,             // generations the play owes (fractions carried over)
+    speeds: {},          // the speed kept per world (2026-12-09, logic.speedsAtStart below)
+    owed: 0,            // generations the play owes (fractions carried over)
     last: 0,             // time of the last frame
     stamp: null,         // {entry, turns, flip, shape}: the formation on the finger
     spot: null,          // {x, y}: the place of the picture of the third screen it is held over
@@ -35407,7 +35467,13 @@ window.RetroLife.app.probe = function (ctx) {
   // the level (2026-12-05): a link's (retro_life.html?level=2), else the one kept, else level 2, DONUT
   state.level = ctx.logic.levelAtStart(location.search, prefs.level);
   ctx.setTheme(prefs.theme || "yoru");
-  ctx.setSpeed(Number.isInteger(prefs.speed) ? prefs.speed : FIRST_SPEED);
+  // the speeds kept per world (2026-12-09); an old storage's one speed goes to the world it kept open
+  // (a universe, else its rule), the others start at FIRST_SPEED. Each world takes its own when shown
+  // (showRule, app-world.js takeWorldSpeed).
+  state.speeds = ctx.logic.speedsAtStart(prefs.speeds, prefs.speed,
+    ctx.logic.speedWorld(life.RULES.includes(prefs.rule) ? prefs.rule : "life", typeof prefs.universe === "string"));
+  ctx.takeWorldSpeed();
+  ctx.showTime();
   ctx.setSignals(prefs.signals !== false);
   // (stored as `turning` since the switch is off by default: an old `spin`, which was on
   // for everyone who never touched it, is not read)
