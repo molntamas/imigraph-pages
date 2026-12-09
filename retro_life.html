@@ -1579,7 +1579,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
            PLAIN, the whole graph in one ink at the same places, sizes and shapes (app-linegraph.js) -->
       <div id="line-views" class="row" role="group" aria-label="What the graph shows">
         <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
-        <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled; the same places, sizes and shapes as Normal. Drag to move it, the wheel or two fingers zoom, 0 fits it" data-px="PLAIN"></button>
+        <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; the same places as Normal. Drag to move it, the wheel or two fingers zoom, 0 fits it" data-px="PLAIN"></button>
       </div>
     </div>
     <button type="button" id="organism-name" hidden title="This organism in the Lexicon">
@@ -2764,7 +2764,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <!-- under 1D AUTOMATA, rule 90's GRAPH (2026-12-09): NORMAL and PLAIN, as on the screen -->
         <div id="line-modes" class="row" role="group" aria-label="What the graph shows">
           <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
-          <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled; the same places, sizes and shapes as Normal" data-px="PLAIN"></button>
+          <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; the same places as Normal" data-px="PLAIN"></button>
         </div>
         <div class="chips" id="plain-chips">
           <button type="button" id="plain-tidy" title="The places of the plain graph worked out anew: from the tidy places of the cells, by forces (the picture stands still otherwise)" data-px="TIDY"></button>
@@ -3174,7 +3174,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 4L12 8.5M12 8.5L25 16" fill="none" stroke-width="0.8" data-stroke="rock"/><circle cx="12" cy="8" r="2" data-fill="young"/><circle cx="20" cy="8" r="2" data-fill="space" stroke-width="1" data-stroke="rock"/></svg><span><b>A middle node</b> beside a link: <b>filled</b> when the sender is alive.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="6" y="6" width="7" height="7" data-fill="space" stroke-width="1.2" data-stroke="star"/><path d="M14 8Q19 6 22 9M14 12Q19 14 22 11" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="22" y="8.5" width="3.5" height="3.5" data-fill="rock"/></svg><span><b>A square</b>: an end node of the row; <b>a small grey square</b>: its <b>post</b>.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="15" y1="2" x2="15" y2="18" stroke-width="1.2" stroke-dasharray="2 2" data-stroke="rock"/></svg><span><b>A dashed line</b>: the seam of a row that wraps round.</span></p>
-          <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="10" x2="20" y2="10" stroke-width="1" data-stroke="star"/><path d="M17 7.5L21 10L17 12.5Z" data-fill="star"/><circle cx="6" cy="10" r="3.5" data-fill="space" stroke-width="1.2" data-stroke="star"/><circle cx="24" cy="10" r="2.2" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On PLAIN: the whole graph, one ink, <b>nothing filled</b>.</span></p>
+          <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="10" x2="20" y2="10" stroke-width="1" data-stroke="star"/><path d="M17 7.5L21 10L17 12.5Z" data-fill="star"/><circle cx="6" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/><circle cx="24" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On PLAIN: one ink, <b>every node alike</b>, nothing filled.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: move · wheel or two fingers: zoom · tap a node: its name</p>
       </div>
@@ -15546,7 +15546,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // ---- PLAIN of rule 90's GRAPH (2026-12-09, the developer: "Add a toggle between normal and plain
   // (plain graph view) ... This should show the graph without coloring, and not changing the sizes of
   // nodes and edges so much"; their answers: drawn as in the other worlds, "let's keep the sizes and
-  // shapes so that they stay"). The whole graph of the run, at GRAPH's places (two rows, a column a
+  // shapes so that they stay", read later the same day as "all nodes alike": linePlainMarks). The whole graph of the run, at GRAPH's places (two rows, a column a
   // cell: laid out anew, as the other worlds' PLAIN by forces, the two rows would be lost and in the
   // pyramid nodes would move), in one ink, nothing filled, moved and zoomed by the hand with a camera
   // as every PLAIN (logic.plainLimits). A place: x the cell's position (in columns), y 0 the upper
@@ -15573,6 +15573,22 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const LINE_PLAIN_FULL = 600;
   /** @type {Logic["linePlainDetail"]} */
   const linePlainDetail = (columns) => (columns <= LINE_PLAIN_FULL ? "full" : "light");
+  // Every node alike, every arrow alike (2026-12-09, later; the developer: "With difference Node size
+  // people might think that something is changed for the node in the graph", their answer "All nodes
+  // alike"): in PLAIN a node, whatever it is on NORMAL (acting, waiting, middle, end of a row, post),
+  // is one hollow circle of LINE_PLAIN_NODE columns' radius, outlined as thick as every arrow's line;
+  // every arrow one line and one head. The agent's choice of the size: a tenth of a column, between
+  // NORMAL's middle (0.06) and its large node (0.12), so that a head (a tenth of a column long) is seen
+  // to end at it, and the middles (0.39 columns apart where closest) stay apart in a room as wide as a
+  // desktop's even at a fixed width of 250 cells fitted. No floor in pixels: far out a node is as small
+  // as the picture makes it, and drawn while the detail is full (linePlainDetail).
+  const LINE_PLAIN_NODE = 0.1;
+  /** @type {Logic["linePlainMarks"]} */
+  const linePlainMarks = (scale) => ({
+    node: LINE_PLAIN_NODE * scale,
+    line: Math.max(0.5, Math.min(2.4, scale * 0.026)),
+    head: Math.max(1.6, 0.1 * scale),
+  });
 
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
   // state; 2026-12-08, GRAPH RULES drawn as GRAPH): the middles pointed at by both nodes of their join
@@ -16725,7 +16741,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     keyAction,
     // (GRAPH and GRAPH RULES of 1D AUTOMATA, round 3 of the world, 2026-12-07)
     LINE_GRAPH_RULE, LINE_GRAPH_EDGES, lineReads, lineGraphOff, LINE_GRAPH_ACROSS, LINE_GRAPH_COLUMN, lineGraphFit, lineGraphZoom, LINE_GRAPH_GAP, LINE_GRAPH_MARGIN, lineGraphFrame,
-    LINE_PLAIN_GAP, linePlainRegion, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail,
+    LINE_PLAIN_GAP, linePlainRegion, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
     lineAlive,
   };
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
@@ -28084,8 +28100,10 @@ window.RetroLife.app.line = function (ctx) {
 //
 // PLAIN (2026-12-09, the row NORMAL / PLAIN; the developer: "This should show the graph without
 // coloring, and not changing the sizes of nodes and edges so much"): the whole graph of the run,
-// every node and every arrow, at GRAPH's places and with GRAPH's sizes and shapes, in one ink, no
-// node filled; moved and zoomed by the hand as every PLAIN (a drag, the wheel at the pointer, two
+// every node and every arrow, at GRAPH's places, in one ink, no node filled; since later the same day
+// every node alike (one hollow circle of one size) and every arrow alike (one line, one head: the
+// developer, "With difference Node size people might think that something is changed for the node",
+// logic.linePlainMarks); moved and zoomed by the hand as every PLAIN (a drag, the wheel at the pointer, two
 // fingers, minus and plus of the menu; FIT, key 0). The frame stays where it was put: the pyramid
 // grows out of it at its ends, as on the map. On a ring an arrow across the seam is two pieces,
 // leaving at one end and coming in at the other (logic.seamPieces, as the other worlds' PLAIN).
@@ -28207,7 +28225,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
     return look.drawMs;
   }
 
-  // ---- PLAIN (2026-12-09): the whole graph, one ink, nothing filled, GRAPH's places, sizes and shapes
+  // ---- PLAIN (2026-12-09): the whole graph, one ink, nothing filled, GRAPH's places, every node alike
 
   // a camera counted from the region's corner (as logic.plainLimits and the moves of the hand take
   // it) and back: the region of the pyramid grows to the left, a place does not move
@@ -28270,7 +28288,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /**
    * The whole graph (linegraph.wholeGraph) under the camera: what lies in the room is drawn, every
-   * node with GRAPH's shape and size, every arrow with its head (far out the lines only,
+   * node one hollow circle of one size, every arrow one line with one head (far out the lines only,
    * logic.linePlainDetail), all in the ink of the look on its ground.
    * @param {LineWindow} seen
    * @param {Room} region
@@ -28311,20 +28329,15 @@ window.RetroLife.app.lineGraph = function (ctx) {
         at.set(node.node, [node.position, node.parity * gap]);
       }
     }
-    const kindOf = new Map(seen.nodes.map((node) => [node.node, node]));
-    const radiusOf = (/** @type {number} */ n) => {
-      const node = /** @type {LineWindowNode} */ (kindOf.get(n));
-      if (node.kind === "middle") return R_MIDDLE * p;
-      if (node.kind === "post") return R_POST * p;
-      return (node.sends ? R_NODE : R_WAIT) * p;
-    };
+    // every node alike and every arrow alike (2026-12-09, later: "All nodes alike"; logic.linePlainMarks)
+    const marks = logic.linePlainMarks(p);
+    const radius = marks.node, head = marks.head, lineWidth = marks.line;
     const inView = (/** @type {number[]} */ place) => place[0] >= view.left && place[0] <= view.right && place[1] >= view.top && place[1] <= view.bottom;
-    const head = Math.max(1.6, HEAD * p);
     const full = detail === "full";
     // one piece of an arrow, from s to e (pixels), a bow `bend` pixels to its left; with a head at
-    // e (the arrow's end node, of radius `radius`) or, a piece leaving at the seam, none
-    /** @param {number[]} s @param {number[]} e @param {number} bend @param {number} radius @param {boolean} tipped */
-    const piece = (s, e, bend, radius, tipped) => {
+    // e (the arrow's end node) or, a piece leaving at the seam, none
+    /** @param {number[]} s @param {number[]} e @param {number} bend @param {boolean} tipped */
+    const piece = (s, e, bend, tipped) => {
       const dx = e[0] - s[0], dy = e[1] - s[1];
       const length = Math.hypot(dx, dy) || 1;
       const c = [(s[0] + e[0]) / 2 - dy / length * bend, (s[1] + e[1]) / 2 + dx / length * bend];
@@ -28353,48 +28366,36 @@ window.RetroLife.app.lineGraph = function (ctx) {
       let drawn = false;
       for (const [s, e, tipped] of /** @type {[number[], number[], boolean][]} */ (ways)) {
         if (!inView(s) && !inView(e)) continue;
-        const marks = piece(px(s), px(e), kind === "post" ? (a < b ? LANE : -LANE) * p : 0, radiusOf(b), tipped);
-        paths[kind][0] += marks.line;
-        paths[kind][1] += marks.head;
+        const drawnPiece = piece(px(s), px(e), kind === "post" ? (a < b ? LANE : -LANE) * p : 0, tipped);
+        paths[kind][0] += drawnPiece.line;
+        paths[kind][1] += drawnPiece.head;
         pieces++;
         drawn = true;
       }
       if (drawn) drawnArrows++;
     }
-    const lineWidth = Math.max(0.5, Math.min(2.4, p * 0.026));
     let svg = '<rect class="line-ground" x="0" y="0" width="' + f(box.width) + '" height="' + f(box.height) + '" fill="' + ground + '"/>';
     const room = [space.left, space.top, space.right - space.left, space.bottom - space.top].map(f);
     svg += '<svg class="line-room" x="' + room[0] + '" y="' + room[1] + '" width="' + room[2] + '" height="' + room[3] + '" viewBox="' + room.join(" ") + '" overflow="hidden"><g class="line-plain">';
-    for (const [kind, width] of /** @type {[keyof typeof paths, number][]} */ ([["middle", 0.8], ["post", 1], ["link", 1]])) {
+    for (const kind of /** @type {(keyof typeof paths)[]} */ (["middle", "post", "link"])) {
       const [lines, heads] = paths[kind];
       if (!lines) continue;
-      svg += '<g class="line-' + kind + '"><path d="' + lines + '" stroke="' + ink + '" stroke-width="' + f(lineWidth * width) + '" fill="none" stroke-linecap="round"/>' +
+      svg += '<g class="line-' + kind + '"><path d="' + lines + '" stroke="' + ink + '" stroke-width="' + f(lineWidth) + '" fill="none" stroke-linecap="round"/>' +
         (heads ? '<path d="' + heads + '" fill="' + ink + '"/>' : "") + "</g>";
     }
-    // the nodes (full detail): GRAPH's shapes and sizes, hollow, in the ink; a post a small square
+    // the nodes (full detail): every one alike, a hollow circle in the ink, whatever it is on NORMAL
+    // (the class still names its kind, for the checks; nothing drawn tells it)
     /** @type {LineGraphLook["places"]} */
     const places = [];
     let nodes = "";
+    const look = '" r="' + f(radius) + '" fill="' + ground + '" stroke="' + ink + '" stroke-width="' + f(lineWidth) + '"/>';
     for (const node of seen.nodes) {
       const place = /** @type {number[]} */ (at.get(node.node));
       if (!inView(place)) continue;
       const [x, y] = px(place);
       places.push({ node: node.node, kind: node.kind, position: node.position, parity: node.parity, x, y });
       if (!full) continue;
-      const stroke = ' fill="' + ground + '" stroke="' + ink + '" stroke-width="' + f(lineWidth) + '"';
-      if (node.kind === "post") {
-        const s = 2 * R_POST * p;
-        nodes += '<rect class="line-node post" data-node="' + node.node + '" x="' + f(x - s / 2) + '" y="' + f(y - s / 2) + '" width="' + f(s) + '" height="' + f(s) + '" fill="' + ink + '"/>';
-      } else if (node.kind === "middle") {
-        nodes += '<circle class="line-node middle" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(R_MIDDLE * p) + '"' + stroke + "/>";
-      } else {
-        const sends = Boolean(node.sends);
-        const radius = (sends ? R_NODE : R_WAIT) * p;
-        const classes = "line-node " + node.kind + (sends ? " sends" : " waits");
-        nodes += node.kind === "wall"
-          ? '<rect class="' + classes + '" data-node="' + node.node + '" x="' + f(x - radius) + '" y="' + f(y - radius) + '" width="' + f(2 * radius) + '" height="' + f(2 * radius) + '"' + stroke + "/>"
-          : '<circle class="' + classes + '" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(radius) + '"' + stroke + "/>";
-      }
+      nodes += '<circle class="line-node ' + node.kind + '" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + look;
     }
     svg += nodes + "</g></svg>";
     graphSvg.setAttribute("viewBox", "0 0 " + f(box.width) + " " + f(box.height));
