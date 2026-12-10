@@ -616,6 +616,11 @@ body[data-theme="kuroi"] #cube-legend .line.odd { border-top-style: dashed; }
 #line { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline-offset: -4px; }
 body[data-line="1"][data-view="map"] #line { display: block; }
 body[data-line="1"] #view { visibility: hidden !important; pointer-events: none !important; }
+/* its second screen, SURFACES (2026-12-10, app-linesurface.js): a canvas of its own in space; the ring's
+   canvas stays laid out (the part measures its room from it) but is not seen and takes no touch */
+#line-surface { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; cursor: grab; outline-offset: -4px; }
+body[data-linesurface="1"][data-view="donut"] #line-surface { display: block; }
+body[data-line="1"] #donut { visibility: hidden !important; pointer-events: none !important; }
 #line-key { position: absolute; display: none; color: var(--ink); pointer-events: none; box-sizing: border-box; }
 body[data-line="1"][data-view="map"] #line-key { display: block; }
 #line-number .px { height: 14px; }
@@ -1246,7 +1251,7 @@ body[data-split="1"] #stage::before {
   background: var(--surface-2); border-left: var(--px) solid var(--ink);
 }
 body[data-theme="kuroi"][data-split="1"] #stage::before { border-left-width: 1px; }
-body[data-split="1"] :is(#view, #donut, #cube, #universe, #line) { right: auto; width: calc(100% - var(--side)); }  /* (a canvas takes its own width with auto) */
+body[data-split="1"] :is(#view, #donut, #cube, #universe, #line, #line-surface) { right: auto; width: calc(100% - var(--side)); }  /* (a canvas takes its own width with auto) */
 body[data-split="1"][data-view] #hud {
   left: auto; right: 12px; top: 12px; width: calc(var(--side) - 24px); box-sizing: border-box;
   background: var(--surface); border-color: var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); color: var(--ink);
@@ -1577,6 +1582,9 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
          downward, as a pyramid or at a fixed width; the rule's icon of eight cases and the map's
          sentence beside it (under the picture on a phone, in the column when split) -->
     <canvas id="line" aria-label="1D automata: a row of cells and every generation after it, one row under the other. Tap a cell of the start row (the top row) to turn it."></canvas>
+    <!-- its second screen, SURFACES (2026-12-10, app-linesurface.js, linesurface.js): a row of fixed width
+         on a tube, a donut or a sheet in space, the write place walking on -->
+    <canvas id="line-surface" aria-label="1D automata on a surface: the row round a tube or a donut, or across a sheet, every generation a row of patches, the newest marked by a band. Drag to turn it, two fingers or the wheel to zoom, 0 turns it back."></canvas>
     <div id="line-key" aria-label="The rule: the eight cases of three cells and what the middle cell becomes">
       <div id="line-number"></div>
       <canvas id="line-icon" role="img" aria-label="The rule's eight cases: the three cells of the row above (left, middle, right) and, under them, what the middle cell becomes"></canvas>
@@ -2355,7 +2363,21 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         </div>
         <div class="book-page">
           <p><b>The first row</b> (FIRST ROW, World): one alive cell, a short word of cells, or a random row, thin, half or dense; each press a new one, and RANDOM gives the same kind. <b>A tap</b> on a cell of the first row (the top row; at the tip of the pyramid) turns it, and the rows are played again from it: no other row can be changed, since it is the rule's. CLEAR gives a dead first row.</p>
-          <p><b>Not available here</b>, and why: there is no surfaces screen, since a row of cells needs none and its picture is its history on the map. The plus and the Lexicon's TRY IT have no shapes for a row; big maps, the pattern text, the lessons and the explanation belong to Conway's Life. GRAPH and GRAPH RULES show rule 90 as a graph played by the Wolfram engine (the next pages); under the other rules their screens say why there is none.</p>
+          <p><b>Not available here</b>, and why: the plus and the Lexicon's TRY IT have no shapes for a row; big maps, the pattern text, the lessons and the explanation belong to Conway's Life. SURFACES puts a row of fixed width on a surface in space (the next page); GRAPH and GRAPH RULES show rule 90 as a graph played by the Wolfram engine (the pages after it); under the other rules their screens say why there is none.</p>
+        </div>
+      </article>
+      <!-- (2026-12-10, stage 3 of the surfaces of 1D AUTOMATA: the second screen) -->
+      <article class="worlds-page" data-world="line" data-title="Surfaces" data-screen="donut">
+        <div class="book-page">
+          <div class="group" data-px="1D AUTOMATA"></div>
+          <div class="title" data-px="SURFACES"></div>
+          <p>The picture of a row has two directions: across, the row (space), and down, its generations (time). A surface in space shows something true of it only where its shape says something true. A row of <b>fixed width</b> that wraps round is a ring: its first and last cells are neighbours, which the flat map cannot show. Round a <b>tube</b> the ring is closed, no seam runs along it, and time runs down it; on a <b>donut</b> the row goes round the small circle and time round the large one, clockwise from the top. A row between walls lies across a <b>sheet with walls</b>, a bar at each end; a ring cut open lies across a <b>sheet</b> whose two long edges, drawn dashed, are one place. Each cell of each generation is a <b>patch</b>, the piece of the surface between four corners, filled with its state in the colours of the map: alive in the ink, dead plain, a row not written yet in a shade of the ground.</p>
+          <p><b>Time does not close</b>, and a surface has a fixed size: the tube holds two fifths of the width in rows, the donut 2.2 times the width, a sheet as many rows as the width. So the <b>write place walks on</b>: each generation is painted at the next row, and after the last row it starts again at the first, over the oldest row kept. Nothing slides, nothing scrolls: a step changes the colours of one row, and the <b>band</b> in the look's red (grey in Kuroi) moves on by a row. It lies just after the newest row, and just after it lies the oldest. On the donut it goes round like the hand of a clock and is its one seam, where the newest row meets the oldest. At the speed MAX a whole round of rows is painted at once and stays a second, as the map turns whole pages.</p>
+        </div>
+        <div class="book-page">
+          <p><b>The far side</b> is hidden, as on every solid thing: drag to turn the surface and see it; two fingers or the wheel zoom; the key 0 turns it back to how it opened. Nothing turns by itself. The inside of the tube and the back of a sheet are the look's shadow.</p>
+          <p><b>Not on every surface</b>, and why. The pyramid's row has no end and grows a cell on each side every generation: surfaces show a row of fixed width (the button FIXED WIDTH on the card). A <b>Klein bottle</b> joins the last row to the first turned over, as in a mirror, and a run of a row does not come back mirrored after a round: the tube and the donut show its ring truly. <b>Two donuts</b> and <b>two rooms</b> join two halves of a map through a door, and a row has no door; a row has no <b>open</b> edge either. The tube is this world's own: under the other worlds the map is alike on all four sides, and a tube would leave two ends open. A width whose patches would be under 2 pixels on the screen (250 cells on the donut or a sheet on a phone held upright) is not drawn, and its card says why.</p>
+          <p><b>How it is drawn</b>: the states of all patches are one small picture, a byte per patch, laid on the surface by the graphics card (WebGL2) at the screen's own pixels, so a step writes one row of bytes; without WebGL2 a plain picture paints every patch, the far ones first. The places of the patches, which generation lies on which row and what each surface says are written once in this game's reference and held by tests. The research behind it: <i>A row on a surface</i> (automata_on_surfaces.html on this site).</p>
         </div>
       </article>
       <!-- (round 3 of the world, 2026-12-07: GRAPH and GRAPH RULES under rule 90) -->
@@ -2790,8 +2812,11 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     <section id="surfaces-part">
       <h3 data-px="SURFACES"></h3>
       <div id="surfaces-forms" class="menu-group">
-        <p class="note">The surface of the world: what lies beyond the edges of the map. Every surface is listed; those that cannot be chosen now are greyed out, and a press on one says why.</p>
+        <p class="note">The surface the world lies on. Every surface is listed; those that cannot be chosen now are greyed out, and a press says why.</p>
         <div id="form-list" class="row" role="group" aria-label="The surface of the world">
+          <!-- (2026-12-10: the tube, 1D AUTOMATA's own, first: the row round it, time down it; greyed out
+               under the other worlds; app-linesurface.js says what each surface takes under 1D AUTOMATA) -->
+          <button type="button" data-form="tube" aria-pressed="false" title="Tube, 1D automata only: the row round it, time down it" data-px="TUBE"></button>
           <button type="button" data-form="donut" aria-pressed="true" title="Donut: every edge of the map leads to the opposite edge" data-px="DONUT"></button>
           <button type="button" data-form="sheet" aria-pressed="false" title="The same donut drawn as a flat sheet, like a piece of paper: the long bent lines join each edge to the opposite one" data-px="SHEET"></button>
           <button type="button" data-form="bottle" aria-pressed="false" title="The same Klein bottle drawn as a hand-blown bottle: the same neighbours, another picture" data-px="BOTTLE"></button>
@@ -3173,7 +3198,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="8" y="3" width="14" height="14" data-fill="lineDead"/><path d="M5 3V17M25 3V17" fill="none" stroke-width="1.5" stroke-dasharray="3 2" data-stroke="rock"/></svg><span><b>A dashed line at each side</b>: the row wraps round; the right neighbour of its last cell is its first (a seam).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="5" y="3" width="6" height="6" data-fill="border" data-stroke="rock"/><rect x="12" y="3" width="6" height="6" data-fill="lineDead" data-stroke="rock"/><rect x="19" y="3" width="6" height="6" data-fill="border" data-stroke="rock"/><rect x="12" y="11" width="6" height="6" data-fill="border" data-stroke="rock"/></svg><span><b>The icon of the rule</b>: for each of the eight cases of three cells (from 111 to 000), what the middle cell becomes; its answers read as a binary number, under them, are the rule's number.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · Backspace restart · 0 SHOW ALL (pyramid), NEWEST (fixed width) · + − speed · ← → screens (or 1 3 4) · ↑ ↓ the world before, the next · E the edge · M menu · S look · N maps · J the next map</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · Backspace restart · 0 SHOW ALL (pyramid), NEWEST (fixed width) · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · E the edge · M menu · S look · N maps · J the next map</p>
       </div>
       <!-- the mode WOLFRAM (round 48): a universe -->
       <div id="universe-about" data-rule-only="wolfram" hidden>
@@ -3203,34 +3228,34 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="surfaces-about-says">
       <!-- the idea first (2026-12-05, the developer: "explain the idea that this is nothing but placing
            the 2D cellular automaton game on a surface, and showing the cell as a graph") -->
-      <p id="surfaces-idea" data-rule-only="life bounce critters"><b>The idea:</b> this second screen shows the same game as the first one, the map, laid on the surface of a shape in space. The map is a flat sheet of cells; glue its edges together and it becomes a donut, glue them another way and it becomes another surface. Nothing of the game changes: the same cells, the same rule, the same generations, only wrapped round a shape in 3D. And each cell is drawn as a point (a node) with lines (links) to the cells it works with, so the world is seen as a graph.</p>
+      <p id="surfaces-idea" data-rule-only="life bounce critters"><b>The idea:</b> this second screen shows the same game as the map, laid on the surface of a shape in space. Glue the map's edges together and it becomes a donut; glue them another way, another surface. Nothing of the game changes: the same cells, rule and generations, wrapped round a shape in 3D. Each cell is a point (a node) with lines (links) to the cells it works with: the world as a graph.</p>
       <div id="surfaces-life" data-rule-only="life">
-        <p><b>Donut</b> <span lang="ja">(ドーナツ)</span> and the other surfaces: the same world as a hypergraph on a surface in space, every cell a node and every line a relation between nodes. Drag to turn it, two fingers or the wheel to zoom, tap a node to set or unset its cell; up and down go through the surfaces.</p>
+        <p><b>Donut</b> <span lang="ja">(ドーナツ)</span> and the other surfaces: the world as a hypergraph in space, every cell a node, every line a relation. Drag to turn it, two fingers or the wheel to zoom, tap a node to set or unset its cell; up and down change the surface.</p>
         <div class="marks" id="surfaces-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M12 7H18V13H12Z" data-fill="rock"/></svg><span><b>A grey rock</b>: the node of a dead cell. What is further away from you is fainter.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M15 4L21 10L15 16L9 10Z" data-fill="young"/><rect x="13" y="7" width="2" height="2" data-fill="light"/></svg><span><b>A light</b>: the node of an alive cell, in the colour of its age, as on the map (in Kuroi white).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="23" y2="10" stroke-width="1.5" data-stroke="link"/><rect x="4" y="8" width="4" height="4" data-fill="rock"/><rect x="22" y="8" width="4" height="4" data-fill="rock"/></svg><span><b>A thin plain line</b>: a relation that never changes, one of those that say which cells are neighbours.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="10" x2="16" y2="10" stroke-width="2.5" data-stroke="young"/><line x1="16" y1="10" x2="23" y2="10" stroke-width="1.2" data-stroke="young"/><path d="M7 5L12 10L7 15L2 10Z" data-fill="young"/><rect x="22" y="8" width="4" height="4" data-fill="rock"/></svg><span><b>A coloured line</b>: one of the life signals, an alive node sending "alive" to a neighbour. It has the colour of the node that sends, strong at that node and fading towards a dead neighbour; between two alive nodes it is strong all the way (LIFE SIGNALS turns the colours off).</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="7" y1="10" x2="23" y2="10" stroke-width="1.5" data-stroke="link"/><rect x="4" y="8" width="4" height="4" data-fill="rock"/><rect x="22" y="8" width="4" height="4" data-fill="rock"/></svg><span><b>A thin plain line</b>: a relation that never changes, saying which cells are neighbours.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="10" x2="16" y2="10" stroke-width="2.5" data-stroke="young"/><line x1="16" y1="10" x2="23" y2="10" stroke-width="1.2" data-stroke="young"/><path d="M7 5L12 10L7 15L2 10Z" data-fill="young"/><rect x="22" y="8" width="4" height="4" data-fill="rock"/></svg><span><b>A coloured line</b>: one of the life signals, an alive node sending "alive" to a neighbour, in the colour of the sender, fading towards a dead neighbour, strong all the way between two alive nodes (LIFE SIGNALS turns them off).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="link"/></svg><span><b>A long bent line</b>, on the sheet: neighbours across the edges of the map; how it bends stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="5" r="0.9" data-fill="star"/><circle cx="20" cy="4" r="0.7" data-fill="star"/><circle cx="25" cy="14" r="0.9" data-fill="star"/><circle cx="11" cy="15" r="0.7" data-fill="star"/></svg><span><b>Stars</b> (in Hiru the sky and the sun): the background, which stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round nodes that follow the pointer</b>: a formation of the plus, on the cells it would fill; a tap lays it there, a drag still turns the shape.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · M menu · S look · N maps · R F turn/mirror</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · R F turn/mirror</p>
       </div>
       <div id="surfaces-blocks" data-rule-only="bounce critters" hidden>
-        <p>The second screen under <span data-rule-only="bounce">Bounce Gas II</span><span data-rule-only="critters" hidden>Critters</span>: the world on the <b>donut</b> or the <b>sheet</b> (with walls the sheet with walls, at the open edge the open sheet), one point per cell, linked by the rings of its blocks of 2 x 2. Drag to turn it, two fingers or the wheel to zoom; tap a point to set or unset a particle.</p>
+        <p>The second screen under <span data-rule-only="bounce">Bounce Gas II</span><span data-rule-only="critters" hidden>Critters</span>: the world on a surface, one point per cell, linked by the rings of its blocks of 2 x 2. Drag to turn it, two fingers or the wheel to zoom; tap a point to set or unset a particle.</p>
         <div class="marks" id="surfaces-blocks-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M15 4L21 10L15 16L9 10Z" data-fill="young"/></svg><span><b>A lit point</b>: a cell with a particle, in the one colour of a particle.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M12 7H18V13H12Z" data-fill="rock"/></svg><span><b>A faint grey rock</b>: an empty cell. What is further away from you is fainter.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="old"/></svg><span><b>Links in one colour</b>: the ring of four links of an even block (the blocks that start at the top left cell of the map).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect class="odd" x="9" y="4" width="12" height="12" fill="none" stroke-width="1.5" data-stroke="born"/></svg><span><b>Links in the other colour</b> (in Kuroi dashed): the ring of an odd block, one cell further down and to the right.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the kind whose blocks act next (the line at the top says which).</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9" y="4" width="12" height="12" fill="none" stroke-width="3" data-stroke="old"/></svg><span><b>Drawn stronger</b>, while the world rests: the kind whose blocks act next.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 6H26" fill="none" stroke-width="1.5" data-stroke="rock"/><path class="odd" d="M6 6C6 18 24 18 24 6" fill="none" stroke-width="1.2" data-stroke="born"/></svg><span><b>A long bent line</b>, on the sheet: a link of an odd block over the edge of the map; how it bends stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round points that follow the pointer</b>: a piece of the plus, on the cells it would fill, laid on the blocks of the next step; a tap lays it there, a drag still turns the shape.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · M menu · S look · N maps · R F turn/mirror</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · R F turn/mirror</p>
       </div>
       <!-- under Bounce Gas 3D (round 39): the cube's cells as points and its blocks as links -->
       <div id="surfaces-cube" data-rule-only="bounce3d" hidden>
@@ -3245,6 +3270,18 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="2" data-fill="rock"/><circle cx="20" cy="9" r="4.5" data-fill="young"/></svg><span><b>Nearer</b> is drawn larger and brighter.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · M menu · S look · N maps · 0 show all</p>
+      </div>
+      <!-- under 1D AUTOMATA (2026-12-10, stage 3 of its surfaces): a row of fixed width on a tube, a donut or
+           a sheet; the long text is a page of the World Explanations, each surface's note its hint -->
+      <div id="surfaces-line" data-rule-only="line" hidden>
+        <p><b>Surfaces</b> under 1D automata: a row of fixed width round a <b>tube</b> or a <b>donut</b>, or across a <b>sheet</b>; each generation paints the next row over the oldest. Drag to turn it.</p>
+        <div class="marks" id="surfaces-line-marks">
+          <p><b>What the shapes and colours mean</b></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="3" y="5" width="8" height="10" data-fill="border"/><rect x="11" y="5" width="8" height="10" data-fill="lineDead"/><rect x="19" y="5" width="8" height="10" data-fill="wave"/></svg><span><b>A patch</b>: a cell of a generation, alive in the ink, dead plain, not yet written a shade of the ground.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="3" y="3" width="24" height="6" data-fill="lineDead"/><rect x="1" y="9" width="28" height="3" data-fill="seal"/><rect x="3" y="12" width="24" height="5" data-fill="wave"/></svg><span><b>The band</b>: just after the newest row.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="bg"/><rect x="8" y="3" width="14" height="14" data-fill="lineDead"/><rect x="4" y="3" width="2" height="14" data-fill="rock"/><path d="M25 3V17" fill="none" stroke-width="1.5" stroke-dasharray="3 2" data-stroke="rock"/></svg><span><b>Bars</b>: walls; <b>dashes</b>: a sheet's two edges are one.</span></p>
+        </div>
+        <p class="keys">Keys: ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · 0 the first turn</p>
       </div>
       </div>
     </section>
@@ -14948,14 +14985,15 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // is Conway's Life's third screen from level 2 (its graph views only at level 4: levelModes); the
   // third screen of the other worlds is their GRAPH, and GRAPH RULES is graphs too: level 4 (the mode
   // WOLFRAM's too: its map from level 3, 2026-12-08, "But not it's graph rules view"). 1D
-  // AUTOMATA has no second screen at all (the developer: "no surfaces view is needed"; worldViews).
+  // AUTOMATA has its surfaces from level 3 as the other worlds (stage 3 of its surfaces, 2026-12-10;
+  // no second screen until then).
   /** @type {Logic["levelViews"]} */
   function levelViews(level, world) {
     if (!MENU_WORLDS.includes(/** @type {MenuWorld} */ (world))) throw new Error("levelViews: no world " + world);
     switch (levelKnown(level)) {
       case 1: return ["map"];
-      case 2: case 3: return world === "life" ? ["map", "donut", "organism"] : world === "wolfram" || world === "line" ? ["map"] : ["map", "donut"];
-      default: return world === "wolfram" ? [...UNIVERSE_SCREENS] : world === "line" ? [...LINE_SCREENS] : ["map", "donut", "organism", "rules"];
+      case 2: case 3: return world === "life" ? ["map", "donut", "organism"] : world === "wolfram" ? ["map"] : ["map", "donut"];
+      default: return world === "wolfram" ? [...UNIVERSE_SCREENS] : ["map", "donut", "organism", "rules"];
     }
   }
 
@@ -14968,8 +15006,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["levelOff"]} */
   function levelOff(level, world, view) {
     if (levelViews(level, world).includes(view)) return null;
-    // (a screen the world has at no level: 1D AUTOMATA has no surfaces)
-    if (world === "line" && !LINE_SCREENS.includes(view)) return LINE_NO_SURFACES;
     const needed = LEVELS.find((candidate) => candidate > level && levelViews(candidate, world).includes(view)) ?? 4;
     return "Level " + level + ", " + LEVEL_WORDS[level].name + ", does not show this screen: it opens at level " + needed + ", " +
       LEVEL_WORDS[needed].name + " (the menu, SETTINGS, LEVEL).";
@@ -15105,7 +15141,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // not there and both lamps do nothing (the cube turns only when dragged), so the part is not
     // shown there
     { id: "surfaces-part", tab: "surfaces", place: "lead", screens: ["donut"], groups: [
-      { id: "surfaces-forms", title: "", controls: [{ id: "form-list", worlds: ["life", "bounce", "critters"] }] },
+      // (1D AUTOMATA too since 2026-12-10: the tube, the donut and the sheets of a row of fixed width)
+      { id: "surfaces-forms", title: "", controls: [{ id: "form-list", worlds: ["life", "bounce", "critters", "line"] }] },
       { id: "surfaces-views", title: "SEEN FROM", controls: [{ id: "ring-views", worlds: ["life", "bounce", "critters"] }] },
       { id: "surfaces-lamps", title: "WHILE IT PLAYS", controls: [
         { id: "signals", worlds: ["life"] },  // (life signals are Life's: under a rule of blocks nothing is sent)
@@ -15229,8 +15266,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // hidden"); not on a big map (one screen, nothing of it to draw on)
     { id: "options-part", tab: "settings", place: "bottom", groups: [
       { id: "options-lamps", title: "", controls: [
-        // (the worlds with a second screen, from the level that opens it)
-        { id: "surfaces-lamp", worlds: CELLS, level: 2 },
+        // (the worlds with a second screen, from the level that opens it; 1D AUTOMATA since 2026-12-10)
+        { id: "surfaces-lamp", worlds: ROWS_TOO, level: 2 },
         // (the worlds of cells: a universe of WOLFRAM is read only as it is)
         { id: "read-only-lamp", worlds: ROWS_TOO },
         { id: "alone-lamp" },
@@ -15304,8 +15341,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
-    // (1D AUTOMATA has no surfaces: worldViews)
-    if (seen.world === "line" && !LINE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " under 1D AUTOMATA");
     return seen;
   };
 
@@ -15622,8 +15657,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // under Bounce Gas 3D (round 39, the agent's choice) the second screen shows no surface: the
     // cube's cells as points, linked by the edges of its blocks
     if (rule === "bounce3d" && key === "donut") return { key, name: "BLOCKS", kana: "ブロック" };
-    // 1D AUTOMATA has no second screen (worldViews)
-    if (rule === "line" && !LINE_SCREENS.includes(key)) return null;
+    // under 1D AUTOMATA (2026-12-10) the second screen holds a tube, a donut or a sheet: SURFACES
+    if (rule === "line" && key === "donut") return { key, name: "SURFACES", kana: "ひょうめん" };
     return views.find((entry) => entry.key === key) || null;
   }
 
@@ -15830,13 +15865,18 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // flat block rules on a surface without a graph model (GRAPH_OFF_GLUINGS) show the map and the
   // second screen (the blocks as squares) but not the third screen, GRAPH, nor GRAPH RULES.
   /** @type {Logic["screenOff"]} */
-  function screenOff(rule, edge, view, gluing, lineRule) {
+  function screenOff(rule, edge, view, gluing, lineRule, lineCard) {
     if (view === "rules") return rulesKey(rule, edge, gluing, lineRule).why;  // (GRAPH RULES, round 42)
-    // 1D AUTOMATA (2026-12-07): no surfaces; GRAPH under rule 90 (round 3 of the world), a card under
-    // every other rule (lineGraphOff); `lineRule` the automaton's rule, `edge` the row's (rulesKey)
+    // 1D AUTOMATA (2026-12-07): GRAPH under rule 90 (round 3 of the world), a card under every other
+    // rule (lineGraphOff); `lineRule` the automaton's rule, `edge` the row's (rulesKey). Its surfaces
+    // (2026-12-10): the card lineSurfaceCard gives (`lineCard`, the part asks it with the room)
     if (rule === "line") {
       if (view === "map") return null;
-      if (view !== "organism") return LINE_NO_SURFACES;
+      if (view === "donut") {
+        if (lineCard === undefined) throw new Error("screenOff: the surfaces of a row need lineSurfaceCard's answer");
+        return lineCard.off;
+      }
+      if (view !== "organism") throw new Error("no screen " + view + " under 1D AUTOMATA");
       if (!LINE_GRAPH_EDGES.includes(edge)) throw new Error("no graph of a row with the edge " + edge);
       return lineRule === undefined ? LINE_GRAPH_OFF.graph : lineGraphOff(lineRule, "graph");
     }
@@ -15863,9 +15903,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // (the agent's choices of the surfaces and the words, theirs to change)
   //   { label, act: "lineRule", rule } - 1D AUTOMATA under a rule without a graph (`lineRule`, round 2
   //     of the world): rule 90, as the row RULE sets it.
+  //   { label, act: "lineShape", shape } - the surfaces of 1D AUTOMATA in the pyramid: FIXED WIDTH;
+  //   { label, act: "lineSurface", surface } - a surface a row is not put on, or one too fine for this
+  //     screen: the first of the row's edge that it takes (lineSurfaceCard gives both, `lineCard`).
   /** @type {Logic["offAction"]} */
-  function offAction(rule, edge, view, gluing, universe = false, lineRule) {
+  function offAction(rule, edge, view, gluing, universe = false, lineRule, lineCard) {
     if (universe) return universeOff(view) ? { label: "SHOW GRAPH RULES", act: "view", view: "rules" } : null;
+    if (rule === "line" && view === "donut") return lineCard ? lineCard.go : null;
     if (rule === "line") {
       const graphs = view === "organism" || view === "rules";
       return graphs && lineRule !== undefined && lineGraphOff(lineRule, "graph") ? { label: "SHOW RULE 90", act: "lineRule", rule: LINE_GRAPH_RULE } : null;
@@ -15967,22 +16011,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // ---- 1D AUTOMATA (2026-12-07, stage 3 of the developer's request; docs/rules-1d-automata.md)
 
-  // Its screens: the map, GRAPH and GRAPH RULES; no second screen (the developer: "no surfaces view is
-  // needed"), so left and right go from the map to GRAPH. GRAPH and GRAPH RULES draw rule 90's graph
-  // (round 3 of the world) and show a card under every other rule (lineGraphOff).
-  const LINE_SCREENS = ["map", "organism", "rules"];
+  // Its screens: the map, SURFACES (since 2026-12-10, stage 3 of its surfaces; the developer had said
+  // "no surfaces view is needed" on 2026-12-07 and asked for one on 2026-12-08), GRAPH and GRAPH RULES.
+  // GRAPH and GRAPH RULES draw rule 90's graph (round 3 of the world) and show a card under every other
+  // rule (lineGraphOff); SURFACES shows a card in the pyramid (lineSurfaceCard).
+  const LINE_SCREENS = ["map", "donut", "organism", "rules"];
   // The screens a world has, in their order (left and right go through these): the mode WOLFRAM the
-  // map and GRAPH RULES, 1D AUTOMATA the map, GRAPH and GRAPH RULES, every other world all four; with
-  // SURFACES off (`surfaces` false, 2026-12-08) none has the second screen.
+  // map and GRAPH RULES, every other world all four; with SURFACES off (`surfaces` false, 2026-12-08)
+  // none has the second screen.
   /** @type {Logic["worldViews"]} */
   const worldViews = (views, world, surfaces = true) => {
     if (world === "wolfram") return universeViews(views);
-    if (world === "line") return views.filter((entry) => LINE_SCREENS.includes(entry.key));
     if (!MENU_WORLDS.includes(/** @type {MenuWorld} */ (world))) throw new Error("worldViews: no world " + world);
-    return surfaces ? views.slice() : views.filter((entry) => entry.key !== "donut");
+    const own = world === "line" ? views.filter((entry) => LINE_SCREENS.includes(entry.key)) : views.slice();
+    return surfaces ? own : own.filter((entry) => entry.key !== "donut");
   };
-  // Why there is no second screen under 1D AUTOMATA (a key or a link that asks for it).
-  const LINE_NO_SURFACES = "1D automata have no surfaces screen: the world is one row of cells, and its picture is its history, row under row, on the map. To the right of the map is GRAPH.";
   // ---- GRAPH and GRAPH RULES of 1D AUTOMATA (round 3 of the world, 2026-12-07): rule 90's graph of
   // two rows (wolframs_game_of_life.model_elementary; linegraph.js, app-linegraph.js)
 
@@ -16576,7 +16619,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // ---- The surfaces of 1D AUTOMATA (stage 2 of SURFACES under the world, 2026-12-09; the reference
   // retro_game.line_forms, the shapes and slots lineforms.js, the words data.lineSurfaces). The
-  // screen itself is stage 3; until then worldViews and screenOff still say LINE_NO_SURFACES.
+  // screen (stage 3, 2026-12-10) is app-linesurface.js; what it shows is lineSurfaceCard below.
 
   // Why a surface (a key of forms.FORMS, or "tube") cannot be chosen, or null where it can. Under
   // another world only the tube is refused (it is 1D AUTOMATA's own). Under 1D AUTOMATA, in this
@@ -16632,6 +16675,93 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // 0.18 and at most half a row (the research's prototype).
   /** @type {Logic["lineMarkHalf"]} */
   const lineMarkHalf = (patch) => Math.max(0.18, Math.min(0.5, 2.5 / patch));
+
+  // ---- the screen SURFACES of 1D AUTOMATA (stage 3, 2026-12-10)
+
+  /** @param {Record<string, string>} names @param {string} surface */
+  const showWords = (names, surface) => "SHOW THE " + String(names[surface]).toUpperCase();
+
+  // The surfaces up and down go through for a row: those of its edge (in the order of `words.surfaces`)
+  // whose patch facing the eye is LINE_LEAST.fixed CSS pixels or more on this screen (`patches`: the
+  // patch of each, lineForms.patchPixels); none in the pyramid.
+  /** @type {Logic["lineSurfaceChoices"]} */
+  function lineSurfaceChoices(shape, edge, patches, words) {
+    if (shape === "pyramid") return [];
+    return words.surfaces.filter((surface) => words.edges[surface] === edge && (patches[surface] ?? 0) >= LINE_LEAST.fixed);
+  }
+
+  // What the screen SURFACES shows for a row (the agent's choices, theirs to change): `asked` the
+  // surface chosen (the row of SURFACES, up and down; a key of forms.FORMS or "tube"), `row` the row
+  // ({ shape, edge, width }), `patches` the patch facing the eye of every surface of the row's edge on
+  // this screen. In this order:
+  //   - the pyramid: its card (the developer's answer 1, FIXED WIDTH only) and the button FIXED WIDTH;
+  //   - a surface a row is not put on (the Klein bottles, the developer's answer 4, "with a card that
+  //     says why"; two donuts, two rooms, the open sheet): its card and a button to the first surface of
+  //     the row's edge that this screen takes;
+  //   - else the surface lineSurfaceFor gives (the one asked while it shows the row's edge, else the
+  //     edge's first), with the card of a width too fine for this screen (lineSurfaceOff) and a button
+  //     to another surface of the edge that this screen takes, where there is one.
+  // `surface` is what is drawn (null on a card), `off` the card's words, `go` its button (offAction).
+  /** @type {Logic["lineSurfaceCard"]} */
+  function lineSurfaceCard(asked, row, patches, words) {
+    if (row.shape === "pyramid") {
+      return { surface: null, off: words.pyramid, go: { label: words.pyramidButton, act: "lineShape", shape: "fixed" } };
+    }
+    const choices = lineSurfaceChoices(row.shape, row.edge, patches, words);
+    if (Object.prototype.hasOwnProperty.call(words.refused, asked)) {
+      const to = choices[0];
+      return { surface: null, off: words.refused[asked], go: to === undefined ? null : { label: showWords(words.names, to), act: "lineSurface", surface: to } };
+    }
+    const shown = /** @type {string} */ (lineSurfaceFor(asked, row.shape, row.edge, words));
+    const off = lineSurfaceOff(shown, "line", { ...row, patch: patches[shown] ?? 0 }, words);
+    if (off === null) return { surface: shown, off: null, go: null };
+    const to = choices.find((surface) => surface !== shown);
+    return { surface: null, off, go: to === undefined ? null : { label: showWords(words.names, to), act: "lineSurface", surface: to } };
+  }
+
+  // At the speed MAX the surface is written a whole pass at a time, one picture held LINE_PAGE_HOLD
+  // (the agent's choice, as the map's pages at MAX, 2026-12-08: the developer, "it shouldn't be
+  // rendered line by line, but screen by screen"): the generations to make now at generation `t` on a
+  // surface of `rows` slots, `held` milliseconds after the pass shown was made, `ended` where the run
+  // died or stands still. A pass not yet whole (the first, after one back, MAX chosen in the middle)
+  // is filled at once, so that the mark lies at the end of the surface's rows; then a whole pass of
+  // `rows` generations, which rewrites every slot in one picture.
+  /** @type {Logic["lineSurfaceMaxSteps"]} */
+  function lineSurfaceMaxSteps(t, rows, ended, held) {
+    if (!Number.isInteger(rows) || rows < 1) throw new Error("lineSurfaceMaxSteps: a surface of " + rows + " rows");
+    if (!(t >= 0)) throw new Error("lineSurfaceMaxSteps: generation " + t);
+    if (ended) return 1;
+    const end = rows * (Math.floor(t / rows) + 1) - 1;
+    if (t < end) return end - t;
+    return held >= LINE_PAGE_HOLD ? rows : 0;
+  }
+
+  // The camera of the surfaces (the agent's choices, from the research's prototype, theirs to change):
+  // radians a drag of one CSS pixel turns it, how far it tips at most, and the zoom's bounds. It turns
+  // only while dragged (the developer gets motion sick); the key 0 sets it back to the opening turn.
+  const LINE_SURFACE_TURN = Object.freeze({ perPixel: 0.008, pitchMost: 1.5, zoomLeast: 0.5, zoomMost: 6 });
+  // The opening turn of a surface tipped by `tilt` radians (lineForms.OPENING_TILT; the research's
+  // prototype): the tube and the donut seen a little from above, so that the tube's top rim reads and
+  // its inside shows through it in shadow; a sheet leaned back, its top away from the eye. (cube.js's
+  // turn: a positive pitch brings the top towards the eye, so that it is seen from above.)
+  /** @type {Logic["lineSurfaceOpening"]} */
+  function lineSurfaceOpening(surface, tilt) {
+    switch (surface) {
+      case "tube": case "donut": return { yaw: 0, pitch: tilt, zoom: 1 };
+      case "sheet": case "walled": return { yaw: 0, pitch: -tilt, zoom: 1 };
+      default: throw new Error("not a surface of a row: " + surface);
+    }
+  }
+  // The camera after a drag of (dx, dy) CSS pixels, a zoom by `factor` (1: none): bounded.
+  /** @type {Logic["lineSurfaceTurned"]} */
+  function lineSurfaceTurned(camera, dx, dy, factor) {
+    const t = LINE_SURFACE_TURN;
+    return {
+      yaw: camera.yaw + dx * t.perPixel,
+      pitch: Math.max(-t.pitchMost, Math.min(t.pitchMost, camera.pitch + dy * t.perPixel)),
+      zoom: Math.max(t.zoomLeast, Math.min(t.zoomMost, camera.zoom * factor)),
+    };
+  }
 
   // The start a switch of the shape opens (the developer's split, confirmed): the rule (lineRuleFor)
   // and a map of it in that shape where there is one, else null and the page makes a first row of the
@@ -17411,7 +17541,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab,
     sideFor, nextForm, formForEdge, formForRule, pieceBounds, stampView, placeWhere, ghostCells, ruleKind, ruleStart, viewWords, blockMark, blockTurnWords, blockMost, blockWindowSize, blockWindowAt, blockZoom, blockDetail, seamPieces, ruleWords, screenOff, offAction, mapEdge, cubeWindowAt, viewAfter,
     CUBE_WINDOWS, CUBE_WINDOW_START, CUBE_WHOLE_UP_TO, cubeWindows, cubeWindowStart, cubeWindowAfter, cubeGraphMarks,
-    LINE_SCREENS, worldViews, LINE_NO_SURFACES, LINE_GRAPH_OFF, LINE_LEAST, LINE_MOST, lineLayout, lineWidths, lineTap,
+    LINE_SCREENS, worldViews, LINE_GRAPH_OFF, LINE_LEAST, LINE_MOST, lineLayout, lineWidths, lineTap,
     // (the view of 2026-12-07, late: pages, the pyramid's view, its blocks, its cap)
     linePage, lineLook, LINE_PAGE_HOLD, lineMaxSteps, LINE_CAP, LINE_OFF, LINE_FAR, LINE_NEAR, LINE_HIT, lineSnap, lineStartView, lineOffsets, lineDragView, lineZoomAt, lineShowAll,
     lineRowsShown, lineWhereWords, lineAllButton, LINE_KUROI, lineShade, lineWideStart, lineCapped, lineCapWords, LINE_GRAPH_RULES, lineGraphChoices, plateWorld,
@@ -17428,6 +17558,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     lineAlive,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf,
+    // (its screen, stage 3, 2026-12-10)
+    lineSurfaceChoices, lineSurfaceCard, lineSurfaceMaxSteps, LINE_SURFACE_TURN, lineSurfaceTurned, lineSurfaceOpening,
   };
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -20368,6 +20500,588 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.cube = { FAR, EYE, turnOf, projector, create, drawArrows, placeOn };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script id="script-linesurface">
+// Drawing the screen SURFACES of 1D AUTOMATA (stage 3 of its surfaces, 2026-12-10): a run of a row of
+// fixed width painted on a tube, a donut or a sheet, the patch between four corners filled with the
+// state of its cell (the developer: "paint the surface, the rectangle between 4 nodes"). It computes
+// nothing about the run or the surface: the places and normals of the surface are lineforms.js's
+// (held to retro_game.line_forms), which generation lies on which slot is lineforms.js's too, and
+// the part (app-linesurface.js) hands this file the bytes of the state picture, the colours of the
+// look, the camera and the place of the mark.
+//
+// How (the research's 5.4 and the developer's choice of 2026-12-09, "if STATE PICTURE is faster, I
+// prefer that"): the state picture, one byte per patch in a small image of W x T (a texture of
+// integers, read cell by cell without smoothing), laid on a coarse surface (a tube 96 pieces round,
+// a donut 96 x 192, a sheet two triangles), drawn by WebGL2 at the screen's own pixels with a depth
+// buffer, so that the far side is hidden; a step writes one row of the picture. Without WebGL2 a
+// plain canvas paints every patch, the far ones first, the back faces in the look's shadow.
+//
+// The camera stands still unless the person drags (the developer gets motion sick): a turn (yaw
+// round the upright axis, then a tip; cube.js's turnOf), a zoom, seen from EYE radii away (nearer is
+// larger, as cube.js), fitted once at the opening turn (`fitOf`) and kept while turned. A patch is
+// mixed towards the ground as it turns away from the eye (depth, never a state; not in a plain look,
+// which is black and white).
+(function (root) {
+  "use strict";
+
+  const EYE = 3.4;           // the eye's distance from the middle, in radii of what is shown (as cube.js)
+  const PIECES_ROUND = 96;   // pieces of the coarse surface round a circle (the research's prototype)
+  const PIECES_ALONG = 192;  // pieces of the donut round its large circle, at most
+  const MARK_LIFT = 0.25;    // cells the mark lies off the surface (the research's 5.3)
+  const MARK_BEYOND = 1.2;   // cells the mark reaches beyond a sheet's long edges
+  const MARK_PIECES = 128;   // pieces of the band of the mark round a ring, at most
+  const WALL = { from: 0.15, to: 0.75, lift: 0.04 };  // a wall's bar beside the row's end, in cells
+  const SEAM = { from: 0.2, to: 0.42, lift: 0.02 };   // the dashes of a sheet's cut ring, in cells
+
+  // the projection, the same in both programs: a place turned (q), seen from the eye at uEye on the
+  // axis towards it; x and y in device pixels from the canvas's top left, divided by w (nearer is
+  // larger), handed on multiplied by w so that the patches are laid on without bending
+  const PROJECT = `
+uniform vec3 uAcross;
+uniform vec3 uUp;
+uniform vec3 uTowards;
+uniform vec2 uCentre;
+uniform float uScale;
+uniform vec2 uSize;
+uniform float uRadius;
+uniform float uEye;
+vec3 turnedOf(vec3 p) { return vec3(dot(uAcross, p), dot(uUp, p), dot(uTowards, p)); }
+vec4 projected(vec3 q) {
+  float w = (uEye - q.z) / uEye;
+  float x = uCentre.x + uScale * q.x / w;
+  float y = uCentre.y - uScale * q.y / w;
+  return vec4((2.0 * x / uSize.x - 1.0) * w, (1.0 - 2.0 * y / uSize.y) * w, -q.z / (uRadius * 1.05) * w, w);
+}`;
+  const VERTEX = `#version 300 es
+in vec3 aPlace;
+in vec3 aNormal;
+in vec2 aCorner;
+${PROJECT}
+out float vFacing;
+out vec2 vCorner;
+void main() {
+  vec3 q = turnedOf(aPlace);
+  gl_Position = projected(q);
+  vFacing = dot(turnedOf(aNormal), normalize(vec3(0.0, 0.0, uEye) - q));
+  vCorner = aCorner;
+}`;
+  const FRAGMENT = `#version 300 es
+precision highp float;
+precision highp usampler2D;
+in float vFacing;
+in vec2 vCorner;
+uniform usampler2D uStates;
+uniform vec2 uCells;
+uniform vec3 uGround;
+uniform vec3 uDead;
+uniform vec3 uAlive;
+uniform vec3 uUnwritten;
+uniform vec3 uGrid;
+uniform vec3 uInside;
+uniform float uGridShare;
+uniform float uShade;
+out vec4 outColour;
+void main() {
+  if (vFacing < 0.0) { outColour = vec4(uInside, 1.0); return; }
+  vec2 cell = floor(clamp(vCorner, vec2(0.0), uCells - 0.001));
+  uint s = texelFetch(uStates, ivec2(cell), 0).r;
+  vec3 c = s == 2u ? uUnwritten : (s == 1u ? uAlive : uDead);
+  vec2 inPatch = fract(vCorner);
+  if (uGridShare > 0.0 && (inPatch.x < uGridShare || inPatch.y < uGridShare)) c = uGrid;
+  float t = uShade > 0.5 ? 0.5 + 0.5 * clamp(vFacing, 0.0, 1.0) : 1.0;
+  outColour = vec4(mix(uGround, c, t), 1.0);
+}`;
+  const FLAT_VERTEX = `#version 300 es
+in vec3 aPlace;
+${PROJECT}
+void main() { gl_Position = projected(turnedOf(aPlace)); }`;
+  const FLAT_FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec3 uColour;
+out vec4 outColour;
+void main() { outColour = vec4(uColour, 1.0); }`;
+
+  const dot = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const rgb = (/** @type {number[]} */ c) => "rgb(" + c.map((v) => Math.round(v)).join(",") + ")";
+  const mixed = (/** @type {number[]} */ ground, /** @type {number[]} */ colour, /** @type {number} */ t) => colour.map((v, k) => ground[k] + (v - ground[k]) * t);
+
+  /** @param {WebGL2RenderingContext} gl @param {string} vertex @param {string} fragment */
+  function build(gl, vertex, fragment) {
+    const made = /** @type {WebGLProgram} */ (gl.createProgram());
+    for (const [kind, source] of /** @type {[number, string][]} */ ([[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]])) {
+      const shader = /** @type {WebGLShader} */ (gl.createShader(kind));
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(String(gl.getShaderInfoLog(shader)));
+      gl.attachShader(made, shader);
+    }
+    gl.linkProgram(made);
+    if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(String(gl.getProgramInfoLog(made)));
+    /** @type {Record<string, WebGLUniformLocation | null>} */
+    const uniforms = {};
+    for (let i = 0; i < gl.getProgramParameter(made, gl.ACTIVE_UNIFORMS); i++) {
+      const name = /** @type {WebGLActiveInfo} */ (gl.getActiveUniform(made, i)).name;
+      uniforms[name] = gl.getUniformLocation(made, name);
+    }
+    /** @type {Record<string, number>} */
+    const attributes = {};
+    for (let i = 0; i < gl.getProgramParameter(made, gl.ACTIVE_ATTRIBUTES); i++) {
+      const name = /** @type {WebGLActiveInfo} */ (gl.getActiveAttrib(made, i)).name;
+      attributes[name] = gl.getAttribLocation(made, name);
+    }
+    return { made, uniforms, attributes };
+  }
+
+  // ---- the shapes handed to the graphics card (or the plain canvas), made once per surface and width
+
+  // the coarse surface: (nu + 1) x (nv + 1) points, their normals and their (u, v), and the triangles
+  /** @param {LineSurfaceShape} s */
+  function meshOf(s) {
+    const nu = s.surface === "tube" || s.surface === "donut" ? Math.max(8, Math.min(s.width, PIECES_ROUND)) : 1;
+    const nv = s.surface === "donut" ? Math.min(s.rows, PIECES_ALONG) : 1;
+    const count = (nu + 1) * (nv + 1);
+    const places = new Float32Array(3 * count), normals = new Float32Array(3 * count), corners = new Float32Array(2 * count);
+    for (let j = 0; j <= nv; j++) {
+      for (let i = 0; i <= nu; i++) {
+        const k = j * (nu + 1) + i, u = s.width * i / nu, v = s.rows * j / nv;
+        places.set(s.place(u, v), 3 * k);
+        normals.set(s.normal(u, v), 3 * k);
+        corners.set([u, v], 2 * k);
+      }
+    }
+    const index = new Uint32Array(6 * nu * nv);
+    for (let j = 0; j < nv; j++) {
+      for (let i = 0; i < nu; i++) {
+        const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1;
+        index.set([a, b, d, a, d, c], 6 * (j * nu + i));
+      }
+    }
+    return { places, normals, corners, index, triangles: 2 * nu * nv };
+  }
+
+  // A point of the surface at (u, v), moved `out` cells along its normal; beyond a sheet's long edges
+  // (u below 0 or above the width) the sheet goes on flat.
+  /** @param {LineSurfaceShape} s @param {number} u @param {number} v @param {number} out */
+  function lifted(s, u, v, out) {
+    const p = s.place(u, v), n = s.normal(Math.min(s.width, Math.max(0, u)), v);
+    return [p[0] + n[0] * out, p[1] + n[1] * out, p[2] + n[2] * out];
+  }
+
+  // quads [a, b, c, d] as triangles
+  /** @param {number[][][]} quads */
+  function triangles(quads) {
+    const out = new Float32Array(18 * quads.length);
+    quads.forEach((q, i) => out.set([...q[0], ...q[1], ...q[2], ...q[0], ...q[2], ...q[3]], 18 * i));
+    return out;
+  }
+
+  // The edges of a sheet: the walls (a solid bar beside each end of the row, the look's rock grey) and
+  // the cut ring of a sheet that wraps round (two dashed lines, told by line as on the map).
+  /** @param {LineSurfaceShape} s */
+  function edgeQuads(s) {
+    /** @type {number[][][]} */
+    const quads = [];
+    if (s.surface === "walled") {
+      for (const [from, to] of [[-WALL.to, -WALL.from], [s.width + WALL.from, s.width + WALL.to]]) {
+        quads.push([lifted(s, from, 0, WALL.lift), lifted(s, to, 0, WALL.lift), lifted(s, to, s.rows, WALL.lift), lifted(s, from, s.rows, WALL.lift)]);
+      }
+    } else if (s.surface === "sheet") {
+      const dash = Math.max(1, Math.round(s.rows / 60));
+      for (const [from, to] of [[-SEAM.to, -SEAM.from], [s.width + SEAM.from, s.width + SEAM.to]]) {
+        for (let v = 0; v < s.rows; v += 2 * dash) {
+          const end = Math.min(s.rows, v + dash);
+          quads.push([lifted(s, from, v, SEAM.lift), lifted(s, to, v, SEAM.lift), lifted(s, to, end, SEAM.lift), lifted(s, from, end, SEAM.lift)]);
+        }
+      }
+    }
+    return quads;
+  }
+
+  // The mark of the write place: a band across the whole row at the border `v`, `half` rows to each
+  // side, lifted off the surface; beyond a sheet's long edges by MARK_BEYOND cells.
+  /** @param {LineSurfaceShape} s @param {number} v @param {number} half */
+  function markQuads(s, v, half) {
+    const open = s.surface === "sheet" || s.surface === "walled";
+    const from = open ? -MARK_BEYOND : 0, to = open ? s.width + MARK_BEYOND : s.width;
+    const pieces = open ? 1 : Math.max(8, Math.min(s.width, MARK_PIECES));
+    /** @type {number[][][]} */
+    const quads = [];
+    for (let i = 0; i < pieces; i++) {
+      const a = from + (to - from) * i / pieces, b = from + (to - from) * (i + 1) / pieces;
+      quads.push([lifted(s, a, v - half, MARK_LIFT), lifted(s, b, v - half, MARK_LIFT), lifted(s, b, v + half, MARK_LIFT), lifted(s, a, v + half, MARK_LIFT)]);
+    }
+    return quads;
+  }
+
+  // ---- a drawer for one canvas: WebGL2 where it works, else the plain canvas
+
+  /** @param {HTMLCanvasElement} canvas */
+  function create(canvas) {
+    /** @type {WebGL2RenderingContext | null} */
+    let gl = null;
+    /** @type {ReturnType<typeof build> | null} */
+    let surfaceProgram = null;
+    /** @type {ReturnType<typeof build> | null} */
+    let flatProgram = null;
+    try {
+      // tried on a canvas of its own first: a canvas that once gave a WebGL context gives no plain
+      // one, and the plain one is needed where the shaders do not build (as cube.js)
+      const trial = document.createElement("canvas").getContext("webgl2");
+      if (trial) {
+        build(trial, VERTEX, FRAGMENT);
+        build(trial, FLAT_VERTEX, FLAT_FRAGMENT);
+        // (no smoothing of the edges, as the research's prototype measured: the patches are flat fills,
+        // and smoothing by the graphics card costs a painting several times over where it paints by software)
+        gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: true, preserveDrawingBuffer: true });
+      }
+      if (gl) {
+        surfaceProgram = build(gl, VERTEX, FRAGMENT);
+        flatProgram = build(gl, FLAT_VERTEX, FLAT_FRAGMENT);
+      }
+    } catch {
+      gl = null;
+    }
+    const plain = gl ? null : canvas.getContext("2d");
+    let width = 0, height = 0, ratio = 1;
+    /** @type {LineSurfaceShape | null} */
+    let shape = null;
+    /** @type {Uint8Array} the state picture as it was handed over: rows x width bytes, slot k at k * width */
+    let bytes = new Uint8Array(0);
+    /** @type {any} what the graphics card holds of the shape */
+    let made = null;
+    /** @type {{ key: string, screen: Float32Array, order: Int32Array, facing: Float32Array, depth: Float32Array, edges: { q: number[][], depth: number }[] } | null} */
+    let projected = null;  // the plain canvas: the patches projected, far first (while the camera stays)
+
+    function resize() {
+      ratio = root.devicePixelRatio || 1;
+      width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+      height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+    }
+
+    // A new surface or width: its coarse surface, its edges and an empty state picture (every slot
+    // unwritten until the part writes them).
+    /** @param {LineSurfaceShape} s */
+    function setShape(s) {
+      shape = s;
+      bytes = new Uint8Array(s.width * s.rows);
+      projected = null;
+      if (!gl) {
+        made = null;
+        return;
+      }
+      const g = gl;
+      const buffer = (/** @type {BufferSource} */ data, /** @type {number} */ target = g.ARRAY_BUFFER) => {
+        const b = /** @type {WebGLBuffer} */ (g.createBuffer());
+        g.bindBuffer(target, b);
+        g.bufferData(target, data, g.STATIC_DRAW);
+        return b;
+      };
+      if (made) {
+        for (const key of ["places", "normals", "corners", "index", "edges", "mark"]) g.deleteBuffer(made[key]);
+        g.deleteTexture(made.texture);
+      }
+      const mesh = meshOf(s);
+      const edges = triangles(edgeQuads(s));
+      made = {
+        places: buffer(mesh.places), normals: buffer(mesh.normals), corners: buffer(mesh.corners),
+        index: buffer(mesh.index, g.ELEMENT_ARRAY_BUFFER), count: mesh.index.length, triangles: mesh.triangles,
+        edges: buffer(edges), edgeCount: edges.length / 3, mark: g.createBuffer(), markKey: "", markCount: 0,
+        texture: g.createTexture(),
+      };
+      g.bindTexture(g.TEXTURE_2D, made.texture);
+      g.pixelStorei(g.UNPACK_ALIGNMENT, 1);
+      g.texImage2D(g.TEXTURE_2D, 0, g.R8UI, s.width, s.rows, 0, g.RED_INTEGER, g.UNSIGNED_BYTE, bytes);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.NEAREST);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.NEAREST);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+    }
+
+    // The bytes of one slot (`row`, the width's bytes) written into the state picture: a step writes one.
+    /** @param {number} slot @param {Uint8Array} row */
+    function writeSlot(slot, row) {
+      if (!shape) throw new Error("no surface to write on");
+      bytes.set(row, slot * shape.width);
+      if (gl && made) {
+        gl.bindTexture(gl.TEXTURE_2D, made.texture);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, slot, shape.width, 1, gl.RED_INTEGER, gl.UNSIGNED_BYTE, row);
+      }
+    }
+
+    // The whole state picture at once (a new run, a new surface).
+    /** @param {Uint8Array} all */
+    function writeAll(all) {
+      if (!shape) throw new Error("no surface to write on");
+      bytes.set(all);
+      if (gl && made) {
+        gl.bindTexture(gl.TEXTURE_2D, made.texture);
+        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, shape.width, shape.rows, gl.RED_INTEGER, gl.UNSIGNED_BYTE, bytes);
+      }
+    }
+
+    // where a place of the surface is drawn: [x, y] in device pixels of the canvas, how far towards the
+    // eye; and how much a normal there faces the eye
+    /** @param {LineSurfaceScene} scene */
+    function projector(scene) {
+      const turn = root.RetroLife.cube.turnOf(scene.camera.yaw, scene.camera.pitch);
+      const k = scene.fit.scale * scene.camera.zoom * ratio;
+      const cx = scene.fit.x * ratio, cy = scene.fit.y * ratio;
+      const eye = EYE * scene.radius;
+      /** @param {number[]} p */
+      const at = (p) => {
+        const z = dot(turn.towards, p), w = (eye - z) / eye;
+        return [cx + k * dot(turn.across, p) / w, cy - k * dot(turn.up, p) / w, z];
+      };
+      /** @param {number[]} p @param {number[]} n */
+      const facing = (p, n) => {
+        const q = [dot(turn.across, p), dot(turn.up, p), dot(turn.towards, p)];
+        const to = [-q[0], -q[1], eye - q[2]];
+        return (dot(turn.across, n) * to[0] + dot(turn.up, n) * to[1] + dot(turn.towards, n) * to[2]) / Math.hypot(to[0], to[1], to[2]);
+      };
+      return { turn, at, facing };
+    }
+
+    // The fit of the shape at a turn (the opening one): where the surface lies, seen from the eye at
+    // one pixel a cell, so that the part scales it into its room and keeps that while it is turned.
+    /** @param {LineSurfaceCamera} camera @param {number} radius */
+    function fitOf(camera, radius) {
+      const s = /** @type {LineSurfaceShape} */ (shape);
+      const turn = root.RetroLife.cube.turnOf(camera.yaw, camera.pitch);
+      const eye = EYE * radius;
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      const su = Math.min(s.width, 96), sv = Math.min(s.rows, 96);
+      for (let i = 0; i <= su; i++) {
+        for (let j = 0; j <= sv; j++) {
+          const p = s.place(s.width * i / su, s.rows * j / sv);
+          const w = (eye - dot(turn.towards, p)) / eye;
+          const x = dot(turn.across, p) / w, y = dot(turn.up, p) / w;
+          x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        }
+      }
+      return { left: x0, right: x1, low: y0, high: y1 };
+    }
+
+    /** @param {LineSurfaceScene} scene */
+    function drawWithGl(scene) {
+      const g = /** @type {WebGL2RenderingContext} */ (gl);
+      const s = /** @type {LineSurfaceShape} */ (shape);
+      const program = /** @type {ReturnType<typeof build>} */ (surfaceProgram);
+      const flat = /** @type {ReturnType<typeof build>} */ (flatProgram);
+      const ground = scene.ground.map((v) => v / 255);
+      g.viewport(0, 0, width, height);
+      g.clearColor(ground[0], ground[1], ground[2], 1);
+      g.clearDepth(1);
+      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      g.enable(g.DEPTH_TEST);
+      g.depthFunc(g.LEQUAL);
+      const turn = root.RetroLife.cube.turnOf(scene.camera.yaw, scene.camera.pitch);
+      /** @param {ReturnType<typeof build>} p */
+      const camera = (p) => {
+        const u = p.uniforms;
+        g.uniform3fv(u.uAcross, turn.across);
+        g.uniform3fv(u.uUp, turn.up);
+        g.uniform3fv(u.uTowards, turn.towards);
+        g.uniform2f(u.uCentre, scene.fit.x * ratio, scene.fit.y * ratio);
+        g.uniform1f(u.uScale, scene.fit.scale * scene.camera.zoom * ratio);
+        g.uniform2f(u.uSize, width, height);
+        g.uniform1f(u.uRadius, scene.radius);
+        g.uniform1f(u.uEye, EYE * scene.radius);
+      };
+      /** @param {ReturnType<typeof build>} p @param {string} name @param {WebGLBuffer} buffer @param {number} size */
+      const attribute = (p, name, buffer, size) => {
+        const at = p.attributes[name];
+        if (at === undefined || at < 0) return;
+        g.bindBuffer(g.ARRAY_BUFFER, buffer);
+        g.enableVertexAttribArray(at);
+        g.vertexAttribPointer(at, size, g.FLOAT, false, 0, 0);
+      };
+      const colour = (/** @type {number[]} */ c) => c.map((v) => v / 255);
+      g.useProgram(program.made);
+      camera(program);
+      const u = program.uniforms;
+      g.uniform3fv(u.uGround, ground);
+      g.uniform3fv(u.uDead, colour(scene.inks.byState[0]));
+      g.uniform3fv(u.uAlive, colour(scene.inks.byState[1]));
+      g.uniform3fv(u.uUnwritten, colour(scene.inks.byState[2]));
+      g.uniform3fv(u.uGrid, colour(scene.inks.grid));
+      g.uniform3fv(u.uInside, colour(scene.inks.inside));
+      g.uniform1f(u.uGridShare, scene.grid);
+      g.uniform1f(u.uShade, scene.shade ? 1 : 0);
+      g.uniform2f(u.uCells, s.width, s.rows);
+      g.activeTexture(g.TEXTURE0);
+      g.bindTexture(g.TEXTURE_2D, made.texture);
+      g.uniform1i(u.uStates, 0);
+      attribute(program, "aPlace", made.places, 3);
+      attribute(program, "aNormal", made.normals, 3);
+      attribute(program, "aCorner", made.corners, 2);
+      g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, made.index);
+      g.drawElements(g.TRIANGLES, made.count, g.UNSIGNED_INT, 0);
+      for (const name of ["aNormal", "aCorner"]) {
+        const at = program.attributes[name];
+        if (at !== undefined && at >= 0) g.disableVertexAttribArray(at);
+      }
+      g.useProgram(flat.made);
+      camera(flat);
+      if (made.edgeCount) {
+        attribute(flat, "aPlace", made.edges, 3);
+        g.uniform3fv(flat.uniforms.uColour, colour(scene.inks.wall));
+        g.drawArrays(g.TRIANGLES, 0, made.edgeCount);
+      }
+      if (scene.mark) {
+        const key = scene.mark.v + "|" + scene.mark.half;
+        if (made.markKey !== key) {
+          const band = triangles(markQuads(s, scene.mark.v, scene.mark.half));
+          g.bindBuffer(g.ARRAY_BUFFER, made.mark);
+          g.bufferData(g.ARRAY_BUFFER, band, g.DYNAMIC_DRAW);
+          made.markKey = key;
+          made.markCount = band.length / 3;
+        }
+        attribute(flat, "aPlace", made.mark, 3);
+        g.uniform3fv(flat.uniforms.uColour, colour(scene.inks.mark));
+        g.drawArrays(g.TRIANGLES, 0, made.markCount);
+      }
+    }
+
+    // The plain canvas: every patch projected (once while the camera, the room and the surface stay),
+    // painted far first; the walls and the seam among them; the mark last, its pieces that face the eye.
+    /** @param {LineSurfaceScene} scene */
+    function drawPlain(scene) {
+      const c = /** @type {CanvasRenderingContext2D} */ (plain);
+      const s = /** @type {LineSurfaceShape} */ (shape);
+      const { turn, at, facing: facingAt } = projector(scene);
+      const key = [scene.camera.yaw, scene.camera.pitch, scene.camera.zoom, scene.fit.x, scene.fit.y, scene.fit.scale, width, height].join("|");
+      if (!projected || projected.key !== key) {
+        const n = s.width * s.rows;
+        const corner = new Float32Array(2 * (s.width + 1) * (s.rows + 1));
+        const depthOf = new Float32Array((s.width + 1) * (s.rows + 1));
+        for (let k = 0; k <= s.rows; k++) {
+          for (let cell = 0; cell <= s.width; cell++) {
+            const p = at(s.place(cell, k));
+            const i = k * (s.width + 1) + cell;
+            corner[2 * i] = p[0];
+            corner[2 * i + 1] = p[1];
+            depthOf[i] = p[2];
+          }
+        }
+        const screen = new Float32Array(8 * n), facing = new Float32Array(n), depth = new Float32Array(n);
+        for (let k = 0; k < s.rows; k++) {
+          for (let cell = 0; cell < s.width; cell++) {
+            const patch = k * s.width + cell;
+            const ids = [k * (s.width + 1) + cell, k * (s.width + 1) + cell + 1, (k + 1) * (s.width + 1) + cell + 1, (k + 1) * (s.width + 1) + cell];
+            ids.forEach((i, q) => {
+              screen[8 * patch + 2 * q] = corner[2 * i];
+              screen[8 * patch + 2 * q + 1] = corner[2 * i + 1];
+            });
+            depth[patch] = (depthOf[ids[0]] + depthOf[ids[1]] + depthOf[ids[2]] + depthOf[ids[3]]) / 4;
+            facing[patch] = facingAt(s.place(cell + 0.5, k + 0.5), s.normal(cell + 0.5, k + 0.5));
+          }
+        }
+        const order = Int32Array.from({ length: n }, (_, i) => i).sort((a, b) => depth[a] - depth[b]);
+        // the edges, by how far towards the eye they lie, painted among the patches
+        const edges = edgeQuads(s).map((q) => ({ q, depth: (dot(turn.towards, q[0]) + dot(turn.towards, q[2])) / 2 })).sort((a, b) => a.depth - b.depth);
+        projected = { key, screen, order, facing, depth, edges };
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = rgb(scene.ground);
+      c.fillRect(0, 0, width, height);
+      const steps = 8;  // shades by facing, as the drawing with WebGL
+      const fills = scene.inks.byState.map((ink) => Array.from({ length: steps + 1 }, (_, i) => rgb(scene.shade ? mixed(scene.ground, ink, 0.5 + 0.5 * i / steps) : ink)));
+      const inside = rgb(scene.inks.inside);
+      const grid = rgb(scene.inks.grid);
+      const { screen, order, facing, depth, edges } = projected;
+      c.lineWidth = Math.max(0.6, 0.6 * ratio);
+      c.strokeStyle = grid;
+      const edgeFill = rgb(scene.inks.wall);
+      let e = 0;
+      const paintQuad = (/** @type {number[][]} */ q, /** @type {string} */ fill) => {
+        c.fillStyle = fill;
+        c.beginPath();
+        q.forEach((p, i) => {
+          const xy = at(p);
+          if (i) c.lineTo(xy[0], xy[1]); else c.moveTo(xy[0], xy[1]);
+        });
+        c.closePath();
+        c.fill();
+      };
+      for (let i = 0; i < order.length; i++) {
+        const k = order[i];
+        while (e < edges.length && edges[e].depth <= depth[k]) paintQuad(edges[e++].q, edgeFill);
+        const f = facing[k];
+        c.fillStyle = f < 0 ? inside : fills[bytes[k]][Math.round(Math.max(0, Math.min(1, f)) * steps)];
+        c.beginPath();
+        c.moveTo(screen[8 * k], screen[8 * k + 1]);
+        c.lineTo(screen[8 * k + 2], screen[8 * k + 3]);
+        c.lineTo(screen[8 * k + 4], screen[8 * k + 5]);
+        c.lineTo(screen[8 * k + 6], screen[8 * k + 7]);
+        c.closePath();
+        c.fill();
+        if (scene.grid > 0 && f >= 0) c.stroke();
+      }
+      while (e < edges.length) paintQuad(edges[e++].q, edgeFill);
+      if (scene.mark) {
+        const mark = rgb(scene.inks.mark);
+        const quads = markQuads(s, scene.mark.v, scene.mark.half);
+        const v = scene.mark.v;
+        quads.forEach((q, i) => {
+          const u = Math.min(s.width, Math.max(0, (i + 0.5) / quads.length * s.width));
+          if (facingAt(s.place(u, v), s.normal(u, v)) > -0.05) paintQuad(q, mark);
+        });
+      }
+    }
+
+    // Draws the surface (`scene`: the ground, the inks, whether to shade by facing, the camera, the
+    // fit, the radius of what is shown, the share of a patch the grid lines take, the mark's border and
+    // half width). Returns the milliseconds it took.
+    /** @param {LineSurfaceScene} scene */
+    function draw(scene) {
+      const begin = performance.now();
+      resize();
+      if (!shape) return 0;
+      if (gl) drawWithGl(scene);
+      else drawPlain(scene);
+      return performance.now() - begin;
+    }
+
+    // Where the point (u, v) of the surface is drawn, in CSS pixels of the canvas, and whether it faces the eye.
+    /** @param {LineSurfaceScene} scene @param {number} u @param {number} v */
+    function pointOf(scene, u, v) {
+      const s = /** @type {LineSurfaceShape} */ (shape);
+      const { at, facing } = projector(scene);
+      const p = at(s.place(u, v));
+      return { x: p[0] / ratio, y: p[1] / ratio, towards: p[2], facing: facing(s.place(u, v), s.normal(u, v)) };
+    }
+
+    // The colour drawn at (x, y) CSS pixels of the canvas, read back (for the page check).
+    /** @param {number} x @param {number} y */
+    function pixel(x, y) {
+      const px = Math.max(0, Math.min(width - 1, Math.round(x * ratio))), py = Math.max(0, Math.min(height - 1, Math.round(y * ratio)));
+      if (gl) {
+        const out = new Uint8Array(4);
+        gl.readPixels(px, height - 1 - py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, out);
+        return [out[0], out[1], out[2]];
+      }
+      return Array.from(/** @type {CanvasRenderingContext2D} */ (plain).getImageData(px, py, 1, 1).data.slice(0, 3));
+    }
+
+    return {
+      webgl: Boolean(gl), resize, setShape, writeSlot, writeAll, draw, pointOf, pixel, fitOf,
+      // the state picture as it was handed over (a copy), and the triangles of the coarse surface
+      held: () => bytes.slice(),
+      triangles: () => (made ? made.triangles : shape ? 2 * shape.width * shape.rows : 0),
+    };
+  }
+
+  root.RetroLife = root.RetroLife || {};
+  root.RetroLife.lineSurface = { create, EYE, PIECES_ROUND, PIECES_ALONG, MARK_LIFT, MARK_BEYOND };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -24800,6 +25514,7 @@ window.RetroLife.app.basics = function (ctx) {
       readOnly: state.readOnly, surfaces: state.surfaces,  // (2026-12-08; the picture alone is not kept)
       rulesPaint: state.rulesPaint,  // (GRAPH RULES' NORMAL / PLAIN, 2026-12-09)
       ringDrawing: state.ringDrawing,  // (the surfaces FINE / PIXEL, 2026-12-09)
+      lineSurface: state.lineSurface,  // (the surface of 1D AUTOMATA chosen, 2026-12-10)
       explained: state.explained, tutored: state.tutored, learned: Array.from(state.learned || []),
       // the mode WOLFRAM and its universe (round 48), or null
       universe: state.universe ? state.universe.key : null,
@@ -25032,6 +25747,7 @@ window.RetroLife.app.camera = function (ctx) {
   /** @type {CameraPart["fit"]} */
   function fit() {
     if (ctx.cubeOn()) ctx.resetCube();  // (Bounce Gas 3D: the whole cube, seen as the screens open it)
+    if (ctx.lineSurfaceOn() && state.view === "donut") ctx.resetLineSurface();  // (1D AUTOMATA's surfaces: the opening turn, 2026-12-10)
     state.camera = { x: state.world.width / 2, y: state.world.height / 2, scale: fitScale() };
     state.fitted = true;
     state.orbit.zoom = 1;
@@ -28921,12 +29637,14 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   // The rule, edge, gluing and automaton's rule the screens are decided by (logic.screenOff,
   // rulesKey, offAction): under 1D AUTOMATA the row's own edge (the pyramid's is "cone", which no
-  // form carries) and its rule's number.
+  // form carries) and its rule's number; on its surfaces (2026-12-10) what they show
+  // (logic.lineSurfaceCard, app-linesurface.js).
   /** @type {LineGraphPart["graphArgs"]} */
   function graphArgs() {
     const world = state.world;
-    if (world.rule !== "line") return { rule: world.rule, edge: forms.edgeOf(world.form), gluing: forms.gluing(world.form), lineRule: undefined };
-    return { rule: "line", edge: life.lineEdge(world), gluing: undefined, lineRule: run().rule };
+    if (world.rule !== "line") return { rule: world.rule, edge: forms.edgeOf(world.form), gluing: forms.gluing(world.form), lineRule: undefined, lineCard: undefined };
+    const lineCard = state.view === "donut" && ctx.lineSurfaceOn() ? ctx.lineSurfaceCardNow() : undefined;
+    return { rule: "line", edge: life.lineEdge(world), gluing: undefined, lineRule: run().rule, lineCard };
   }
 
   // the room of the picture: below the card at the top and, since the row NORMAL / PLAIN
@@ -29551,6 +30269,458 @@ window.RetroLife.app.lineGraph = function (ctx) {
           handPlain((camera, view, limits) => logic.zoomedCamera(camera, view, x, y, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey), limits));
         }, { passive: true });
       }
+    },
+  };
+};
+
+</script>
+<script id="script-app-linesurface">
+// the screen SURFACES of the fifth world, 1D AUTOMATA (stage 3 of its surfaces, 2026-12-10): a run of a
+// row of fixed width painted on a tube, a donut or a sheet (with walls a sheet with walls), the write
+// place walking on round a surface of a fixed size; its card in the pyramid, on a surface a row is not
+// put on (the Klein bottles, two donuts, two rooms, the open sheet) and where a width is too fine for
+// the screen; the row of SURFACES and up and down; the camera turned by a drag only
+//
+// A section of the page (see app.js): window.RetroLife.app.lineSurface(ctx) makes its functions and
+// returns the ones other sections call; `init` binds its events once all sections exist.
+//
+// The developer's note of 2026-12-08 ("we want the surfaces view also for 1D Automata ... instead of
+// painting the nodes, we could paint the surface, the rectangle between 4 nodes") and their answers of
+// 2026-12-09 (FIXED WIDTH only; the write place walks on, nothing slides; the tube first beside the
+// donut and the strip; no Klein bottle, a card says why; the far side hidden, seen by dragging; the
+// state picture drawn, the plain canvas the fallback without WebGL2). What is drawn is the reference's:
+// which generation lies on which patch is lineforms.js (held to retro_game.line_forms), the shapes too;
+// this part computes none of it, and every decision it asks is in logic.js (lineSurfaceCard,
+// lineSurfaceChoices, lineSurfaceMaxSteps, lineSurfaceTurned, lineSurfaceInks, lineMarkHalf).
+// Nothing moves by itself: a step changes the fills of one row and moves the mark; the camera turns
+// only while it is dragged.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.lineSurface = function (ctx) {
+  const { $, TAP, data, explain, hint, logic, render, renderer, requestDraw, state } = ctx;
+  const forms = window.RetroLife.lineForms;
+  const words = data.lineSurfaces;
+  const canvas = /** @type {HTMLCanvasElement} */ ($("line-surface"));
+  // (made when the screen is first drawn: its WebGL is not built for the other worlds)
+  /** @type {LineSurfaceDrawer | null} */
+  let made = null;
+  const drawer = () => made || (made = window.RetroLife.lineSurface.create(canvas));
+  const GAP = 8;  // CSS pixels round the picture (as the map of the world)
+
+  /** @type {LineSurfacePart["lineSurfaceOn"]} */
+  const lineSurfaceOn = () => state.world.rule === "line" && !state.learn && !state.big && !state.universe;
+  const run = () => /** @type {LineRun} */ (state.world.line);
+  const shapeNow = () => window.RetroLife.line.shapeOf(run().edge);
+
+  // ---- the room and what this screen takes
+
+  // The room of the picture (CSS pixels of the page): the part of the stage the pictures of the map and
+  // the second screen have (the map's canvas, laid out under every world and screen, also while a card
+  // hides the others: it is never taken out of the layout), less a margin; on a phone (not split) below
+  // the card at the top and above time and up and down at the bottom.
+  function room() {
+    const box = ctx.view.getBoundingClientRect();
+    const split = document.body.dataset.split === "1";
+    let top = box.top + GAP, bottom = box.bottom - GAP;
+    const left = box.left + GAP, right = box.right - GAP;
+    if (!split) {
+      const hud = $("hud").getBoundingClientRect();
+      if (hud.height) top = Math.max(top, hud.bottom + GAP);
+      for (const id of ["time", "ring-forms", "world-steps"]) {
+        const other = $(id).getBoundingClientRect();
+        if (other.height && other.width) bottom = Math.min(bottom, other.top - GAP);
+      }
+    }
+    return { box, left, top, wide: Math.max(1, right - left), high: Math.max(1, bottom - top) };
+  }
+
+  // lineForms's patch of a surface and the fit of the drawing, kept: each walks the corners of the
+  // surface (138,000 of the donut of 250 cells), and the screen asks them at every picture
+  /** @type {Map<string, any>} */
+  const kept = new Map();
+  /** @template T @param {string} key @param {() => T} make @returns {T} */
+  const keptOf = (key, make) => {
+    if (!kept.has(key)) {
+      if (kept.size > 200) kept.clear();
+      kept.set(key, make());
+    }
+    return kept.get(key);
+  };
+  /** @param {string} surface @param {number} width @param {number} wide @param {number} high @returns {number} */
+  const patchOf = (surface, width, wide, high) => keptOf(["patch", surface, width, wide, high].join("|"), () => forms.patchPixels(surface, width, wide, high));
+
+  // The patch facing the eye of every surface of the row's edge in this room (lineForms.patchPixels).
+  /** @param {{ wide: number, high: number }} space */
+  function patchesIn(space) {
+    const r = run();
+    /** @type {Record<string, number>} */
+    const out = {};
+    if (shapeNow() === "pyramid") return out;
+    for (const surface of forms.offered(r.edge)) out[surface] = patchOf(surface, r.start.length, space.wide, space.high);
+    return out;
+  }
+
+  // What the screen shows now: a surface or a card (logic.lineSurfaceCard).
+  /** @type {LineSurfacePart["lineSurfaceCardNow"]} */
+  function lineSurfaceCardNow() {
+    const r = run();
+    const row = { shape: shapeNow(), edge: r.edge, width: r.start.length };
+    return logic.lineSurfaceCard(state.lineSurface, row, patchesIn(room()), words);
+  }
+
+  // ---- the state picture, kept in step with the run: a step writes the slot of its generation only
+
+  /** @type {{ key: string, surface: string, width: number, rows: number } | null} */
+  let shape = null;
+  /** @type {{ run: LineRun, key: string, newest: number, floor: number } | null} */
+  let held = null;
+  /** @type {number[]} */
+  let written = [];  // the slots the last picture wrote (for the page check)
+  let wroteAll = false;
+  let radius = 1;
+
+  /** @param {string} surface @param {number} width */
+  function shapeFor(surface, width) {
+    const key = surface + "|" + width;
+    if (shape && shape.key === key) return shape;
+    const rows = forms.rowsOf(surface, width);
+    drawer().setShape({
+      surface, width, rows,
+      place: (u, v) => forms.place(surface, width, u, v),
+      normal: (u, v) => forms.normal(surface, width, u, v),
+    });
+    // the radius of what is shown: the furthest corner from the middle, and room for the mark and walls
+    const corners = forms.corners(surface, width);
+    let far = 0;
+    for (let i = 0; i < corners.length; i += 3) far = Math.max(far, Math.hypot(corners[i], corners[i + 1], corners[i + 2]));
+    radius = far + 2;
+    shape = { key, surface, width, rows };
+    held = null;
+    // a new surface or width opens at its opening turn (lineForms.OPENING_TILT; the research's 5.4)
+    Object.assign(camera, opening(surface));
+    return shape;
+  }
+
+  // the run's state picture into the drawing: all of it for another run, else the slots that changed
+  // (lineForms.changedSlots: the slot of every generation made or taken back, all of them from a pass on)
+  /** @param {{ rows: number }} s */
+  function sync(s) {
+    const r = run();
+    const newest = r.floor + r.rows.length - 1;
+    const key = [r.rule, r.edge, window.RetroLife.line.toText(r.start)].join("|");
+    if (!held || held.run !== r || held.key !== key || held.floor !== r.floor) {
+      drawer().writeAll(forms.picture(r, s.rows));
+      written = Array.from({ length: s.rows }, (_, k) => k);
+      wroteAll = true;
+    } else if (held.newest !== newest) {
+      written = forms.changedSlots(held.newest, newest, s.rows);
+      for (const slot of written) drawer().writeSlot(slot, forms.slotBytes(r, s.rows, slot));
+      wroteAll = false;
+    } else {
+      written = [];
+      wroteAll = false;
+    }
+    held = { run: r, key, newest, floor: r.floor };
+    return newest;
+  }
+
+  // ---- the camera: still unless dragged; the key 0 sets it back to the opening turn
+
+  /** @param {string} surface @returns {LineSurfaceCamera} */
+  const opening = (surface) => logic.lineSurfaceOpening(surface, forms.OPENING_TILT[surface]);
+  /** @type {LineSurfaceCamera} */
+  const camera = opening("tube");
+
+  /** @type {LineSurfacePart["resetLineSurface"]} */
+  function resetLineSurface() {
+    if (shape) Object.assign(camera, opening(shape.surface));
+    requestDraw();
+  }
+
+  /** @type {LineSurfacePart["turnLineSurface"]} */
+  function turnLineSurface(dx, dy, factor) {
+    Object.assign(camera, logic.lineSurfaceTurned(camera, dx, dy, factor));
+    requestDraw();
+  }
+
+  // ---- drawing
+
+  /** @type {LineSurfaceScene | null} */
+  let scene = null;
+  /** @type {{ surface: string, width: number, rows: number, newest: number, patch: number, fit: { scale: number, x: number, y: number }, room: { left: number, top: number, wide: number, high: number }, took: number } | null} */
+  let shown = null;
+
+  /** @type {LineSurfacePart["drawLineSurface"]} */
+  function drawLineSurface() {
+    const card = lineSurfaceCardNow();
+    if (card.surface === null) return 0;  // (the card: app-draw.js shows it and draws nothing)
+    const r = run();
+    const s = shapeFor(card.surface, r.start.length);
+    const newest = sync(s);
+    const space = room();
+    const box = canvas.getBoundingClientRect();
+    // fitted once at the opening turn and kept while turned: the box the surface fills seen from the
+    // eye, FILL of the room (the reference's share), its middle in the room's middle
+    const seen = keptOf(["fit", s.key, radius].join("|"), () => drawer().fitOf(opening(s.surface), radius));
+    const scale = forms.FILL * Math.min(space.wide / (seen.right - seen.left), space.high / (seen.high - seen.low));
+    const fit = {
+      scale,
+      x: space.left - box.left + space.wide / 2 - scale * (seen.left + seen.right) / 2,
+      y: space.top - box.top + space.high / 2 + scale * (seen.low + seen.high) / 2,
+    };
+    const patch = patchOf(s.surface, s.width, space.wide, space.high) * camera.zoom;
+    const theme = renderer.theme();
+    const inks = logic.lineSurfaceInks(theme);
+    scene = {
+      ground: render.rgbOf(theme.bg),
+      inks: {
+        byState: inks.byState.map((ink) => render.rgbOf(ink)), inside: render.rgbOf(inks.inside), wall: render.rgbOf(inks.wall),
+        mark: render.rgbOf(inks.mark), grid: render.rgbOf(inks.grid),
+      },
+      // (a plain look, Kuroi, is black and white: no shades by facing)
+      shade: !theme.plain,
+      camera: { ...camera }, fit, radius,
+      grid: patch >= logic.LINE_SURFACE_GRID ? Math.min(0.12, 0.8 / patch) : 0,
+      mark: { v: forms.markAt(newest, s.rows), half: logic.lineMarkHalf(patch) },
+    };
+    const took = drawer().draw(scene);
+    shown = { surface: s.surface, width: s.width, rows: s.rows, newest, patch, fit, room: { left: space.left, top: space.top, wide: space.wide, high: space.high }, took };
+    // (the generation painted, for the page check: set only when it changed, so that a watcher of it
+    // counts pictures of new rows)
+    if (canvas.dataset.drawn !== String(newest)) canvas.dataset.drawn = String(newest);
+    // the surface shown, said once a load (its note, sentence by sentence: data.lineSurfaces)
+    explain(words.notes[s.surface].join(" "), 9000, "line-surface-" + s.surface);
+    return took;
+  }
+
+  // ---- the speed MAX: a whole pass a picture (logic.lineSurfaceMaxSteps)
+
+  let passMade = -Infinity;
+  /** @type {LineSurfacePart["lineSurfaceSteps"]} */
+  function lineSurfaceSteps(now) {
+    if (!lineSurfaceOn() || state.view !== "donut" || !shape) return null;
+    const card = lineSurfaceCardNow();
+    if (card.surface === null) return null;
+    const steps = logic.lineSurfaceMaxSteps(state.world.generation, forms.rowsOf(card.surface, run().start.length), Boolean(window.RetroLife.line.ended(run())), now - passMade);
+    if (steps > 0) passMade = now;
+    return steps;
+  }
+
+  // ---- the surface chosen: the row of SURFACES, up and down, the card's button
+
+  // the name of a surface in a sentence: a surface of a row by its words (data.lineSurfaces), the
+  // others of the game as the row of SURFACES names them
+  /** @type {Record<string, string>} */
+  const OTHER_NAMES = { klein: "Klein eight", bottle: "Klein bottle", two: "two donuts", rooms: "two rooms", open: "open sheet" };
+  /** @param {string} surface */
+  const nameOf = (surface) => (Object.prototype.hasOwnProperty.call(words.names, surface) ? words.names[surface] : OTHER_NAMES[surface] ?? surface);
+
+  // Why a surface of the row cannot be shown now, or null (logic.lineSurfaceOff with this room's patch).
+  /** @param {string} form @param {Record<string, number>} [patches] */
+  function whyNot(form, patches = patchesIn(room())) {
+    const r = run();
+    return logic.lineSurfaceOff(form, "line", { shape: shapeNow(), edge: r.edge, width: r.start.length, patch: patches[form] ?? 0 }, words);
+  }
+
+  /** @type {LineSurfacePart["chooseLineSurface"]} */
+  function chooseLineSurface(form) {
+    if (!lineSurfaceOn()) return false;
+    const r = run();
+    const refused = Object.prototype.hasOwnProperty.call(words.refused, form);
+    // the pyramid and a surface of the other edge: nothing chosen, the reason said; a surface a row is
+    // not put on is chosen and its card shown (the developer's answer 4: "with a card that says why")
+    if (shapeNow() === "pyramid" || (!refused && words.edges[form] !== r.edge)) {
+      hint(/** @type {string} */ (whyNot(form)), 7200);
+      return false;
+    }
+    state.lineSurface = form;
+    ctx.savePrefs();
+    showLineForms();
+    requestDraw();
+    return true;
+  }
+
+  /** @type {LineSurfacePart["stepLineSurface"]} */
+  function stepLineSurface(by) {
+    if (!lineSurfaceOn()) return;
+    const r = run();
+    const choices = logic.lineSurfaceChoices(shapeNow(), r.edge, patchesIn(room()), words);
+    if (choices.length < 2) {
+      hint(onlyOne(choices), 6400);
+      return;
+    }
+    const card = lineSurfaceCardNow();
+    const at = words.surfaces.indexOf(card.surface ?? state.lineSurface);
+    const next = logic.nextForm(words.surfaces, at, by, (surface) => choices.includes(surface));
+    ctx.flash(by < 0 ? "form-up" : "form-down");
+    chooseLineSurface(words.surfaces[next]);
+  }
+
+  // what up and down say where they are greyed out
+  /** @param {string[]} choices */
+  function onlyOne(choices) {
+    if (shapeNow() === "pyramid") return words.pyramid;
+    return choices.length
+      ? "Only one surface can show this row now, the " + nameOf(choices[0]) + ": " + words.edgeWords[run().edge]
+      : "No surface can show this row on this screen: its patches would be too small. Fewer cells, or a larger screen, show it.";
+  }
+
+  // The row of SURFACES in the menu under 1D AUTOMATA and up and down on the screen: every surface
+  // listed, those that cannot show the row now greyed out with their reason (a press says it; a
+  // surface a row is not put on shows its card), the one shown pressed.
+  /** @type {LineSurfacePart["showLineForms"]} */
+  function showLineForms() {
+    const patches = patchesIn(room());
+    const r = run();
+    const card = logic.lineSurfaceCard(state.lineSurface, { shape: shapeNow(), edge: r.edge, width: r.start.length }, patches, words);
+    const pressed = card.surface ?? (Object.prototype.hasOwnProperty.call(words.refused, state.lineSurface) ? state.lineSurface : "");
+    /** @type {string[]} */
+    const greyed = [];
+    for (const element of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll("#form-list [data-form]"))) {
+      const form = /** @type {string} */ (element.dataset.form);
+      const why = whyNot(form, patches);
+      element.setAttribute("aria-pressed", String(form === pressed));
+      if (why) element.setAttribute("aria-disabled", "true"); else element.removeAttribute("aria-disabled");
+      element.dataset.title = element.dataset.title ?? element.title;
+      element.title = why ?? element.dataset.title;
+      if (why) greyed.push(nameOf(form));
+    }
+    $("form-why").textContent = greyed.length ? "Greyed out now, and a press on one says why: " + greyed.join(", ") + "." : "";
+    $("form-why").hidden = !greyed.length;
+    const choices = logic.lineSurfaceChoices(shapeNow(), r.edge, patches, words);
+    for (const id of ["form-up", "form-down"]) {
+      const element = /** @type {HTMLButtonElement} */ ($(id));
+      element.disabled = choices.length < 2;
+      element.dataset.title = element.dataset.title ?? element.title;
+      element.title = choices.length < 2 ? onlyOne(choices) : element.dataset.title;
+    }
+    // the name at the top follows the surface shown (a card: SURFACES)
+    const name = card.surface ?? "";
+    if (name !== named) {
+      named = name;
+      ctx.showViewName();
+    }
+  }
+  let named = "";
+
+  // The name at the top of the screen: the surface shown, or SURFACES on a card.
+  /** @type {LineSurfacePart["lineSurfaceName"]} */
+  function lineSurfaceName() {
+    const card = lineSurfaceCardNow();
+    return card.surface ?? "";
+  }
+
+  // ---- for the page check
+
+  /** @type {LineSurfacePart["lineSurfaceView"]} */
+  function lineSurfaceView() {
+    const card = lineSurfaceCardNow();
+    const digits = (/** @type {Uint8Array} */ bytes) => Array.from(bytes, (b) => String(b)).join("");
+    const base = { asked: state.lineSurface, card, camera: { ...camera }, webgl: made ? made.webgl : null };
+    if (!shown || !shape || card.surface === null || !made) return { ...base, shown: null };
+    const r = run();
+    // where the surface is drawn now, in CSS pixels of the page (its box seen from the eye, scaled as drawn)
+    const box = canvas.getBoundingClientRect();
+    const seen = made.fitOf(camera, radius);
+    const k = shown.fit.scale * camera.zoom;
+    const drawn = {
+      left: box.left + shown.fit.x + k * seen.left, right: box.left + shown.fit.x + k * seen.right,
+      top: box.top + shown.fit.y - k * seen.high, bottom: box.top + shown.fit.y - k * seen.low,
+    };
+    return {
+      ...base,
+      shown: {
+        ...shown,
+        drawn,
+        opening: opening(shown.surface),
+        held: digits(made.held()), want: digits(forms.picture(r, shown.rows)),
+        written: written.slice(), wroteAll,
+        slot: forms.slotOf(shown.newest, shown.rows), mark: forms.markAt(shown.newest, shown.rows),
+        triangles: made.triangles(), grid: scene ? scene.grid : 0, half: scene && scene.mark ? scene.mark.half : 0,
+      },
+    };
+  }
+
+  // where (u, v) of the surface shown is drawn (CSS pixels of the page), whether it faces the eye, the
+  // colour read back there and the colour its byte would have there (the ink, shaded by facing)
+  /** @type {LineSurfacePart["lineSurfacePixel"]} */
+  function lineSurfacePixel(u, v) {
+    if (!scene || !shape || !made) return null;
+    const box = canvas.getBoundingClientRect();
+    const at = made.pointOf(scene, u, v);
+    const byte = made.held()[Math.floor(v) * shape.width + Math.floor(u)];
+    const ink = scene.inks.byState[byte];
+    const t = scene.shade ? 0.5 + 0.5 * Math.max(0, Math.min(1, at.facing)) : 1;
+    const want = ink.map((value, k) => Math.round(/** @type {LineSurfaceScene} */ (scene).ground[k] + (value - /** @type {LineSurfaceScene} */ (scene).ground[k]) * t));
+    return { x: box.left + at.x, y: box.top + at.y, facing: at.facing, towards: at.towards, byte, got: made.pixel(at.x, at.y), want };
+  }
+
+  return {
+    lineSurfaceOn,
+    lineSurfaceCardNow,
+    drawLineSurface,
+    lineSurfaceSteps,
+    chooseLineSurface,
+    stepLineSurface,
+    showLineForms,
+    lineSurfaceName,
+    resetLineSurface,
+    turnLineSurface,
+    lineSurfaceView,
+    lineSurfacePixel,
+    init() {
+      // one finger or the mouse turns the surface, two fingers or the wheel zoom; a tap changes no cell
+      // here and says so (the developer gets motion sick: it stops when the finger does)
+      /** @type {Map<number, { x: number, y: number }>} */
+      const fingers = new Map();
+      /** @type {{ id: number, x: number, y: number, moved: boolean } | null} */
+      let hold = null;
+      let spread = 0, spreadZoom = 1;
+      const spreadNow = () => {
+        const [a, b] = Array.from(fingers.values());
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      };
+      canvas.addEventListener("pointerdown", (event) => {
+        if (!lineSurfaceOn()) return;
+        canvas.setPointerCapture?.(event.pointerId);
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        hold = fingers.size === 1 ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false } : null;
+        if (fingers.size === 2) {
+          spread = spreadNow();
+          spreadZoom = camera.zoom;
+        }
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (!fingers.has(event.pointerId)) return;
+        const before = /** @type {{ x: number, y: number }} */ (fingers.get(event.pointerId));
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (fingers.size === 2 && spread) {
+          turnLineSurface(0, 0, spreadZoom * spreadNow() / spread / camera.zoom);
+          return;
+        }
+        if (!hold || hold.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - hold.x, event.clientY - hold.y) >= TAP) hold.moved = true;
+        if (!hold.moved) return;
+        turnLineSurface(event.clientX - before.x, event.clientY - before.y, 1);
+      });
+      for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
+        canvas.addEventListener(type, (event) => {
+          const tap = type === "pointerup" && hold && hold.id === event.pointerId && !hold.moved;
+          fingers.delete(event.pointerId);
+          if (fingers.size < 2) spread = 0;
+          if (hold && hold.id === event.pointerId) hold = null;
+          if (tap && lineSurfaceOn()) {
+            hint("A tap changes nothing here: the first row is edited on the map. Drag to turn the surface (its far side too), two fingers or the wheel to zoom; 0 turns it back.", 5200);
+          }
+        });
+      }
+      canvas.addEventListener("wheel", (event) => {
+        if (!lineSurfaceOn()) return;
+        event.preventDefault();
+        turnLineSurface(0, 0, Math.exp(-event.deltaY * 0.0015));
+      }, { passive: false });
+      canvas.addEventListener("contextmenu", (event) => event.preventDefault());
     },
   };
 };
@@ -32894,8 +34064,9 @@ window.RetroLife.app.draw = function (ctx) {
       state.last = now;
       const due = logic.stepsDue(state.owed, elapsed, rate);
       // (1D AUTOMATA at a fixed width at MAX, 2026-12-08: a page made whole, past the frame's budget,
-      // and drawn in one redraw, then held; logic.lineMaxSteps)
-      const page = rate ? null : ctx.linePageSteps(now);
+      // and drawn in one redraw, then held; logic.lineMaxSteps; on its surfaces, 2026-12-10, a whole
+      // pass of the surface likewise, logic.lineSurfaceMaxSteps)
+      const page = rate ? null : ctx.linePageSteps(now) ?? ctx.lineSurfaceSteps(now);
       const steps = page === null ? due.steps : page;
       state.owed = due.owed;
       const begin = performance.now();
@@ -32939,7 +34110,8 @@ window.RetroLife.app.draw = function (ctx) {
       state.dirty = true;
       again = again || state.effects.length > 0;
     }
-    if (state.view === "donut" && renderer.theme().sky && sunMoves() && !ctx.cubeOn()) {
+    // (not under Bounce Gas 3D nor 1D AUTOMATA, whose surfaces lie on the look's plain ground)
+    if (state.view === "donut" && renderer.theme().sky && sunMoves() && !ctx.cubeOn() && !ctx.lineOn()) {
       // the sun goes on while the world rests, a few pictures a second
       if (now - state.sunDrawn >= SUN_FRAME) state.dirty = true;
       again = true;
@@ -32969,7 +34141,7 @@ window.RetroLife.app.draw = function (ctx) {
     const button = $("screen-off-go");
     const where = ctx.graphArgs();  // (1D AUTOMATA: the row's edge and its rule, app-linegraph.js)
     const action = off && !state.learn && !state.big
-      ? logic.offAction(where.rule, where.edge, state.view, where.gluing, universe, where.lineRule) : null;
+      ? logic.offAction(where.rule, where.edge, state.view, where.gluing, universe, where.lineRule, where.lineCard) : null;
     // (1D AUTOMATA, 2026-12-07, late, the developer: "show all CA rules that have graph rules, as a
     // possibility to switch to": a row of buttons, one per rule with a graph the shape offers)
     const choices = action && action.act === "lineRule" ? ctx.lineGraphChoices() : [];
@@ -32995,7 +34167,8 @@ window.RetroLife.app.draw = function (ctx) {
     if (action) {
       setPixels("screen-off-go", action.label);
       button.title = action.act === "view" ? "Go to GRAPH RULES" : action.act === "edge" ? "The world wraps round, as the edge in World does"
-        : action.act === "lineRule" ? "Rule 90, as the row RULE in the menu sets it: the same start row" : "Changes the surface, as SURFACES in the menu does";
+        : action.act === "lineRule" ? "Rule 90, as the row RULE in the menu sets it: the same start row"
+          : action.act === "lineShape" ? "A row of fixed width, as the row SHAPE in the menu sets it" : "Changes the surface, as SURFACES in the menu does";
     }
   }
 
@@ -33005,7 +34178,7 @@ window.RetroLife.app.draw = function (ctx) {
     // the mode WOLFRAM (round 48): a universe on the map (app-universe.js), the world of cells waits;
     // a screen the mode does not show says why on its card (logic.universeOff)
     if (ctx.universeOn()) {
-      for (const key of ["blocks", "cube", "plain", "line"]) document.body.dataset[key] = "0";
+      for (const key of ["blocks", "cube", "plain", "line", "linesurface"]) document.body.dataset[key] = "0";
       const off = logic.universeOff(state.view);
       document.body.dataset.off = off ? "1" : "0";
       if (off && $("screen-off-text").textContent !== off) $("screen-off-text").textContent = off;
@@ -33035,11 +34208,15 @@ window.RetroLife.app.draw = function (ctx) {
     // (1D AUTOMATA: by the row's own edge and its rule, graphArgs; GRAPH under rule 90 only)
     const where = ctx.graphArgs();
     const off = state.learn || state.big ? null
-      : logic.screenOff(where.rule, where.edge, state.view, where.gluing, where.lineRule);
+      : logic.screenOff(where.rule, where.edge, state.view, where.gluing, where.lineRule, where.lineCard);
     document.body.dataset.off = off ? "1" : "0";
     // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world, app-linegraph.js)
     const lineGraph = line && !off && state.view === "organism";
     document.body.dataset.linegraph = lineGraph ? "1" : "0";
+    // its surfaces (2026-12-10, app-linesurface.js): a tube, a donut or a sheet in space
+    const lineSurface = line && !off && state.view === "donut";
+    document.body.dataset.linesurface = lineSurface ? "1" : "0";
+    if (line && state.view === "donut") ctx.showLineForms();
     if (!lineGraph) ctx.forgetLineGraph();
     showOffButton(Boolean(off), false);
     // the fourth screen, GRAPH RULES (round 42): the rules, not the world (app-rules.js)
@@ -33061,6 +34238,8 @@ window.RetroLife.app.draw = function (ctx) {
       took = ctx.drawCube();
     } else if (lineGraph) {
       took = ctx.drawLineGraph();  // (GRAPH under rule 90: the graph of two rows, app-linegraph.js)
+    } else if (lineSurface) {
+      took = ctx.drawLineSurface();  // (its surfaces, 2026-12-10, app-linesurface.js)
     } else if (line) {
       took = ctx.drawLine();  // (the map; GRAPH RULES is drawn above, by app-rules.js)
     } else if (state.view === "donut") {
@@ -33087,8 +34266,9 @@ window.RetroLife.app.draw = function (ctx) {
     }
     if (off || rules || plain) {
       // (nothing of the screen is drawn: no count of its nodes; PLAIN GRAPH writes its own)
-    } else if (cube || lineGraph) {
-      // (Bounce Gas 3D and GRAPH of 1D AUTOMATA: their drawing wrote the counts of what it drew)
+    } else if (cube || lineGraph || line) {
+      // (Bounce Gas 3D and GRAPH of 1D AUTOMATA: their drawing wrote the counts of what it drew; the
+      // surfaces of 1D AUTOMATA count nothing, as every surface since 2026-12-05)
     } else if (state.view === "donut" && blocks) {
       // Bounce Gas II: a node per cell and the links drawn (the squares), and whose turn it is
       setPixels("hud-nodes", number(world.width * world.height) + " NODES  " + number(ring.linkCount()) + " LINKS");
@@ -33100,7 +34280,7 @@ window.RetroLife.app.draw = function (ctx) {
       setPixels("hud-nodes", number(world.width * world.height) + " NODES");
       setPixels("hud-relations", number(graph.relationCount(world.width, world.height, world.form)) + " RELATIONS");
     }
-    if (!blocks && !cube && !rules && !plain && !lineGraph) {  // (the titles of index.html, which the screens of Bounce Gas II and 3D change)
+    if (!blocks && !cube && !rules && !plain && !lineGraph && !lineSurface) {  // (the titles of index.html, which the screens of Bounce Gas II and 3D change)
       $("hud-nodes").title = "Every cell is a node of the hypergraph";
       $("hud-relations").title = "20 relations per node: 1 neighbourhood, 9 of its round, 1 alive or dead, 1 ready, 8 lines";
     }
@@ -34296,6 +35476,9 @@ window.RetroLife.app.screens = function (ctx) {
   // is Bounce Gas II's, `crittersMarks` Critters' (what its gliders do at the edge).
   /** @type {Record<string, { name: string, kana: string, row: string, says: string, marks?: string, bounceSays?: string, bounceMarks?: string, crittersMarks?: string, needs?: string, bounceNot?: string }>} */
   const FORM_WORDS = {
+    // 1D AUTOMATA's own (2026-12-10, the developer's answer 3: "the tube is the first new surface"):
+    // what it says is its note in data.lineSurfaces (app-linesurface.js); greyed out under every other world
+    tube: { name: "TUBE", kana: "つつ", row: "TUBE", says: "" },
     donut: { name: "DONUT", kana: "ドーナツ", row: "DONUT",
       says: "Donut: the map with its edges glued. What leaves on one side comes back on the other." },
     // The donut's gluing in another picture (the developer, 2026-11-24: "just a flat map,
@@ -34359,7 +35542,7 @@ window.RetroLife.app.screens = function (ctx) {
   /** @type {Record<string, string>} */
   const RULE_NOT = {
     bounce3d: "its world is a cube of cells in space, and a surface holds a flat map; the cube's edge (wraps round, walls, open) is set in World",
-    line: "its world is one row of cells, and its picture, the rows one under the other, is on the map; the row's edge (wraps round, walls) is set in World",
+    // (1D AUTOMATA has surfaces of its own since 2026-12-10: app-linesurface.js says what each takes)
   };
 
   // The name of a surface in a sentence ("two donuts", "Klein eight").
@@ -34386,12 +35569,7 @@ window.RetroLife.app.screens = function (ctx) {
       hint(/** @type {string} */ (logic.universeOff(key)), 6400);
       return;
     }
-    // 1D AUTOMATA (2026-12-07): no surfaces screen (the developer: "no surfaces view is needed"); the
-    // key 2 says why
-    if (!state.learn && !state.big && !logic.worldViews(VIEWS, worldShown()).some((entry) => entry.key === key)) {
-      hint(logic.LINE_NO_SURFACES, 6400);
-      return;
-    }
+    // (1D AUTOMATA had no surfaces screen from 2026-12-07 until 2026-12-10, stage 3 of its surfaces)
     // the level (2026-12-05): a screen it does not show says why, and the screen stays
     const levelOff = state.learn || state.big ? null : logic.levelOff(state.level, worldShown(), key);
     if (levelOff) {
@@ -34424,7 +35602,7 @@ window.RetroLife.app.screens = function (ctx) {
     showNext();
     // (a screen not available with the edge set says why on its card: no hint of its own)
     const where = ctx.graphArgs();  // (1D AUTOMATA: the row's edge and its rule)
-    const off = !state.learn && logic.screenOff(where.rule, where.edge, key, where.gluing, where.lineRule) !== null;
+    const off = !state.learn && logic.screenOff(where.rule, where.edge, key, where.gluing, where.lineRule, where.lineCard) !== null;
     if (off) {
       if (state.stamp && key !== "map") ctx.leaveStamping();
       $("hint").classList.remove("on");  // (the hint of the screen before would speak of a picture not shown)
@@ -34464,7 +35642,8 @@ window.RetroLife.app.screens = function (ctx) {
     }
     if (key === "map" && !ctx.cubeOn() && !ctx.universeOn()) hintMarks();
     ctx.showMenu();  // (a menu open while the screen changes shows that screen's parts)
-    if (key === "donut" && !off && !ctx.cubeOn()) {
+    // (1D AUTOMATA's surfaces, 2026-12-10: app-linesurface.js draws them and says each one's note once)
+    if (key === "donut" && !off && !ctx.cubeOn() && !ctx.lineOn()) {
       ring.resize();
       // (a formation on the finger stays: it is laid on the surface too, 2026-12-06; its frame,
       // laid for a point of another screen, waits for the pointer here)
@@ -34609,6 +35788,7 @@ window.RetroLife.app.screens = function (ctx) {
 
   // The name at the top: the screen's (under Bounce Gas II the third is GRAPH), and on the
   // screen DONUT the name of the form.
+  /** @type {ScreensPart["showViewName"]} */
   function showViewName() {
     const rule = state.learn ? "life" : ctx.universeOn() ? "wolfram" : state.world.rule;
     const view = logic.viewWords(VIEWS, rule, state.view);
@@ -34616,8 +35796,11 @@ window.RetroLife.app.screens = function (ctx) {
     // (under Bounce Gas 3D the second screen shows no surface: its own name)
     // (the map says the world's name, 2026-12-05: "instead of the text MAP ... the name of the current
     // world"; the tutorial, which hides the card, keeps MAP)
+    // (under 1D AUTOMATA the surface shown, or SURFACES on its card: 2026-12-10)
+    const lineSurface = rule === "line" && state.view === "donut" && !state.learn ? ctx.lineSurfaceName() : null;
     const words = state.view === "map" && !state.learn ? logic.mapWords(rule)
-      : state.view === "donut" && rule !== "bounce3d" && rule !== "wolfram" ? FORM_WORDS[state.world.form] || FORM_WORDS.donut : view;
+      : lineSurface !== null ? FORM_WORDS[lineSurface] || view
+        : state.view === "donut" && rule !== "bounce3d" && rule !== "wolfram" ? FORM_WORDS[state.world.form] || FORM_WORDS.donut : view;
     setPixels("view-name", words.name);
     $("view-kana").textContent = words.kana;
     // (the world's name above the screen's on every screen but the map, 2026-12-05: "also display
@@ -35024,6 +36207,7 @@ window.RetroLife.app.screens = function (ctx) {
   /** @type {ScreensPart["stepForm"]} */
   function stepForm(by) {
     if (state.learn) return;
+    if (ctx.lineOn()) return ctx.stepLineSurface(by);  // (1D AUTOMATA's surfaces, 2026-12-10)
     if (choosable().length < 2) {
       hint(onlyOne(), 6400);
       return;
@@ -35085,6 +36269,12 @@ window.RetroLife.app.screens = function (ctx) {
   /** @param {string} key */
   function chooseForm(key) {
     if (state.learn) return false;
+    // 1D AUTOMATA's surfaces (2026-12-10): app-linesurface.js; the tube is theirs alone
+    if (ctx.lineOn()) return ctx.chooseLineSurface(key);
+    if (key === "tube") {
+      hint(ctx.data.lineSurfaces.otherWorlds, 7200);
+      return false;
+    }
     const blocked = blockedBy(key);
     if (blocked) {
       hint(whyNot(key, blocked), 7200);
@@ -35101,8 +36291,21 @@ window.RetroLife.app.screens = function (ctx) {
     const edge = forms.edgeOf(state.world.form);
     /** @type {[string, "edge" | "size" | "rule"][]} */
     const greyed = [];
+    // (1D AUTOMATA's surfaces, 2026-12-10: the row and up and down as app-linesurface.js says)
+    const line = ctx.lineOn();
+    if (line) ctx.showLineForms();
     for (const element of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll("[data-form]"))) {
+      if (line) break;
       const form = /** @type {string} */ (element.dataset.form);
+      // the tube is 1D AUTOMATA's alone: greyed out under every other world, and says why
+      if (form === "tube") {
+        element.setAttribute("aria-pressed", "false");
+        element.setAttribute("aria-disabled", "true");
+        element.dataset.title = element.dataset.title ?? element.title;
+        element.title = ctx.data.lineSurfaces.otherWorlds;
+        greyed.push([form, "rule"]);
+        continue;
+      }
       const blocked = blockedBy(form);
       element.setAttribute("aria-pressed", String(form === state.world.form));
       // greyed out as `disabled` is (app.css), but a press still says why (chooseForm)
@@ -35111,15 +36314,17 @@ window.RetroLife.app.screens = function (ctx) {
       element.title = blocked ? whyNot(form, blocked) : element.dataset.title;
       if (blocked) greyed.push([form, blocked]);
     }
-    $("form-why").textContent = whyNote(greyed);
-    $("form-why").hidden = !greyed.length;
-    // up and down: greyed out where only one surface can be chosen, the reason in their title
-    const alone = choosable().length < 2;
-    for (const id of ["form-up", "form-down"]) {
-      const element = /** @type {HTMLButtonElement} */ ($(id));
-      element.disabled = alone;
-      element.dataset.title = element.dataset.title ?? element.title;
-      element.title = alone ? onlyOne() : element.dataset.title;
+    if (!line) {
+      $("form-why").textContent = whyNote(greyed);
+      $("form-why").hidden = !greyed.length;
+      // up and down: greyed out where only one surface can be chosen, the reason in their title
+      const alone = choosable().length < 2;
+      for (const id of ["form-up", "form-down"]) {
+        const element = /** @type {HTMLButtonElement} */ ($(id));
+        element.disabled = alone;
+        element.dataset.title = element.dataset.title ?? element.title;
+        element.title = alone ? onlyOne() : element.dataset.title;
+      }
     }
     for (const element of /** @type {NodeListOf<HTMLButtonElement>} */ (document.querySelectorAll("[data-edge]"))) {
       element.setAttribute("aria-pressed", String(element.dataset.edge === edge));
@@ -35165,6 +36370,7 @@ window.RetroLife.app.screens = function (ctx) {
     setView,
     showForm,
     showRule,
+    showViewName,
     stepForm,
     stepWorld,
     nextEdge,
@@ -35211,6 +36417,8 @@ window.RetroLife.app.screens = function (ctx) {
         else if (action.act === "edge") {
           if (setEdge(action.edge)) ctx.savePrefs();
         } else if (action.act === "lineRule") ctx.setLineRule(action.rule);  // (1D AUTOMATA: rule 90, whose graph is built)
+        else if (action.act === "lineShape") ctx.setLineShape(action.shape);  // (its surfaces in the pyramid: FIXED WIDTH, 2026-12-10)
+        else if (action.act === "lineSurface") ctx.chooseLineSurface(action.surface);  // (a surface this row and screen take)
         else setView(action.view);
         ctx.drawNow();
       });
@@ -36790,6 +37998,10 @@ window.RetroLife.app.probe = function (ctx) {
           const row = state.world.line ? window.RetroLife.line.rowAt(state.world.line, t) : null;
           return row ? Array.from(row) : null;
         },
+        // its SURFACES (2026-12-10): what was drawn (the state picture held and the reference's, the slots
+        // written, the mark, the camera), a patch read back, the surface chosen, the camera turned
+        lineSurfaceView: ctx.lineSurfaceView, lineSurfacePixel: ctx.lineSurfacePixel, chooseLineSurface: ctx.chooseLineSurface,
+        stepLineSurface: ctx.stepLineSurface, turnLineSurface: ctx.turnLineSurface, resetLineSurface: ctx.resetLineSurface,
         // GRAPH RULES (round 42): what it drew last (the rule, the picture, the walk, where the nodes lie)
         rulesView: ctx.rulesView, turnRules: ctx.turnRules,
         turnCube: ctx.turnCube, resetCube: ctx.resetCube, zoomCube: ctx.zoomCube, fitCube: ctx.fitCube, cubeTryWindow: ctx.cubeTryWindow,
@@ -37139,6 +38351,7 @@ window.RetroLife.app.probe = function (ctx) {
     surfaces: true,      // SURFACES: the second screen is shown (2026-12-08; saved)
     rulesPaint: "normal", // GRAPH RULES: NORMAL or PLAIN, one choice for every world (2026-12-09; saved)
     ringDrawing: "fine", // the surfaces FINE or PIXEL (2026-12-09; saved)
+    lineSurface: "tube", // the surface of 1D AUTOMATA asked for (2026-12-10; saved)
     alone: false,        // the picture alone, every control hidden (2026-12-08; never saved)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
     explained: false,    // the explanation of the Game of Life was opened once (saved)
@@ -37173,7 +38386,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "ruleKey", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineSurface", "ruleKey", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
     "screens", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
@@ -37214,6 +38427,8 @@ window.RetroLife.app.probe = function (ctx) {
   state.surfaces = prefs.surfaces !== false;
   state.rulesPaint = ctx.logic.rulesPaintAtStart(prefs.rulesPaint);
   ctx.setRingDrawing(ctx.logic.ringDrawingAtStart(prefs.ringDrawing));  // (FINE by default, 2026-12-09)
+  // (the surface of 1D AUTOMATA, 2026-12-10: a surface of a row or of the game, else the tube)
+  state.lineSurface = typeof prefs.lineSurface === "string" && (prefs.lineSurface === "tube" || forms.FORMS.includes(prefs.lineSurface)) ? prefs.lineSurface : "tube";
   state.lessonAt = Number.isInteger(prefs.lesson) ? prefs.lesson : 0;
   state.learned = new Set(Array.isArray(prefs.learned) ? prefs.learned.filter((/** @type {string} */ key) => data.learn.lessons.some((/** @type {Lesson} */ lesson) => lesson.key === key)) : []);
   // (someone who solved a lesson before these were saved has opened the tutorial)
