@@ -485,6 +485,13 @@ body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([dat
   body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]) #world-steps { grid-auto-flow: column; }
   body[data-view="organism"][data-graph-worlds="1"]:not([data-split="1"]):not([data-mode]) :is(#organism-pick, #time) { right: 154px; }
 }
+/* GRAPH of 1D AUTOMATA (2026-12-12: the map's whole group of time on its three views): the group where the
+   map has it, at the bottom left; the row of views beside it where it fits, else above it (its place set
+   by app-organism.js showControls, logic.lineGraphWays) */
+body[data-view="organism"][data-linegraph="1"]:not([data-split="1"]):not([data-mode]) #time { left: 10px; right: auto; }
+@media (min-width: 700px) and (min-height: 560px) {
+  body[data-view="organism"][data-linegraph="1"]:not([data-split="1"]):not([data-mode]) #time { left: 12px; }
+}
 #organism-fate { position: absolute; left: 12px; bottom: 66px; display: none; gap: 6px 16px; color: var(--space-ink); pointer-events: none; }
 body[data-view="organism"][data-shows="numbers"] #organism-fate { display: grid; }
 @media (orientation: portrait) { #organism-fate { grid-template-columns: auto auto; justify-content: start; } }
@@ -1667,7 +1674,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
         <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; it opens where Normal stands, at its size. Drag to move it, the wheel or two fingers zoom, 0 shows the whole graph" data-px="PLAIN"></button>
         <!-- (2026-12-12) the causal graph of the run: an event a cell and generation, an arrow to every event that used what it made (app-linecausal.js) -->
-        <button type="button" data-mode="causal" aria-pressed="false" title="The causal graph (what caused what): every change of the graph a node, at its cell and generation, with an arrow to every change that used what it made. Zoomed out it is the map's picture; zoomed in each shows what it read and became. Drag, the wheel or two fingers, 0 fits; tap a change for its cones" data-px="CAUSAL"></button>
+        <button type="button" data-mode="causal" aria-pressed="false" title="The causal graph (what caused what): every change of the graph a node, at its cell and generation, with an arrow to every change that used what it made; zoomed in each shows what it read and became. It plays at the map's speeds. Drag, the wheel or two fingers, 0 opens it again; tap a change for its cones" data-px="CAUSAL"></button>
       </div>
       <!-- WHAT IS THIS? (2026-12-09, the developer: "add a button "WHAT IS THIS?" ... If this is clicked
            the menu opens with the detailed What is this section of the graph"): a one-time action on the
@@ -15860,6 +15867,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // are followed by eye (`slow`), at `slowest` at most.
   /** @type {Logic["rateFor"]} */
   const rateFor = (set, slow, slowest) => (slow ? Math.min(set || slowest, slowest) : set);
+  // Whether the screen `view` plays slowly (rateFor's `slow`): the third screen, so that an organism and
+  // every link of a graph can be followed; but not CAUSAL of 1D AUTOMATA (`causal`, 2026-12-12, the
+  // developer: "please add the full time control linke on the maps for the 1D CA casual graph views";
+  // they had asked "is it possible to easily speed up the casual graph's time?"): there a generation only
+  // adds a row of events in place, so it plays at the map's speeds.
+  /** @type {Logic["playsSlow"]} */
+  const playsSlow = (view, causal) => view === "organism" && !causal;
 
   // The generations that are due after `elapsed` milliseconds at `rate` a second, with
   // the fraction carried over (`owed`); every generation there is time for when the rate is
@@ -15914,11 +15928,19 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // MAX immedietaly and it should show the same kind of frame by frame rendering"): the indices of `rates`
   // (the page's row, generations a second, 0 for MAX) that `world` offers; under 1D AUTOMATA at a FIXED
   // WIDTH (`fixed`) up to LINE_FIXED_FASTEST and then MAX (no 60, 120, 240), every other world and the
-  // pyramid the whole row.
+  // pyramid the whole row. Since 2026-12-12 the group of time is on GRAPH of 1D AUTOMATA too: on its views
+  // NORMAL and PLAIN, which play at most `slowest` a second (playsSlow; `slow`), the row holds the speeds up
+  // to that and no more (no MAX: it would play at `slowest` too), so that what the group says is what
+  // plays; CAUSAL has the map's row.
   const LINE_FIXED_FASTEST = 30;
   /** @type {Logic["speedRow"]} */
-  function speedRow(world, fixed, rates) {
+  function speedRow(world, fixed, rates, slow = false, slowest = 0) {
     const all = rates.map((_rate, k) => k);
+    if (slow) {
+      const under = all.filter((k) => rates[k] > 0 && rates[k] <= slowest);
+      if (!under.length) throw new Error("speedRow: no speed up to " + slowest);
+      return under;
+    }
     if (world !== "line" || !fixed) return all;
     return all.filter((k) => rates[k] === 0 || rates[k] <= LINE_FIXED_FASTEST);
   }
@@ -16015,18 +16037,34 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // Whether the group of time is on the screen (and one step in it; else one step is in the bar,
   // 2026-12-04): on the map and the surfaces of the game, on the third screen's view PLAIN GRAPH
   // (`plain`, round 47), and on a big map; not on the other screens and not in the tutorial.
+  // Since 2026-12-12 also on GRAPH of 1D AUTOMATA (`lineGraph`: its graph drawn, not a card), on all
+  // three views NORMAL, PLAIN and CAUSAL alike, so that nothing jumps when a view is pressed (the
+  // developer: "please add the full time control linke on the maps for the 1D CA casual graph views";
+  // before it, "also add a reset button to the graph view": RESTART is in the group).
   // `mode` is "game", "big" or "learn"; anything else throws.
   /** @type {Logic["timeShown"]} */
-  function timeShown(view, mode, plain) {
+  function timeShown(view, mode, plain, lineGraph = false) {
     if (mode === "big") return true;
     if (mode === "learn") return false;
     if (mode !== "game") throw new Error("timeShown: unknown mode " + mode);
-    return view === "map" || view === "donut" || (view === "organism" && plain);
+    return view === "map" || view === "donut" || (view === "organism" && (plain || lineGraph));
   }
 
   // Which of one back and RESTART the group of time shows (2026-12-07, the developer: "we also need
   // to add a restart button. I would say add a restart/reset button on the desktop view, and on mobile
   // phone the back button should disappear and the restart/reset button should be shown instead"):
+  // Where the row of views of GRAPH of 1D AUTOMATA lies at the foot of a screen not split (a phone, a
+  // tablet, a phone held sideways), now that the group of time is there too (2026-12-12): the group in the
+  // map's place at the bottom left, the row beside it where it fits before what is at the right (`right`:
+  // the left edge of the buttons of the world, or the room's right edge), else above it. Boxes in pixels
+  // of the room (`time` the group's left, top, right, bottom; `ways` the row's width), `gap` between them;
+  // the row's left and its distance from the room's foot (`bottom`, CSS bottom), `high` the room's height.
+  /** @type {Logic["lineGraphWays"]} */
+  function lineGraphWays(time, ways, right, high, gap) {
+    if (time.right + gap + ways.width + gap <= right) return { left: time.right + gap, bottom: high - time.bottom };
+    return { left: time.left, bottom: high - time.top + gap };
+  }
+
   // RESTART under 1D AUTOMATA only (`rule` "line", in the game: `mode` as in timeShown, and "wolfram"
   // for the mode WOLFRAM, whose group of time is its universe's); there beside one back where the group
   // has the room, and in its place on a phone held upright (`narrow`: below 700 pixels wide, not split;
@@ -16514,11 +16552,18 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
         forward: end, forwardTitle: end ? universeEndWords(steps) : "",
       };
     }
+    // (a row of its own, `row`, the indices offered: slower and faster greyed out at its ends, 2026-12-12:
+    // NORMAL and PLAIN of 1D AUTOMATA's GRAPH offer 1/s alone, and say why)
+    const row = s.row || s.speeds.map((_rate, k) => k);
+    const at = row.indexOf(s.speed);
     return {
-      label: speedLabel(rate), rate: rate ? String(rate) : "max", title: ruleWords(s.rule || "life").rate,
-      slower: s.speed === 0, faster: s.speed === s.speeds.length - 1, reset: s.generation === 0, back: !s.canGoBack, forward: false, forwardTitle: "",
+      label: speedLabel(rate), rate: rate ? String(rate) : "max",
+      title: ruleWords(s.rule || "life").rate + (s.slowWords ? " " + s.slowWords : ""),
+      slower: at <= 0, faster: at < 0 || at >= row.length - 1, reset: s.generation === 0, back: !s.canGoBack, forward: false, forwardTitle: "",
     };
   }
+  // What the speed of GRAPH of 1D AUTOMATA says on NORMAL and PLAIN, where it plays slowly (playsSlow).
+  const LINE_GRAPH_SLOW = "(NORMAL and PLAIN of GRAPH: at most 1 a second, so that every link can be followed; CAUSAL plays at the map's speeds)";
 
   // ---- the menu (the settings sheet), as the developer ordered it on 2026-11-24 (what it shows:
   // menuPlan, below)
@@ -17806,21 +17851,25 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // generation a row as on the map, time running down. Places in columns: x the position, y the
   // generation; a camera {x, y, scale} as PLAIN's (its middle, pixels a column).
   //
-  // How an event is drawn, by the pixels a column (the agent's choices, theirs to change): below
-  // LINE_CAUSAL_MAP a square that fills its place in the map's colours, no arrows ("map": the pyramid
-  // reads as the map, which is the point); from it a node, filled alive and hollow dead, and its arrows
-  // ("marks"); from LINE_CAUSAL_EVENT on, the event itself ("events"): what it read, an arrow, what it
-  // became, its cell and generation, as the line of signs of a tapped node on NORMAL. 64 pixels hold
-  // three squares of 12, the arrow and the gaps in a node's box with room for a line of small text.
-  const LINE_CAUSAL_MAP = 10;
+  // How an event is drawn, by the pixels a column (the agent's choices, theirs to change): a node, filled
+  // alive and hollow dead, and its arrows ("marks"); from LINE_CAUSAL_EVENT on, the event itself
+  // ("events"): what it read, an arrow, what it became, its cell and generation, as the line of signs of a
+  // tapped node on NORMAL. 64 pixels hold three squares of 12, the arrow and the gaps in a node's box with
+  // room for a line of small text. (Until 2026-12-12 below 10 pixels a square of the map's colours an
+  // event, "the map's picture": taken out after the developer's report "if I move from a pyramid map to
+  // the graph and open casual graph than the main, first 1D CA Map screen is shown instead of the casual
+  // graph. when I zoom out some times it also switches to that view from graph": CAUSAL is a graph at
+  // every zoom it allows.)
   const LINE_CAUSAL_EVENT = 64;
   /** @type {Logic["lineCausalDetail"]} */
-  const lineCausalDetail = (scale) => (scale >= LINE_CAUSAL_EVENT ? "events" : scale >= LINE_CAUSAL_MAP ? "marks" : "map");
+  const lineCausalDetail = (scale) => (scale >= LINE_CAUSAL_EVENT ? "events" : "marks");
   // The scales the camera may take: out as far as the whole graph fits, but never below
-  // LINE_CAUSAL_LEAST (a CSS pixel an event: the map's far blocks are not drawn here) and never forced
-  // below LINE_CAUSAL_OPEN when the whole is smaller (a young pyramid is not blown up); in to
-  // LINE_CAUSAL_NEAR (an event's reading fills about a third of a phone's width).
-  const LINE_CAUSAL_LEAST = 1;
+  // LINE_CAUSAL_LEAST, the smallest at which a node still reads filled or hollow and its arrows are seen
+  // (10 pixels a column: a node of 4, arrows of 6 between rows; until 2026-12-12 where the map's picture
+  // began), and never forced below LINE_CAUSAL_OPEN when the whole is smaller (a young pyramid is not
+  // blown up); in to LINE_CAUSAL_NEAR (an event's reading fills about a third of a phone's width). The
+  // whole of a long run is reached by dragging (and on the map, the overview).
+  const LINE_CAUSAL_LEAST = 10;
   const LINE_CAUSAL_OPEN = 24;
   const LINE_CAUSAL_NEAR = 160;
   // The region of the graph: positions low .. high, generations top (the start row, or the oldest kept)
@@ -17842,13 +17891,30 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // which it fits, no larger than LINE_CAUSAL_OPEN; where it does not fit at LINE_CAUSAL_LEAST, as wide
   // as the room (no smaller than that least) and down to its newest row (the newest generation at the
   // room's foot).
+  //
+  // Never more than LINE_CAUSAL_ACROSS columns across (2026-12-12, the developer: "maybe check that it
+  // should be zoomed into 90 cells width, if it is wider than 90"; before it they had been "too much
+  // zoomed out" on a wide causal graph; the coordinating session's reading: wider than 90, it opens with
+  // 90 columns filling the room's width, centred on the middle column): a graph wider than that opens at
+  // the scale that puts LINE_CAUSAL_ACROSS columns across the room (up to LINE_CAUSAL_NEAR), its middle
+  // column in the middle, and up and down as above (the whole where it fits at that scale, else its newest
+  // rows at the foot); never below LINE_CAUSAL_LEAST, so that a narrow room opens with fewer columns (a
+  // phone held upright, 390 pixels: 39).
+  const LINE_CAUSAL_ACROSS = 90;
   /** @type {Logic["lineCausalFitted"]} */
   function lineCausalFitted(region, wide, high) {
     const w = region.right - region.left, h = region.bottom - region.top;
+    const x = (region.left + region.right) / 2;
+    // (the region holds half a place each side: w - 1 columns)
+    const narrow = w - 1 > LINE_CAUSAL_ACROSS ? Math.max(LINE_CAUSAL_LEAST, Math.min(LINE_CAUSAL_NEAR, Math.max(1, wide) / LINE_CAUSAL_ACROSS)) : 0;
+    if (narrow) {
+      if (h * narrow <= Math.max(1, high)) return { x, y: (region.top + region.bottom) / 2, scale: narrow };
+      return { x, y: region.bottom - high / 2 / narrow, scale: narrow };
+    }
     const across = Math.max(1, wide) / w, whole = Math.min(across, Math.max(1, high) / h);
-    if (whole >= LINE_CAUSAL_LEAST) return { x: (region.left + region.right) / 2, y: (region.top + region.bottom) / 2, scale: Math.min(LINE_CAUSAL_OPEN, whole) };
+    if (whole >= LINE_CAUSAL_LEAST) return { x, y: (region.top + region.bottom) / 2, scale: Math.min(LINE_CAUSAL_OPEN, whole) };
     const scale = Math.max(LINE_CAUSAL_LEAST, Math.min(LINE_CAUSAL_OPEN, across));
-    return { x: (region.left + region.right) / 2, y: region.bottom - high / 2 / scale, scale };
+    return { x, y: region.bottom - high / 2 / scale, scale };
   }
   // The camera kept where it may be: its scale within the limits, its middle across the region, and up and
   // down as far as leaves a row of it in the room: down to where the row before the newest stands at the
@@ -17869,15 +17935,41 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // above the room while it was followed, the page turns back so that the newest stands at the foot. A
   // camera {x, y, scale} (y the middle, in generations), `high` the room's pixels; the camera unchanged
   // otherwise (a dragged-away camera stays where it was put).
+  // Since 2026-12-12 CAUSAL plays at the map's speeds, several generations a picture: the page turns so
+  // that the newest of the last picture (`before`) stands at the top, the new rows below it, as a page of
+  // the map's fixed width starts with the last row of the page before (one generation: the row before the
+  // newest at the top, as before); where the new rows are more than a page, the newest at the foot.
   /** @type {Logic["lineCausalPage"]} */
   function lineCausalPage(camera, high, time, before) {
     const half = high / 2 / camera.scale;
     const top = camera.y - half, bottom = camera.y + half;
     const followed = before >= top && before <= bottom;
     if (!followed) return camera;
-    if (time + 0.5 > bottom) return { ...camera, y: time - 1.5 + half };
+    if (time + 0.5 > bottom) {
+      const from = Math.min(before, time - 1);
+      return time + 0.5 > from - 0.5 + 2 * half ? { ...camera, y: time + 0.5 - half } : { ...camera, y: from - 0.5 + half };
+    }
     if (time - 0.5 < top) return { ...camera, y: Math.max(time + 0.5 - half, half - 1) };
     return camera;
+  }
+  // The generations CAUSAL makes now at the speed MAX (2026-12-12; the map's rule for a fixed width,
+  // lineMaxSteps: whole pages, each held LINE_PAGE_HOLD; on CAUSAL for every shape, the pyramid too, whose
+  // causal graph turns pages where the map's pyramid grows beyond its frame): with the camera `camera` in a
+  // room `high` pixels high, at generation `time`, `held` milliseconds after the page shown was made,
+  // `ended` where the run died or stands still. A page not yet full is filled at once (its newest row at
+  // the foot), a full page stays LINE_PAGE_HOLD, then the next is made whole (the rows of a page but one:
+  // lineCausalPage puts the last page's newest row at its top). null where the newest row is not in the
+  // room (a camera dragged away: the play does not follow it, at the frame's pace).
+  /** @type {Logic["lineCausalMaxSteps"]} */
+  function lineCausalMaxSteps(camera, high, time, ended, held) {
+    const half = high / 2 / camera.scale;
+    const top = camera.y - half, bottom = camera.y + half;
+    if (time - 0.5 < top - 1e-9 || time + 0.5 > bottom + 1e-9) return null;
+    if (ended) return 1;
+    const end = Math.floor(bottom - 0.5 + 1e-9);
+    if (time < end) return end - time;
+    const rows = Math.max(2, Math.floor(high / camera.scale + 1e-9));
+    return held >= LINE_PAGE_HOLD ? rows - 1 : 0;
   }
 
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
@@ -19479,7 +19571,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
     fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
-    rateFor, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, runOnSwitch, LINE_FIXED_FASTEST, speedRow, speedOffered, speedAfter, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
+    rateFor, playsSlow, lineGraphWays, LINE_GRAPH_SLOW, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, runOnSwitch, LINE_FIXED_FASTEST, speedRow, speedOffered, speedAfter, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls, menuScrollTo, ruleKeyShown, ruleKeyBlocks, ruleKeyParts, ageLegend, ageLegendShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
     LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart, levelWorlds, levelViews, levelModes, levelOff,
     // (the switches after LEVEL, 2026-12-08)
@@ -19505,7 +19597,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     LINE_PLAIN_GAP, linePlainRegion, linePlainOpening, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
     lineAlive, lineAidMeasures, lineGraphPaint, lineCellRow, lineChosen,
     // (CAUSAL, the causal graph on GRAPH, 2026-12-12)
-    LINE_CAUSAL_MAP, LINE_CAUSAL_EVENT, LINE_CAUSAL_LEAST, LINE_CAUSAL_OPEN, LINE_CAUSAL_NEAR, lineCausalDetail, lineCausalRegion, lineCausalLimits, lineCausalFitted, lineCausalClamped, lineCausalPage,
+    LINE_CAUSAL_EVENT, LINE_CAUSAL_LEAST, LINE_CAUSAL_OPEN, LINE_CAUSAL_NEAR, lineCausalDetail, lineCausalRegion, lineCausalLimits, lineCausalFitted, LINE_CAUSAL_ACROSS, lineCausalMaxSteps, lineCausalClamped, lineCausalPage,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf,
     // (its screen, stage 3, 2026-12-10)
@@ -28442,6 +28534,22 @@ window.RetroLife.app.organism = function (ctx) {
       top = Math.round(Math.max(...above) + COLUMN_GAP - stage.top) + "px";
     }
     if (ways.style.top !== top) ways.style.top = top;
+    // GRAPH of 1D AUTOMATA not split (2026-12-12: the group of time on its three views, in the map's place
+    // at the bottom left): the row of views beside the group where it fits before the buttons of the
+    // world, else above it (logic.lineGraphWays); the same on every view, so nothing moves when one is
+    // pressed
+    let left = "", bottom = "";
+    if (third && body.linegraph === "1" && body.time === "1" && body.split !== "1" && shown("time")) {
+      const stage = $("stage").getBoundingClientRect();
+      const time = $("time").getBoundingClientRect();
+      const right = shown("world-steps") ? $("world-steps").getBoundingClientRect().left - stage.left : stage.width;
+      const at = logic.lineGraphWays({ left: time.left - stage.left, top: time.top - stage.top, right: time.right - stage.left, bottom: time.bottom - stage.top },
+        { width: ways.getBoundingClientRect().width }, right, stage.height, COLUMN_GAP - 4);
+      left = Math.round(at.left) + "px";
+      bottom = Math.round(at.bottom) + "px";
+    }
+    if (ways.style.left !== left) ways.style.left = left;
+    if (ways.style.bottom !== bottom) ways.style.bottom = bottom;
   }
 
   // The top of what lies at the foot of the third screen (a phone, a tablet, a screen held sideways:
@@ -33054,10 +33162,12 @@ window.RetroLife.app.lineGraph = function (ctx) {
 // A section of the page (see app.js): window.RetroLife.app.lineCausal(ctx) makes its functions and
 // returns the ones other sections call; `init` binds its events once all sections exist.
 //
-// How it is drawn, by the pixels a column (logic.lineCausalDetail): far out a square an event in the
-// map's colours (the pyramid is the map's picture again: the map is this graph); nearer a node, filled
-// alive and hollow dead, with its arrows; close up the event itself, what it read, an arrow, what it
-// became, its cell and generation (as the line of signs of a tapped node on NORMAL). SLICES (a lamp in
+// How it is drawn, by the pixels a column (logic.lineCausalDetail): a node, filled alive and hollow
+// dead, with its arrows, never smaller than logic.LINE_CAUSAL_LEAST (since 2026-12-12 no far-out
+// picture in the map's colours: the developer took it for the map); close up the event itself, what it
+// read, an arrow, what it became, its cell and generation (as the line of signs of a tapped node on
+// NORMAL). It opens with at most logic.LINE_CAUSAL_ACROSS columns across, and plays at the map's
+// speeds, at MAX whole pages each held (logic.lineCausalMaxSteps, 2026-12-12). SLICES (a lamp in
 // the menu): a band a generation, two calm tints by turns (Kuroi a dotted outline). A tap on an event
 // marks its past and its future (the two cones) in the colour of what is read (Kuroi by two rings).
 //
@@ -33113,9 +33223,11 @@ window.RetroLife.app.lineCausal = function (ctx) {
   function setLineCausal(on) {
     if (state.lineCausal === on) return;
     state.lineCausal = on;
+    // (chosen, it opens anew: at most LINE_CAUSAL_ACROSS columns across, logic.lineCausalFitted, 2026-12-12)
+    if (on) held = null;
     if (on && !hinted && state.view === "organism") {
       hinted = true;
-      hint("Causal: every change of the graph a node at its cell and generation, an arrow to each change that used it. Zoomed out it is the map; zoom in to read a change; tap one for its cones.", 7200);
+      hint("Causal: every change of the graph a node at its cell and generation, an arrow to each change that used it. Zoom in to read a change; tap one for its cones.", 7200);
     }
     ctx.showModes();
     ctx.showMenu();
@@ -33173,7 +33285,9 @@ window.RetroLife.app.lineCausal = function (ctx) {
     const time = causal.timeOf(r);
     const key = keyOf(r);
     const limits = logic.lineCausalLimits(region, wide, high);
-    if (!held || held.key !== key) held = { key, camera: logic.lineCausalFitted(region, wide, high), time };
+    // (it opens fitted for a new world, edge, rule or first row, and after a restart: back at generation 0
+    // from a later one, 2026-12-12; else the camera stays where it was put and turns pages)
+    if (!held || held.key !== key || (time === 0 && held.time > 0)) held = { key, camera: logic.lineCausalFitted(region, wide, high), time };
     else held.camera = logic.lineCausalPage(held.camera, high, time, held.time);
     held.time = time;
     held.camera = logic.lineCausalClamped(held.camera, region, wide, high);
@@ -33191,18 +33305,11 @@ window.RetroLife.app.lineCausal = function (ctx) {
     c.beginPath();
     c.rect(room.left, room.top, wide, high);
     c.clip();
-    let events, arrows = 0;
     /** @type {{ past: Map<number, number[]>, future: Map<number, number[]>, position: number, generation: number } | null} */
     let cones = null;
-    if (detail === "map") {
-      events = drawMap(c, r, { X, Y, s, g0, g1, p0, p1, ratio }, paint);
-    } else {
-      const pick = chosen && chosen.key === key && chosen.generation <= time && chosen.generation >= top ? chosen : null;
-      if (pick) cones = { past: causal.pastOf(r, pick.position, pick.generation, g0 - 1), future: causal.futureOf(r, pick.position, pick.generation, g1 + 1), position: pick.position, generation: pick.generation };
-      const drawn = drawCausalGraph(c, r, { X, Y, s, g0, g1, p0, p1, detail, top }, paint, cones);
-      events = drawn.events;
-      arrows = drawn.arrows;
-    }
+    const pick = chosen && chosen.key === key && chosen.generation <= time && chosen.generation >= top ? chosen : null;
+    if (pick) cones = { past: causal.pastOf(r, pick.position, pick.generation, g0 - 1), future: causal.futureOf(r, pick.position, pick.generation, g1 + 1), position: pick.position, generation: pick.generation };
+    const { events, arrows } = drawCausalGraph(c, r, { X, Y, s, g0, g1, p0, p1, detail, top }, paint, cones);
     c.restore();
     const counts = causal.countsOf(r);
     setPixels("hud-nodes", number(counts.events) + " EVENTS");
@@ -33254,63 +33361,14 @@ window.RetroLife.app.lineCausal = function (ctx) {
     setPixels("hud-relations", "DRAWN");
     organismCanvas.dataset.causal = "card";
     last = {
-      room: { ...room }, camera: { x: 0, y: 0, scale: 1 }, region: { left: 0, right: 0, top: 0, bottom: 0 }, detail: "map", time: 0, top: 0, events: 0, arrows: 0,
+      room: { ...room }, camera: { x: 0, y: 0, scale: 1 }, region: { left: 0, right: 0, top: 0, bottom: 0 }, detail: "marks", time: 0, top: 0, events: 0, arrows: 0,
       counts: { events: 0, arrows: 0 }, shown: { g0: 0, g1: -1, p0: 0, p1: -1 }, slices: state.lineSlices, card: RINGS_CARD, drawMs: performance.now() - begin, chosen: null,
     };
     return last.drawMs;
   }
 
   /**
-   * Far out: every event a square of its place in the map's colours (alive the map's ink, dead its field,
-   * a wall's event the grey), painted pixel by pixel into the room; the start row too.
-   * @param {CanvasRenderingContext2D} c @param {LineRun} r
-   * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, ratio: number }} at
-   * @param {LineGraphPaint} paint
-   */
-  function drawMap(c, r, at, paint) {
-    const { X, Y, s, g0, g1, p0, p1, ratio } = at;
-    const rgb = (/** @type {string} */ hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
-    const inks = [rgb(paint.cellDead), rgb(paint.cellAlive), rgb(paint.rock)];
-    const left = Math.max(0, Math.floor(X(p0 - 0.5) * ratio)), right = Math.min(organismCanvas.width, Math.ceil(X(p1 + 0.5) * ratio));
-    const upper = Math.max(0, Math.floor(Y(g0 - 0.5) * ratio)), lower = Math.min(organismCanvas.height, Math.ceil(Y(g1 + 0.5) * ratio));
-    if (right <= left || lower <= upper) return 0;
-    const image = c.getImageData(left, upper, right - left, lower - upper);
-    const data = image.data, w = right - left;
-    const unit = s * ratio;
-    const ox = X(0) * ratio, oy = Y(0) * ratio;
-    const columns = new Int32Array(w);
-    for (let i = 0; i < w; i++) columns[i] = Math.floor((left + i + 0.5 - ox) / unit + 0.5);
-    const widthNow = causal.widthOf(r);
-    let events = 0;
-    for (let j = 0; j < lower - upper; j++) {
-      const g = Math.floor((upper + j + 0.5 - oy) / unit + 0.5);
-      if (g < g0 || g > g1) continue;
-      const row = r.rows[g - r.floor];
-      if (!row) continue;
-      const [low, high] = causal.rangeAt(r, g);
-      const shift = r.edge === "cone" ? g : 0;
-      for (let i = 0; i < w; i++) {
-        const p = columns[i];
-        if (p < low || p > high) continue;
-        const wall = r.edge === "walls" && (p < 0 || p >= widthNow);
-        const ink = inks[wall ? 2 : row[p + shift]];
-        const k = 4 * (j * w + i);
-        data[k] = ink[0];
-        data[k + 1] = ink[1];
-        data[k + 2] = ink[2];
-        data[k + 3] = 255;
-      }
-    }
-    c.putImageData(image, left, upper);
-    for (let g = Math.max(g0, 1); g <= g1; g++) {
-      const [low, high] = causal.rangeAt(r, g);
-      events += Math.max(0, Math.min(high, p1) - Math.max(low, p0) + 1);
-    }
-    return events;
-  }
-
-  /**
-   * Nearer: SLICES (if on), the start row, the arrows (a ring's across its seam in two pieces), the nodes
+   * SLICES (if on), the start row, the arrows (a ring's across its seam in two pieces), the nodes
    * or, close up, the events themselves; the cones of a tapped event on top.
    * @param {CanvasRenderingContext2D} c @param {LineRun} r
    * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, detail: string, top: number }} at
@@ -33323,7 +33381,15 @@ window.RetroLife.app.lineCausal = function (ctx) {
     const near = detail === "events";
     const half = near ? BOX[1] / 2 : NODE;    // how far an arrow stops above and below an event's middle
     const line = Math.max(0.8, Math.min(2.2, s * 0.03));
-    const inCone = (/** @type {number} */ p, /** @type {number} */ g) => Boolean(cones && ((cones.past.get(g) || []).includes(p) || (cones.future.get(g) || []).includes(p) || (p === cones.position && g === cones.generation)));
+    // (the cones' positions a generation as sets, looked up per event and arrow)
+    /** @type {Map<number, Set<number>>} */
+    const coned = new Map();
+    if (cones) {
+      for (const part of [cones.past, cones.future]) {
+        for (const [g, ps] of part) coned.set(g, new Set([...(coned.get(g) || []), ...ps]));
+      }
+    }
+    const inCone = (/** @type {number} */ p, /** @type {number} */ g) => Boolean(cones && ((coned.get(g)?.has(p) ?? false) || (p === cones.position && g === cones.generation)));
     // SLICES: a band a generation across the events of that generation, two tints by turns (Kuroi: a
     // dotted outline); all the changes of one moment, none needing another of its slice
     if (state.lineSlices) {
@@ -33356,8 +33422,18 @@ window.RetroLife.app.lineCausal = function (ctx) {
       c.setLineDash([]);
     }
     // the arrows: one path, the lines, then the heads (small: there are many); those of a cone again,
-    // in the colour of what is read, on top
-    const lines = [new Path2D(), new Path2D()], heads = [new Path2D(), new Path2D()];
+    // in the colour of what is read, on top. The heads are filled a generation at a time (2026-12-12:
+    // one path of thousands of small triangles took 450 ms to fill in Chromium drawn in software, a path
+    // a row 15 ms)
+    const lines = [new Path2D(), new Path2D()];
+    let heads = [new Path2D(), new Path2D()];
+    const fillHeads = () => {
+      for (const k of [0, 1]) {
+        c.fillStyle = k ? paint.read : paint.rock;
+        c.fill(heads[k]);
+      }
+      heads = [new Path2D(), new Path2D()];
+    };
     const head = Math.max(3, 0.12 * s);
     let arrows = 0;
     /** @param {number} k @param {number[]} a @param {number[]} b @param {boolean} tipped */
@@ -33390,13 +33466,13 @@ window.RetroLife.app.lineCausal = function (ctx) {
           arrows++;
         }
       }
+      fillHeads();
     }
     for (const k of [0, 1]) {
-      c.strokeStyle = c.fillStyle = k ? paint.read : paint.rock;
+      c.strokeStyle = k ? paint.read : paint.rock;
       c.lineWidth = k ? line * 1.8 : line;
       c.lineCap = "round";
       c.stroke(lines[k]);
-      c.fill(heads[k]);
     }
     // the start row (no event: the start graph): a square a cell in the map's colours
     if (at.top === 0 && g0 <= 0) {
@@ -33410,9 +33486,12 @@ window.RetroLife.app.lineCausal = function (ctx) {
         c.strokeRect(X(p) - side / 2, Y(0) - side / 2, side, side);
       }
     }
-    // the events
+    // the events (the nodes in three paths, alive, dead and a wall's, each filled and outlined once: since
+    // 2026-12-12 thousands of them at the least scale, while it plays at the map's speeds)
     let events = 0;
     const rings = paint.readRings;
+    const nodes = { alive: new Path2D(), dead: new Path2D(), wall: new Path2D() };
+    const ringed = new Path2D();
     for (let g = Math.max(g0, 1); g <= g1; g++) {
       const [low, high] = causal.rangeAt(r, g);
       for (let p = Math.max(low, p0); p <= Math.min(high, p1); p++) {
@@ -33422,29 +33501,40 @@ window.RetroLife.app.lineCausal = function (ctx) {
         const wall = causal.kindAt(r, p, g) === "wall";
         const x = X(p), y = Y(g);
         if (near) drawEvent(c, r, p, g, x, y, s, line, paint, wall);
+        else if (wall) nodes.wall.rect(x - NODE * s, y - NODE * s, 2 * NODE * s, 2 * NODE * s);
         else {
-          c.lineWidth = line;
-          c.beginPath();
-          if (wall) c.rect(x - NODE * s, y - NODE * s, 2 * NODE * s, 2 * NODE * s);
-          else c.arc(x, y, NODE * s, 0, 2 * Math.PI);
-          c.fillStyle = v ? paint.cellAlive : paint.ground;
-          c.fill();
-          c.strokeStyle = wall ? paint.rock : v ? paint.cellAlive : paint.ink;
-          c.stroke();
+          const path = v ? nodes.alive : nodes.dead;
+          path.moveTo(x + NODE * s, y);
+          path.arc(x, y, NODE * s, 0, 2 * Math.PI);
         }
         if (cones && inCone(p, g)) {
           const own = p === cones.position && g === cones.generation;
-          c.strokeStyle = paint.read;
-          c.lineWidth = line * 1.4;
           for (let k = 0; k < rings + (own ? 1 : 0); k++) {
-            c.beginPath();
             const grow = (0.07 + 0.07 * k) * s;
-            if (near) c.rect(x - BOX[0] / 2 * s - grow, y - BOX[1] / 2 * s - grow, BOX[0] * s + 2 * grow, BOX[1] * s + 2 * grow);
-            else c.arc(x, y, NODE * s + grow, 0, 2 * Math.PI);
-            c.stroke();
+            if (near) ringed.rect(x - BOX[0] / 2 * s - grow, y - BOX[1] / 2 * s - grow, BOX[0] * s + 2 * grow, BOX[1] * s + 2 * grow);
+            else {
+              ringed.moveTo(x + NODE * s + grow, y);
+              ringed.arc(x, y, NODE * s + grow, 0, 2 * Math.PI);
+            }
           }
         }
       }
+    }
+    if (!near) {
+      c.lineWidth = line;
+      for (const [path, fill, stroke] of /** @type {[Path2D, string, string][]} */ ([
+        [nodes.alive, paint.cellAlive, paint.cellAlive], [nodes.dead, paint.ground, paint.ink], [nodes.wall, paint.ground, paint.rock],
+      ])) {
+        c.fillStyle = fill;
+        c.fill(path);
+        c.strokeStyle = stroke;
+        c.stroke(path);
+      }
+    }
+    if (cones) {
+      c.strokeStyle = paint.read;
+      c.lineWidth = line * 1.4;
+      c.stroke(ringed);
     }
     return { events, arrows };
   }
@@ -33520,8 +33610,22 @@ window.RetroLife.app.lineCausal = function (ctx) {
 
   /** @type {LineCausalPart["fitLineCausal"]} */
   function fitLineCausal() {
-    if (held && last && !last.card) held.camera = logic.lineCausalFitted(last.region, last.room.right - last.room.left, last.room.bottom - last.room.top);
+    // (opened anew at the next picture, from the graph as it is then: logic.lineCausalFitted)
+    held = null;
     requestDraw();
+  }
+
+  // At the speed MAX (2026-12-12, the map's speeds on CAUSAL): the generations to make now, whole pages of
+  // the causal graph each held (logic.lineCausalMaxSteps), or null (not shown, a card, the newest row out
+  // of the room: the frame's pace)
+  let pageMade = -Infinity;
+  /** @type {LineCausalPart["lineCausalSteps"]} */
+  function lineCausalSteps(now) {
+    if (!lineCausalOn() || !last || last.card || !held) return null;
+    const high = last.room.bottom - last.room.top;
+    const steps = logic.lineCausalMaxSteps(held.camera, high, causal.timeOf(run()), ctx.lineStop() !== null, now - pageMade);
+    if (steps) pageMade = now;
+    return steps;
   }
 
   /** @type {LineCausalPart["forgetLineCausal"]} */
@@ -33544,10 +33648,6 @@ window.RetroLife.app.lineCausal = function (ctx) {
     const mx = last.room.left + (last.room.right - last.room.left) / 2, my = last.room.top + (last.room.bottom - last.room.top) / 2;
     const s = last.camera.scale;
     const p = Math.round(last.camera.x + (clientX - box.left - mx) / s), g = Math.round(last.camera.y + (clientY - box.top - my) / s);
-    if (last.detail === "map") {
-      hint("Zoom in to choose a change: here every change is one square of the map.", 4800);
-      return;
-    }
     const v = g >= Math.max(1, last.top) && g <= last.time ? causal.stateAt(r, p, g) : -1;
     const again = chosen && chosen.key === held.key && chosen.position === p && chosen.generation === g;
     if (v < 0 || again) {
@@ -33575,6 +33675,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
     zoomLineCausal,
     fitLineCausal,
     forgetLineCausal,
+    lineCausalSteps,
     lineCausalView,
     init() {
       $("line-slices-lamp").setAttribute("aria-pressed", String(state.lineSlices));
@@ -37419,8 +37520,6 @@ window.RetroLife.app.draw = function (ctx) {
   const { $, ORGANISM_RATE, SPEEDS, donut, forms, graph, life, logic, number, picture, pixel, renderer, requestDraw, ring, setPixels, state } = ctx;
   const FRAME_BUDGET = 12;   // ms a frame may spend on computing generations
 
-  const SLOW_VIEWS = new Set(["organism"]);
-
   const SPIN = 0.00012;      // the ring turns by itself while the world plays: radians a ms
   // The sun of the day goes round the ring by itself (the user, 2026-11-22: "make the sun
   // rotate in the background", circling by itself): one round in SUN_ROUND milliseconds,
@@ -37498,16 +37597,18 @@ window.RetroLife.app.draw = function (ctx) {
     state.scheduled = 0;
     let again = false;
     if (state.playing) {
-      // on the third screen time runs slowly, so that an organism can be followed
+      // on the third screen time runs slowly, so that an organism can be followed (not on CAUSAL of 1D
+      // AUTOMATA, 2026-12-12: the map's speeds there, logic.playsSlow)
       const set = SPEEDS[state.speed];
-      const rate = state.learn ? ctx.learnRate() : logic.rateFor(set, SLOW_VIEWS.has(state.view), ORGANISM_RATE);
+      const rate = state.learn ? ctx.learnRate() : logic.rateFor(set, logic.playsSlow(state.view, ctx.lineCausalOn()), ORGANISM_RATE);
       const elapsed = Math.min(250, now - state.last);
       state.last = now;
       const due = logic.stepsDue(state.owed, elapsed, rate);
       // (1D AUTOMATA at a fixed width at MAX, 2026-12-08: a page made whole, past the frame's budget,
       // and drawn in one redraw, then held; logic.lineMaxSteps; on its surfaces, 2026-12-10, a whole
       // pass of the surface likewise, logic.lineSurfaceMaxSteps)
-      const page = rate ? null : ctx.linePageSteps(now) ?? ctx.lineSurfaceSteps(now);
+      // (CAUSAL at MAX, 2026-12-12: whole pages of its causal graph, each held, logic.lineCausalMaxSteps)
+      const page = rate ? null : ctx.linePageSteps(now) ?? ctx.lineSurfaceSteps(now) ?? ctx.lineCausalSteps(now);
       const steps = page === null ? due.steps : page;
       state.owed = due.owed;
       const begin = performance.now();
@@ -37778,7 +37879,7 @@ window.RetroLife.app.draw = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.world = function (ctx) {
-  const { $, FIRST_SPEED, SPEEDS, data, explain, forms, hint, life, logic, requestDraw, savePrefs, setPixels, state } = ctx;
+  const { $, FIRST_SPEED, ORGANISM_RATE, SPEEDS, data, explain, forms, hint, life, logic, requestDraw, savePrefs, setPixels, state } = ctx;
 
   // ---- play
 
@@ -37907,7 +38008,10 @@ window.RetroLife.app.world = function (ctx) {
   // The row of speeds of the world shown (2026-12-09, the developer: "if the fixed width 1D Automata is
   // running, it should have second max speed 30/s, if switching to higher speed from 30/s it should reach
   // MAX immedietaly"): logic.speedRow, by the world and, under 1D AUTOMATA, its shape now.
-  const speedRow = () => logic.speedRow(shownWorld(), state.world.rule === "line" && !state.universe && life.lineEdge(state.world) !== "cone", SPEEDS);
+  // (2026-12-12: on GRAPH of 1D AUTOMATA, where the group of time is shown, NORMAL and PLAIN play slowly
+  // and offer 1/s alone, CAUSAL the map's row; logic.playsSlow)
+  const lineSlow = () => ctx.lineOn() && state.view === "organism" && logic.playsSlow(state.view, ctx.lineCausalOn());
+  const speedRow = () => logic.speedRow(shownWorld(), state.world.rule === "line" && !state.universe && life.lineEdge(state.world) !== "cone", SPEEDS, lineSlow(), ORGANISM_RATE);
   // The speed the world shown plays at: the one kept for it (or its default), as its row offers it (a kept
   // 60, 120 or 240 plays 30/s at a fixed width, and is written anew only by a press there).
   const speedNow = () => logic.speedOffered(logic.worldSpeed(state.speeds, shownWorld(), SPEEDS, FIRST_SPEED), speedRow());
@@ -37964,8 +38068,12 @@ window.RetroLife.app.world = function (ctx) {
   // generations one picture jumps (the same buttons, the developer's wish of 2026-11-24).
   /** @type {WorldPart["slowerOrFaster"]} */
   function slowerOrFaster(by) {
-    if (state.big) ctx.big.chooseStep(logic.bigStepAfter(ctx.big.steps(), ctx.big.stepNow(), by));
-    else setSpeed(logic.speedAfter(state.speed, by, speedRow()));
+    if (state.big) return void ctx.big.chooseStep(logic.bigStepAfter(ctx.big.steps(), ctx.big.stepNow(), by));
+    const next = logic.speedAfter(state.speed, by, speedRow());
+    // (at an end of the row nothing is written: on a row of one, NORMAL and PLAIN of 1D AUTOMATA's GRAPH,
+    // the speed kept for the world stays, 2026-12-12)
+    if (next === logic.speedOffered(state.speed, speedRow())) return;
+    setSpeed(next);
   }
 
   // A desktop has a layout of its own (2026-12-05): on the map and the surfaces the picture on the
@@ -38008,9 +38116,23 @@ window.RetroLife.app.world = function (ctx) {
   function showPlaces() {
     // where the group is on the screen one step lies in it, beside one back and slower; elsewhere
     // in the bar after start (2026-12-04, logic.timeShown)
-    const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1");
+    // (GRAPH of 1D AUTOMATA, its graph drawn, 2026-12-12: all three views)
+    const on = logic.timeShown(state.view, state.learn ? "learn" : state.big ? "big" : "game", document.body.dataset.plain === "1", document.body.dataset.linegraph === "1");
     const value = on ? "1" : "0";
     if (document.body.dataset.time !== value) document.body.dataset.time = value;
+    // one back and RESTART (1D AUTOMATA, 2026-12-07): RESTART beside one back where the group has the
+    // room, in its place on a phone held upright (logic.timeButtons); here, before the screen's controls
+    // are laid out beside the group (showSplit, 2026-12-12)
+    const which = timeButtons();
+    $("back").hidden = !which.back;
+    $("restart").hidden = !which.restart;
+    // (beside one back the group is one button wider: in the column of a split screen it leaves out
+    // its name TIME, closer in the compact split; app.css, body[data-restart])
+    document.body.dataset.restart = which.restart && which.back ? "1" : "0";
+    // where the group is on the screen one step lies in it, else in the bar after start
+    const step = $("step");
+    if (on && step.previousElementSibling !== $("restart")) $("restart").after(step);
+    if (!on && step.previousElementSibling !== $("play")) $("play").after(step);
     showSplit();
     return on;
   }
@@ -38019,7 +38141,7 @@ window.RetroLife.app.world = function (ctx) {
   // can be pressed, decided by logic.timeControl.
   /** @type {WorldPart["showTime"]} */
   function showTime() {
-    const on = showPlaces();
+    showPlaces();
     // (the row of speeds follows the shape of 1D AUTOMATA: a switch to a FIXED WIDTH plays a kept 60/s
     // at 30/s at once, back in the pyramid the kept one again, 2026-12-09)
     if (!state.big && !state.learn) {
@@ -38029,19 +38151,10 @@ window.RetroLife.app.world = function (ctx) {
         state.owed = 0;
       }
     }
-    // one back and RESTART (1D AUTOMATA, 2026-12-07): RESTART beside one back where the group has the
-    // room, in its place on a phone held upright (logic.timeButtons)
-    const which = timeButtons();
-    $("back").hidden = !which.back;
-    $("restart").hidden = !which.restart;
-    // (what it gives back, under every world on a desktop since 2026-12-09)
+    // (one back and RESTART shown or not: showPlaces; what RESTART gives back, under every world on a
+    // desktop since 2026-12-09)
     $("restart").title = logic.restartTitle(state.world.rule, ctx.universeOn());
-    // (beside one back the group is one button wider: in the column of a split screen it leaves out
-    // its name TIME, closer in the compact split; app.css, body[data-restart])
-    document.body.dataset.restart = which.restart && which.back ? "1" : "0";
-    const step = $("step");
-    if (on && step.previousElementSibling !== $("restart")) $("restart").after(step);
-    if (!on && step.previousElementSibling !== $("play")) $("play").after(step);
+    const row = speedRow();
     const shown = logic.timeControl({
       big: Boolean(state.big), speed: state.speed, speeds: SPEEDS, step: ctx.big.stepNow(), steps: ctx.big.steps(),
       deep: ctx.big.isDeep(),  // (Life in Life, round 58: its rates a second)
@@ -38050,6 +38163,10 @@ window.RetroLife.app.world = function (ctx) {
       canGoBack: ctx.plainPlays() ? ctx.plainCanGoBack() : life.canGoBack(state.world),
       rule: state.world.rule,
       universe: ctx.universeTime(),  // (a universe, round 48: its stored run)
+      // (the row of the world shown: slower and faster greyed out at its ends; on NORMAL and PLAIN of 1D
+      // AUTOMATA's GRAPH 1/s alone, and its title says why, 2026-12-12)
+      row: state.big ? undefined : row,
+      slowWords: !state.big && lineSlow() ? logic.LINE_GRAPH_SLOW : "",
     });
     setPixels("speed", shown.label);
     $("speed").dataset.rate = shown.rate;
