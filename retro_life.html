@@ -3237,7 +3237,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       </div>
       <!-- 1D AUTOMATA (2026-12-07): the rows of an elementary cellular automaton -->
       <div id="line-about" data-rule-only="line" hidden>
-        <p><b>Map</b> under 1D automata: one row of cells at the top, the first row, and under it every generation after it, the newest at the bottom: time runs down. Each cell becomes what the rule says for itself and its two neighbours in the row above (the icon of eight cases beside the picture). <b>Pyramid</b>: an endless row from one cell (or WHOLE ROW: random cells as wide as the frame); the picture is the triangle its cells reach. It opens with its tip at the top and stays where it is put: the run goes on below the frame, up to 8,192 rows, and a line under the rule says where it is. Drag the picture to move it; the wheel or two fingers zoom round the pointer; far out a pixel stands for a block of cells and shows how full it is (Kuroi: a pattern of black and white pixels, as many white as the block has alive cells). <b>SHOW ALL</b> (the key 0; its button beside the picture on a tablet or a desktop, on a phone (upright, or sideways) in the menu, World, THE PICTURE) fits the whole run so far, once. <b>Fixed width</b>: a row that wraps round or ends at dead walls, from a full first row (FIRST ROW: one cell, a word, or random, thin, half or dense); when its rows reach the bottom a new page starts, empty but for the last row, at its top. Drag it up or down to look back through the rows kept, while it plays; <b>NEWEST</b> (the key 0, the button, on a phone the menu) brings back the page the run is on. A tap on a cell of the first row turns it, and the rows are played again (zoomed out until a cell is under 3 pixels, a tap changes nothing); no other row can be changed, it is the rule's. On a phone held upright the map's sentence is in the menu (World, THE PICTURE), and the picture takes its room. When every cell is dead, or the row stands still, play stops and says so: every later row would be the same; start then plays it again from generation 0. RESTART goes back to the first row without playing; back goes over the rows kept (on a phone held upright RESTART takes its place: there is no way back there).</p>
+        <p><b>Map</b> under 1D automata: one row of cells at the top, the first row, and under it every generation after it, the newest at the bottom: time runs down. Each cell becomes what the rule says for itself and its two neighbours in the row above (the icon of eight cases beside the picture). <b>Pyramid</b>: an endless row from one cell (or WHOLE ROW: random cells as wide as the frame); the picture is the triangle its cells reach. It opens with its tip at the top and stays where it is put: the run goes on below the frame, up to 8,192 rows, and a line under the rule says where it is. Drag the picture to move it; the wheel or two fingers zoom round the pointer; far out a pixel stands for a block of cells and shows how full it is. <b>SHOW ALL</b> (the key 0; its button beside the picture, on a phone in the menu) fits the whole run so far, once. <b>Fixed width</b>: a row that wraps round or ends at dead walls, from a full first row (FIRST ROW: one cell, a word, or random, thin, half or dense); when its rows reach the bottom a new page starts, empty but for the last row, at its top. Drag it up or down to look back through the rows kept, while it plays; <b>NEWEST</b> (the key 0, the button, on a phone the menu) brings back the page the run is on. A tap on a cell of the first row turns it, and the rows are played again (zoomed out until a cell is under 3 pixels, a tap changes nothing); no other row can be changed, it is the rule's. On a phone held upright the map's sentence is in the menu, and the picture takes its room. When every cell is dead, or the row stands still, play stops and says so; start plays it again from generation 0. RESTART goes back to the first row without playing; back goes over the rows kept (on a phone held upright RESTART takes its place).</p>
         <!-- (TWO RINGS, 2026-12-10; "Why some rows die" is a page of the World Explanations, How it works) -->
         <p id="line-about-rings"><b>Two rings</b>: ring A left, ring B right, each wrapping round under rule 90 or 150 (RULE A, RULE B), 29 cells on a phone held upright, 61 elsewhere. A door makes a cell of each a neighbour of the other: it reads three cells, under 150 four. Pages turn as at a fixed width.</p>
         <div class="marks" id="line-marks">
@@ -3350,14 +3350,16 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="10" r="3.5" data-fill="young"/><circle cx="22" cy="10" r="3.5" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span><b>A large node</b> holds its cell's state now: <b>filled</b> alive, <b>hollow</b> dead.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="2.2" data-fill="space" stroke-width="1.2" data-stroke="rock"/></svg><span><b>A small grey ring</b>: a node whose turn is next.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="4" x2="23" y2="15" stroke-width="1" data-stroke="star"/><path d="M26 17L21 16.2L23 12.8Z" data-fill="star"/></svg><span><b>A link</b>: an arrow to the node whose turn it is.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M4 4L12 8.5M12 8.5L25 16" fill="none" stroke-width="0.8" data-stroke="rock"/><circle cx="12" cy="8" r="2" data-fill="young"/><circle cx="20" cy="8" r="2" data-fill="space" stroke-width="1" data-stroke="rock"/></svg><span><b>A middle node</b> beside a link: <b>filled</b> when the sender is alive.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="4" x2="23" y2="15" stroke-width="1.4" data-stroke="lineLink"/><path d="M26 17L21 16.2L23 12.8Z" data-fill="lineLink"/></svg><span><b>A link</b>: an arrow to the node whose turn it is.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 17L10 8M16 17L10 8" fill="none" stroke-width="1.4" data-stroke="young"/><circle cx="10" cy="8" r="2.2" data-fill="young"/><path d="M18 3L23 12L28 3" fill="none" stroke-width="0.8" data-stroke="rock"/><circle cx="23" cy="12" r="2" data-fill="space" stroke-width="1" data-stroke="rock"/></svg><span><b>A middle node</b> beside a link: <b>filled</b>, its arrows <b>coloured</b>, when the sender is alive.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="6" y="6" width="7" height="7" data-fill="space" stroke-width="1.2" data-stroke="star"/><path d="M14 8Q19 6 22 9M14 12Q19 14 22 11" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="22" y="8.5" width="3.5" height="3.5" data-fill="rock"/></svg><span><b>A square</b>: an end node of the row; <b>a small grey square</b>: its <b>post</b>.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="15" y1="2" x2="15" y2="18" stroke-width="1.2" stroke-dasharray="2 2" data-stroke="rock"/></svg><span><b>A dashed line</b>: a ring cut open.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="12" r="2.2" data-fill="space" stroke-width="1" data-stroke="rock"/><circle cx="8" cy="7.2" r="2.4" fill="none" stroke-width="0.8" data-stroke="rock"/><circle cx="22" cy="4" r="2.2" data-fill="space" stroke-width="1" data-stroke="rock"/><circle cx="22" cy="16" r="2.2" data-fill="space" stroke-width="1" data-stroke="rock"/><path d="M21 6.5Q19.6 10 21 13.5M23 13.5Q24.4 10 23 6.5" fill="none" stroke-width="0.8" data-stroke="rock"/></svg><span><b>A loop</b>, <b>a ring of two</b>: a node's sign of 3 or 2 joins.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M9.4 4V7.5A2.6,2.6 0 0,0 9.4,12.5V13.5A2.6,2.6 0 1,0 10.6,13.5V12.5A2.6,2.6 0 0,0 10.6,7.5V4Z" data-fill="lineBand" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/><path d="M19.4 4V7.5A2.6,2.6 0 0,0 19.4,12.5V13.5A2.6,2.6 0 1,0 20.6,13.5V12.5A2.6,2.6 0 0,0 20.6,7.5V4Z" data-fill="lineBand2" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/><rect x="8" y="1" width="4" height="4" data-fill="border" stroke-width="0.6" data-stroke="rock"/><rect x="18" y="1" width="4" height="4" data-fill="field" stroke-width="0.6" data-stroke="rock"/></svg><span>Aids: <b>squares above</b>, the cells now, as on the map; <b>a band</b> to each cell's two nodes.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M5 3L15 12L25 3" fill="none" stroke-width="1.6" data-stroke="lineRead"/><circle cx="15" cy="12" r="2.6" fill="none" stroke-width="1" data-stroke="lineRead"/><rect x="8" y="16" width="3" height="3" data-fill="border" stroke-width="0.5" data-stroke="rock"/><rect x="12" y="16" width="3" height="3" data-fill="field" stroke-width="0.5" data-stroke="rock"/><path d="M16 17.5H19" stroke-width="0.8" data-stroke="star"/><rect x="20" y="16" width="3" height="3" data-fill="border" stroke-width="0.5" data-stroke="rock"/></svg><span><b>Tap a node</b>: it and what it reads ringed; below, what they say and what it becomes.</span></p>
           <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="10" x2="20" y2="10" stroke-width="1" data-stroke="star"/><path d="M17 7.5L21 10L17 12.5Z" data-fill="star"/><circle cx="6" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/><circle cx="24" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On PLAIN: one ink, <b>every node alike</b>, nothing filled.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: move · wheel or two fingers: zoom · tap a node: its name</p>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: move · wheel or two fingers: zoom · tap a node: what it reads</p>
       </div>
       <div id="organisms-life" data-rule-only="life">
         <p><b>Organisms</b> <span lang="ja">(いきもの)</span>: one organism close up, as it is (NORMAL), what comes (NUMBERS), as rings of eight nodes (GRAPH), or the whole world as its graph alone (PLAIN).</p>
@@ -17189,13 +17191,17 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const LINE_GRAPH_GAP_MOST = 2.2;
   const LINE_GRAPH_MARGIN = 1.25;  // (a node just outside the window whole: 1 column and its radius)
   const LINE_GRAPH_ROOM = 0.9;
+  // `room` (2026-12-12, the reading aids): the columns kept above the upper row and below the lower
+  // one (LINE_GRAPH_ROOM each where none is given; lineAidMeasures gives two rings more, for the row
+  // of cells above their doors' bows and the line of signs below them).
   /** @type {Logic["lineGraphFrame"]} */
-  function lineGraphFrame(columns, wide, high) {
+  function lineGraphFrame(columns, wide, high, room) {
     if (!(columns >= 1)) throw new Error("lineGraphFrame: a window of " + columns + " columns");
+    const above = room ? room.above : LINE_GRAPH_ROOM, below = room ? room.below : LINE_GRAPH_ROOM;
     const across = columns - 1 + 2 * LINE_GRAPH_MARGIN;
-    const pitch = Math.max(1, Math.min(wide / across, high / (LINE_GRAPH_GAP + 2 * LINE_GRAPH_ROOM)));
-    const gap = Math.max(LINE_GRAPH_GAP * pitch, Math.min(LINE_GRAPH_GAP_MOST * pitch, high - 2 * LINE_GRAPH_ROOM * pitch));
-    return { pitch, gap, left: (wide - (columns - 1) * pitch) / 2, top: (high - gap) / 2 };
+    const pitch = Math.max(1, Math.min(wide / across, high / (LINE_GRAPH_GAP + above + below)));
+    const gap = Math.max(LINE_GRAPH_GAP * pitch, Math.min(LINE_GRAPH_GAP_MOST * pitch, high - (above + below) * pitch));
+    return { pitch, gap, left: (wide - (columns - 1) * pitch) / 2, top: (high - gap - (above + below) * pitch) / 2 + above * pitch };
   }
 
   // ---- PLAIN of rule 90's GRAPH (2026-12-09, the developer: "Add a toggle between normal and plain
@@ -17228,12 +17234,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // (`ring` its cells, else 0) a window across the seam opens at its middle's own position: the
   // positions on the middle's side of the seam stand where NORMAL has them, the others lie at the
   // ring's other end, where PLAIN draws them (it draws the ring cut at the seam).
+  // (`room` NORMAL's, lineGraphFrame's: the room's middle, where the camera looks, lies that far below
+  // the upper row, so that no node moves on the switch; 2026-12-12)
   /** @type {Logic["linePlainOpening"]} */
-  function linePlainOpening(left, count, wide, high, ring = 0) {
-    const frame = lineGraphFrame(count, wide, high);
+  function linePlainOpening(left, count, wide, high, ring = 0, room) {
+    const frame = lineGraphFrame(count, wide, high, room);
     const gap = frame.gap / frame.pitch;
     const middle = left + (count - 1) / 2;
-    return { camera: { x: ring > 0 ? ((middle % ring) + ring) % ring : middle, y: gap / 2, scale: frame.pitch }, gap };
+    return { camera: { x: ring > 0 ? ((middle % ring) + ring) % ring : middle, y: (high / 2 - frame.top) / frame.pitch, scale: frame.pitch }, gap };
   }
   // The camera that shows a region whole in a room `wide` x `high` (CSS pixels): its middle, and the
   // pixels of a column, never more than GRAPH's opening column (LINE_GRAPH_COLUMN: the young pyramid
@@ -17296,6 +17304,177 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (sender >= 0 && !nodes.includes(sender)) nodes.push(sender);
     }
     return { middles: full, nodes };
+  }
+
+  // ---- the reading aids of GRAPH under 1D AUTOMATA (2026-12-12; the developer: "1D automaton Rule 90
+  // should use this. You can implement A & B & C and any other things"; decisions-6, "2026-12-12:
+  // reading aids on rule 90's GRAPH"). Beside the graph, named as aids in the legend: the row of
+  // cells above it, a band behind every cell's column; in it: the joins that say alive in the alive
+  // colour; on a tap: what a node reads and what it becomes.
+
+  // Where the aids lie, in columns (a column's length): the row of cells (`rise`: the middle of its
+  // squares above the upper row, `square` their side), the band behind a cell's column (`halo` its radius
+  // round each node, `stem` half the width of the bar that joins the two halos to the square), the line of
+  // signs of a tapped node (`sink`: its middle below the lower row, `sign` a sign's side, `signStep` from
+  // one sign to the next), and the room the frame keeps above and below the rows (lineGraphFrame). Rules
+  // 90 and 150: inside the room GRAPH always kept (LINE_GRAPH_ROOM), so no node moved for them; two rings:
+  // beyond the doors' bows (they rise 0.8 columns, their middles lie 0.9 beyond the rows), a larger room.
+  // A middle node lies a fifth of a column beside its upper node's column: the band is a halo round each
+  // node and a thin stem (the agent's choice; a straight band as wide as a node's halo would take the
+  // middles in, which belong to joins, not to a cell).
+  const LINE_AID = Object.freeze({ square: 0.3, halo: 0.21, stem: 0.055, sign: 0.24, signStep: 0.32 });
+  /** @type {Logic["lineAidMeasures"]} */
+  function lineAidMeasures(graph) {
+    const rings = graph === "rings";
+    const rise = rings ? 1.3 : 0.58;
+    const room = rings ? 1.55 : LINE_GRAPH_ROOM;
+    return { ...LINE_AID, rise, sink: rise, room: { above: room, below: room } };
+  }
+
+  /** @param {string} hex @returns {number[]} */
+  const hexRgb = (hex) => {
+    const value = parseInt(hex.slice(1), 16);
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+  };
+  /** @param {number[]} rgb */
+  const rgbHex = (rgb) => "#" + rgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  // The bands' two tints: the ground with this share of the ink, mixed in OKLab (so that the share is a
+  // share of the difference one sees), neighbouring cells alternating (no hue of their own; the research
+  // pass of 2026-12-12, research/one-dimensional-automata/reading_colours.py, `bands`)
+  const LINE_BAND_INK = Object.freeze([0.06, 0.1]);
+  /** @param {number} c a channel 0..1 */
+  const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  /** @param {number} c */
+  const toGamma = (c) => { const v = Math.min(1, Math.max(0, c)); return v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055; };
+  /** @param {string} hex @returns {number[]} OKLab (Ottosson's matrices, as the research's script) */
+  function oklabOf(hex) {
+    const [r, g, b] = hexRgb(hex).map((v) => toLinear(v / 255));
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  /** @param {number[]} lab @returns {string} */
+  function hexOfOklab([L, a, b]) {
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    const lin = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    return rgbHex(lin.map((v) => Math.min(255, Math.max(0, toGamma(v) * 255))));
+  }
+  // The extra colours of GRAPH's roles under 1D AUTOMATA (the developer, 2026-12-12: "Allow extra colours";
+  // the values of the research pass, research/one-dimensional-automata/2026-12-12-reading-the-graph-of-
+  // rule-90.md and its reading_colours.py: at least 4.5:1 on the look's ground and 3:1 on its bands, told
+  // apart from the alive pink and the grey for red-green colour-blind readers by Machado 2009, an OKLab
+  // distance of 0.10 or more): the link, the arrow that says whose turn, a blue; what a tapped node reads an
+  // amber (Yoru) or a brown (Hiru). Not the look's `old` (mint: beside the pink nearly the same for a
+  // red-green colour-blind reader) nor its `born` (yellow: 1.86:1 on Hiru's ground). Kuroi has none: it tells
+  // the roles by shape. Keyed by the look's title.
+  const LINE_ROLE_COLOURS = Object.freeze({
+    Yoru: Object.freeze({ link: "#4b98f6", read: "#bb6802" }),
+    Hiru: Object.freeze({ link: "#3549ac", read: "#7a4702" }),
+  });
+  // The colours of GRAPH's roles under 1D AUTOMATA, ONE table a look (2026-12-12): the ground, the ink, the
+  // grey (`rock`), a node or a middle alive (`alive`, the young pink), a link (`link`, `linkWidth` its
+  // share of the line's width), a join that says alive (`aliveJoin`, its width) and one that says dead
+  // (`deadJoin`, `deadJoinDash`: dashed in Kuroi), what a tapped node reads (`read`, `readRings` the outlines
+  // round a node it marks), the bands behind the cells' columns (`bands`, two tints alternating; Kuroi the
+  // ground with a dotted grey outline, `bandEdge`, `bandDash`) and the row of cells in the map's colours
+  // (`cellAlive`, `cellDead`, outlined `cellEdge`). Kuroi by shape: the link thick, a dead join dashed, a band
+  // dotted, a node a tap marks ringed twice. A look without extra colours of its own (none today but Kuroi)
+  // takes the ink for link and read and tells them by shape as Kuroi does.
+  /** @type {Logic["lineGraphPaint"]} */
+  function lineGraphPaint(theme) {
+    const own = /** @type {Record<string, { link: string, read: string }>} */ (LINE_ROLE_COLOURS)[theme.title];
+    const plain = Boolean(theme.plain) || !own;
+    const ground = oklabOf(theme.space), ink = oklabOf(theme.star);
+    const tint = (/** @type {number} */ share) => hexOfOklab(ground.map((v, k) => v + (ink[k] - v) * share));
+    return {
+      ground: theme.space, ink: theme.star, rock: theme.rock, alive: theme.young,
+      link: own ? own.link : theme.star, linkWidth: plain ? 1.8 : 1,
+      aliveJoin: theme.young, aliveJoinWidth: 1.15, deadJoin: theme.rock, deadJoinDash: plain ? "0.16 0.1" : null,
+      read: own ? own.read : theme.star, readRings: plain ? 2 : 1,
+      bands: plain ? [theme.space, theme.space] : [tint(LINE_BAND_INK[0]), tint(LINE_BAND_INK[1])],
+      bandEdge: plain ? theme.rock : null, bandDash: plain ? "0.03 0.06" : null,
+      cellAlive: theme.border, cellDead: theme.field, cellEdge: theme.rock,
+    };
+  }
+
+  // The row of cells above the graph (the aid): every column of the window whose cell has a node in it,
+  // with the state its node that holds the state now sends (the row read back from the graph, as the map
+  // shows it); no square for a wall cell, an end node, a place beyond the pyramid or the gap of two rings.
+  // `tint` which of the bands' two tints its column takes: by its cell's position, so that neighbours
+  // differ and a cell keeps its tint when the window moves.
+  /** @type {Logic["lineCellRow"]} */
+  function lineCellRow(nodes) {
+    /** @type {Map<number, { column: number, alive: number, tint: number }>} */
+    const held = new Map();
+    for (const node of nodes) {
+      if (node.kind === "cell" && node.sends && !node.outside) held.set(node.column, { column: node.column, alive: node.alive ? 1 : 0, tint: Math.abs(node.position) % 2 });
+    }
+    return [...held.values()].sort((a, b) => a.column - b.column);
+  }
+
+  // A tap on a node of GRAPH (2026-12-12): what is marked, and what the node reads. `chosen` the node by
+  // what it is (its cell's position and its parity: the node numbers of the pyramid change as it grows),
+  // `nodes` and `arrows` the window's. Marked, while it is chosen, whatever the generation: the node, its
+  // cell's other node, the nodes it is joined to and its joins (their links, middles and middle arrows),
+  // which do not change; the marks stay on them. When the node waits (its turn is next) it reads its
+  // joins: `reads` what each says (1 alive), left to right by the other end's column, and `becomes` its
+  // state after its turn: alive if an odd number say alive (rules 90 and 150 and two rings alike); a wall
+  // node answers dead, an end node of the pyramid becomes its one neighbour's state. When it holds the
+  // state, `reads` and `becomes` are null (the screen takes them from the generation before, where it
+  // waited). Null for a middle, a post, a node outside the window or one not in it.
+  /** @type {Logic["lineChosen"]} */
+  function lineChosen(nodes, arrows, chosen, edge) {
+    const chain = (/** @type {{ kind: string }} */ n) => n.kind === "cell" || n.kind === "wall";
+    const it = nodes.find((n) => chain(n) && n.position === chosen.position && n.parity === chosen.parity);
+    if (!it || it.outside) return null;
+    const x = it.node;
+    const partner = nodes.find((n) => chain(n) && n.position === it.position && n.node !== x);
+    const byNode = new Map(nodes.map((n) => [n.node, n]));
+    /** @type {Map<number, Set<number>>} the chain nodes every middle has an arrow with */
+    const middleEnds = new Map();
+    arrows.forEach((arrow) => {
+      const [a, b] = arrow.nodes;
+      const na = byNode.get(a), nb = byNode.get(b);
+      if (!na || !nb) return;
+      const m = na.kind === "middle" ? a : nb.kind === "middle" ? b : -1;
+      if (m < 0 || a === b) return;
+      const other = m === a ? b : a;
+      if (!middleEnds.has(m)) middleEnds.set(m, new Set());
+      /** @type {Set<number>} */ (middleEnds.get(m)).add(other);
+    });
+    /** @type {{ other: number, middle: number, column: number }[]} */
+    const joins = [];
+    /** @type {number[]} */
+    const marked = [];
+    arrows.forEach((arrow, k) => {
+      const [a, b] = arrow.nodes;
+      if ((arrow.kind !== "link" && arrow.kind !== "own link") || (a !== x && b !== x) || a === b) return;
+      const other = a === x ? b : a;
+      let middle = -1;
+      for (const [m, ends] of middleEnds) if (ends.has(x) && ends.has(other)) middle = m;
+      marked.push(k);
+      const at = byNode.get(other);
+      joins.push({ other, middle, column: at ? at.column : 0 });
+    });
+    // (a join across a ring's seam whose other end lies far outside the window: its middle has no arrow
+    // with that end in the window; the middles of the node left over go to the joins left over, in order)
+    const found = new Set(joins.map((j) => j.middle));
+    const spare = [...middleEnds].filter(([m, ends]) => ends.has(x) && !found.has(m)).map(([m]) => m);
+    for (const join of joins) if (join.middle < 0 && spare.length) join.middle = /** @type {number} */ (spare.shift());
+    const middles = new Set(joins.map((j) => j.middle).filter((m) => m >= 0));
+    arrows.forEach((arrow, k) => {
+      if (middles.has(arrow.nodes[0]) || middles.has(arrow.nodes[1])) marked.push(k);
+    });
+    joins.sort((p, q) => p.column - q.column);
+    const marks = [x, ...(partner ? [partner.node] : []), ...joins.map((j) => j.other), ...middles];
+    const waits = !it.sends;
+    /** @type {number[] | null} */
+    const reads = waits ? joins.map((j) => (j.middle >= 0 && /** @type {{ alive: number }} */ (byNode.get(j.middle)).alive ? 1 : 0)) : null;
+    const becomes = !reads ? null : it.kind === "wall" && edge === "walls" ? 0 : reads.reduce((s, v) => s ^ v, 0);
+    return { node: x, nodes: [...new Set(marks)], arrows: [...new Set(marked)].sort((p, q) => p - q), waits, reads, becomes };
   }
 
   // The smallest cell of the picture, in CSS pixels: in the pyramid 3 (2 reads as grey on a phone at
@@ -18669,7 +18848,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (GRAPH and GRAPH RULES of 1D AUTOMATA, round 3 of the world, 2026-12-07)
     LINE_GRAPH_RULE, LINE_GRAPH_EDGES, lineReads, lineGraphOff, LINE_GRAPH_ACROSS, LINE_GRAPH_COLUMN, lineGraphFit, lineGraphZoom, LINE_GRAPH_GAP, LINE_GRAPH_MARGIN, lineGraphFrame,
     LINE_PLAIN_GAP, linePlainRegion, linePlainOpening, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
-    lineAlive,
+    lineAlive, lineAidMeasures, lineGraphPaint, lineCellRow, lineChosen,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf,
     // (its screen, stage 3, 2026-12-10)
@@ -26034,6 +26213,7 @@ void main() { outColour = vec4(uColour, 1.0); }`;
     { file: "automaton_to_graphs.html", title: "An automaton as graph rewriting" },
     { file: "automata_on_surfaces.html", title: "1D automata on surfaces" },
     { file: "combined_automata.html", title: "Two rings and a door" },
+    { file: "wolfram_black_holes.html", title: "Black holes in the Wolfram model" },
     { file: "brownian_vs_graph.html", title: "Brownian motion imitated by a graph" },
     { file: "wolfram_explorer.html", title: "Wolfram model explorer" },
   ]);
@@ -30920,7 +31100,7 @@ window.RetroLife.app.line = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.lineGraph = function (ctx) {
-  const { $, TAP, forms, graphSvg, hint, life, logic, number, organismCanvas, picture, renderer, requestDraw, setPixels, state } = ctx;
+  const { $, TAP, forms, graphSvg, hint, life, logic, number, organismCanvas, renderer, requestDraw, setPixels, state } = ctx;
   const engine = window.RetroLife.lineGraphs;  // (the three graphs of the world: rule 90's is linegraph.js's)
   // the measures, in columns (graph_rules.LINE_*: a column there is 2 units)
   const ALONG = 1 / 3;      // a middle node: this share of its join from the upper node ...
@@ -30952,6 +31132,11 @@ window.RetroLife.app.lineGraph = function (ctx) {
   /** @type {{ world: World, edge: string, width: number, kind: string | null, wide: number, high: number, gap: number, least: number, camera: Camera } | null} */
   let held = null;
   let wasPlain = false;     // the picture drawn last was PLAIN (a switch to PLAIN opens it anew)
+  // the node a tap chose (2026-12-12, the reading aids): by what it is, its cell's position and its
+  // parity (the pyramid's node numbers change as it grows), kept for one world, edge and graph; its
+  // marks stay while the world plays, a tap elsewhere or on the ground takes them away
+  /** @type {{ world: World, edge: string, kind: string | null, position: number, parity: number } | null} */
+  let chosen = null;
   const ZOOM_STEP = 1.5;    // PLAIN: minus and plus of the menu zoom by this (as app-plain.js)
 
   /** @type {LineGraphPart["lineGraphOn"]} */
@@ -30991,9 +31176,9 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /** @param {string} hex */
   const css = (hex) => hex;
-  /** @param {number[]} rgb */
-  const rgbCss = (rgb) => "rgb(" + rgb.join(",") + ")";
   const f = (/** @type {number} */ v) => v.toFixed(1);
+  // dashes given in columns (logic.lineGraphPaint), in pixels at `p` a column
+  const dashOf = (/** @type {string} */ dash, /** @type {number} */ p) => dash.split(" ").map((v) => f(Math.max(1, Number(v) * p))).join(" ");
 
   // The picture, and once more at the next frame where the card at the top it wrote changed the room
   // (2026-12-09: the first picture of the screen was measured under a card without its counts yet,
@@ -31034,13 +31219,18 @@ window.RetroLife.app.lineGraph = function (ctx) {
     state.ringsView = null;
     document.body.dataset.rings = "0";
     if (plainNow) return drawPlainNow(begin, box, space, theme);
-    const key =[world.version, time, width, edge, r.rule, (r.rules || []).join(","), r.open, place.left, across, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme].join("|");
+    const pick = chosenNow();
+    const key =[world.version, time, width, edge, r.rule, (r.rules || []).join(","), r.open, place.left, across, box.width, box.height, space.left, space.top, space.right, space.bottom, state.theme, pick ? pick.position + "," + pick.parity : ""].join("|");
     if (key !== shown || !last || !drawnChild || graphSvg.firstElementChild !== drawnChild) {
       shown = key;
       const seen = engine.windowGraph(r, place.left, across);
       place.left = seen.left;
-      const frame = logic.lineGraphFrame(seen.count, wide, high);
-      last = draw(seen, frame, space, box, theme);
+      // (the reading aids, 2026-12-12: the room above and below the rows that the row of cells and the
+      // line of signs take; for rules 90 and 150 the room GRAPH always kept)
+      const aid = logic.lineAidMeasures(seen.graph);
+      const frame = logic.lineGraphFrame(seen.count, wide, high, aid.room);
+      const marks = pick ? logic.lineChosen(seen.nodes, seen.arrows, pick, edge) : null;
+      last = draw(seen, frame, space, box, theme, aid, marks, readingOf(r, place.left, marks));
       drawnChild = graphSvg.firstElementChild;
     }
     const look = /** @type {LineGraphLook} */ (last);
@@ -31058,6 +31248,32 @@ window.RetroLife.app.lineGraph = function (ctx) {
     $("zoom-fit").disabled = across === logic.lineGraphFit(wide);
     look.drawMs = performance.now() - begin;
     return look.drawMs;
+  }
+
+  // ---- a tap's marks (2026-12-12, the reading aids)
+
+  // the node chosen by a tap, if it was chosen in this world, edge and graph
+  function chosenNow() {
+    const r = run();
+    return chosen && chosen.world === state.world && chosen.edge === r.edge && chosen.kind === engine.graphKind(r) ? chosen : null;
+  }
+
+  /**
+   * What the line of signs says of the chosen node (logic.lineChosen): while it waits, what it reads
+   * now and what it becomes; while it holds the state, what it read at its turn, a generation before,
+   * and what it became (the state it holds: the line changes every other generation, not at each).
+   * Null where there is nothing to say (a middle, the first row of the run kept, a node not in the window).
+   * @param {LineRun} r @param {number} left @param {LineChosen | null} marks
+   * @returns {{ reads: number[], becomes: number, before: boolean } | null}
+   */
+  function readingOf(r, left, marks) {
+    const pick = chosenNow();
+    if (!marks || !pick) return null;
+    if (marks.reads && marks.becomes !== null) return { reads: marks.reads, becomes: marks.becomes, before: false };
+    if (r.rows.length < 2) return null;
+    const was = engine.windowGraph({ ...r, rows: r.rows.slice(0, -1) }, left, across);
+    const then = logic.lineChosen(was.nodes, was.arrows, pick, r.edge);
+    return then && then.reads && then.becomes !== null ? { reads: then.reads, becomes: then.becomes, before: true } : null;
   }
 
   // ---- the places and the arrows of the three graphs alike (2026-12-10: rule 90's, rule 150's own
@@ -31227,7 +31443,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
     }
     if (!held || !same) {
       const seen = engine.windowGraph(r, ensureWhere(r, wide).left, across);
-      const opening = logic.linePlainOpening(seen.left, seen.count, wide, tall, r.edge === "wraps" ? seen.width : 0);
+      // (NORMAL's room above and below the rows, with the reading aids of 2026-12-12)
+      const opening = logic.linePlainOpening(seen.left, seen.count, wide, tall, r.edge === "wraps" ? seen.width : 0, logic.lineAidMeasures(seen.graph).room);
       held = { world, edge: r.edge, width, kind, wide, high: tall, gap: opening.gap, least: opening.camera.scale, camera: opening.camera };
     }
     const region = logic.linePlainRegion(low, high, held.gap);
@@ -31368,12 +31585,16 @@ window.RetroLife.app.lineGraph = function (ctx) {
    * @param {Room} space
    * @param {DOMRect} box
    * @param {Theme} theme
+   * @param {ReturnType<Logic["lineAidMeasures"]>} aid where the reading aids lie (columns)
+   * @param {LineChosen | null} marks what a tap marks (logic.lineChosen)
+   * @param {{ reads: number[], becomes: number, before: boolean } | null} reading the line of signs
    * @returns {LineGraphLook}
    */
-  function draw(seen, frame, space, box, theme) {
-    const looks = picture.looksFor(theme);
-    const ink = css(theme.star), rock = css(theme.rock), ground = css(theme.space);
-    const alive = rgbCss(/** @type {number[]} */ (looks.shades[2]));  // (the young colour, as a particle on the other graphs)
+  function draw(seen, frame, space, box, theme, aid, marks, reading) {
+    // the colours of every role, one table a look (logic.lineGraphPaint, 2026-12-12)
+    const paint = logic.lineGraphPaint(theme);
+    const ink = paint.ink, rock = paint.rock, ground = paint.ground;
+    const alive = paint.alive;  // (the young colour, as a particle on the other graphs)
     const p = frame.pitch;
     const x0 = space.left + frame.left, y0 = space.top + frame.top;
     const chainAt = (/** @type {number} */ column, /** @type {number} */ row) => [x0 + column * p, y0 + row * frame.gap];
@@ -31387,21 +31608,60 @@ window.RetroLife.app.lineGraph = function (ctx) {
     };
     const head = Math.max(3, HEAD * p);
     // one path per look: the lines, then the heads (an own join's link looks as a link, its middle's
-    // arrows as middle arrows; a sign as the post's ring of two, rock)
-    const paths = { link: ["", ""], middle: ["", ""], post: ["", ""] };
-    for (const one of seen.arrows) {
-      const look = lookOf(one.kind);
+    // arrows as middle arrows; a sign as the post's ring of two, rock). Since 2026-12-12 (B of the
+    // reading aids) a middle's arrows of a join that says alive apart, in the alive colour, always: a
+    // change of colour in place, at most once a generation. The arrows a tap marks once more on top, in
+    // the colour of what is read (C).
+    const paths = { link: ["", ""], middle: ["", ""], "middle alive": ["", ""], post: ["", ""] };
+    const read = ["", ""];
+    const markedArrows = new Set(marks ? marks.arrows : []);
+    seen.arrows.forEach((one, k) => {
+      const kind = lookOf(one.kind);
+      const look = kind === "middle" && one.alive ? "middle alive" : kind;
       for (const piece of piecesOf(one, at, seen, kindOf, p, x0)) {
-        const marks = pieceSvg(piece, piece.tipped ? radiusOf(one.nodes[1]) : 0, piece.tipped ? head : 0);
-        paths[look][0] += marks.line;
-        paths[look][1] += marks.head;
+        const drawn = pieceSvg(piece, piece.tipped ? radiusOf(one.nodes[1]) : 0, piece.tipped ? head : 0);
+        paths[look][0] += drawn.line;
+        paths[look][1] += drawn.head;
+        if (markedArrows.has(k)) {
+          read[0] += drawn.line;
+          read[1] += drawn.head;
+        }
       }
-    }
+    });
     const lineWidth = Math.max(1, Math.min(2.4, p * 0.026));
     let svg = '<rect class="line-ground" x="0" y="0" width="' + f(box.width) + '" height="' + f(box.height) + '" fill="' + ground + '"/>';
     // (the room: a picture of its own, which cuts off what lies beyond it, in the coordinates of the whole)
     const room = [space.left, space.top, space.right - space.left, space.bottom - space.top].map(f);
     svg += '<svg class="line-room" x="' + room[0] + '" y="' + room[1] + '" width="' + room[2] + '" height="' + room[3] + '" viewBox="' + room.join(" ") + '" overflow="hidden"><g>';
+    // A (2026-12-12): behind every cell's column its band, a halo round each of its two nodes joined by a
+    // stem up to its square in the row of cells above the graph, the map's row at this generation (read
+    // back from the nodes that hold the states: logic.lineCellRow). Aids beside the graph; they stand
+    // still, only a square's fill changes, once a generation, as on the map. Kuroi: the band outlined.
+    const cells = logic.lineCellRow(seen.nodes);
+    const top = y0 - aid.rise * p, side = aid.square * p;
+    // (one outline a band: down the stem's left side from the square, round the upper halo's left, the
+    // stem again, round the lower halo, and back up the right side; so that Kuroi's dotted outline is the
+    // whole band's, and the other looks fill it with one of the two tints, neighbours alternating)
+    const stem = aid.stem * p, halo = aid.halo * p;
+    const rise = Math.sqrt(Math.max(0, halo * halo - stem * stem));
+    const bandPath = (/** @type {number} */ x) => {
+      const yu = y0, yl = y0 + frame.gap, arc = (/** @type {number} */ big, /** @type {number} */ dx, /** @type {number} */ y) => "A" + f(halo) + "," + f(halo) + " 0 " + big + ",0 " + f(x + dx) + "," + f(y);
+      return "M" + f(x - stem) + "," + f(top) + "V" + f(yu - rise) + arc(0, -stem, yu + rise) + "V" + f(yl - rise) + arc(1, stem, yl - rise) +
+        "V" + f(yu + rise) + arc(0, stem, yu - rise) + "V" + f(top) + "Z";
+    };
+    const bands = ["", ""];
+    for (const cell of cells) bands[cell.tint] += bandPath(x0 + cell.column * p);
+    for (const tint of [0, 1]) {
+      if (!bands[tint]) continue;
+      svg += '<path class="aid-band" d="' + bands[tint] + '" fill="' + paint.bands[tint] + '"' +
+        (paint.bandEdge ? ' stroke="' + paint.bandEdge + '" stroke-width="' + f(lineWidth) + '" stroke-linecap="round"' + (paint.bandDash ? ' stroke-dasharray="' + dashOf(paint.bandDash, p) + '"' : "") : "") + "/>";
+    }
+    let squares = "";
+    for (const cell of cells) {
+      const x = x0 + cell.column * p;
+      squares += '<rect class="aid-cell' + (cell.alive ? " alive" : "") + '" data-column="' + cell.column + '" x="' + f(x - side / 2) + '" y="' + f(top - side / 2) + '" width="' + f(side) + '" height="' + f(side) + '" rx="' + f(side * 0.12) + '" fill="' + (cell.alive ? paint.cellAlive : paint.cellDead) + '"/>';
+    }
+    if (squares) svg += '<g class="aid-row" stroke="' + paint.cellEdge + '" stroke-width="' + f(lineWidth) + '">' + squares + "</g>";
     // the seam of a ring: a dashed line between the two columns where the row's end meets its start;
     // two rings (2026-12-10): where each ring is drawn open, half a column beyond its first and last cell
     const seams = seen.seam >= 0 ? [seen.seam + 0.5] : (seen.strips || []).flatMap((s) => (seen.graph === "rings" ? [s.start - 0.5, s.start + s.width - 0.5] : []));
@@ -31409,11 +31669,17 @@ window.RetroLife.app.lineGraph = function (ctx) {
       const x = x0 + column * p;
       svg += '<path class="line-seam" d="M' + f(x) + "," + f(y0 - 0.55 * p) + "V" + f(y0 + frame.gap + 0.55 * p) + '" stroke="' + rock + '" stroke-width="' + f(lineWidth) + '" stroke-dasharray="' + f(0.08 * p) + " " + f(0.08 * p) + '" fill="none"/>';
     }
-    for (const [kind, colour, width] of /** @type {[keyof typeof paths, string, number][]} */ ([["middle", rock, 0.8], ["post", rock, 1], ["link", ink, 1]])) {
+    // (Kuroi by shape, 2026-12-12: a dead join dashed, the link thick)
+    for (const [kind, colour, width, dash] of /** @type {[keyof typeof paths, string, number, string | null][]} */ ([["middle", paint.deadJoin, 0.8, paint.deadJoinDash], ["middle alive", paint.aliveJoin, 0.8 * paint.aliveJoinWidth, null], ["post", rock, 1, null], ["link", paint.link, paint.linkWidth, null]])) {
       const [lines, heads] = paths[kind];
       if (!lines) continue;
-      svg += '<g class="line-' + kind + '"><path d="' + lines + '" stroke="' + colour + '" stroke-width="' + f(lineWidth * width) + '" fill="none" stroke-linecap="round"/>' +
+      svg += '<g class="line-' + kind + '"><path d="' + lines + '" stroke="' + colour + '" stroke-width="' + f(lineWidth * width) + '" fill="none" stroke-linecap="' + (dash ? "butt" : "round") + '"' + (dash ? ' stroke-dasharray="' + dashOf(dash, p) + '"' : "") + "/>" +
         '<path d="' + heads + '" fill="' + colour + '"/></g>';
+    }
+    // C: the joins of the node a tap chose, once more in the colour of what is read, wider
+    if (read[0]) {
+      svg += '<g class="aid-read"><path d="' + read[0] + '" stroke="' + paint.read + '" stroke-width="' + f(lineWidth * 1.9) + '" fill="none" stroke-linecap="round"/>' +
+        '<path d="' + read[1] + '" fill="' + paint.read + '"/></g>';
     }
     // the nodes: alive by fill, the row that waits as small rings, the end of the row by squares
     let nodes = "";
@@ -31436,7 +31702,38 @@ window.RetroLife.app.lineGraph = function (ctx) {
           : '<circle class="' + classes + '" data-node="' + node.node + '" cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(radius) + '" fill="' + fill + '" stroke="' + edgeColour + '"' + stroke + "/>";
       }
     }
-    svg += nodes + "</g></svg>";
+    svg += nodes;
+    // C: a second outline round every node a tap marks (the node, its cell's other node, the nodes it
+    // is joined to, the middles of its joins), in the colour of what is read; Kuroi tells it by the shape
+    let rings = "";
+    for (const n of marks ? marks.nodes : []) {
+      const place = at.get(n);
+      if (!place) continue;
+      // (Kuroi: a double ring)
+      for (let k = 0; k < paint.readRings; k++) rings += '<circle data-node="' + n + '" cx="' + f(place[0]) + '" cy="' + f(place[1]) + '" r="' + f(radiusOf(n) + (0.07 + 0.06 * k) * p) + '"/>';
+    }
+    if (rings) svg += '<g class="aid-ring" fill="none" stroke="' + paint.read + '" stroke-width="' + f(lineWidth * 1.3) + '">' + rings + "</g>";
+    // C: the line of signs under the chosen node's column: what it reads (a square each, left to right,
+    // in the map's colours), an arrow, what it becomes; inside the room
+    /** @type {{ x: number, y: number, width: number } | null} */
+    let signsAt = null;
+    const chosenPlace = marks ? at.get(marks.node) : undefined;
+    if (reading && chosenPlace) {
+      const step = aid.signStep * p, sign = aid.sign * p;
+      const width = (reading.reads.length + 1) * step + sign;
+      const left = Math.max(space.left + 2, Math.min(space.right - 2 - width, chosenPlace[0] - width / 2));
+      const y = y0 + frame.gap + aid.sink * p;
+      const square = (/** @type {number} */ k, /** @type {number} */ state, /** @type {string} */ what) =>
+        '<rect class="' + what + (state ? " alive" : "") + '" x="' + f(left + k * step) + '" y="' + f(y - sign / 2) + '" width="' + f(sign) + '" height="' + f(sign) + '" rx="' + f(sign * 0.12) + '" fill="' + (state ? paint.cellAlive : paint.cellDead) + '"/>';
+      let signs = reading.reads.map((state, k) => square(k, state, "aid-reads")).join("");
+      const ax = left + reading.reads.length * step, w = sign * 0.5;
+      signs += square(reading.reads.length + 1, reading.becomes, "aid-becomes");
+      const arrow = "M" + f(ax) + "," + f(y) + "H" + f(ax + sign - w * 0.6) + "M" + f(ax + sign) + "," + f(y) + "L" + f(ax + sign - w) + "," + f(y - w * 0.6) + "L" + f(ax + sign - w) + "," + f(y + w * 0.6) + "Z";
+      svg += '<g class="aid-signs" data-before="' + (reading.before ? 1 : 0) + '" stroke="' + paint.cellEdge + '" stroke-width="' + f(lineWidth) + '">' + signs +
+        '<path d="' + arrow + '" stroke="' + ink + '" fill="' + ink + '" stroke-linejoin="round"/></g>';
+      signsAt = { x: left, y: y - sign / 2, width };
+    }
+    svg += "</g></svg>";
     graphSvg.setAttribute("viewBox", "0 0 " + f(box.width) + " " + f(box.height));
     graphSvg.classList.remove("cell-graph", "light", "lit", "rules-graph");
     graphSvg.innerHTML = svg;
@@ -31449,6 +31746,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
       nodes: seen.nodes.length, arrows: seen.arrows.length, pitch: p, room: { ...space },
       places: seen.nodes.map((node) => ({ node: node.node, kind: node.kind, position: node.position, parity: node.parity, x: /** @type {number[]} */ (at.get(node.node))[0], y: /** @type {number[]} */ (at.get(node.node))[1] })),
       window: seen, drawMs: 0,
+      // (the reading aids, for the page check: the row of cells, the marks of a tap, the line of signs)
+      aids: { cells, rowTop: top - side / 2, marks, reading, signs: signsAt },
     };
   }
 
@@ -31530,8 +31829,20 @@ window.RetroLife.app.lineGraph = function (ctx) {
       const d = Math.hypot(place.x - x, place.y - y);
       if (d < near) { near = d; best = place; }
     }
-    if (!best) return;
+    // (2026-12-12, C of the reading aids: a node of a cell or a wall in the window is chosen, its marks
+    // and the line of signs drawn until a tap elsewhere or on the ground; NORMAL only, PLAIN is the graph alone)
+    const had = chosen;
+    if (!best) {
+      chosen = null;
+      if (had) requestDraw();
+      return;
+    }
     const node = /** @type {LineWindowNode} */ (last.window.nodes.find((one) => one.node === best.node));
+    const r = run();
+    chosen = !last.plain && (node.kind === "cell" || node.kind === "wall") && !node.outside
+      ? { world: state.world, edge: r.edge, kind: engine.graphKind(r), position: node.position, parity: node.parity }
+      : null;
+    if (had || chosen) requestDraw();
     hint(describe(node), 6400);
   }
 
@@ -34093,6 +34404,12 @@ window.RetroLife.app.rules = function (ctx) {
     const resting = walk.at === 0;
     const full = fullLive(picture);
     const frame = liveFrame(area);
+    // (1D AUTOMATA, 2026-12-12, B of GRAPH's reading aids, where it costs little: a middle's arrows of a
+    // join that says alive in the alive colour, as GRAPH draws them, where no change marks the arrow)
+    const young = /** @type {number[]} */ (looks.shades[2]);
+    const aliveMiddles = new Set(model && model.rule === "line" ? picture.nodes.filter((node) => node[1] === "middle" && full.has(node[0])).map((node) => node[0]) : []);
+    /** @param {number | string | null} a @param {number | string | null} b @param {number} mark */
+    const saysAlive = (a, b, mark) => (resting || MARK_CLASS[mark] === "st-kept") && (aliveMiddles.has(/** @type {number} */ (a)) || aliveMiddles.has(/** @type {number} */ (b)));
     const view = {
       nodes: picture.nodes.map((node) => ({
         node: /** @type {number} */ (node[0]), group: 0, square: node[node.length - 1] === 3,
@@ -34104,8 +34421,8 @@ window.RetroLife.app.rules = function (ctx) {
       arrows: picture.arrows.map(([a, b, mark, angle]) => ({
         // (a loop's direction, or the bend of an arrow of a zigzag square of Critters, round 46)
         nodes: [/** @type {number} */ (a), /** @type {number} */ (b)], bend: a === b || angle !== null ? /** @type {number} */ (angle) : undefined,
-        classes: (a === b ? "loop " : "") + (resting ? "st-kept" : MARK_CLASS[/** @type {number} */ (mark)]),
-        colour: "",
+        classes: (a === b ? "loop " : "") + (resting ? "st-kept" : MARK_CLASS[/** @type {number} */ (mark)]) + (saysAlive(a, b, /** @type {number} */ (mark)) ? " alive" : ""),
+        colour: saysAlive(a, b, /** @type {number} */ (mark)) ? css(young) : "",
       })),
     };
     cellGraph.draw(svg, view, { width: area.width, height: area.height, detail: "full", frame });
@@ -38786,6 +39103,16 @@ window.RetroLife.app.sheets = function (ctx) {
     }
   }
 
+  // the names a picture of a mark gives the colours of 1D AUTOMATA's GRAPH by (data-fill, data-stroke)
+  /** @type {Record<string, (paint: LineGraphPaint) => string>} */
+  const LINE_ROLES = {
+    lineLink: (paint) => paint.link,
+    lineRead: (paint) => paint.read,
+    lineBand: (paint) => paint.bands[0],
+    lineBand2: (paint) => paint.bands[1],
+    lineBandEdge: (paint) => paint.bandEdge || "none",
+  };
+
   /** @type {SheetsPart["setTheme"]} */
   function setTheme(key) {
     if (!render.THEMES[key]) key = "yoru";
@@ -38811,7 +39138,10 @@ window.RetroLife.app.sheets = function (ctx) {
         : name === "lineDead" ? (theme.field === theme.bg ? theme.grid : theme.field)
           // ("lineDoor": the triangle above a door column of TWO RINGS, logic.lineDoorInk, 2026-12-10)
           : name === "lineDoor" ? logic.lineDoorInk(theme)
-            : /** @type {string} */ (theme[/** @type {keyof Theme} */ (name)]));
+            // (the roles of 1D AUTOMATA's GRAPH, one table a look, logic.lineGraphPaint, 2026-12-12: the link,
+            // what a tapped node reads, the bands' two tints and Kuroi's outline of a band)
+            : name.startsWith("line") && name in LINE_ROLES ? LINE_ROLES[name](logic.lineGraphPaint(theme))
+              : /** @type {string} */ (theme[/** @type {keyof Theme} */ (name)]));
     for (const element of document.querySelectorAll("[data-fill]")) element.style.fill = paint(/** @type {string} */ (element.dataset.fill));
     for (const element of document.querySelectorAll("[data-stroke]")) element.style.stroke = paint(/** @type {string} */ (element.dataset.stroke));
     for (const element of document.querySelectorAll("[data-border]")) {
