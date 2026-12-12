@@ -1666,6 +1666,8 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="line-views" class="row" role="group" aria-label="What the graph shows">
         <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
         <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; it opens where Normal stands, at its size. Drag to move it, the wheel or two fingers zoom, 0 shows the whole graph" data-px="PLAIN"></button>
+        <!-- (2026-12-12) the causal graph of the run: an event a cell and generation, an arrow to every event that used what it made (app-linecausal.js) -->
+        <button type="button" data-mode="causal" aria-pressed="false" title="The causal graph (what caused what): every change of the graph a node, at its cell and generation, with an arrow to every change that used what it made. Zoomed out it is the map's picture; zoomed in each shows what it read and became. Drag, the wheel or two fingers, 0 fits; tap a change for its cones" data-px="CAUSAL"></button>
       </div>
       <!-- WHAT IS THIS? (2026-12-09, the developer: "add a button "WHAT IS THIS?" ... If this is clicked
            the menu opens with the detailed What is this section of the graph"): a one-time action on the
@@ -2910,7 +2912,10 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <div id="line-modes" class="row" role="group" aria-label="What the graph shows">
           <button type="button" data-mode="normal" aria-pressed="true" title="Rule 90's graph for a window of the row: alive nodes filled, the nodes that wait small and grey" data-px="NORMAL"></button>
           <button type="button" data-mode="plain" aria-pressed="false" title="The whole row's graph as it is: every node and arrow in one ink, nothing coloured or filled, every node alike; it opens where Normal stands, at its size" data-px="PLAIN"></button>
+          <button type="button" data-mode="causal" aria-pressed="false" title="The causal graph (what caused what): every change of the graph a node, at its cell and generation, with an arrow to every change that used what it made" data-px="CAUSAL"></button>
         </div>
+        <!-- CAUSAL's foliation (2026-12-12): a band a generation, all the changes of one moment -->
+        <button type="button" id="line-slices-lamp" class="lamp" aria-pressed="false" title="Slices (a foliation): a band across the causal graph for every generation, all the changes of one moment; none of them needs another of its slice" data-px="SLICES"></button>
         <div class="chips" id="plain-chips">
           <button type="button" id="plain-tidy" title="The places of the plain graph worked out anew: from the tidy places of the cells, by forces (the picture stands still otherwise)" data-px="TIDY"></button>
         </div>
@@ -3238,7 +3243,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       </div>
       <!-- 1D AUTOMATA (2026-12-07): the rows of an elementary cellular automaton -->
       <div id="line-about" data-rule-only="line" hidden>
-        <p><b>Map</b> under 1D automata: one row of cells at the top, the first row, and under it every generation after it, the newest at the bottom: time runs down. Each cell becomes what the rule says for itself and its two neighbours in the row above (the icon of eight cases beside the picture). <b>Pyramid</b>: an endless row from one cell (or WHOLE ROW: random cells as wide as the frame); the picture is the triangle its cells reach. It opens with its tip at the top and stays where it is put: the run goes on below the frame, up to 8,192 rows, and a line under the rule says where it is. Drag the picture to move it; the wheel or two fingers zoom round the pointer; far out a pixel stands for a block of cells and shows how full it is. <b>SHOW ALL</b> (the key 0; its button beside the picture, on a phone in the menu) fits the whole run so far, once. <b>Fixed width</b>: a row that wraps round or ends at dead walls, from a full first row (FIRST ROW: one cell, a word, or random, thin, half or dense); when its rows reach the bottom a new page starts, empty but for the last row, at its top. Drag it up or down to look back through the rows kept, while it plays; <b>NEWEST</b> (the key 0, the button, on a phone the menu) brings back the page the run is on. A tap on a cell of the first row turns it, and the rows are played again (zoomed out until a cell is under 3 pixels, a tap changes nothing); no other row can be changed, it is the rule's. On a phone held upright the map's sentence is in the menu, and the picture takes its room. When every cell is dead, or the row stands still, play stops and says so; start plays it again from generation 0. RESTART goes back to the first row without playing; back goes over the rows kept (on a phone held upright RESTART takes its place).</p>
+        <p><b>Map</b> under 1D automata: the first row at the top, every later generation under it: time runs down. Each cell becomes what the rule says for itself and its two neighbours above (the icon of eight cases). <b>Pyramid</b>: an endless row from one cell (or WHOLE ROW: random cells as wide as the frame), drawn as the triangle it reaches; it stays where it is put while the run goes on below, up to 8,192 rows (a line under the rule says where). Drag to move it; the wheel or two fingers zoom; far out a pixel shows how full its block is. <b>SHOW ALL</b> (key 0; on a phone in the menu) fits the run so far, once. <b>Fixed width</b>: a row that wraps round or ends at dead walls (FIRST ROW: one cell, a word, or random, thin, half or dense); at the bottom a new page starts with the last row at its top. Drag up or down to look back while it plays; <b>NEWEST</b> (key 0; on a phone the menu) brings back the run's page. A tap turns a cell of the first row and the rows play again (not below 3 pixels a cell); the other rows are the rule's. On a phone held upright the map's sentence is in the menu. When every cell is dead or the row stands still, play stops and says so; start plays it again from generation 0. RESTART goes back to the first row without playing; back goes over the rows kept (on a phone held upright RESTART takes its place).</p>
         <!-- (TWO RINGS, 2026-12-10; "Why some rows die" is a page of the World Explanations, How it works) -->
         <p id="line-about-rings"><b>Two rings</b>: ring A left, ring B right, each wrapping round under rule 90 or 150 (RULE A, RULE B), 29 cells on a phone held upright, 61 elsewhere. A door makes a cell of each the other's neighbour: it reads three cells, under 150 four. Pages turn as at a fixed width.</p>
         <div class="marks" id="line-marks">
@@ -3348,7 +3353,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="organisms-about-says">
       <!-- 1D AUTOMATA (round 3 of the world, 2026-12-07, app-linegraph.js): rule 90 as a graph of two rows -->
       <div id="graph-line" data-rule-only="line" hidden>
-        <p><b>Graph</b> <span lang="ja">(グラフ)</span> of rule 90, 150 or two rings: a window; PLAIN: all of it.</p>
+        <p><b>Graph</b> <span lang="ja">(グラフ)</span> of rule 90, 150 or two rings: a window; PLAIN: all of it; CAUSAL: what caused what.</p>
         <div class="answers" data-answers="line"><p class="answer"><b class="q">What is a cell in the graph?</b> Two nodes in a column, one above, one below. Only one holds the cell's state at a time; the other waits for the next.</p><p class="answer"><b class="q">How do cells talk?</b> Through joins to the other nodes of the cells it reads. A join is a link and a middle node that says the sender's state.</p><p class="answer"><b class="q">What does one generation do?</b> The rows swap. Every waiting node reads its middles, becomes alive if an odd number say alive, and turns its joins round.</p><p class="answer"><b class="q">What is the clock?</b> The links: each points at the node whose turn it is. A node acts when all point at it, and acting turns them round.</p></div>
         <div class="marks" id="graph-line-marks">
           <p><b>What the shapes and colours mean</b></p>
@@ -3362,6 +3367,11 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M9.4 4V7.5A2.6,2.6 0 0,0 9.4,12.5V13.5A2.6,2.6 0 1,0 10.6,13.5V12.5A2.6,2.6 0 0,0 10.6,7.5V4Z" data-fill="lineBand" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/><path d="M19.4 4V7.5A2.6,2.6 0 0,0 19.4,12.5V13.5A2.6,2.6 0 1,0 20.6,13.5V12.5A2.6,2.6 0 0,0 20.6,7.5V4Z" data-fill="lineBand2" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/><rect x="8" y="1" width="4" height="4" data-fill="border" stroke-width="0.6" data-stroke="rock"/><rect x="18" y="1" width="4" height="4" data-fill="field" stroke-width="0.6" data-stroke="rock"/></svg><span>Aids: <b>squares above</b>, the cells now, as on the map; <b>a band</b> to each cell's two nodes.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M5 3L15 12L25 3" fill="none" stroke-width="1.6" data-stroke="lineRead"/><circle cx="15" cy="12" r="2.6" fill="none" stroke-width="1" data-stroke="lineRead"/><rect x="8" y="16" width="3" height="3" data-fill="border" stroke-width="0.5" data-stroke="rock"/><rect x="12" y="16" width="3" height="3" data-fill="field" stroke-width="0.5" data-stroke="rock"/><path d="M16 17.5H19" stroke-width="0.8" data-stroke="star"/><rect x="20" y="16" width="3" height="3" data-fill="border" stroke-width="0.5" data-stroke="rock"/></svg><span><b>Tap a node</b>: it and what it reads ringed; below, what they say and what it becomes.</span></p>
           <p class="mark-line" data-view="plain"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="10" x2="20" y2="10" stroke-width="1" data-stroke="star"/><path d="M17 7.5L21 10L17 12.5Z" data-fill="star"/><circle cx="6" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/><circle cx="24" cy="10" r="3" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On PLAIN: one ink, <b>every node alike</b>, nothing filled.</span></p>
+          <!-- CAUSAL (2026-12-12): the causal graph, its slices and a tap's cones -->
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="10" r="3.2" data-fill="border"/><circle cx="22" cy="10" r="3.2" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On CAUSAL: <b>a node</b> is a change at its cell and generation, <b>filled</b> alive.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="4" x2="19" y2="13" stroke-width="1" data-stroke="rock"/><path d="M22 16L16.6 14.4L19.6 11Z" data-fill="rock"/></svg><span><b>An arrow</b>: what a change needed (the fewest arrows that say it).</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="2" y="6" width="26" height="8" data-fill="lineBand" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/></svg><span><b>SLICES</b>: a band a generation; its changes need none of each other.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="4.5" fill="none" stroke-width="1.4" data-stroke="lineRead"/><circle cx="15" cy="10" r="2.6" data-fill="border"/></svg><span><b>Tap a change</b>: its past and future ringed.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one generation · , back · ← → screens (or 1 2 3 4) · M menu · 0 fit · drag: move · wheel or two fingers: zoom · tap a node: what it reads</p>
       </div>
@@ -6868,6 +6878,223 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     layoutOf150, nodeAt150, middleAt150, ownAt150, postAt150, whatIs150, startArrows150, kindOf150, readRow150, graphOfRun150,
     tableOf, nodeAtRings, middleAtRings, startArrowsRings, kindOfRings, structureRings, readRings, graphOfRunRings, ringsLayout,
     graphKind, span, opening, windowGraph, wholeGraph, countsOf, counts,
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script id="script-linecausal">
+// The causal graph of 1D AUTOMATA's graphs (2026-12-12): what the view CAUSAL of the screen GRAPH draws
+// under rules 90 and 150, written from the game's run (line.js) as the rewriting engine records it.
+//
+// An *event* is one change of the model (model_elementary, model_elementary_150): a node of a cell
+// taking its turn, at the place of its cell and the generation it computes. A generation of the run is
+// one event per cell of its row, and, with walls, one per wall cell (the wall answers dead), in the
+// pyramid the outermost cells are made by the growing edge (kind "grow"). An *arrow* goes from an event
+// to every event that used what it made. The engine's own causal graph (wolframs_game_of_life's
+// LineSession.causal, from an engine that keeps its history) was measured on 2026-12-12
+// (research/one-dimensional-automata/2026-12-12-the-causal-graph-as-a-view.md): every event of a cell
+// needs exactly the events of the cells it reads one generation before (rule 90 its two neighbours,
+// rule 150 these and itself), those that exist (none for the first generation: the start is no event);
+// a wall's event needs its one neighbour's and its own of two generations before (the ring of two with
+// the post, which every turn of the wall node takes and puts back). That last arrow follows from two
+// others (the wall's event before it needed by its neighbour, whose event it needs): it is the only arrow
+// the transitive reduction takes away, and the screen draws the reduced graph (`raw` false). Nothing
+// else is simplified: one turn of a cell is one event.
+//
+// Positions as the reference names them: a ring 0 .. w - 1, walls -1 and w beyond the row, the pyramid
+// counted from the start's first cell (generation g spans -g .. s - 1 + g).
+//
+// Held to the engine by tests/test_js_line_causal.py (events, raw and reduced arrows, the cones). No
+// drawing and no page in here: this file runs in the browser and, for the tests, in Node.
+(function (root) {
+  "use strict";
+
+  const KINDS = ["cell", "wall", "grow"];
+  // the cells an event reads, as offsets of its position, in the generation before
+  /** @type {Record<string, number[]>} */
+  const OFFSETS = { 90: [-1, 1], 150: [-1, 0, 1] };
+
+  // Which causal graph a run has: "90", "150", or null (another rule, two rings: none drawn).
+  function causalKind(/** @type {LineRun} */ run) {
+    if (run.edge === "rings") return null;
+    return run.rule === 90 ? "90" : run.rule === 150 ? "150" : null;
+  }
+
+  const offsetsOf = (/** @type {LineRun} */ run) => {
+    const kind = causalKind(run);
+    if (!kind) throw new Error("no causal graph of rule " + run.rule + " at the edge " + run.edge);
+    return OFFSETS[kind];
+  };
+
+  // The generation of the newest row.
+  const timeOf = (/** @type {LineRun} */ run) => run.floor + run.rows.length - 1;
+  // The width of the row (at a fixed width) or of the start (the pyramid).
+  const widthOf = (/** @type {LineRun} */ run) => (run.edge === "cone" ? run.start.length : run.rows[0].length);
+  // The first generation whose events are drawn: 1, or the oldest row kept when older ones were dropped.
+  const firstEvent = (/** @type {LineRun} */ run) => Math.max(1, run.floor);
+
+  // The positions of the events of generation g (g >= 1), or of the start row (g = 0): [low, high].
+  function rangeAt(/** @type {LineRun} */ run, /** @type {number} */ g) {
+    const w = widthOf(run);
+    switch (run.edge) {
+      case "wraps": return [0, w - 1];
+      case "walls": return g === 0 ? [0, w - 1] : [-1, w];
+      case "cone": return [-g, w - 1 + g];
+      default: throw new Error("no causal graph at the edge " + run.edge);
+    }
+  }
+
+  // The state an event (p, g) gave (the start row's at g = 0), 0 or 1; -1 where its row is not kept
+  // or (p, g) is no event.
+  function stateAt(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g) {
+    const [low, high] = rangeAt(run, g);
+    if (p < low || p > high) return -1;
+    const k = g - run.floor;
+    if (k < 0 || k >= run.rows.length) return -1;
+    const row = run.rows[k];
+    if (run.edge === "walls") return p < 0 || p >= row.length ? 0 : row[p];
+    return run.edge === "cone" ? row[p + g] : row[p];
+  }
+
+  // What an event (p, g >= 1) is: "cell" (a cell's turn), "wall" (a wall cell answers dead), "grow" (the
+  // edge of the pyramid grows: rule 90 makes the outermost two cells a side so after the first
+  // generation, rule 150 the outermost one).
+  function kindAt(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g) {
+    const w = widthOf(run);
+    if (run.edge === "walls") return p < 0 || p >= w ? "wall" : "cell";
+    if (run.edge !== "cone") return "cell";
+    if (causalKind(run) === "150") return p === -g || p === w - 1 + g ? "grow" : "cell";
+    if (g === 1) return p === -1 || p === w ? "grow" : "cell";
+    return p <= -g + 1 || p >= w - 2 + g ? "grow" : "cell";
+  }
+
+  // The events an event (p, g) needed, [[position, generation], ...] by position (`raw`: the engine's
+  // graph as it is, with a wall's arrow from its own event two generations before; else reduced).
+  // None for the first generation, nor where the generation before is no longer kept.
+  function causesOf(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g, raw = false) {
+    if (g < 2 || g - 1 < firstEvent(run)) return [];
+    const w = widthOf(run);
+    /** @type {number[][]} */
+    const out = [];
+    if (run.edge === "walls" && (p < 0 || p >= w)) {
+      out.push([p < 0 ? 0 : w - 1, g - 1]);
+      if (raw && g >= 3 && g - 2 >= firstEvent(run)) out.push([p, g - 2]);
+      return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    }
+    const [low, high] = rangeAt(run, g - 1);
+    const seen = new Set();
+    for (const d of offsetsOf(run)) {
+      const q = run.edge === "wraps" ? (((p + d) % w) + w) % w : p + d;
+      if (q < low || q > high || seen.has(q)) continue;
+      seen.add(q);
+      out.push([q, g - 1]);
+    }
+    return out.sort((a, b) => a[0] - b[0]);
+  }
+
+  // What an event read and what it became, for the screen zoomed in: the states of the cells the
+  // automaton reads in the generation before (left to right; dead beyond a wall or the pyramid's edge),
+  // and the state it gave. A wall's event reads its one neighbour and answers dead. Null where the
+  // generation before is not kept.
+  function readsOf(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g) {
+    if (g < 1) return null;
+    const becomes = stateAt(run, p, g);
+    if (becomes < 0 || g - 1 < run.floor) return null;
+    const w = widthOf(run);
+    if (run.edge === "walls" && (p < 0 || p >= w)) return { reads: [Math.max(0, stateAt(run, p < 0 ? 0 : w - 1, g - 1))], becomes, cells: [p < 0 ? 0 : w - 1] };
+    const cells = offsetsOf(run).map((d) => (run.edge === "wraps" ? (((p + d) % w) + w) % w : p + d));
+    return { reads: cells.map((q) => Math.max(0, stateAt(run, q, g - 1))), becomes, cells };
+  }
+
+  // The whole causal graph of the run (the generations kept): `events` [position, generation, state,
+  // kind (0 cell, 1 wall, 2 grow)] generation by generation, `arrows` [cause, effect] as indices into
+  // them. For the tests and the counts; the screen asks only what it shows.
+  function graphOf(/** @type {LineRun} */ run, raw = false) {
+    /** @type {number[][]} */
+    const events = [];
+    /** @type {Map<string, number>} */
+    const index = new Map();
+    /** @type {number[][]} */
+    const arrows = [];
+    for (let g = firstEvent(run); g <= timeOf(run); g++) {
+      const [low, high] = rangeAt(run, g);
+      for (let p = low; p <= high; p++) {
+        index.set(p + "," + g, events.length);
+        events.push([p, g, stateAt(run, p, g), KINDS.indexOf(kindAt(run, p, g))]);
+      }
+    }
+    events.forEach(([p, g], k) => {
+      for (const [q, h] of causesOf(run, p, g, raw)) arrows.push([/** @type {number} */ (index.get(q + "," + h)), k]);
+    });
+    return { events, arrows };
+  }
+
+  // The counts of the graph drawn (reduced), without listing it: events and arrows of the generations kept.
+  function countsOf(/** @type {LineRun} */ run) {
+    const first = firstEvent(run), time = timeOf(run);
+    if (time < first) return { events: 0, arrows: 0 };
+    const w = widthOf(run), n = offsetsOf(run).length;
+    const gens = time - first + 1, linked = Math.max(0, time - first);  // (generations with arrows in)
+    switch (run.edge) {
+      case "wraps": return { events: gens * w, arrows: linked * w * Math.min(n, w) };
+      case "walls": return { events: gens * (w + 2), arrows: linked * (w * n + 2) };
+      case "cone": {
+        // generation g has s + 2 g events; each of g's events after the first kept reads, per offset, one
+        // of the s + 2 (g - 1) events before (a shift by one stays inside the row before)
+        let events = 0, arrows = 0;
+        for (let g = first; g <= time; g++) {
+          events += w + 2 * g;
+          if (g > first) arrows += n * (w + 2 * (g - 1));
+        }
+        return { events, arrows };
+      }
+      default: throw new Error("no causal graph at the edge " + run.edge);
+    }
+  }
+
+  // The events whose arrows lead to (p, g): its past, generation by generation down to `top` (not
+  // before the first event kept), as a Map generation -> positions (sorted). The reduced graph and the
+  // raw one have the same past (a dropped arrow follows from others).
+  function pastOf(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g, /** @type {number} */ top) {
+    /** @type {Map<number, number[]>} */
+    const out = new Map();
+    let now = [p];
+    for (let h = g; h > Math.max(top, firstEvent(run)) && now.length; h--) {
+      const next = new Set();
+      for (const q of now) for (const [c] of causesOf(run, q, h)) next.add(c);
+      now = [...next].sort((a, b) => a - b);
+      if (now.length) out.set(h - 1, now);
+    }
+    return out;
+  }
+
+  // The events that (p, g) leads to: its future, generation by generation up to `bottom` (not past the
+  // newest), as a Map generation -> positions (sorted).
+  function futureOf(/** @type {LineRun} */ run, /** @type {number} */ p, /** @type {number} */ g, /** @type {number} */ bottom) {
+    /** @type {Map<number, number[]>} */
+    const out = new Map();
+    const w = widthOf(run);
+    let now = new Set([p]);
+    for (let h = g + 1; h <= Math.min(bottom, timeOf(run)) && now.size; h++) {
+      const [low, high] = rangeAt(run, h);
+      const near = new Set();
+      for (const q of now) {
+        for (let d = -1; d <= 1; d++) {
+          const c = run.edge === "wraps" ? (((q + d) % w) + w) % w : q + d;
+          if (c >= low && c <= high) near.add(c);
+        }
+      }
+      const next = new Set();
+      for (const c of near) if (causesOf(run, c, h).some(([q]) => now.has(q))) next.add(c);
+      now = next;
+      if (next.size) out.set(h, [...next].sort((a, b) => a - b));
+    }
+    return out;
+  }
+
+  root.RetroLife = root.RetroLife || {};
+  root.RetroLife.lineCausal = {
+    KINDS, OFFSETS, causalKind, timeOf, widthOf, firstEvent, rangeAt, stateAt, kindAt, causesOf, readsOf, graphOf, countsOf, pastOf, futureOf,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -15918,7 +16145,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       case "life": return mode === "graph" || mode === "plain" ? { marks: "organisms-marks", view: mode } : null;
       case "bounce": case "critters": return { marks: "graph-blocks-marks", view: own };
       case "bounce3d": return { marks: "graph-cube-marks", view: own };
-      case "line": return { marks: "graph-line-marks", view: own };  // (PLAIN since 2026-12-09)
+      // (PLAIN since 2026-12-09; CAUSAL since 2026-12-12, `mode` "causal": the part gives it while it shows)
+      case "line": return { marks: "graph-line-marks", view: mode === "causal" ? "causal" : own };
       case "wolfram": return null;  // (the mode shows no third screen of cells)
       default: throw new Error("graphLegend: no world " + world);
     }
@@ -16398,7 +16626,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "organisms-views", title: "VIEW", controls: [
         { id: "modes", worlds: ["life"] },  // NORMAL, NUMBERS, GRAPH, PLAIN GRAPH
         { id: "plain-modes", worlds: ["bounce", "bounce3d", "critters"] },  // GRAPH, PLAIN GRAPH
-        { id: "line-modes", worlds: ["line"] },  // NORMAL, PLAIN (rule 90's GRAPH, 2026-12-09)
+        { id: "line-modes", worlds: ["line"] },  // NORMAL, PLAIN (rule 90's GRAPH, 2026-12-09), CAUSAL (2026-12-12)
+        { id: "line-slices-lamp", worlds: ["line"], needs: "causal" },  // SLICES of CAUSAL (2026-12-12)
         { id: "plain-tidy", worlds: CELLS },
       ] },
       { id: "organisms-window", title: "WINDOW", controls: [
@@ -16579,7 +16808,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -16589,7 +16818,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const level = s.level === undefined ? 4 : levelKnown(s.level);
     // (TWO RINGS, 2026-12-10: `rings` the shape shown is two rings, `oneRow` it is not)
     const rings = s.rings === true;
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings };
+    // (CAUSAL on 1D AUTOMATA's GRAPH, 2026-12-12: its lamp SLICES)
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -17569,6 +17799,86 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     line: Math.max(0.5, Math.min(2.4, scale * 0.026)),
     head: Math.max(1.6, 0.1 * scale),
   });
+
+  // ---- CAUSAL, the third view of GRAPH under 1D AUTOMATA (2026-12-12; the developer: "add a switch to
+  // the casual graph. the casual graph when zoomed in should show the event that it represents"): the
+  // causal graph of the run (linecausal.js), an event at (its cell's position, its generation), a
+  // generation a row as on the map, time running down. Places in columns: x the position, y the
+  // generation; a camera {x, y, scale} as PLAIN's (its middle, pixels a column).
+  //
+  // How an event is drawn, by the pixels a column (the agent's choices, theirs to change): below
+  // LINE_CAUSAL_MAP a square that fills its place in the map's colours, no arrows ("map": the pyramid
+  // reads as the map, which is the point); from it a node, filled alive and hollow dead, and its arrows
+  // ("marks"); from LINE_CAUSAL_EVENT on, the event itself ("events"): what it read, an arrow, what it
+  // became, its cell and generation, as the line of signs of a tapped node on NORMAL. 64 pixels hold
+  // three squares of 12, the arrow and the gaps in a node's box with room for a line of small text.
+  const LINE_CAUSAL_MAP = 10;
+  const LINE_CAUSAL_EVENT = 64;
+  /** @type {Logic["lineCausalDetail"]} */
+  const lineCausalDetail = (scale) => (scale >= LINE_CAUSAL_EVENT ? "events" : scale >= LINE_CAUSAL_MAP ? "marks" : "map");
+  // The scales the camera may take: out as far as the whole graph fits, but never below
+  // LINE_CAUSAL_LEAST (a CSS pixel an event: the map's far blocks are not drawn here) and never forced
+  // below LINE_CAUSAL_OPEN when the whole is smaller (a young pyramid is not blown up); in to
+  // LINE_CAUSAL_NEAR (an event's reading fills about a third of a phone's width).
+  const LINE_CAUSAL_LEAST = 1;
+  const LINE_CAUSAL_OPEN = 24;
+  const LINE_CAUSAL_NEAR = 160;
+  // The region of the graph: positions low .. high, generations top (the start row, or the oldest kept)
+  // .. bottom (the newest), half a place round each.
+  /** @type {Logic["lineCausalRegion"]} */
+  function lineCausalRegion(low, high, top, bottom) {
+    if (!(high >= low) || !(bottom >= top)) throw new Error("lineCausalRegion: no events " + low + " .. " + high + ", " + top + " .. " + bottom);
+    return { left: low - 1, right: high + 1, top: top - 1, bottom: bottom + 1 };
+  }
+  // The limits of the camera in a room `wide` x `high` (CSS pixels): the scales (above), and the place of
+  // its middle counted from the region's corner (as clampedCamera takes it).
+  /** @type {Logic["lineCausalLimits"]} */
+  function lineCausalLimits(region, wide, high) {
+    const w = region.right - region.left, h = region.bottom - region.top;
+    const whole = Math.min(Math.max(1, wide) / w, Math.max(1, high) / h);
+    return { min: Math.max(LINE_CAUSAL_LEAST, Math.min(whole, LINE_CAUSAL_OPEN)), max: LINE_CAUSAL_NEAR, width: w, height: h };
+  }
+  // The camera that shows the graph as a whole (how CAUSAL opens, and the key 0): the largest scale at
+  // which it fits, no larger than LINE_CAUSAL_OPEN; where it does not fit at LINE_CAUSAL_LEAST, as wide
+  // as the room (no smaller than that least) and down to its newest row (the newest generation at the
+  // room's foot).
+  /** @type {Logic["lineCausalFitted"]} */
+  function lineCausalFitted(region, wide, high) {
+    const w = region.right - region.left, h = region.bottom - region.top;
+    const across = Math.max(1, wide) / w, whole = Math.min(across, Math.max(1, high) / h);
+    if (whole >= LINE_CAUSAL_LEAST) return { x: (region.left + region.right) / 2, y: (region.top + region.bottom) / 2, scale: Math.min(LINE_CAUSAL_OPEN, whole) };
+    const scale = Math.max(LINE_CAUSAL_LEAST, Math.min(LINE_CAUSAL_OPEN, across));
+    return { x: (region.left + region.right) / 2, y: region.bottom - high / 2 / scale, scale };
+  }
+  // The camera kept where it may be: its scale within the limits, its middle across the region, and up and
+  // down as far as leaves a row of it in the room: down to where the row before the newest stands at the
+  // top (where a page turns to; the rows below the newest are the room the run fills), up to where the
+  // first row stands at the foot.
+  /** @type {Logic["lineCausalClamped"]} */
+  function lineCausalClamped(camera, region, wide, high) {
+    const limits = lineCausalLimits(region, wide, high);
+    const scale = Math.max(limits.min, Math.min(limits.max, camera.scale));
+    const half = high / 2 / scale;
+    const least = region.top + 1.5 - half, most = Math.max(least, region.bottom - 2.5 + half);
+    return { x: Math.max(region.left, Math.min(region.right, camera.x)), y: Math.max(least, Math.min(most, camera.y)), scale };
+  }
+  // A generation added or taken away: the picture stands still, except that it turns a page as the map's
+  // fixed width does (never a scroll): when the newest row `time` falls below the room while the row
+  // before (`before`, the newest of the last picture) was in it, the page turns so that the row before
+  // the newest stands at the top (the newest's arrows come from it); when a step back takes the newest
+  // above the room while it was followed, the page turns back so that the newest stands at the foot. A
+  // camera {x, y, scale} (y the middle, in generations), `high` the room's pixels; the camera unchanged
+  // otherwise (a dragged-away camera stays where it was put).
+  /** @type {Logic["lineCausalPage"]} */
+  function lineCausalPage(camera, high, time, before) {
+    const half = high / 2 / camera.scale;
+    const top = camera.y - half, bottom = camera.y + half;
+    const followed = before >= top && before <= bottom;
+    if (!followed) return camera;
+    if (time + 0.5 > bottom) return { ...camera, y: time - 1.5 + half };
+    if (time - 0.5 < top) return { ...camera, y: Math.max(time + 0.5 - half, half - 1) };
+    return camera;
+  }
 
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
   // state; 2026-12-08, GRAPH RULES drawn as GRAPH): the middles pointed at by both nodes of their join
@@ -18825,10 +19135,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // Which button of a row of views is pressed: under Life the view shown; under a block rule the
   // row is GRAPH and PLAIN GRAPH, and GRAPH is pressed for every view but the plain graph; under 1D
   // AUTOMATA (2026-12-09) the row is NORMAL and PLAIN, NORMAL pressed for every view but PLAIN.
+  // (2026-12-12: a third, CAUSAL, under 1D AUTOMATA: `causal` its own switch, beside the mode, so that
+  // the other worlds' view is kept; while it is on, CAUSAL alone is pressed)
   /** @type {Logic["modePressed"]} */
-  function modePressed(button, mode, rule) {
+  function modePressed(button, mode, rule, causal = false) {
     const kind = ruleKind(rule);
     if (kind === "life") return button === mode;
+    if (kind === "line" && (causal || button === "causal")) return causal && button === "causal";
     const own = kind === "line" ? "normal" : "graph";
     return button === "plain" ? mode === "plain" : button === own && mode !== "plain";
   }
@@ -19191,6 +19504,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     LINE_GRAPH_RULE, LINE_GRAPH_EDGES, lineReads, lineGraphOff, LINE_GRAPH_ACROSS, LINE_GRAPH_COLUMN, lineGraphFit, lineGraphZoom, LINE_GRAPH_GAP, LINE_GRAPH_MARGIN, lineGraphFrame,
     LINE_PLAIN_GAP, linePlainRegion, linePlainOpening, linePlainFitted, LINE_PLAIN_FULL, linePlainDetail, LINE_PLAIN_NODE, linePlainMarks,
     lineAlive, lineAidMeasures, lineGraphPaint, lineCellRow, lineChosen,
+    // (CAUSAL, the causal graph on GRAPH, 2026-12-12)
+    LINE_CAUSAL_MAP, LINE_CAUSAL_EVENT, LINE_CAUSAL_LEAST, LINE_CAUSAL_OPEN, LINE_CAUSAL_NEAR, lineCausalDetail, lineCausalRegion, lineCausalLimits, lineCausalFitted, lineCausalClamped, lineCausalPage,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf,
     // (its screen, stage 3, 2026-12-10)
@@ -27393,6 +27708,7 @@ window.RetroLife.app.basics = function (ctx) {
       rulesPaint: state.rulesPaint,  // (GRAPH RULES' NORMAL / PLAIN, 2026-12-09)
       ringDrawing: state.ringDrawing,  // (the surfaces FINE / PIXEL, 2026-12-09)
       lineSurface: state.lineSurface,  // (the surface of 1D AUTOMATA chosen, 2026-12-10)
+      lineCausal: state.lineCausal, lineSlices: state.lineSlices,  // (CAUSAL on its GRAPH, SLICES, 2026-12-12)
       explained: state.explained, tutored: state.tutored, learned: Array.from(state.learned || []),
       // the mode WOLFRAM and its universe (round 48), or null
       universe: state.universe ? state.universe.key : null,
@@ -28155,7 +28471,7 @@ window.RetroLife.app.organism = function (ctx) {
     const body = document.body.dataset;
     const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
     const world = ctx.universeOn() ? "wolfram" : state.world.rule;
-    const chosen = logic.graphLegend(body.split === "1", state.view, world, state.mode, off);
+    const chosen = logic.graphLegend(body.split === "1", state.view, world, ctx.lineCausalOn() ? "causal" : state.mode, off);
     // (Life's NORMAL: the colours of age with the faces, in the same place, 2026-12-09: "in game of life
     // graphs view, the NORMAL mode should explain the colors: young,..., old with the faces as icon")
     const ages = !chosen && logic.ageLegendShown(body.split === "1", state.view, world, state.mode, off);
@@ -28275,7 +28591,7 @@ window.RetroLife.app.organism = function (ctx) {
             hand = { x: hand.x + used.x, y: hand.y + used.y };
           }
           // (PLAIN of rule 90's GRAPH zooms by the fingers themselves: app-linegraph.js)
-          if (fingers.size !== 2 || !spread || ctx.linePlainOn()) return;
+          if (fingers.size !== 2 || !spread || ctx.linePlainOn() || ctx.lineCausalOn()) return;
           // two fingers: a step closer when they have spread, a step out when they have closed
           const now = spreadNow();
           if (now < spread * 0.72 || now > spread * 1.38) {
@@ -28307,7 +28623,7 @@ window.RetroLife.app.organism = function (ctx) {
         element.addEventListener("wheel", (event) => {
           event.preventDefault();
           // (PLAIN of rule 90's GRAPH zooms at the pointer: app-linegraph.js)
-          if (performance.now() - wheeled < 260 || !event.deltaY || ctx.linePlainOn()) return;
+          if (performance.now() - wheeled < 260 || !event.deltaY || ctx.linePlainOn() || ctx.lineCausalOn()) return;
           wheeled = performance.now();
           zoomBy(event.deltaY > 0 ? -1 : 1);
         }, { passive: false });
@@ -28318,6 +28634,15 @@ window.RetroLife.app.organism = function (ctx) {
           const chosen = /** @type {HTMLElement | null} */ (/** @type {Element} */ (event.target).closest("[data-mode]"));
           if (!chosen) return;
           const changed = chosen.dataset.mode !== state.mode;
+          // (CAUSAL, 2026-12-12: a switch of its own beside the mode, app-linecausal.js; NORMAL and PLAIN
+          // turn it off)
+          if (id.startsWith("line-")) {
+            ctx.setLineCausal(chosen.dataset.mode === "causal");
+            if (chosen.dataset.mode === "causal") {
+              savePrefs();
+              return;
+            }
+          }
           // (the row NORMAL / PLAIN of rule 90's GRAPH, 2026-12-09: its buttons' titles say what they
           // show; the sentences of MODES are of Life's organisms and the other worlds' plain graph)
           setMode(/** @type {string} */ (chosen.dataset.mode), changed && state.view === "organism" && !id.startsWith("line-"));
@@ -31856,7 +32181,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
   /** @type {LineGraphPart["lineGraphOn"]} */
   const lineGraphOn = () => state.world.rule === "line" && !state.learn && !state.big && !state.universe;
   /** @type {LineGraphPart["linePlainOn"]} */
-  const linePlainOn = () => lineGraphOn() && state.view === "organism" && state.mode === "plain";
+  // (not while CAUSAL shows, 2026-12-12: a switch of its own beside the mode, app-linecausal.js)
+  const linePlainOn = () => lineGraphOn() && state.view === "organism" && state.mode === "plain" && !state.lineCausal;
   const run = () => /** @type {LineRun} */ (state.world.line);
 
   // The rule, edge, gluing and automaton's rule the screens are decided by (logic.screenOff,
@@ -31899,6 +32225,12 @@ window.RetroLife.app.lineGraph = function (ctx) {
   // and kept that room while PLAIN, drawn later, took the full card's: the switch moved the rows)
   /** @type {LineGraphPart["drawLineGraph"]} */
   function drawLineGraph() {
+    // (CAUSAL, 2026-12-12: the causal graph of the run, app-linecausal.js, in the same room)
+    if (ctx.lineCausalOn()) {
+      forgetLineGraph();
+      return ctx.drawLineCausal();
+    }
+    ctx.forgetLineCausal();
     const took = drawLineGraphOnce();
     const now = room().room;
     if (last && (now.top !== last.room.top || now.bottom !== last.room.bottom)) requestDraw();
@@ -32469,6 +32801,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /** @type {LineGraphPart["zoomLineGraph"]} */
   function zoomLineGraph(by) {
+    if (ctx.lineCausalOn()) return ctx.zoomLineCausal(by);  // (CAUSAL, 2026-12-12)
     // (PLAIN: minus and plus of the menu zoom the picture at its middle, as app-plain.js)
     if (linePlainOn()) return void handPlain((camera, view, limits) => logic.zoomedCamera(camera, view, view.width / 2, view.height / 2, ZOOM_STEP ** by, limits));
     // (by 1: closer, fewer cells across; -1: more of the row)
@@ -32481,6 +32814,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   /** @type {LineGraphPart["fitLineGraph"]} */
   function fitLineGraph() {
+    if (ctx.lineCausalOn()) return ctx.fitLineCausal();  // (CAUSAL, 2026-12-12: the key 0)
     if (linePlainOn()) {
       // (PLAIN, the key 0: the whole graph fitted, since 2026-12-09 no longer how it opens; a second 0
       // the same, as on the other worlds' PLAIN; the rows as far apart as they opened)
@@ -32530,7 +32864,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
 
   // the window and what was drawn last (for the page check)
   /** @type {LineGraphPart["lineGraphView"]} */
-  const lineGraphView = () => (last && lineGraphOn() && state.view === "organism" ? { ...last, across } : null);
+  const lineGraphView = () => (last && lineGraphOn() && state.view === "organism" && !state.lineCausal ? { ...last, across } : null);
 
   // A tap on the picture: the nearest node named, and what it does.
   /** @param {number} clientX @param {number} clientY */
@@ -32625,6 +32959,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
     fitLineGraph,
     forgetLineGraph,
     lineGraphView,
+    lineGraphRoom: room,
     init() {
       // a drag on the picture moves the window, a cell for each cell's width the hand went (the row
       // follows the hand); a tap names the nearest node. (Two fingers zoom: app-organism.js.)
@@ -32632,7 +32967,7 @@ window.RetroLife.app.lineGraph = function (ctx) {
       const touching = new Map();
       /** @type {{ x: number, y: number, start: { x: number, y: number }, moved: boolean } | null} */
       let hand = null;
-      const on = () => lineGraphOn() && state.view === "organism" && Boolean(last);
+      const on = () => lineGraphOn() && state.view === "organism" && !state.lineCausal && Boolean(last);
       // PLAIN (2026-12-09): one hand moves the picture freely, two fingers zoom and move it (the place
       // between them stays between them), the wheel zooms at the pointer: as every PLAIN
       /** @type {{ from: Camera, middle: { x: number, y: number }, distance: number } | null} */
@@ -32700,6 +33035,608 @@ window.RetroLife.app.lineGraph = function (ctx) {
           const origin = box();
           const x = wheel.clientX - origin.left - last.room.left, y = wheel.clientY - origin.top - last.room.top;
           handPlain((camera, view, limits) => logic.zoomedCamera(camera, view, x, y, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey), limits));
+        }, { passive: true });
+      }
+    },
+  };
+};
+
+</script>
+<script id="script-app-linecausal">
+// CAUSAL, the third view of the screen GRAPH of 1D AUTOMATA (2026-12-12; the developer: "add a switch
+// to the casual graph. the casual graph when zoomed in should show the event that it represents. if
+// possible, simplify the casual graph. you can look for existing visualizations, like foliation"): the
+// causal graph of the run under rules 90 and 150 (linecausal.js, held to the engine's by
+// tests/test_js_line_causal.py), every event (a node of a cell taking its turn) at its cell's position
+// and its generation, time running down as on the map, an arrow from an event to every event that used
+// what it made, the transitive reduction (the legend says so).
+//
+// A section of the page (see app.js): window.RetroLife.app.lineCausal(ctx) makes its functions and
+// returns the ones other sections call; `init` binds its events once all sections exist.
+//
+// How it is drawn, by the pixels a column (logic.lineCausalDetail): far out a square an event in the
+// map's colours (the pyramid is the map's picture again: the map is this graph); nearer a node, filled
+// alive and hollow dead, with its arrows; close up the event itself, what it read, an arrow, what it
+// became, its cell and generation (as the line of signs of a tapped node on NORMAL). SLICES (a lamp in
+// the menu): a band a generation, two calm tints by turns (Kuroi a dotted outline). A tap on an event
+// marks its past and its future (the two cones) in the colour of what is read (Kuroi by two rings).
+//
+// The developer gets motion sick: a generation adds a row of events in place and nothing else moves;
+// the camera stands where it was put; when the newest row leaves the room while it was followed, the
+// picture turns a page (logic.lineCausalPage), never a scroll. Drag, the wheel at the pointer and two
+// fingers move and zoom it as PLAIN does; the key 0 fits it (logic.lineCausalFitted).
+//
+// Two rings: none drawn, a card says why (every rule of the door model takes the node's sign of its
+// count of joins and puts it back, so each event would show one cause more that says nothing of a
+// state; session_two_rings draws none either).
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.lineCausal = function (ctx) {
+  const { $, TAP, graphSvg, hint, logic, number, organismCanvas, renderer, requestDraw, setPixels, state } = ctx;
+  const causal = window.RetroLife.lineCausal;
+  const run = () => /** @type {LineRun} */ (state.world.line);
+  const ZOOM_STEP = 1.5;   // minus and plus of the menu zoom by this (as PLAIN)
+  const NODE = 0.2;        // a node's radius, in columns ("marks")
+  const BOX = [0.86, 0.5]; // an event's box, in columns ("events"): wide, high
+  const RINGS_CARD = "No causal graph for two rings: every rule of their graph takes the node's sign (its count of joins) and puts it back, so every change would have one cause more, the change that last wrote that sign, which says nothing of a state. Choose NORMAL or PLAIN, or a row of fixed width or the pyramid.";
+
+  /** @type {LineCausalPart["lineCausalOn"]} */
+  const lineCausalOn = () => ctx.lineGraphOn() && state.view === "organism" && state.lineCausal;
+
+  // the camera where it was put (x the position, y the generation at the room's middle; scale the
+  // pixels of a column) and the newest generation of the last picture, kept for one world, edge, rule
+  // and start; null: it opens fitted at the next drawing
+  /** @type {{ key: string, camera: Camera, time: number } | null} */
+  let held = null;
+  // the event a tap chose, kept for the same key
+  /** @type {{ key: string, position: number, generation: number } | null} */
+  let chosen = null;
+  /** @type {LineCausalLook | null} */
+  let last = null;
+  let hinted = false;
+
+  // what the camera and a tap are kept for: the world, its edge, rule and first row (another of them
+  // opens the picture anew)
+  /** @type {World | null} */
+  let keyWorld = null;
+  let keyCount = 0;
+  const keyOf = (/** @type {LineRun} */ r) => {
+    if (keyWorld !== state.world) {
+      keyWorld = state.world;
+      keyCount++;
+    }
+    return [keyCount, r.edge, r.rule, Array.from(r.start).join("")].join("|");
+  };
+
+  /** @type {LineCausalPart["setLineCausal"]} */
+  function setLineCausal(on) {
+    if (state.lineCausal === on) return;
+    state.lineCausal = on;
+    if (on && !hinted && state.view === "organism") {
+      hinted = true;
+      hint("Causal: every change of the graph a node at its cell and generation, an arrow to each change that used it. Zoomed out it is the map; zoom in to read a change; tap one for its cones.", 7200);
+    }
+    ctx.showModes();
+    ctx.showMenu();
+    requestDraw();
+  }
+
+  /** @type {LineCausalPart["setLineSlices"]} */
+  function setLineSlices(on) {
+    state.lineSlices = on;
+    $("line-slices-lamp").setAttribute("aria-pressed", String(on));
+    requestDraw();
+  }
+
+  // The region of the graph now: positions (the widest row), generations from the start (or the oldest
+  // kept) to the newest.
+  /** @param {LineRun} r */
+  function regionOf(r) {
+    const time = causal.timeOf(r);
+    const [low, high] = causal.rangeAt(r, Math.max(1, time));
+    return logic.lineCausalRegion(low, high, r.floor === 0 ? 0 : causal.firstEvent(r), time);
+  }
+
+  // The moves of the hand (logic.pannedCamera, zoomedCamera, pinchedCamera) keep a camera inside limits
+  // counted from a corner; here they get a corner FAR away and no width or height, and
+  // logic.lineCausalClamped keeps the camera where it may be afterwards.
+  const FAR = 1e6;
+  /** @param {Camera} camera */
+  const fromCorner = (camera) => ({ x: camera.x + FAR, y: camera.y + FAR, scale: camera.scale });
+  /** @param {Camera} camera */
+  const toCorner = (camera) => ({ x: camera.x - FAR, y: camera.y - FAR, scale: camera.scale });
+
+  /** @type {LineCausalPart["drawLineCausal"]} */
+  function drawLineCausal() {
+    const begin = performance.now();
+    const r = run();
+    const theme = renderer.theme();
+    const { box, room } = ctx.lineGraphRoom();
+    const wide = Math.max(1, room.right - room.left), high = Math.max(1, room.bottom - room.top);
+    state.organismView = null;
+    state.ringsView = null;
+    document.body.dataset.rings = "0";
+    const ratio = window.devicePixelRatio || 1;
+    const width = Math.max(1, Math.round(box.width * ratio)), height = Math.max(1, Math.round(box.height * ratio));
+    if (organismCanvas.width !== width || organismCanvas.height !== height) {
+      organismCanvas.width = width;
+      organismCanvas.height = height;
+    }
+    const c = /** @type {CanvasRenderingContext2D} */ (organismCanvas.getContext("2d"));
+    const paint = logic.lineGraphPaint(theme);
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    c.fillStyle = paint.ground;
+    c.fillRect(0, 0, box.width, box.height);
+    if (!causal.causalKind(r)) return drawCard(c, room, paint, begin);
+    const region = regionOf(r);
+    const time = causal.timeOf(r);
+    const key = keyOf(r);
+    const limits = logic.lineCausalLimits(region, wide, high);
+    if (!held || held.key !== key) held = { key, camera: logic.lineCausalFitted(region, wide, high), time };
+    else held.camera = logic.lineCausalPage(held.camera, high, time, held.time);
+    held.time = time;
+    held.camera = logic.lineCausalClamped(held.camera, region, wide, high);
+    const camera = held.camera;
+    const s = camera.scale;
+    const detail = logic.lineCausalDetail(s);
+    const mx = room.left + wide / 2, my = room.top + high / 2;
+    const X = (/** @type {number} */ x) => mx + (x - camera.x) * s;
+    const Y = (/** @type {number} */ y) => my + (y - camera.y) * s;
+    // what the room shows: generations g0 .. g1, positions p0 .. p1 (a place's margin round it)
+    const top = r.floor === 0 ? 0 : causal.firstEvent(r);
+    const g0 = Math.max(top, Math.floor(camera.y - high / 2 / s)), g1 = Math.min(time, Math.ceil(camera.y + high / 2 / s));
+    const p0 = Math.floor(camera.x - wide / 2 / s) - 1, p1 = Math.ceil(camera.x + wide / 2 / s) + 1;
+    c.save();
+    c.beginPath();
+    c.rect(room.left, room.top, wide, high);
+    c.clip();
+    let events, arrows = 0;
+    /** @type {{ past: Map<number, number[]>, future: Map<number, number[]>, position: number, generation: number } | null} */
+    let cones = null;
+    if (detail === "map") {
+      events = drawMap(c, r, { X, Y, s, g0, g1, p0, p1, ratio }, paint);
+    } else {
+      const pick = chosen && chosen.key === key && chosen.generation <= time && chosen.generation >= top ? chosen : null;
+      if (pick) cones = { past: causal.pastOf(r, pick.position, pick.generation, g0 - 1), future: causal.futureOf(r, pick.position, pick.generation, g1 + 1), position: pick.position, generation: pick.generation };
+      const drawn = drawCausalGraph(c, r, { X, Y, s, g0, g1, p0, p1, detail, top }, paint, cones);
+      events = drawn.events;
+      arrows = drawn.arrows;
+    }
+    c.restore();
+    const counts = causal.countsOf(r);
+    setPixels("hud-nodes", number(counts.events) + " EVENTS");
+    setPixels("hud-relations", number(counts.arrows) + " ARROWS");
+    $("hud-nodes").title = "The events (changes) of the causal graph: one a cell a generation" + (r.edge === "walls" ? ", and one a wall cell (it answers dead)" : "") + " (the generations kept)";
+    $("hud-relations").title = "Its arrows, from a change to every change that used what it made; an arrow that follows from two others is left out (the fewest that say the same)";
+    setPixels("zoom-size", Math.max(0, Math.round(wide / s)) + " CELLS");
+    $("zoom-in").disabled = s >= limits.max;
+    $("zoom-out").disabled = s <= limits.min;
+    const fitted = logic.lineCausalFitted(region, wide, high);
+    $("zoom-fit").disabled = camera.x === fitted.x && camera.y === fitted.y && camera.scale === fitted.scale;
+    organismCanvas.dataset.causal = [detail, time, events, arrows].join(",");
+    last = {
+      room: { ...room }, camera: { ...camera }, region, detail, time, top, events, arrows, counts,
+      shown: { g0, g1, p0, p1 }, slices: state.lineSlices, card: "", drawMs: performance.now() - begin,
+      chosen: cones ? { position: cones.position, generation: cones.generation, past: [...cones.past.entries()], future: [...cones.future.entries()] } : null,
+    };
+    return last.drawMs;
+  }
+
+  // Two rings: a card in the picture's room that says why none is drawn (the row of views stays, so
+  // NORMAL and PLAIN are a press away)
+  /** @param {CanvasRenderingContext2D} c @param {Room} room @param {LineGraphPaint} paint @param {number} begin */
+  function drawCard(c, room, paint, begin) {
+    const w = Math.min(room.right - room.left - 24, 420), pad = 12, size = 14, lead = size * 1.45;
+    const x = room.left + (room.right - room.left - w) / 2, y = room.top + 24;
+    c.font = size + "px system-ui, sans-serif";
+    // (the words broken into lines that fit the card)
+    /** @type {string[]} */
+    const lines = [];
+    let now = "";
+    for (const word of RINGS_CARD.split(" ")) {
+      const next = now ? now + " " + word : word;
+      if (now && c.measureText(next).width > w - 2 * pad) {
+        lines.push(now);
+        now = word;
+      } else now = next;
+    }
+    if (now) lines.push(now);
+    const h = lines.length * lead + 2 * pad;
+    c.strokeStyle = paint.rock;
+    c.lineWidth = 1.5;
+    c.strokeRect(x, y, w, h);
+    c.fillStyle = paint.ink;
+    c.textAlign = "left";
+    c.textBaseline = "top";
+    lines.forEach((line, k) => c.fillText(line, x + pad, y + pad + k * lead + (lead - size) / 2));
+    setPixels("hud-nodes", "NO EVENTS");
+    setPixels("hud-relations", "DRAWN");
+    organismCanvas.dataset.causal = "card";
+    last = {
+      room: { ...room }, camera: { x: 0, y: 0, scale: 1 }, region: { left: 0, right: 0, top: 0, bottom: 0 }, detail: "map", time: 0, top: 0, events: 0, arrows: 0,
+      counts: { events: 0, arrows: 0 }, shown: { g0: 0, g1: -1, p0: 0, p1: -1 }, slices: state.lineSlices, card: RINGS_CARD, drawMs: performance.now() - begin, chosen: null,
+    };
+    return last.drawMs;
+  }
+
+  /**
+   * Far out: every event a square of its place in the map's colours (alive the map's ink, dead its field,
+   * a wall's event the grey), painted pixel by pixel into the room; the start row too.
+   * @param {CanvasRenderingContext2D} c @param {LineRun} r
+   * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, ratio: number }} at
+   * @param {LineGraphPaint} paint
+   */
+  function drawMap(c, r, at, paint) {
+    const { X, Y, s, g0, g1, p0, p1, ratio } = at;
+    const rgb = (/** @type {string} */ hex) => [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16));
+    const inks = [rgb(paint.cellDead), rgb(paint.cellAlive), rgb(paint.rock)];
+    const left = Math.max(0, Math.floor(X(p0 - 0.5) * ratio)), right = Math.min(organismCanvas.width, Math.ceil(X(p1 + 0.5) * ratio));
+    const upper = Math.max(0, Math.floor(Y(g0 - 0.5) * ratio)), lower = Math.min(organismCanvas.height, Math.ceil(Y(g1 + 0.5) * ratio));
+    if (right <= left || lower <= upper) return 0;
+    const image = c.getImageData(left, upper, right - left, lower - upper);
+    const data = image.data, w = right - left;
+    const unit = s * ratio;
+    const ox = X(0) * ratio, oy = Y(0) * ratio;
+    const columns = new Int32Array(w);
+    for (let i = 0; i < w; i++) columns[i] = Math.floor((left + i + 0.5 - ox) / unit + 0.5);
+    const widthNow = causal.widthOf(r);
+    let events = 0;
+    for (let j = 0; j < lower - upper; j++) {
+      const g = Math.floor((upper + j + 0.5 - oy) / unit + 0.5);
+      if (g < g0 || g > g1) continue;
+      const row = r.rows[g - r.floor];
+      if (!row) continue;
+      const [low, high] = causal.rangeAt(r, g);
+      const shift = r.edge === "cone" ? g : 0;
+      for (let i = 0; i < w; i++) {
+        const p = columns[i];
+        if (p < low || p > high) continue;
+        const wall = r.edge === "walls" && (p < 0 || p >= widthNow);
+        const ink = inks[wall ? 2 : row[p + shift]];
+        const k = 4 * (j * w + i);
+        data[k] = ink[0];
+        data[k + 1] = ink[1];
+        data[k + 2] = ink[2];
+        data[k + 3] = 255;
+      }
+    }
+    c.putImageData(image, left, upper);
+    for (let g = Math.max(g0, 1); g <= g1; g++) {
+      const [low, high] = causal.rangeAt(r, g);
+      events += Math.max(0, Math.min(high, p1) - Math.max(low, p0) + 1);
+    }
+    return events;
+  }
+
+  /**
+   * Nearer: SLICES (if on), the start row, the arrows (a ring's across its seam in two pieces), the nodes
+   * or, close up, the events themselves; the cones of a tapped event on top.
+   * @param {CanvasRenderingContext2D} c @param {LineRun} r
+   * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, detail: string, top: number }} at
+   * @param {LineGraphPaint} paint
+   * @param {{ past: Map<number, number[]>, future: Map<number, number[]>, position: number, generation: number } | null} cones
+   */
+  function drawCausalGraph(c, r, at, paint, cones) {
+    const { X, Y, s, g0, g1, p0, p1, detail } = at;
+    const w = causal.widthOf(r);
+    const near = detail === "events";
+    const half = near ? BOX[1] / 2 : NODE;    // how far an arrow stops above and below an event's middle
+    const line = Math.max(0.8, Math.min(2.2, s * 0.03));
+    const inCone = (/** @type {number} */ p, /** @type {number} */ g) => Boolean(cones && ((cones.past.get(g) || []).includes(p) || (cones.future.get(g) || []).includes(p) || (p === cones.position && g === cones.generation)));
+    // SLICES: a band a generation across the events of that generation, two tints by turns (Kuroi: a
+    // dotted outline); all the changes of one moment, none needing another of its slice
+    if (state.lineSlices) {
+      for (let g = Math.max(g0, 1); g <= g1; g++) {
+        const [low, high] = causal.rangeAt(r, g);
+        const x = X(Math.max(low, p0) - 0.5), y = Y(g - 0.42), right = X(Math.min(high, p1) + 0.5);
+        if (right <= x) continue;
+        c.fillStyle = paint.bands[g % 2];
+        c.fillRect(x, y, right - x, 0.84 * s);
+        if (paint.bandEdge) {
+          c.strokeStyle = paint.bandEdge;
+          c.lineWidth = line;
+          c.setLineDash([Math.max(1, 0.03 * s), Math.max(2, 0.06 * s)]);
+          c.strokeRect(x, y, right - x, 0.84 * s);
+          c.setLineDash([]);
+        }
+      }
+    }
+    // a ring's seam: a dashed line each side, as on the map
+    if (r.edge === "wraps") {
+      c.strokeStyle = paint.rock;
+      c.lineWidth = line;
+      c.setLineDash([Math.max(2, 0.08 * s), Math.max(2, 0.08 * s)]);
+      c.beginPath();
+      for (const x of [-0.5, w - 0.5]) {
+        c.moveTo(X(x), Y(g0 - 0.5));
+        c.lineTo(X(x), Y(g1 + 0.5));
+      }
+      c.stroke();
+      c.setLineDash([]);
+    }
+    // the arrows: one path, the lines, then the heads (small: there are many); those of a cone again,
+    // in the colour of what is read, on top
+    const lines = [new Path2D(), new Path2D()], heads = [new Path2D(), new Path2D()];
+    const head = Math.max(3, 0.12 * s);
+    let arrows = 0;
+    /** @param {number} k @param {number[]} a @param {number[]} b @param {boolean} tipped */
+    const piece = (k, a, b, tipped) => {
+      const [x1, y1, x2, y2] = [X(a[0]), Y(a[1]), X(b[0]), Y(b[1])];
+      const dx = x2 - x1, dy = y2 - y1, length = Math.hypot(dx, dy) || 1;
+      const ux = dx / length, uy = dy / length;
+      lines[k].moveTo(x1, y1);
+      lines[k].lineTo(x2 - (tipped ? ux * head : 0), y2 - (tipped ? uy * head : 0));
+      if (!tipped) return;
+      const wing = head * 0.42;
+      heads[k].moveTo(x2, y2);
+      heads[k].lineTo(x2 - ux * head - uy * wing, y2 - uy * head + ux * wing);
+      heads[k].lineTo(x2 - ux * head + uy * wing, y2 - uy * head - ux * wing);
+      heads[k].closePath();
+    };
+    for (let g = Math.max(g0, at.top + 1, 2); g <= g1 + 1 && g <= causal.timeOf(r); g++) {
+      const [low, high] = causal.rangeAt(r, g);
+      for (let p = Math.max(low, p0); p <= Math.min(high, p1); p++) {
+        for (const [q] of causal.causesOf(r, p, g)) {
+          const k = cones && inCone(p, g) && inCone(q, g - 1) ? 1 : 0;
+          // (on a ring, the neighbour across the seam: the arrow leaves at one end and comes in at the other)
+          const d = r.edge === "wraps" ? ((((p - q) % w) + w + 1) % w) - 1 : p - q;
+          if (r.edge === "wraps" && Math.abs(p - q) > 1) {
+            piece(k, [q, g - 1 + half], [q + d / 2, g - 0.5], false);
+            piece(k, [p - d / 2, g - 0.5], [p, g - half], true);
+          } else {
+            piece(k, [q, g - 1 + half], [p, g - half], true);
+          }
+          arrows++;
+        }
+      }
+    }
+    for (const k of [0, 1]) {
+      c.strokeStyle = c.fillStyle = k ? paint.read : paint.rock;
+      c.lineWidth = k ? line * 1.8 : line;
+      c.lineCap = "round";
+      c.stroke(lines[k]);
+      c.fill(heads[k]);
+    }
+    // the start row (no event: the start graph): a square a cell in the map's colours
+    if (at.top === 0 && g0 <= 0) {
+      const [low, high] = causal.rangeAt(r, 0);
+      const side = Math.max(2, 0.4 * s);
+      c.lineWidth = line;
+      c.strokeStyle = paint.cellEdge;
+      for (let p = Math.max(low, p0); p <= Math.min(high, p1); p++) {
+        c.fillStyle = causal.stateAt(r, p, 0) ? paint.cellAlive : paint.cellDead;
+        c.fillRect(X(p) - side / 2, Y(0) - side / 2, side, side);
+        c.strokeRect(X(p) - side / 2, Y(0) - side / 2, side, side);
+      }
+    }
+    // the events
+    let events = 0;
+    const rings = paint.readRings;
+    for (let g = Math.max(g0, 1); g <= g1; g++) {
+      const [low, high] = causal.rangeAt(r, g);
+      for (let p = Math.max(low, p0); p <= Math.min(high, p1); p++) {
+        const v = causal.stateAt(r, p, g);
+        if (v < 0) continue;
+        events++;
+        const wall = causal.kindAt(r, p, g) === "wall";
+        const x = X(p), y = Y(g);
+        if (near) drawEvent(c, r, p, g, x, y, s, line, paint, wall);
+        else {
+          c.lineWidth = line;
+          c.beginPath();
+          if (wall) c.rect(x - NODE * s, y - NODE * s, 2 * NODE * s, 2 * NODE * s);
+          else c.arc(x, y, NODE * s, 0, 2 * Math.PI);
+          c.fillStyle = v ? paint.cellAlive : paint.ground;
+          c.fill();
+          c.strokeStyle = wall ? paint.rock : v ? paint.cellAlive : paint.ink;
+          c.stroke();
+        }
+        if (cones && inCone(p, g)) {
+          const own = p === cones.position && g === cones.generation;
+          c.strokeStyle = paint.read;
+          c.lineWidth = line * 1.4;
+          for (let k = 0; k < rings + (own ? 1 : 0); k++) {
+            c.beginPath();
+            const grow = (0.07 + 0.07 * k) * s;
+            if (near) c.rect(x - BOX[0] / 2 * s - grow, y - BOX[1] / 2 * s - grow, BOX[0] * s + 2 * grow, BOX[1] * s + 2 * grow);
+            else c.arc(x, y, NODE * s + grow, 0, 2 * Math.PI);
+            c.stroke();
+          }
+        }
+      }
+    }
+    return { events, arrows };
+  }
+
+  /**
+   * Close up: an event as what it is: a box, in it the cells it read (a square each, left to right, in
+   * the map's colours), an arrow, the state it gave; under them its cell and generation.
+   * @param {CanvasRenderingContext2D} c @param {LineRun} r @param {number} p @param {number} g
+   * @param {number} x @param {number} y @param {number} s @param {number} line @param {LineGraphPaint} paint @param {boolean} wall
+   */
+  function drawEvent(c, r, p, g, x, y, s, line, paint, wall) {
+    const bw = BOX[0] * s, bh = BOX[1] * s;
+    c.lineWidth = line;
+    c.fillStyle = paint.ground;
+    c.strokeStyle = wall ? paint.rock : paint.ink;
+    c.beginPath();
+    c.rect(x - bw / 2, y - bh / 2, bw, bh);
+    c.fill();
+    c.stroke();
+    const read = causal.readsOf(r, p, g);
+    if (!read) return;
+    const n = read.reads.length;
+    const side = Math.min(0.13 * s, bw / (n + 3));
+    const step = side * 1.3;
+    const width = (n + 1) * step + side;
+    let left = x - width / 2;
+    const sy = y - bh / 2 + 0.08 * s;
+    /** @param {number} k @param {number} v */
+    const square = (k, v) => {
+      c.fillStyle = v ? paint.cellAlive : paint.cellDead;
+      c.fillRect(left + k * step, sy, side, side);
+      c.strokeStyle = paint.cellEdge;
+      c.strokeRect(left + k * step, sy, side, side);
+    };
+    read.reads.forEach((v, k) => square(k, v));
+    const ax = left + n * step, ay = sy + side / 2;
+    c.strokeStyle = c.fillStyle = paint.ink;
+    c.beginPath();
+    c.moveTo(ax, ay);
+    c.lineTo(ax + side * 0.55, ay);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(ax + side, ay);
+    c.lineTo(ax + side * 0.5, ay - side * 0.32);
+    c.lineTo(ax + side * 0.5, ay + side * 0.32);
+    c.closePath();
+    c.fill();
+    left += step;  // (what it became one step further, past the arrow)
+    square(n, read.becomes);
+    const size = Math.max(9, Math.min(13, 0.11 * s));
+    c.font = size + "px system-ui, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "alphabetic";
+    c.fillStyle = paint.ink;
+    c.fillText((wall ? "wall" : "cell " + (r.edge === "cone" ? p : p + 1)) + " · gen " + number(g), x, y + bh / 2 - 0.06 * s);
+  }
+
+  // ---- moving and zooming (as PLAIN)
+
+  /** @param {(camera: Camera, view: { width: number, height: number }, limits: CameraLimits) => Camera} change */
+  function hand(change) {
+    if (!held || !last || last.card) return;
+    const view = { width: last.room.right - last.room.left, height: last.room.bottom - last.room.top };
+    const limits = { ...logic.lineCausalLimits(last.region, view.width, view.height), width: Infinity, height: Infinity };
+    held.camera = logic.lineCausalClamped(toCorner(change(fromCorner(held.camera), view, limits)), last.region, view.width, view.height);
+    requestDraw();
+  }
+
+  /** @type {LineCausalPart["zoomLineCausal"]} */
+  function zoomLineCausal(by) {
+    hand((camera, view, limits) => logic.zoomedCamera(camera, view, view.width / 2, view.height / 2, ZOOM_STEP ** by, limits));
+  }
+
+  /** @type {LineCausalPart["fitLineCausal"]} */
+  function fitLineCausal() {
+    if (held && last && !last.card) held.camera = logic.lineCausalFitted(last.region, last.room.right - last.room.left, last.room.bottom - last.room.top);
+    requestDraw();
+  }
+
+  /** @type {LineCausalPart["forgetLineCausal"]} */
+  function forgetLineCausal() {
+    last = null;
+    if (organismCanvas.dataset.causal) delete organismCanvas.dataset.causal;
+  }
+
+  // what was drawn last (for the page check)
+  /** @type {LineCausalPart["lineCausalView"]} */
+  const lineCausalView = () => (last && lineCausalOn() ? { ...last, chosenKey: chosen ? chosen.key : "" } : null);
+
+  // A tap: the nearest event (zoomed in far enough to see one), its cones marked; again, or on the
+  // ground, they go
+  /** @param {number} clientX @param {number} clientY */
+  function tapAt(clientX, clientY) {
+    if (!last || last.card || !held) return;
+    const r = run();
+    const box = organismCanvas.getBoundingClientRect();
+    const mx = last.room.left + (last.room.right - last.room.left) / 2, my = last.room.top + (last.room.bottom - last.room.top) / 2;
+    const s = last.camera.scale;
+    const p = Math.round(last.camera.x + (clientX - box.left - mx) / s), g = Math.round(last.camera.y + (clientY - box.top - my) / s);
+    if (last.detail === "map") {
+      hint("Zoom in to choose a change: here every change is one square of the map.", 4800);
+      return;
+    }
+    const v = g >= Math.max(1, last.top) && g <= last.time ? causal.stateAt(r, p, g) : -1;
+    const again = chosen && chosen.key === held.key && chosen.position === p && chosen.generation === g;
+    if (v < 0 || again) {
+      const had = chosen;
+      chosen = null;
+      if (had) requestDraw();
+      if (g === 0 && v < 0 && causal.stateAt(r, p, 0) >= 0) hint("The first row: the start of the graph, no change of it. Every change below needs only changes above it.", 6400);
+      return;
+    }
+    chosen = { key: held.key, position: p, generation: g };
+    requestDraw();
+    const kind = causal.kindAt(r, p, g);
+    const read = causal.readsOf(r, p, g);
+    const words = (/** @type {number} */ v) => (v ? "alive" : "dead");
+    const what = kind === "wall" ? "The wall cell's change" : kind === "grow" ? "A change where the pyramid grows" : "The change of cell " + (r.edge === "cone" ? p : p + 1);
+    hint(what + " at generation " + number(g) + (read ? ": it read " + read.reads.map(words).join(", ") + " and became " + words(read.becomes) : "") +
+      ". Ringed: its past, every change it needed (above), and its future, every change that needed it (below).", 7200);
+  }
+
+  return {
+    lineCausalOn,
+    setLineCausal,
+    setLineSlices,
+    drawLineCausal,
+    zoomLineCausal,
+    fitLineCausal,
+    forgetLineCausal,
+    lineCausalView,
+    init() {
+      $("line-slices-lamp").setAttribute("aria-pressed", String(state.lineSlices));
+      $("line-slices-lamp").addEventListener("click", () => {
+        setLineSlices(!state.lineSlices);
+        ctx.savePrefs();
+      });
+      // one hand moves the picture, two fingers zoom and move it (the place between them stays between
+      // them), the wheel zooms at the pointer, a tap chooses an event: as PLAIN
+      /** @type {Map<number, { x: number, y: number }>} */
+      const touching = new Map();
+      /** @type {{ x: number, y: number, start: { x: number, y: number }, moved: boolean } | null} */
+      let one = null;
+      /** @type {{ from: Camera, middle: { x: number, y: number }, distance: number } | null} */
+      let grip = null;
+      const fingers = () => {
+        const [a, b] = Array.from(touching.values());
+        const origin = organismCanvas.getBoundingClientRect();
+        const room = last ? last.room : { left: 0, top: 0 };
+        return { middle: { x: (a.x + b.x) / 2 - origin.left - room.left, y: (a.y + b.y) / 2 - origin.top - room.top }, distance: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+      };
+      organismCanvas.addEventListener("pointerdown", (event) => {
+        if (!lineCausalOn() || !last) return;
+        touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        one = touching.size === 1 ? { x: event.clientX, y: event.clientY, start: { x: event.clientX, y: event.clientY }, moved: false } : null;
+        grip = touching.size === 2 && held ? { from: { ...held.camera }, ...fingers() } : null;
+      });
+      window.addEventListener("pointermove", (event) => {
+        if (!touching.has(event.pointerId) || !last) return;
+        touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (grip && touching.size === 2) {
+          const now = fingers();
+          const from = fromCorner(grip.from);
+          const then = { middle: grip.middle, distance: grip.distance };
+          hand((_camera, view, limits) => logic.pinchedCamera(from, then, now, view, limits));
+          return;
+        }
+        if (!one || touching.size !== 1) return;
+        if (!one.moved && Math.hypot(event.clientX - one.start.x, event.clientY - one.start.y) < TAP) return;
+        const dx = event.clientX - one.x, dy = event.clientY - one.y;
+        one.moved = true;
+        one.x = event.clientX;
+        one.y = event.clientY;
+        hand((camera, _view, limits) => logic.pannedCamera(camera, dx, dy, limits));
+      });
+      for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
+        window.addEventListener(type, (event) => {
+          if (!touching.has(event.pointerId)) return;
+          touching.delete(event.pointerId);
+          const was = one;
+          one = null;
+          grip = null;
+          if (type === "pointerup" && was && !was.moved && lineCausalOn()) tapAt(event.clientX, event.clientY);
+        });
+      }
+      for (const element of /** @type {Element[]} */ ([organismCanvas, graphSvg])) {
+        element.addEventListener("wheel", (event) => {
+          const wheel = /** @type {WheelEvent} */ (event);
+          if (!lineCausalOn() || !wheel.deltaY || !last) return;
+          const origin = organismCanvas.getBoundingClientRect();
+          const x = wheel.clientX - origin.left - last.room.left, y = wheel.clientY - origin.top - last.room.top;
+          hand((camera, view, limits) => logic.zoomedCamera(camera, view, x, y, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey), limits));
         }, { passive: true });
       }
     },
@@ -35918,7 +36855,8 @@ window.RetroLife.app.plain = function (ctx) {
       // (the menu's row of two belongs to the block rules whatever the rule: GRAPH or PLAIN GRAPH;
       // the rows NORMAL / PLAIN of rule 90's GRAPH to 1D AUTOMATA, 2026-12-09)
       const rule = element.closest("#plain-modes") ? "bounce" : element.closest("#line-views, #line-modes") ? "line" : state.world.rule;
-      element.setAttribute("aria-pressed", String(logic.modePressed(/** @type {string} */ (element.dataset.mode), state.mode, rule)));
+      // (CAUSAL of 1D AUTOMATA, 2026-12-12: a switch of its own)
+      element.setAttribute("aria-pressed", String(logic.modePressed(/** @type {string} */ (element.dataset.mode), state.mode, rule, rule === "line" && state.lineCausal)));
     }
   }
 
@@ -38126,8 +39064,9 @@ window.RetroLife.app.screens = function (ctx) {
       // (nothing to lay a formation on; under Bounce Gas II the screen GRAPH changes no cell)
       if (state.stamp && (ctx.blocksOn() || !ctx.lookAtOrganism().organism)) ctx.leaveStamping();
       if (ctx.lineGraphOn()) {
-        // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world), said once
-        if (!hinted.has("graph-line")) {
+        // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world), said once (not while CAUSAL shows,
+        // 2026-12-12: its own words come with its button)
+        if (!hinted.has("graph-line") && !state.lineCausal) {
           hinted.add("graph-line");
           hint("Graph: rule 90 as a graph of two rows, every cell two nodes; the links point at the row whose turn it is, and filled nodes are alive. Drag it to move along the row; the wheel or two fingers show more or less. Time runs slowly here.", 7200);
         }
@@ -39645,6 +40584,8 @@ window.RetroLife.app.sheets = function (ctx) {
     pixels: !ctx.renderer.theme().plain,
     // (1D AUTOMATA's TWO RINGS: a rule for each ring and the door, 2026-12-10)
     rings: state.world.rule === "line" && ctx.life.lineShape(state.world) === "rings",
+    // (CAUSAL on 1D AUTOMATA's GRAPH: its lamp SLICES, 2026-12-12)
+    causal: ctx.lineCausalOn(),
   });
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
@@ -40665,6 +41606,9 @@ window.RetroLife.app.probe = function (ctx) {
         // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world): its window, counts and the places
         // of its nodes as last drawn, and what the picture holds (nodes by kind, the paths of its arrows)
         lineGraphView: ctx.lineGraphView, zoomLineGraph: ctx.zoomLineGraph, fitLineGraph: ctx.fitLineGraph,
+        // CAUSAL (2026-12-12): what it drew last (camera, detail, counts, the chosen event's cones)
+        lineCausalView: ctx.lineCausalView, setLineCausal: ctx.setLineCausal, setLineSlices: ctx.setLineSlices,
+        lineCausalPaint: () => ctx.logic.lineGraphPaint(renderer.theme()),
         lineGraphDrawn: () => ({
           line: graphSvg.dataset.line === "1", arrows: Number(graphSvg.dataset.arrows || 0), nodes: Number(graphSvg.dataset.nodes || 0),
           kinds: Array.from(graphSvg.querySelectorAll(".line-node"), (node) => node.getAttribute("class")),
@@ -40895,6 +41839,8 @@ window.RetroLife.app.probe = function (ctx) {
     rulesPaint: "normal", // GRAPH RULES: NORMAL or PLAIN, one choice for every world (2026-12-09; saved)
     ringDrawing: "fine", // the surfaces FINE or PIXEL (2026-12-09; saved)
     lineSurface: "tube", // the surface of 1D AUTOMATA asked for (2026-12-10; saved)
+    lineCausal: false,   // 1D AUTOMATA's GRAPH shows CAUSAL, the causal graph (2026-12-12; saved)
+    lineSlices: false,   // CAUSAL: SLICES, a band a generation (2026-12-12; saved, off by default)
     alone: false,        // the picture alone, every control hidden (2026-12-08; never saved)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
     explained: false,    // the explanation of the Game of Life was opened once (saved)
@@ -40929,7 +41875,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineSurface", "ruleKey", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineCausal", "lineSurface", "ruleKey", "universe", "universeRules", "rules", "plain", "draw", "world", "tutorial",
     "screens", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
@@ -40972,6 +41918,8 @@ window.RetroLife.app.probe = function (ctx) {
   ctx.setRingDrawing(ctx.logic.ringDrawingAtStart(prefs.ringDrawing));  // (FINE by default, 2026-12-09)
   // (the surface of 1D AUTOMATA, 2026-12-10: a surface of a row or of the game, else the tube)
   state.lineSurface = typeof prefs.lineSurface === "string" && (prefs.lineSurface === "tube" || forms.FORMS.includes(prefs.lineSurface)) ? prefs.lineSurface : "tube";
+  state.lineCausal = prefs.lineCausal === true;  // (CAUSAL and its SLICES, 2026-12-12)
+  state.lineSlices = prefs.lineSlices === true;
   state.lessonAt = Number.isInteger(prefs.lesson) ? prefs.lesson : 0;
   state.learned = new Set(Array.isArray(prefs.learned) ? prefs.learned.filter((/** @type {string} */ key) => data.learn.lessons.some((/** @type {Lesson} */ lesson) => lesson.key === key)) : []);
   // (someone who solved a lesson before these were saved has opened the tutorial)
