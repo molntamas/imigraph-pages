@@ -3458,7 +3458,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="4.5" fill="none" stroke-width="1.4" data-stroke="lineRead"/><circle cx="15" cy="10" r="2.6" data-fill="border"/></svg><span><b>Tap a change</b>: its past and future ringed; again: opened.</span></p>
           <!-- a change opened (2026-12-13): its graph before and after, its piece marked -->
           <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="1.5" y="5" width="10" height="10" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="18.5" y="5" width="10" height="10" fill="none" stroke-width="0.8" data-stroke="rock"/><path d="M13 10H16" stroke-width="1" data-stroke="star"/><path d="M17.5 10L15.5 8.6V11.4Z" data-fill="star"/></svg><span><b>BEFORE</b>, <b>AFTER</b>: the graph round a change, a generation apart.</span></p>
-          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="15" x2="19" y2="7" stroke-width="2.4" data-stroke="lineRead"/><path d="M24 4L17.4 5.2L20.2 9.6Z" data-fill="lineRead"/><circle cx="6" cy="15" r="2.6" data-fill="space" stroke-width="1.6" data-stroke="lineRead"/></svg><span><b>Heavier, coloured</b>: what it took and put.</span></p>
+          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="15" x2="19" y2="7" stroke-width="1.2" data-stroke="lineRead"/><path d="M24 4L17.4 5.2L20.2 9.6Z" data-fill="lineRead"/><circle cx="6" cy="15" r="2.6" data-fill="space" stroke-width="1" data-stroke="lineRead"/></svg><span><b>In colour</b> (Kuroi: bolder): what it took and put.</span></p>
           <!-- CAUSAL far out (2026-12-13): the cone alone, a tap's cones as regions -->
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M15 1.5L28 18.5H2Z" stroke-width="1" data-fill="lineCone" data-stroke="star"/><path d="M15 10L11.5 5.5H18.5Z" stroke-width="0.8" data-fill="lineConePast" data-stroke="lineRead"/><path d="M15 10L19.5 16H10.5Z" stroke-width="0.8" data-fill="lineConeFuture" data-stroke="lineRead"/></svg><span><b>Far out</b>: only <b>the cone</b>, where the changes lie; a tap tints its past and future.</span></p>
         </div>
@@ -16249,6 +16249,83 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return clampedCamera({ x: wx - (now.middle.x - view.width / 2) / scale, y: wy - (now.middle.y - view.height / 2) / scale, scale }, limits);
   }
 
+  // ---- the picture kept in sight (2026-12-13; the developer: "in the casual view, and some times in other
+  // views, when zooming out and moving the screen/map, I can drag the screen focus so far away that I can
+  // barely see the actual visualization. Limit the scrolling/dragging so that when you move the screen far
+  // away to up or down, it should be stopped when the actual visualization dissapears so much.")
+  //
+  // One rule for every picture that a drag, the wheel, two fingers or a key can move (pan): in each direction
+  // the content's box still covers SIGHT_SHARE of the room's side, or, where the content is smaller than that,
+  // all of it is in the room. The drag simply stops there (no rubber band, no gliding back: the developer gets
+  // motion sick); a zoom is held to it after the zoom. The agent's choice of the share, theirs to change: a
+  // third, the plan's measure (two thirds of the room may be empty ground, so that the edge of a picture can
+  // be looked at in the middle; less than a third of a phone's 390 pixels, 130, would leave a sliver). Views
+  // whose camera already keeps its middle on the content (the map, PLAIN) keep it: that is half, tighter.
+  const SIGHT_SHARE = 1 / 3;
+
+  // One direction: the room's middle `m` (units) at `s` pixels a unit, a side of `side` pixels, the content
+  // from `lo` to `hi`. `reach`: [low, high], the pixels the content covers from its low edge to the room's
+  // far side and from its high edge to the room's near side (the camera lies beyond the low side where the
+  // first is short, beyond the high side where the second is).
+  /** @param {number} m @param {number} lo @param {number} hi @param {number} s @param {number} side */
+  function sightReach(m, lo, hi, s, side) {
+    const half = side / 2 / s;
+    return { low: (m + half - lo) * s, high: (hi - (m - half)) * s, want: Math.min(Math.max(0, hi - lo) * s, SIGHT_SHARE * side) };
+  }
+  /** @param {SightBox} box @param {number} y @param {number} s @param {number} high */
+  function sightAcross(box, y, s, high) {
+    if (!box.across) return [box.left, box.right];
+    // (the rows the room shows, clipped to the box: a camera beyond it looks at its nearest row)
+    const half = high / 2 / s;
+    const top = Math.min(box.bottom, Math.max(box.top, y - half)), bottom = Math.max(box.top, Math.min(box.bottom, y + half));
+    const [left, right] = box.across(top, bottom);
+    return [Math.max(box.left, left), Math.min(box.right, right)];
+  }
+  // The camera {x, y, scale} (its point at the room's middle, in the picture's units, and pixels a unit) kept
+  // to the rule for the content `box` (SightBox) in a room {wide, high} of pixels: up and down first, then
+  // across the rows the room then shows (box.across, for a pyramid). The scale is not changed. `was`: the
+  // camera before the move and the box it was held to (a drag, a zoom, a step back): on a side where it
+  // already lay beyond the rule (a page turned by the play, a picture that moved or shrank while it played)
+  // the camera is not pulled in, only kept from going further out than it was. Without `was` (a view that
+  // opens, a camera kept from before) it is clamped in one step.
+  /** @type {Logic["pictureKept"]} */
+  function pictureKept(camera, box, room, was = null) {
+    const s = camera.scale;
+    if (!(s > 0) || !Number.isFinite(s) || !(box.right >= box.left) || !(box.bottom >= box.top)) return camera;
+    // (a side `before` lay beyond keeps what it had there, in pixels; a side it kept to asks the rule)
+    /** @param {number} m @param {number} lo @param {number} hi @param {number} side @param {{ low: number, high: number, want: number } | null} before */
+    const kept = (m, lo, hi, side, before) => {
+      const { want } = sightReach(m, lo, hi, s, side);
+      // (a millionth of a pixel short is at the limit, not beyond it: the sums of a move round)
+      const low = before && before.low < before.want - 1e-6 ? Math.min(want, before.low) : want;
+      const high = before && before.high < before.want - 1e-6 ? Math.min(want, before.high) : want;
+      const half = side / 2 / s;
+      return Math.max(lo - half + low / s, Math.min(hi + half - high / s, m));
+    };
+    const wasY = was ? sightReach(was.camera.y, was.box.top, was.box.bottom, was.camera.scale, room.high) : null;
+    const y = kept(camera.y, box.top, box.bottom, room.high, wasY);
+    const [left, right] = sightAcross(box, y, s, room.high);
+    let wasX = null;
+    if (was) {
+      const [l, r] = sightAcross(was.box, was.camera.y, was.camera.scale, room.high);
+      wasX = sightReach(was.camera.x, l, r, was.camera.scale, room.wide);
+    }
+    const x = right >= left ? kept(camera.x, left, right, room.wide, wasX) : camera.x;
+    return { x, y, scale: s };
+  }
+  // What of the content a camera shows, per direction (pixels of the room the content's box covers, across
+  // in the rows the room shows), and what pictureKept asks there: for the checks and the views' numbers.
+  /** @type {Logic["pictureSeen"]} */
+  function pictureSeen(camera, box, room) {
+    const s = camera.scale;
+    const covered = (/** @type {{ low: number, high: number, want: number }} */ r, /** @type {number} */ lo, /** @type {number} */ hi, /** @type {number} */ side) =>
+      Math.max(0, Math.min(r.low, r.high, Math.max(0, hi - lo) * s, side));
+    const ry = sightReach(camera.y, box.top, box.bottom, s, room.high);
+    const [left, right] = sightAcross(box, camera.y, s, room.high);
+    const rx = sightReach(camera.x, left, right, s, room.wide);
+    return { across: covered(rx, left, right, room.wide), down: covered(ry, box.top, box.bottom, room.high), wantAcross: rx.want, wantDown: ry.want };
+  }
+
   // How near the eye the ring may be brought, and how far away it may be put.
   /** @type {Logic["ringZoom"]} */
   const ringZoom = (value) => Math.max(0.5, Math.min(14, value));
@@ -18877,16 +18954,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
   // The marks of the close-up at `scale` pixels a column: everything plain as PLAIN draws and REPLACEMENT's
   // heads that are seen (lineReplacementMarks at two units a column: a node a tenth of a column, a head half
-  // a unit and at least LINE_REPLACEMENT_HEAD pixels); the event's piece heavier (the developer: "the arrows
-  // nodes for the change should be highlighted"; their choice, the read colour): its lines LINE_CLOSE_HEAVY
-  // times as thick, its heads half again as long, a ring round each of its nodes as thick as its lines
-  // (Kuroi, which tells it by shape: `rings` 2, a double ring).
-  const LINE_CLOSE_HEAVY = 2.2;
+  // a unit and at least LINE_REPLACEMENT_HEAD pixels); the event's piece (the developer: "the arrows nodes
+  // for the change should be highlighted"; their choice, the read colour) **by colour only** since 2026-12-13
+  // (the developer: "the highlighted arrows are too thick, the edges are not visible: my proporsal is to only
+  // use color for highlightingm not making it thicker. It is ok on Kuroi style not to do highlighting, or we
+  // could keep the boldness this in kuroi"; until then its lines 2.2 times as thick, its heads half again as
+  // long): its lines, heads and rings as the plain ones, drawn in the read colour. Kuroi (`rings` 2), which
+  // has no colour, tells it by shape: its lines LINE_CLOSE_KUROI times as thick (1.5 to 3.75 pixels, a third
+  // of a head's width at most, so every head and where each arrow ends is seen), its heads the plain ones, a
+  // second ring round each of its nodes (the agent's choice, theirs to change).
+  const LINE_CLOSE_KUROI = 1.5;
   /** @type {Logic["lineCloseMarks"]} */
   function lineCloseMarks(scale, rings = 1) {
     const plain = lineReplacementMarks(Math.max(1, scale / 2));
-    const line = Math.max(plain.line + 1.5, plain.line * LINE_CLOSE_HEAVY), head = plain.head * 1.5;
-    return { plain, marked: { node: plain.node, line, head, wing: 0.45 * head, ring: line, gap: line + 1, rings } };
+    const line = rings > 1 ? Math.min(plain.line * LINE_CLOSE_KUROI, (2 * plain.wing) / 3) : plain.line;
+    return { plain, marked: { node: plain.node, line, head: plain.head, wing: plain.wing, ring: line, gap: line + 1, rings } };
   }
 
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
@@ -19258,18 +19340,44 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const lineOffsets = (view) => ({ ox: Math.round(view.left * view.scale), oy: Math.round(view.top * view.scale) });
 
   // The frame's middle kept on the whole pyramid the run can make (LINE_CAP rows): a view dragged or
-  // zoomed never loses the picture.
-  /** @param {LineView} view @param {number} wide @param {number} high @param {number} start */
-  function lineKept(view, wide, high, start) {
+  // zoomed never loses the picture. Since 2026-12-13 also the picture kept in sight (pictureKept): the run
+  // so far (generations 0 to frame.t, row g from x = LINE_OFF - g to LINE_OFF + start + g, as SHOW ALL
+  // counts it) covers a third of the frame each way, across in the rows the frame shows, or is all in it
+  // (until then a young pyramid could be dragged out of the frame, the middle on the pyramid of the cap).
+  // `was`: the view before the move and the generation it was held to.
+  /** @param {number} t @param {number} start @returns {SightBox} */
+  const lineSightBox = (t, start) => ({
+    left: LINE_OFF - t, right: LINE_OFF + start + t, top: 0, bottom: t + 1,
+    across: (/** @type {number} */ _top, /** @type {number} */ bottom) => {
+      const g = Math.max(0, Math.min(t, Math.ceil(bottom) - 1));
+      return [LINE_OFF - g, LINE_OFF + start + g];
+    },
+  });
+  /** @param {LineView} view @param {LineFrame} frame @param {{ view: LineView, t: number } | null} was */
+  function lineKept(view, frame, was) {
+    const { wide, high, start } = frame;
     const across = wide / view.scale, down = high / view.scale;
     const x = Math.max(LINE_OFF - LINE_CAP, Math.min(LINE_OFF + start + LINE_CAP, view.left + across / 2));
     const y = Math.max(0, Math.min(LINE_CAP, view.top + down / 2));
-    return { ...view, left: x - across / 2, top: y - down / 2 };
+    /** @param {LineView} v */
+    const middle = (v) => ({ x: v.left + wide / v.scale / 2, y: v.top + high / v.scale / 2, scale: v.scale });
+    const before = was ? { camera: middle(was.view), box: lineSightBox(was.t, start) } : null;
+    const kept = pictureKept({ x, y, scale: view.scale }, lineSightBox(frame.t, start), { wide, high }, before);
+    return { ...view, left: kept.x - across / 2, top: kept.y - down / 2 };
   }
 
   // A drag by (dx, dy) device pixels: the picture follows the hand.
   /** @type {Logic["lineDragView"]} */
-  const lineDragView = (view, dx, dy, frame) => lineKept({ ...view, left: view.left - dx / view.scale, top: view.top - dy / view.scale }, frame.wide, frame.high, frame.start);
+  const lineDragView = (view, dx, dy, frame) => lineKept({ ...view, left: view.left - dx / view.scale, top: view.top - dy / view.scale }, frame, { view, t: frame.t });
+
+  // A step back (or RESTART) to generation frame.t from `before`: the view, where the smaller run is now
+  // further out than the rule allows, clamped in one step (else unchanged; the play never moves it).
+  /** @type {Logic["lineSteppedBack"]} */
+  const lineSteppedBack = (view, frame, before) => lineKept(view, frame, { view, t: before });
+  // What of the run so far the frame shows and what the rule asks (pictureSeen), for the page check.
+  /** @type {Logic["lineSight"]} */
+  const lineSight = (view, frame) =>
+    pictureSeen({ x: view.left + frame.wide / view.scale / 2, y: view.top + frame.high / view.scale / 2, scale: view.scale }, lineSightBox(frame.t, frame.start), { wide: frame.wide, high: frame.high });
 
   // A zoom to the scale asked for (`want`) round the frame pixel (px, py): the cell under it stays
   // under it (as the wheel and two fingers zoom the map of Life).
@@ -19278,7 +19386,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const scale = lineSnap(want, frame.dpr);
     const most = Math.max(1, Math.round(LINE_NEAR * (frame.dpr > 0 ? frame.dpr : 1)));
     const x = view.left + px / view.scale, y = view.top + py / view.scale;
-    return lineKept({ scale, want: Math.max(1 / LINE_FAR, Math.min(most, want)), left: x - px / scale, top: y - py / scale }, frame.wide, frame.high, frame.start);
+    return lineKept({ scale, want: Math.max(1 / LINE_FAR, Math.min(most, want)), left: x - px / scale, top: y - py / scale }, frame, { view, t: frame.t });
   }
 
   // SHOW ALL (key 0, the button; the one thing that rescales, and only when asked): the whole run so
@@ -20591,7 +20699,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     TYPED_WORDS, typedWord, nextInRound,
     nearestAlive, sortedHas, nearestOf, organismMiddle, organismFate, majorityLabel, keepsName,
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
-    fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, ringZoom, wheelFactor,
+    fitScale, clampedCamera, zoomedCamera, pannedCamera, pinchedCamera, SIGHT_SHARE, pictureKept, pictureSeen, ringZoom, wheelFactor,
     cellsOnLine, swipeTurn,
     rateFor, playsSlow, lineGraphWays, LINE_GRAPH_SLOW, stepsDue, sunPhase, clampSpeed, speedLabel, SPEED_WORLDS, SPEED_DEFAULTS, speedWorld, worldSpeed, speedsWith, speedsAtStart, runOnSwitch, LINE_FIXED_FASTEST, speedRow, speedOffered, speedAfter, bigStepAfter, timeShown, timeButtons, restartTitle, timeControl,
     DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill, universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls, menuScrollTo, ruleKeyShown, ruleKeyBlocks, ruleKeyParts, ageLegend, ageLegendShown, LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, mapWords,
@@ -20604,7 +20712,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     CUBE_WINDOWS, CUBE_WINDOW_START, CUBE_WHOLE_UP_TO, cubeWindows, cubeWindowStart, cubeWindowAfter, cubeGraphMarks,
     LINE_SCREENS, worldViews, LINE_GRAPH_OFF, LINE_LEAST, LINE_MOST, lineLayout, lineWidths, lineTap,
     // (the view of 2026-12-07, late: pages, the pyramid's view, its blocks, its cap)
-    linePage, lineLook, LINE_PAGE_HOLD, lineMaxSteps, LINE_CAP, LINE_OFF, LINE_FAR, LINE_NEAR, LINE_HIT, lineSnap, lineStartView, lineOffsets, lineDragView, lineZoomAt, lineShowAll,
+    linePage, lineLook, LINE_PAGE_HOLD, lineMaxSteps, LINE_CAP, LINE_OFF, LINE_FAR, LINE_NEAR, LINE_HIT, lineSnap, lineStartView, lineOffsets, lineDragView, lineSteppedBack, lineSight, lineZoomAt, lineShowAll,
     lineRowsShown, lineWhereWords, lineAllButton, LINE_KUROI, lineShade, lineWideStart, lineCapped, lineCapWords, LINE_GRAPH_RULES, lineGraphChoices, plateWorld,
     lineShapeRules, lineRuleFor, lineFixedWidth, LINE_SWITCH_CELL, lineSwitchFits, lineMapOff, lineShapeStart, lineRingsRules, lineRingsWidth, lineDoorInk, lineRingsCounts, LINE_RINGS_EDGE, LINE_FULL_ROWS, lineNeedsFull, lineDensityName, lineSays, lineEndWords, lineEndPress, LINE_AGAIN,
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeCanRun, universeChosenPlays, UNIVERSE_OPENING, universeOpening, universeWalkAt, universeWalkWords, universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff, universeFace,
@@ -20627,7 +20735,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (an event opened, 2026-12-13)
     LINE_CLOSE_CELLS, lineCloseWindow, LINE_CLOSE_X, LINE_CLOSE_HEADER, LINE_CLOSE_LABEL, LINE_CLOSE_ARROW, LINE_CLOSE_BOX, LINE_CLOSE_ROWS, LINE_CLOSE_MOST,
     lineCloseHalves, LINE_CLOSE_ZOOM, lineCloseFitted, lineCloseClamped, lineCloseZoomed, lineClosePanned, lineCloseTap, lineCloseShut, lineCloseHeader,
-    LINE_CLOSE_HEAVY, lineCloseMarks,
+    LINE_CLOSE_KUROI, lineCloseMarks,
     // (one change switched by a button of its own, 2026-12-13)
     lineEventForm, lineEventPress, lineEventButton,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
@@ -27736,15 +27844,37 @@ void main() { outColour = vec4(uColour, 1.0); }`;
 
     // ---- the camera, by the hand of the person only
 
+    // The picture kept in sight (logic.pictureKept, 2026-12-13): a move or a zoom stops where the pattern's
+    // box still covers a third of the screen each way, or is all on it (until then the plane was endless
+    // and a drag could leave the pattern far behind). A side the pattern left while it played is not
+    // pulled in by a move, only kept from going further out (`before`: the camera before the move).
+    const sightBox = () => {
+      const box = one && one.info && one.info.bounds;
+      return box ? { left: box.x0, top: box.y0, right: box.x1, bottom: box.y1 } : null;
+    };
+    function keepInSight(before) {
+      const box = sightBox();
+      if (!box) return;
+      const kept = root.RetroLife.logic.pictureKept({ x: one.cx, y: one.cy, scale: one.p }, box, { wide: width, high: height }, { camera: before, box });
+      one.cx = kept.x;
+      one.cy = kept.y;
+    }
+    function sight() {
+      const box = sightBox();
+      return box ? { ...root.RetroLife.logic.pictureSeen({ x: one.cx, y: one.cy, scale: one.p }, box, { wide: width, high: height }), x: one.cx, y: one.cy } : null;
+    }
+
     function zoomAt(factor, x, y) {
       if (!one) return;
       const before = one.p;
+      const was = { x: one.cx, y: one.cy, scale: before };
       one.p = Math.max(one.fitP * 0.5, Math.min(MAX_PIXELS_A_CELL, before * factor));
       // the cell under the finger stays under it
       const wx = one.cx + (x - width / 2) / before;
       const wy = one.cy + (y - height / 2) / before;
       one.cx = wx - (x - width / 2) / one.p;
       one.cy = wy - (y - height / 2) / one.p;
+      keepInSight(was);
       one.fitted = false;
       blit();
       showCard();
@@ -27774,8 +27904,10 @@ void main() { outColour = vec4(uColour, 1.0); }`;
       const was = pointers.get(event.pointerId);
       pointers.set(event.pointerId, now);
       if (pointers.size === 1) {
+        const before = { x: one.cx, y: one.cy, scale: one.p };
         one.cx -= (now.x - was.x) / one.p;
         one.cy -= (now.y - was.y) / one.p;
+        keepInSight(before);
         one.fitted = false;
         blit();
         render();
@@ -27929,6 +28061,7 @@ void main() { outColour = vec4(uColour, 1.0); }`;
       steps: () => (deep.isOpen() ? hooks.data.deepRates : hooks.data.bigSteps),
       isDeep: () => deep.isOpen(),
       where: () => deep.where(),
+      sight: () => (one && !deep.isOpen() ? sight() : null),
     };
   }
 
@@ -31936,6 +32069,8 @@ window.RetroLife.app.line = function (ctx) {
   // world, a new shape or a first row made by a press (not by a tap on the first row).
   /** @type {LineView | null} */
   let view = null;
+  /** @type {number | null} the generation the pyramid's view was last drawn at (a step back is told by it) */
+  let viewAt = null;
   /** @type {number | null} */
   let lookBack = null;
   /** @type {{ world: World, shape: string, epoch: number } | null} */
@@ -32347,6 +32482,11 @@ window.RetroLife.app.line = function (ctx) {
       // the run's rows into the sheet; the frame drawn again only when what it shows changed: a row
       // made below or beside the frame changes nothing in it (the picture never moves by itself)
       engine.sheetSync(sheet, run());
+      // (a step back or RESTART, the reader's: a view the smaller run left out of sight is clamped in one
+      // step, logic.lineSteppedBack, 2026-12-13; a generation made never moves it)
+      const now = Math.min(t, cap - 1);
+      if (view && viewAt !== null && now < viewAt) view = logic.lineSteppedBack(view, { wide: at.frame.wide, high: at.frame.high, start: at.start, dpr, t: now }, viewAt);
+      viewAt = now;
       const v = view || logic.lineStartView(at.frame.wide, at.start, at.cell);
       const { ox, oy } = logic.lineOffsets(v);
       const rows = logic.lineRowsShown(v, at.frame.high);
@@ -33002,7 +33142,10 @@ window.RetroLife.app.line = function (ctx) {
   }
 
   /** @type {LinePart["lineView"]} */
-  const lineView = () => (shown && lineOn() ? { ...shown, view: view ? { ...view } : null, sheetBytes: engine.sheetBytes(sheet), sheetTime: sheet.time } : null);
+  const lineView = () => (shown && lineOn() ? {
+    ...shown, view: view ? { ...view } : null, sheetBytes: engine.sheetBytes(sheet), sheetTime: sheet.time,
+    sight: shown.shape === "pyramid" ? logic.lineSight(view || logic.lineStartView(shown.frame.wide, shown.start, shown.cell), { ...shown.frame, start: shown.start, dpr: dprNow(), t: Math.min(state.world.generation, cap - 1) }) : null,
+  } : null);
 
   // ---- what is kept by the browser: the rule, the shape, the width, the edge and the density of the
   // line last shown (the page opens the world with them: in the pyramid from one alive cell, at a fixed
@@ -33163,7 +33306,8 @@ window.RetroLife.app.line = function (ctx) {
       const on = () => lineOn() && state.view === "map" && Boolean(shown);
       const frameOf = () => {
         const s = /** @type {LineShown} */ (shown);
-        return { wide: s.frame.wide, high: s.frame.high, start: run().start.length, dpr: dprNow() };
+        // (the generation: the run so far is kept in sight, logic.pictureKept, 2026-12-13)
+        return { wide: s.frame.wide, high: s.frame.high, start: run().start.length, dpr: dprNow(), t: Math.min(state.world.generation, cap - 1) };
       };
       const viewOf = () => {
         const s = /** @type {LineShown} */ (shown);
@@ -34333,6 +34477,25 @@ window.RetroLife.app.lineCausal = function (ctx) {
     return logic.lineCausalRegion(low, high, r.floor === 0 ? 0 : causal.firstEvent(r), time);
   }
 
+  // What a drag or a zoom keeps in sight (logic.pictureKept, 2026-12-13, the developer: "in the casual view
+  // ... I can drag the screen focus so far away that I can barely see the actual visualization"): the events
+  // from the first row kept to the newest, each half a place round its place; across, the rows the room
+  // shows (the pyramid widens downward; each family's in GENERAL).
+  /** @param {LineRun} r @param {LineCausalLayout} layout @returns {SightBox} */
+  function sightOf(r, layout) {
+    const time = causal.timeOf(r);
+    const first = r.floor === 0 ? 0 : causal.firstEvent(r);
+    /** @param {number} g @returns {[number, number]} */
+    const rowAt = (g) => {
+      const at = Math.max(1, Math.min(time, g));
+      const rows = logic.lineCausalRows(layout, [[at, ...causal.rangeAt(r, at)]]).flat();
+      return [Math.min(...rows.map((row) => row[1])) - 0.5, Math.max(...rows.map((row) => row[2])) + 0.5];
+    };
+    const [left, right] = rowAt(time);
+    // (row g lies from g - 0.5 to g + 0.5: the lowest the room shows is the widest)
+    return { left, right, top: first - 0.5, bottom: time + 0.5, across: (_top, bottom) => rowAt(Math.ceil(bottom + 0.5) - 1) };
+  }
+
   // The moves of the hand (logic.pannedCamera, zoomedCamera, pinchedCamera) keep a camera inside limits
   // counted from a corner; here they get a corner FAR away and no width or height, and
   // logic.lineCausalClamped keeps the camera where it may be afterwards.
@@ -34441,6 +34604,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
       room: { ...room }, camera: { ...camera }, region, detail, close: state.lineCausalClose, layout: { ...layout, name: state.lineCausalLayout }, unit,
       marks: unit ? logic.lineReplacementMarks(unit) : null, near: limits.max, time, top, events, arrows, counts,
       shown: { g0, g1, p0, p1 }, slices: state.lineSlices, card: "", drawMs: performance.now() - begin,
+      sight: logic.pictureSeen(camera, sightOf(r, layout), { wide, high }),
       chosen: cones ? { position: cones.position, generation: cones.generation, past: [...cones.past.entries()], future: [...cones.future.entries()] }
         : far && pick ? { position: pick.position, generation: pick.generation, past: [], future: [] } : null,
       cone: far, button, own: [...state.lineCausalOwn], forms,
@@ -34662,7 +34826,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
       const at = ctx.lineGraphPlaces(half.window, (col, row) => [cx + (col - column - camera.x) * s, cy + (row * gap - camera.y) * s], s);
       const marked = new Set(half.marked), markedNodes = new Set(half.nodes);
       const present = new Set(half.window.arrows.map((a) => a.nodes[0] + ">" + a.nodes[1]));
-      // the arrows: plain ones in the ink, then the change's in the read colour, heavier (shafts, then heads)
+      // the arrows: plain ones in the ink, then the change's in the read colour (shafts, then heads; as heavy as
+      // the plain ones since 2026-12-13, Kuroi a little heavier: logic.lineCloseMarks)
       for (const heavy of [false, true]) {
         const m = heavy ? marks.marked : marks.plain;
         const shafts = new Path2D(), heads = new Path2D();
@@ -34686,8 +34851,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
         c.stroke(shafts);
         c.fill(heads);
       }
-      // the nodes: every one alike, hollow, the ink's outline; the change's outlined heavier in the read
-      // colour (Kuroi: a second ring beyond it)
+      // the nodes: every one alike, hollow, the ink's outline; the change's outlined in the read colour
+      // (Kuroi: a little heavier, and a second ring beyond it)
       /** @type {LineCloseLook["halves"][number]["places"]} */
       const places = [];
       const plainNodes = new Path2D(), heavyNodes = new Path2D(), rings = new Path2D();
@@ -35450,9 +35615,15 @@ window.RetroLife.app.lineCausal = function (ctx) {
     if (!held || !last || last.card) return;
     const view = { width: last.room.right - last.room.left, height: last.room.bottom - last.room.top };
     const limits = { ...logic.lineCausalLimits(last.region, view.width, view.height), width: Infinity, height: Infinity };
+    const before = held.camera;
     let camera = toCorner(change(fromCorner(held.camera), view, limits));
     if (zoom) camera = logic.lineCausalCentred(camera, last.region, view.width, view.height);
-    held.camera = logic.lineCausalClamped(camera, last.region, view.width, view.height);
+    camera = logic.lineCausalClamped(camera, last.region, view.width, view.height);
+    // (and the picture kept in sight, 2026-12-13: the drag stops where a third of the room still shows the
+    // graph; a page the play turned, which shows less, is not pulled in by a drag, only kept from going on)
+    const r = run();
+    const box = sightOf(r, layoutOf(r));
+    held.camera = logic.pictureKept(camera, box, { wide: view.width, high: view.height }, { camera: before, box });
     requestDraw();
   }
 
@@ -36947,11 +37118,13 @@ window.RetroLife.app.universe = function (ctx) {
   /** @type {UniversePart["turnUniverse"]} */
   function turnUniverse(yaw, pitch, zoom) {
     const camera = cameraNow();
+    const before = flatSight();  // (flat: a zoom about the middle, then the picture kept in sight)
     if (placingNow() === "space") {
       camera.yaw = yaw;
       camera.pitch = Math.max(-1.5, Math.min(1.5, pitch));
     }
     camera.zoom = Math.max(ZOOM.least, Math.min(ZOOM.most, zoom));
+    keepFlat(before);
     requestDraw();
   }
 
@@ -36959,7 +37132,9 @@ window.RetroLife.app.universe = function (ctx) {
   /** @type {UniversePart["rollUniverse"]} */
   function rollUniverse(by) {
     if (placingNow() !== "flat") return void hint("[ and ] turn the flat picture in the plane of the screen; in space a drag turns it.", 5200);
+    const before = flatSight();
     cameraNow().roll += by * ROLL_KEY;
+    keepFlat(before);
     requestDraw();
   }
 
@@ -36978,15 +37153,53 @@ window.RetroLife.app.universe = function (ctx) {
     return [cx + (dx * b[1] - b[0] * dy) / det, cy + (a[0] * dy - dx * a[1]) / det, cz];
   }
 
+  // The picture kept in sight on the flat sheet (logic.pictureKept, 2026-12-13; until then a drag could move
+  // the sheet anywhere): the nodes of the step shown, where they are drawn (the drawing's own numbers,
+  // pointOf), keep covering a third of the picture each way, or are all in it. Worked in the canvas's pixels
+  // (the camera at its middle, a pixel a unit), the move then made on the sheet. In space the picture only
+  // turns about its middle and zooms: nothing to keep.
+  /** @returns {{ camera: Camera, box: SightBox, room: SightRoom } | null} */
+  function flatSight() {
+    const run = runNow();
+    if (!run || !state.universe || placingNow() !== "flat") return null;
+    const placed = placingOf(state.universe.key, "flat");
+    const frame = frameOf();
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const node of run.held.keys()) {
+      const i = placed.index.get(node);
+      if (i === undefined) continue;
+      const at = drawer().pointOf(frame, placed.places[3 * i], placed.places[3 * i + 1], placed.places[3 * i + 2]);
+      left = Math.min(left, at.x); right = Math.max(right, at.x); top = Math.min(top, at.y); bottom = Math.max(bottom, at.y);
+    }
+    if (!(right >= left)) return null;
+    const box = canvas.getBoundingClientRect();
+    return { camera: { x: box.width / 2, y: box.height / 2, scale: 1 }, box: { left, top, right, bottom }, room: { wide: box.width, high: box.height } };
+  }
+  // after a move of the hand (`before`: flatSight before it): the sheet moved back to where the rule stops it;
+  // a side the universe left while it played is not pulled in, only kept from going further out
+  /** @param {{ camera: Camera, box: SightBox, room: SightRoom } | null} before */
+  function keepFlat(before) {
+    const now = flatSight();
+    if (!now) return;
+    const kept = logic.pictureKept(now.camera, now.box, now.room, before ? { camera: before.camera, box: before.box } : null);
+    const dx = kept.x - now.camera.x, dy = kept.y - now.camera.y;
+    if (!dx && !dy) return;
+    const from = flatPlaceAt(now.camera.x, now.camera.y), to = flatPlaceAt(now.camera.x + dx, now.camera.y + dy);
+    const camera = cameraNow();
+    camera.centre = camera.centre.map((c, k) => c + (to[k] - from[k]));
+  }
+
   // The flat picture zoomed by `factor` with the place under (x, y) kept where it is.
   /** @param {number} factor @param {number} x @param {number} y */
   function zoomFlatAt(factor, x, y) {
+    const before = flatSight();
     const camera = cameraNow();
     const zoom = Math.max(ZOOM.least, Math.min(ZOOM.most, camera.zoom * factor));
     const f = zoom / camera.zoom;
     const p = flatPlaceAt(x, y);
     camera.centre = camera.centre.map((c, k) => p[k] - (p[k] - c) / f);
     camera.zoom = zoom;
+    keepFlat(before);
     requestDraw();
   }
 
@@ -37100,7 +37313,10 @@ window.RetroLife.app.universe = function (ctx) {
     if (!shown || !run || !state.universe) return null;
     const c = engine.counts(run);
     const camera = cameraNow();
+    const flat = flatSight();
     return {
+      // (flat: what of the universe the picture shows and what the rule asks, 2026-12-13)
+      sight: flat ? logic.pictureSeen(flat.camera, flat.box, flat.room) : null,
       key: state.universe.key, ...c, segments: shown.layers.segments, drawnNodes: shown.layers.nodes, looped: shown.layers.looped.length,
       marked: shown.layers.marked, camera: { ...camera, centre: camera.centre.slice() }, webgl: drawer().webgl, took: shown.took, version: run.version,
       placing: shown.placing, faces: shown.off.faces || !lamps.faces ? 0 : shown.layers.triangles.length, heads: shown.heads, trail: shown.trail,
@@ -37195,7 +37411,9 @@ window.RetroLife.app.universe = function (ctx) {
           const box = canvas.getBoundingClientRect();
           const from = flatPlaceAt(before.x - box.left, before.y - box.top);
           const to = flatPlaceAt(event.clientX - box.left, event.clientY - box.top);
+          const sight = flatSight();
           camera.centre = camera.centre.map((c, k) => c - (to[k] - from[k]));
+          keepFlat(sight);  // (the drag stops where the universe still covers a third of the picture)
           requestDraw();
         } else {
           turnUniverse(camera.yaw + (event.clientX - before.x) * TURN_PER_PIXEL, camera.pitch + (event.clientY - before.y) * TURN_PER_PIXEL, camera.zoom);
@@ -43648,6 +43866,8 @@ window.RetroLife.app.probe = function (ctx) {
         universeTime: ctx.universeTime,
         // Life in Life (round 58): the level, the cell's size, the level drawn and its time
         deepWhere: () => ctx.big.where(),
+        // a big map: what of the pattern the screen shows and what the rule asks (2026-12-13)
+        bigSight: () => ctx.big.sight(),
         relations: () => graph.relationsOfWorld(state.world.cells, state.world.width, state.world.height, state.world.form),
         /**
          * @param {number} width
