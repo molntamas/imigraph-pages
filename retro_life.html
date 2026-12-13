@@ -567,6 +567,15 @@ body:not([data-line="1"]) #line-views { display: none !important; }
 #line-close, #line-layout { display: none; }
 body[data-line="1"][data-split="1"][data-view="organism"]:not([data-mode]) :is(#line-close, #line-layout) { display: flex; }
 body:not([data-causal-on="1"]) :is(#line-close, #line-layout) { visibility: hidden; }
+/* SHOW CHANGE (2026-12-13): under the two switches, in the same place; seen while a change is selected or
+   opened on CAUSAL (data-causal-chosen, app-linecausal.js), else unseen in its place */
+#line-change { display: none; min-height: 44px; padding: 4px 10px; align-self: flex-start; }
+body[data-line="1"][data-split="1"][data-view="organism"]:not([data-mode]) #line-change { display: inline-flex; }
+body:not([data-causal-on="1"]) #line-change, body:not([data-causal-chosen="1"]) #line-change { visibility: hidden; }
+/* the X of the close-up of a change: shown at once (the attribute hidden, no fade), placed by app-linecausal.js
+   in the picture's top right corner */
+#causal-close { display: none; }
+#causal-close:not([hidden]) { display: inline-flex; position: absolute; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
 /* (round 47: under a block rule the row of views is GRAPH and PLAIN;
    under Life the row shows PLAIN always since 2026-12-06: "Add the PLAIN button also to Conway's
    Game of Life world in the ORGANISM view", where the level shows the graph views) */
@@ -1693,6 +1702,10 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <button type="button" data-layout="cell" aria-pressed="true" title="Each change at its cell's column and its generation's row" data-px="BY CELL"></button>
         <button type="button" data-layout="general" aria-pressed="false" title="Placed by the arrows alone: the pieces that never touch side by side" data-px="GENERAL"></button>
       </div>
+      <!-- a selected change opened (2026-12-13): its graph before and after in the picture's place (a second
+           tap on the change does the same); in the desktop's column only, its place kept and unseen while no
+           change is selected, so that INFO and the legend never move (app-linecausal.js) -->
+      <button type="button" id="line-change" title="The selected change close up: the graph round its cell before and after it, its piece marked" data-px="SHOW CHANGE"></button>
       <!-- INFO (2026-12-13, the developer: "instead of what is this, an info button should be shown, that
            opens the Graph Tab"; WHAT IS THIS? from 2026-12-09): a one-time action on the third screen of every
            world, the menu opened in its tab GRAPH at the explanation of the view shown (under 1D AUTOMATA
@@ -1849,6 +1862,9 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     <!-- the X of the picture alone (2026-12-08): shown while the pointer moves or a finger touches, gone
          at once a little later (logic.aloneXShown, app-browser.js) -->
     <button type="button" id="alone-close" title="Show the controls again (P or Esc)" aria-label="Show the controls again" data-icon="close" hidden></button>
+    <!-- the X of CAUSAL's close-up of a change (2026-12-13): shown at once while a change is opened, in the
+         picture's top right corner, on no control (app-linecausal.js places it) -->
+    <button type="button" id="causal-close" title="Back to the causal graph (Esc, or a tap beside the graph)" aria-label="Back to the causal graph" data-icon="close" hidden></button>
   </main>
 
   <footer id="bar">
@@ -3002,8 +3018,8 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="line-about-causal" class="menu-group">
         <h4 data-px="CAUSAL"></h4>
         <div id="line-about-causal-says">
-          <p class="note">The run's causal graph: a node is a change (an event) at its cell and generation, filled where the cell became alive; an arrow goes to every change that used what it made (the fewest arrows that say it). It plays at the map's speeds and turns pages; drag, the wheel or two fingers move and zoom, 0 opens it again. Far out only the cone, the region the changes fill. Close up a change shows what it read and became (CELLS) or the piece of graph its rule rewrote, before and after, every node alike (REPLACEMENT). SLICES: a band a generation. Tap a change for its past and future.</p>
-          <p class="note">BY CELL places each change at its cell; GENERAL by the arrows alone. Under rule 90 a cell never reads itself, so the changes fall into two families that never touch, each a lattice of diamonds: BY CELL draws them one over the other, GENERAL side by side. It is the same graph: every arrow joins the same two changes. Under rule 150 a cell reads itself: one family, and GENERAL looks as BY CELL. Two rings have none.</p>
+          <p class="note">The run's causal graph: a node is a change (an event) at its cell and generation, filled where the cell became alive; an arrow goes to every change that used what it made. It plays at the map's speeds and turns pages; drag and zoom as on PLAIN, 0 opens it again. Far out only the cone. Close up a change shows what it read and became (CELLS) or the piece of graph its rule rewrote, before and after, every node alike (REPLACEMENT). SLICES: a band a generation. Tap a change for its past and future. Tap it again (on a desktop also SHOW CHANGE) to open it: the graph round its cell before and after, its piece marked. X, Esc or a tap beside it goes back.</p>
+          <p class="note">BY CELL places each change at its cell; GENERAL by the arrows alone. Under rule 90 a cell never reads itself, so the changes fall into two families that never touch, each a lattice of diamonds: BY CELL draws them one over the other, GENERAL side by side: the same graph either way. Under rule 150 a cell reads itself: one family, and GENERAL looks as BY CELL. Two rings have none.</p>
         </div>
       </div>
       <div id="line-about-causal-graph" class="menu-group">
@@ -3439,7 +3455,10 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="8" cy="10" r="3.2" data-fill="border"/><circle cx="22" cy="10" r="3.2" data-fill="space" stroke-width="1.2" data-stroke="star"/></svg><span>On CAUSAL: <b>a node</b> is a change at its cell and generation, <b>filled</b> alive.</span></p>
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="4" x2="19" y2="13" stroke-width="1" data-stroke="rock"/><path d="M22 16L16.6 14.4L19.6 11Z" data-fill="rock"/></svg><span><b>An arrow</b>: what a change needed (the fewest arrows that say it).</span></p>
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="2" y="6" width="26" height="8" data-fill="lineBand" data-stroke="lineBandEdge" stroke-width="0.6" stroke-dasharray="0.6 1"/></svg><span><b>SLICES</b>: a band a generation; its changes need none of each other.</span></p>
-          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="4.5" fill="none" stroke-width="1.4" data-stroke="lineRead"/><circle cx="15" cy="10" r="2.6" data-fill="border"/></svg><span><b>Tap a change</b>: its past and future ringed.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="4.5" fill="none" stroke-width="1.4" data-stroke="lineRead"/><circle cx="15" cy="10" r="2.6" data-fill="border"/></svg><span><b>Tap a change</b>: its past and future ringed; again: opened.</span></p>
+          <!-- a change opened (2026-12-13): its graph before and after, its piece marked -->
+          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="1.5" y="5" width="10" height="10" fill="none" stroke-width="0.8" data-stroke="rock"/><rect x="18.5" y="5" width="10" height="10" fill="none" stroke-width="0.8" data-stroke="rock"/><path d="M13 10H16" stroke-width="1" data-stroke="star"/><path d="M17.5 10L15.5 8.6V11.4Z" data-fill="star"/></svg><span><b>BEFORE</b>, <b>AFTER</b>: the graph round a change, a generation apart.</span></p>
+          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="15" x2="19" y2="7" stroke-width="2.4" data-stroke="lineRead"/><path d="M24 4L17.4 5.2L20.2 9.6Z" data-fill="lineRead"/><circle cx="6" cy="15" r="2.6" data-fill="space" stroke-width="1.6" data-stroke="lineRead"/></svg><span><b>Heavier, coloured</b>: what it took and put.</span></p>
           <!-- CAUSAL far out (2026-12-13): the cone alone, a tap's cones as regions -->
           <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M15 1.5L28 18.5H2Z" stroke-width="1" data-fill="lineCone" data-stroke="star"/><path d="M15 10L11.5 5.5H18.5Z" stroke-width="0.8" data-fill="lineConePast" data-stroke="lineRead"/><path d="M15 10L19.5 16H10.5Z" stroke-width="0.8" data-fill="lineConeFuture" data-stroke="lineRead"/></svg><span><b>Far out</b>: only <b>the cone</b>, where the changes lie; a tap tints its past and future.</span></p>
         </div>
@@ -6213,6 +6232,13 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     return { ...cut(run, graph, { left: low, count: positions.length, positions }), seam: -1 };
   }
 
+  // A window of the graph of a run now at given positions (`shown`: {left, count, positions}, as
+  // windowAt gives them), cut as windowGraph cuts (2026-12-13, CAUSAL's close-up of an event: the same
+  // positions in the graphs of two generations, whatever the layout of each).
+  function windowAtPositions(run, shown) {
+    return cut(run, graphOfRun(run), shown);
+  }
+
   // The nodes and arrows of `graph` (graphOfRun) with a node of a cell or a post at `shown.positions`.
   function cut(run, graph, shown) {
     const edge = run.edge;
@@ -6274,7 +6300,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.lineGraph = {
     FIRST_NODE, SLOTS, EVEN, ODD, MIN_RING, KINDS, GRAPH_RULE, MODEL_EDGE, hasGraph, layoutOf, nodeAt, middleAt, postAt, whatIs,
-    startArrows, graphOfRun, kindOf, structure, nodeStates, readRow, windowAt, windowGraph, wholeGraph, counts,
+    startArrows, graphOfRun, kindOf, structure, nodeStates, readRow, windowAt, windowGraph, windowAtPositions, wholeGraph, counts,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -6733,6 +6759,20 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
   }
 
   /**
+   * A window of the graph of rule 90 or 150 at given positions (`shown`: {left, count, positions}, as
+   * windowAt gives them; 2026-12-13, CAUSAL's close-up of an event, the same positions in the graphs of
+   * two generations whatever the layout of each), cut and in the general form as windowGraph's.
+   * @param {LineRun} run @param {{ left: number, count: number, positions: number[] }} shown
+   * @returns {LineWindow}
+   */
+  function windowOf(run, shown) {
+    const kind = graphKind(run);
+    if (kind === "90") return general90(lineGraph().windowAtPositions(run, shown), false);
+    if (kind === "150") return cut150(run, graphOfRun150(run), shown, false);
+    throw new Error("no window at given positions for the graph " + kind);
+  }
+
+  /**
    * The whole graph of a run now (PLAIN): as windowGraph with every place of the graph; `left` the
    * first position (a row) or column 0 (two rings), every column the place's own.
    * @param {LineRun | RingsRun} run
@@ -6947,7 +6987,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     FIRST_NODE, EVEN, ODD, MIN_RING, SLOTS_150, KINDS_150, KINDS_RINGS, COUNTS,
     layoutOf150, nodeAt150, middleAt150, ownAt150, postAt150, whatIs150, startArrows150, kindOf150, readRow150, graphOfRun150,
     tableOf, nodeAtRings, middleAtRings, startArrowsRings, kindOfRings, structureRings, readRings, graphOfRunRings, ringsLayout,
-    graphKind, span, opening, windowGraph, wholeGraph, countsOf, counts,
+    graphKind, span, opening, windowGraph, windowOf, wholeGraph, countsOf, counts,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -7220,9 +7260,164 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     return { past, future };
   }
 
+  // ---- an event opened (2026-12-13, the developer: "would it be possible to link an event to the hypergraph
+  // that was created? or maybe also before and after graphs?"): the graph of two rows round the event's cell
+  // at the generation before (BEFORE) and at the event's own (AFTER), each written from the run as GRAPH
+  // writes it (linegraph.js, linegraphs.js), and the event's piece in each: the rule it played (its picture's,
+  // data.causalPictures, by pictureKey) matched in the graph of generation g - 1 at its acting node (its left
+  // side) and its right side found in the graph of generation g, the nodes it kept at the same places, the
+  // nodes it made new there. Every arrow of a rule is taken by one event of its generation only (each join
+  // has one receiver, each ring of two one wall or end node), so a whole generation is its events together:
+  // held for every event of several runs by tests/test_js_line_causal.py (the left side in g - 1's graph,
+  // the right side in g's, the events of a generation taking arrows apart, and g's graph exactly g - 1's
+  // with every left side taken away and every right side put in).
+
+  // The run as it stood at generation h (its rows up to h).
+  const runAt = (/** @type {LineRun} */ run, /** @type {number} */ h) => ({ ...run, rows: run.rows.slice(0, h - run.floor + 1) });
+
+  // The graph of a run now as the screen GRAPH writes it, and the name of every node by what it is (the same
+  // name in the graphs of two generations, whose node numbers differ in the pyramid): "n:p:b" a node of a cell
+  // or a wall (its position, its parity), "m:p:b" the middle of the join from (p, b) to the right, "o:p" the
+  // middle of an own join (rule 150), "post:k" a post (rule 90: its side; rule 150: its number).
+  function namedGraph(/** @type {LineRun} */ run) {
+    const lines = /** @type {LineGraphsApi} */ (root.RetroLife.lineGraphs), line = /** @type {LineGraphApi} */ (root.RetroLife.lineGraph);
+    const kind = causalKind(run);
+    const graph = kind === "90" ? line.graphOfRun(run) : lines.graphOfRun150(run);
+    const nameOf = (/** @type {number} */ n) => {
+      if (kind === "90") {
+        const what = line.whatIs(graph.layout, n);
+        return what.kind === "post" ? "post:" + what.side : (what.kind === "node" ? "n:" : "m:") + what.position + ":" + what.parity;
+      }
+      const what = lines.whatIs150(graph.layout, n, run.edge);
+      return what.kind === "post" ? "post:" + what.post : what.kind === "own" ? "o:" + what.position : (what.kind === "node" ? "n:" : "m:") + what.position + ":" + what.parity;
+    };
+    /** @type {Map<number, number[]>} */
+    const outs = new Map();
+    /** @type {Map<number, number[]>} */
+    const ins = new Map();
+    /** @type {Set<string>} */
+    const present = new Set();
+    /** @type {Map<string, number>} */
+    const byName = new Map();
+    for (let k = 0; k < graph.arrows.length; k += 2) {
+      const a = graph.arrows[k], b = graph.arrows[k + 1];
+      present.add(a + ">" + b);
+      if (!outs.has(a)) outs.set(a, []);
+      if (!ins.has(b)) ins.set(b, []);
+      /** @type {number[]} */ (outs.get(a)).push(b);
+      /** @type {number[]} */ (ins.get(b)).push(a);
+      for (const n of [a, b]) if (!byName.has(nameOf(n))) byName.set(nameOf(n), n);
+    }
+    return { graph, nameOf, outs, ins, present, byName };
+  }
+
+  /**
+   * One side of a rule matched in a graph: every letter a node, one node a letter, every arrow of the side an
+   * arrow of the graph. `fixed` the letters already placed; `may(letter, node)` whether a letter not placed
+   * may be that node. The first match found, or null (one of two that take the same arrows, where a rule's
+   * two senders say the same: the engine takes either).
+   * @param {number[][]} arrows the side's arrows, [tail, head] as indices into `letters`
+   * @param {ReturnType<typeof namedGraph>} g @param {Map<number, number>} fixed letter -> node
+   * @param {(letter: number, node: number) => boolean} may
+   * @returns {Map<number, number> | null}
+   */
+  function matchSide(arrows, g, fixed, may) {
+    const at = new Map(fixed);
+    const used = new Set(at.values());
+    const done = new Set();
+    const go = () => {
+      if (done.size === arrows.length) return true;
+      // (the next arrow with a letter placed: a rule's side hangs together from its acting node)
+      const k = arrows.findIndex(([u, v], i) => !done.has(i) && (at.has(u) || at.has(v)));
+      if (k < 0) return false;
+      const [u, v] = arrows[k];
+      done.add(k);
+      if (at.has(u) && at.has(v)) {
+        if (g.present.has(at.get(u) + ">" + at.get(v)) && go()) return true;
+        done.delete(k);
+        return false;
+      }
+      const [known, free, near] = at.has(u) ? [u, v, g.outs] : [v, u, g.ins];
+      for (const node of near.get(/** @type {number} */ (at.get(known))) || []) {
+        if (used.has(node) || !may(free, node)) continue;
+        at.set(free, node);
+        used.add(node);
+        if (go()) return true;
+        at.delete(free);
+        used.delete(node);
+      }
+      done.delete(k);
+      return false;
+    };
+    return go() ? at : null;
+  }
+
+  /**
+   * An event opened (CAUSAL, 2026-12-13): the window `shown` ({left, count, positions}, logic.lineCloseWindow)
+   * of the graph at generation g - 1 (`before`) and at g (`after`), as GRAPH cuts a window
+   * (linegraphs.windowOf), and in each the event's piece: `marked` the window's arrows it took (BEFORE) or put
+   * (AFTER), `nodes` its nodes there, `names` its arrows by the names of their nodes; `letters` the rule's
+   * letters by those names (a letter of both sides the same node), `whole` whether every arrow of the piece
+   * lies in the window. `pictures` the model's (data.causalPictures[...].pictures). Null where the event
+   * cannot be opened: no event there, the generation before no longer kept (a long pyramid keeps its newest
+   * rows), or no causal graph. Throws where the rule does not fit (the tests hold that it always does).
+   * @param {LineRun} run @param {number} p @param {number} g
+   * @param {{ left: number, count: number, positions: number[] }} shown
+   * @param {Record<string, { rule: string, nodes: (string | number)[][], before: number[][], after: number[][] }>} pictures
+   */
+  function closeUp(run, p, g, shown, pictures) {
+    if (!causalKind(run) || g < 1 || g > timeOf(run) || g - 1 < run.floor) return null;
+    const key = pictureKey(run, p, g), read = readsOf(run, p, g);
+    if (!key || !read) return null;
+    const picture = pictures[key];
+    if (!picture) throw new Error("no picture of the event's rule " + key);
+    const lines = /** @type {LineGraphsApi} */ (root.RetroLife.lineGraphs);
+    const then = runAt(run, g - 1), now = runAt(run, g);
+    const a = namedGraph(then), b = namedGraph(now);
+    const letters = picture.nodes.map((node) => String(node[0]));
+    const x = letters.indexOf("x");
+    const acting = a.byName.get("n:" + p + ":" + (g % 2));
+    if (x < 0 || acting === undefined) throw new Error("no acting node for the event at " + p + ", " + g);
+    // the left side at the acting node in g - 1's graph
+    const left = matchSide(picture.before, a, new Map([[x, acting]]), () => true);
+    if (!left) throw new Error("the rule " + picture.rule + " does not fit the graph of generation " + (g - 1) + " at " + p);
+    // the right side in g's graph: the letters of the left side at the same nodes (by name), the others nodes
+    // the rule made (not in g - 1's graph)
+    /** @type {Map<number, number>} */
+    const kept = new Map();
+    for (const [letter, node] of left) {
+      if (!picture.after.some((arrow) => arrow.includes(letter))) continue;
+      const there = b.byName.get(a.nameOf(node));
+      if (there === undefined) throw new Error("the node " + a.nameOf(node) + " kept by the rule is not in the graph of generation " + g);
+      kept.set(letter, there);
+    }
+    const right = matchSide(picture.after, b, kept, (_letter, node) => !a.byName.has(b.nameOf(node)));
+    if (!right) throw new Error("the rule " + picture.rule + "'s right side is not in the graph of generation " + g + " at " + p);
+    const side = (/** @type {ReturnType<typeof namedGraph>} */ g2, /** @type {LineRun} */ r, /** @type {Map<number, number>} */ at, /** @type {number[][]} */ arrows) => {
+      const window = lines.windowOf(r, shown);
+      const piece = new Set(arrows.map(([u, v]) => at.get(u) + ">" + at.get(v)));
+      const marked = window.arrows.flatMap((arrow, k) => (piece.has(arrow.nodes[0] + ">" + arrow.nodes[1]) ? [k] : []));
+      return {
+        window, marked, nodes: [...new Set(arrows.flat().map((l) => /** @type {number} */ (at.get(l))))],
+        names: arrows.map(([u, v]) => [g2.nameOf(/** @type {number} */ (at.get(u))), g2.nameOf(/** @type {number} */ (at.get(v)))]),
+        whole: marked.length === piece.size,
+      };
+    };
+    const before = side(a, then, left, picture.before), after = side(b, now, right, picture.after);
+    /** @type {Record<string, string>} */
+    const named = {};
+    for (const [letter, node] of left) named[letters[letter]] = a.nameOf(node);
+    for (const [letter, node] of right) named[letters[letter]] = b.nameOf(node);
+    return {
+      position: p, generation: g, kind: kindAt(run, p, g), key, rule: picture.rule, reads: read.reads, becomes: read.becomes,
+      shown, before, after, letters: named, whole: before.whole && after.whole,
+    };
+  }
+
   root.RetroLife = root.RetroLife || {};
   root.RetroLife.lineCausal = {
     KINDS, OFFSETS, causalKind, timeOf, widthOf, firstEvent, rangeAt, stateAt, kindAt, causesOf, readsOf, pictureKey, graphOf, countsOf, pastOf, futureOf, coneOf,
+    runAt, namedGraph, closeUp,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -16417,7 +16612,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       case "bounce": case "critters": return { marks: "graph-blocks-marks", view: own };
       case "bounce3d": return { marks: "graph-cube-marks", view: own };
       // (PLAIN since 2026-12-09; CAUSAL since 2026-12-12, `mode` "causal": the part gives it while it shows)
-      case "line": return { marks: "graph-line-marks", view: mode === "causal" ? "causal" : own };
+      // (and a change opened, 2026-12-13, `mode` "change": the lines of the close-up alone)
+      case "line": return { marks: "graph-line-marks", view: mode === "causal" || mode === "change" ? mode : own };
       case "wolfram": return null;  // (the mode shows no third screen of cells)
       default: throw new Error("graphLegend: no world " + world);
     }
@@ -18491,6 +18687,208 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     }
   }
 
+  // ---- CAUSAL: one change switched by a button of its own (2026-12-13, later; the developer: "in a cell on the
+  // casual graph view close to the cells zoom and a cell select, there should be a small button to switch this
+  // single cell to graph representation. instead of cell event visualization the graph event visualization
+  // should be shown ... it should be in the design of the cell not the other retro controls probably, but your
+  // choice. I think the button could say TO REPLACEMENT and TO CELLS or something not too long but
+  // understandable, could be also an icon."). The selected change, from LINE_CAUSAL_EVENT pixels a column,
+  // gets a small button drawn as part of its box; a press shows that one change in the other form than the
+  // switch CELLS / REPLACEMENT says for all (`switched`), until pressed again, the switch is pressed or the view
+  // is left.
+
+  // The form a change shows: the switch's (`close`, "cells" or "replacement"), or the other where it is switched.
+  /** @type {Logic["lineEventForm"]} */
+  function lineEventForm(close, switched) {
+    if (!LINE_CAUSAL_CLOSE.includes(close)) throw new Error("lineEventForm: no close-up " + close);
+    return switched ? (close === "cells" ? "replacement" : "cells") : close;
+  }
+  // What a press of the button does: the change switched or back (`switched` the new state), the form it then
+  // shows, and the scale to zoom to (about the change, in one step) where that form is REPLACEMENT and its
+  // pictures do not read at `scale` (pixels a column; `widest` the model's widest picture, lineReplacementUnit):
+  // the first scale at which they read; else null (back to CELLS never zooms).
+  /** @type {Logic["lineEventPress"]} */
+  function lineEventPress(close, switched, scale, widest) {
+    const now = !switched;
+    const form = lineEventForm(close, now);
+    const reads = lineReplacementUnit(widest, scale) !== null;
+    const first = (LINE_REPLACEMENT_LEAST * widest) / LINE_CAUSAL_BOX;
+    return { switched: now, form, scale: form === "replacement" && !reads ? first * (1 + 1e-9) : null };
+  }
+  // Where the button lies, from the change's middle (pixels): just under its box (0.5 of a column high), in the
+  // gap to the next row (half a column), as wide as most of the box; the place that takes a tap a little larger
+  // (the whole width of the box, from the box's foot to just short of the next row's box), never on another
+  // change's box. `words` whether "TO REPLACEMENT" / "TO CELLS" fits (their width `wordsWide` pixels in the
+  // button's font), else an icon. Null below LINE_CAUSAL_EVENT pixels a column (no change shows what it is).
+  /** @type {Logic["lineEventButton"]} */
+  function lineEventButton(scale, wordsWide) {
+    if (scale < LINE_CAUSAL_EVENT) return null;
+    const height = Math.max(14, Math.min(36, 0.3 * scale));
+    const width = Math.max(28, Math.min(LINE_CAUSAL_BOX * scale, 0.62 * scale, Math.max(wordsWide + 16, 0.36 * scale)));
+    const top = 0.29 * scale;
+    return {
+      left: -width / 2, top, width, height,
+      tap: { left: -LINE_CAUSAL_BOX * scale / 2, top: 0.26 * scale, width: LINE_CAUSAL_BOX * scale, height: 0.46 * scale },
+      words: width >= wordsWide + 12 && height >= 16,
+    };
+  }
+
+  // ---- CAUSAL: an event opened, its change close up (2026-12-13; the developer: "would it be possible to
+  // link an event to the hypergraph that was created? or maybe also before and after graphs?", then "it
+  // should be also well displayed and the arrows nodes for the change should be highlighted"; they liked
+  // "How it opens" and "Where it shows"): a tap selects an event (its cones ringed), a second tap on it (on
+  // a desktop also the button SHOW CHANGE) opens it; the picture area then shows the graph of two rows round
+  // the event's cell at the generation before (BEFORE) and at its own (AFTER), as GRAPH writes it
+  // (linecausal.closeUp), the event's piece marked in the read colour. A sub-state of CAUSAL on its own
+  // canvas (no picture of the stage of its own). X, Esc or a tap on the ground close it; CAUSAL comes back
+  // as it was.
+
+  // The window of cells round the event (the developer's "about five cells wide"): LINE_CLOSE_CELLS positions
+  // with the event's in the middle; with walls and in the pyramid cut where the graph ends (the wall cell, the
+  // pyramid's end at the event's generation: `low` .. `high`, its layout), so that the event stays in the
+  // middle and the window holds less on that side; on a ring round the seam, at most two short of the whole
+  // ring (as GRAPH's window: the nodes just outside must be other nodes than those in it). `column` the event's
+  // place in it. The agent's choice: cut, not moved inward, so that the event's column is always the middle.
+  const LINE_CLOSE_CELLS = 5;
+  /** @type {Logic["lineCloseWindow"]} */
+  function lineCloseWindow(edge, width, low, high, p, count = LINE_CLOSE_CELLS) {
+    const half = Math.floor((count - 1) / 2);
+    if (edge === "wraps") {
+      const n = Math.max(1, Math.min(count, width - 2));
+      const before = Math.floor((n - 1) / 2);
+      const left = (((p - before) % width) + width) % width;
+      return { left, count: n, positions: Array.from({ length: n }, (_, i) => (left + i) % width), column: before };
+    }
+    if (edge !== "walls" && edge !== "cone") throw new Error("lineCloseWindow: no window at the edge " + edge);
+    if (p < low || p > high) throw new Error("lineCloseWindow: the position " + p + " is not in " + low + " .. " + high);
+    const from = Math.max(low, p - half), to = Math.min(high, p + (count - 1 - half));
+    return { left: from, count: to - from + 1, positions: Array.from({ length: to - from + 1 }, (_, i) => from + i), column: p - from };
+  }
+
+  // Where BEFORE and AFTER lie in the room (CSS pixels): side by side where the room is at least as wide as
+  // high (a desktop, a phone held sideways, a tablet lying), else one above the other (a phone upright, a
+  // tablet standing); the developer liked "Desktop: BEFORE on the left, AFTER on the right, an arrow between
+  // them. Phone: BEFORE above, AFTER below". At the top the header (the line that names the event, up to two
+  // lines of the device's font, `header` pixels high, kept clear of the X at the right: LINE_CLOSE_X), over
+  // each half its label (LINE_CLOSE_LABEL), between the halves the arrow (LINE_CLOSE_ARROW). Each half fits a
+  // box of LINE_CLOSE_BOX columns (the event's column in its middle, four columns each side: two of the
+  // window's cells, the node just outside it, and a post three quarters of a column beyond that) by LINE_CLOSE_ROWS (the rows LINE_PLAIN_GAP apart and
+  // half a column above and below), at `unit` pixels a column, no larger than LINE_CLOSE_MOST; the same unit
+  // and the same places in both halves, so that a node stands where it stood.
+  const LINE_CLOSE_X = 60;
+  const LINE_CLOSE_HEADER = 40;
+  const LINE_CLOSE_LABEL = 22;
+  const LINE_CLOSE_ARROW = 48;
+  const LINE_CLOSE_BOX = 8.2;
+  const LINE_CLOSE_ROWS = LINE_PLAIN_GAP + 1;
+  const LINE_CLOSE_MOST = 160;
+  /** @type {Logic["lineCloseHalves"]} */
+  function lineCloseHalves(room, header = LINE_CLOSE_HEADER) {
+    const w = Math.max(1, room.right - room.left), h = Math.max(1, room.bottom - room.top);
+    const across = w >= h;
+    const top = room.top + header;
+    const slotW = across ? (w - LINE_CLOSE_ARROW) / 2 : w;
+    const slotH = across ? h - header - LINE_CLOSE_LABEL : (h - header - 2 * LINE_CLOSE_LABEL - LINE_CLOSE_ARROW) / 2;
+    const unit = Math.max(1, Math.min(LINE_CLOSE_MOST, slotW / LINE_CLOSE_BOX, slotH / LINE_CLOSE_ROWS));
+    const bw = LINE_CLOSE_BOX * unit, bh = LINE_CLOSE_ROWS * unit;
+    // (the two together in the middle of the room below the header, the arrow's room between them)
+    const left0 = across ? room.left + (w - 2 * bw - LINE_CLOSE_ARROW) / 2 : room.left + (w - bw) / 2;
+    const top0 = across ? top + LINE_CLOSE_LABEL + (slotH - bh) / 2 : top + (h - header - 2 * (LINE_CLOSE_LABEL + bh) - LINE_CLOSE_ARROW) / 2 + LINE_CLOSE_LABEL;
+    /** @type {{ left: number, top: number, right: number, bottom: number, label: number[] }[]} */
+    const halves = [];
+    for (const k of [0, 1]) {
+      const left = across ? left0 + k * (bw + LINE_CLOSE_ARROW) : left0;
+      const boxTop = across ? top0 : top0 + k * (bh + LINE_CLOSE_LABEL + LINE_CLOSE_ARROW);
+      halves.push({ left, top: boxTop, right: left + bw, bottom: boxTop + bh, label: [left + bw / 2, boxTop - LINE_CLOSE_LABEL / 2] });
+    }
+    const [a, b] = halves;
+    const arrow = across
+      ? { from: [a.right + 8, (a.top + a.bottom) / 2], to: [b.left - 8, (b.top + b.bottom) / 2] }
+      : { from: [(a.left + a.right) / 2, a.bottom + 8], to: [(b.left + b.right) / 2, b.label[1] - LINE_CLOSE_LABEL / 2 - 4] };
+    return {
+      way: across ? "across" : "down", unit, halves, arrow,
+      header: { left: room.left + 8, top: room.top + 4, width: Math.max(40, w - 8 - LINE_CLOSE_X), height: header - 6 },
+    };
+  }
+
+  // The camera of the close-up, one for both halves (the developer liked "It can be zoomed and dragged like
+  // the other graph views"): `x` the column (counted from the event's) and `y` the place down the rows
+  // (columns; the upper row 0, the lower LINE_PLAIN_GAP) at the middle of each half, `scale` pixels a column.
+  // It opens fitted (the halves' unit, the rows' middle in the middle; the key 0 the same) and stays within
+  // LINE_CLOSE_ZOOM of that each way, its middle inside the box (lineCloseClamped).
+  const LINE_CLOSE_ZOOM = [0.6, 3];
+  /** @type {Logic["lineCloseFitted"]} */
+  const lineCloseFitted = (unit) => ({ x: 0, y: LINE_PLAIN_GAP / 2, scale: unit });
+  /** @type {Logic["lineCloseClamped"]} */
+  function lineCloseClamped(camera, unit) {
+    const scale = Math.max(unit * LINE_CLOSE_ZOOM[0], Math.min(unit * LINE_CLOSE_ZOOM[1], camera.scale));
+    const fitted = lineCloseFitted(unit);
+    const clamp = (/** @type {number} */ v, /** @type {number} */ middle, /** @type {number} */ reach) => Math.max(middle - reach, Math.min(middle + reach, v));
+    return { x: clamp(camera.x, fitted.x, LINE_CLOSE_BOX / 2), y: clamp(camera.y, fitted.y, LINE_CLOSE_ROWS / 2), scale };
+  }
+  // A zoom by `factor` about a point `dx`, `dy` pixels from a half's middle (the wheel at the pointer, two
+  // fingers' middle; minus and plus of the menu about the middle, 0, 0): that place stays under it.
+  /** @type {Logic["lineCloseZoomed"]} */
+  function lineCloseZoomed(camera, dx, dy, factor, unit) {
+    const at = [camera.x + dx / camera.scale, camera.y + dy / camera.scale];
+    const scale = lineCloseClamped({ ...camera, scale: camera.scale * factor }, unit).scale;
+    return lineCloseClamped({ x: at[0] - dx / scale, y: at[1] - dy / scale, scale }, unit);
+  }
+  // A drag by `dx`, `dy` pixels: both halves follow the hand.
+  /** @type {Logic["lineClosePanned"]} */
+  const lineClosePanned = (camera, dx, dy, unit) => lineCloseClamped({ x: camera.x - dx / camera.scale, y: camera.y - dy / camera.scale, scale: camera.scale }, unit);
+
+  // What a tap on CAUSAL does (the developer liked: "a tap on an event selects it, as today ... A second tap on
+  // the selected event opens its change ... It closes with an X in the corner, Esc, or a tap on empty
+  // ground"). `open` whether the close-up shows; then a tap on a node of it does nothing in this pass
+  // (`onNode`), anywhere else closes it. Else `tapped` the event under the finger (null: the ground or no
+  // event), `chosen` the selected one (null), `openable` whether the tapped one can be opened (its generation
+  // before still kept): a tap on the selected event opens it ("open", or "refuse" where it cannot be: the page
+  // says why), on another event selects that one ("choose"), on the ground takes the selection away ("clear";
+  // until 2026-12-13 a second tap on the selected event took it away too).
+  /** @type {Logic["lineCloseTap"]} */
+  function lineCloseTap(open, onNode, tapped, chosen, openable) {
+    if (open) return onNode ? "none" : "close";
+    if (!tapped) return "clear";
+    if (chosen && chosen[0] === tapped[0] && chosen[1] === tapped[1]) return openable ? "open" : "refuse";
+    return "choose";
+  }
+
+  // Whether the opened event's close-up closes by itself (in place, in one step): CAUSAL no longer shown (the
+  // view, the world or the screen left: `shown` false), another world, edge, rule or first row (`sameRun`
+  // false), time gone back past the event (back, first, RESTART: `time` below its generation), or the run no
+  // longer keeping the generation before it (`floor`, the oldest generation kept, above g - 1). Time going on
+  // leaves it open: the world plays on behind it and CAUSAL is up to date when it is closed.
+  /** @type {Logic["lineCloseShut"]} */
+  const lineCloseShut = (shown, sameRun, time, floor, generation) => !shown || !sameRun || time < generation || generation - 1 < floor;
+
+  // The line at the top of the close-up that names the event (in the device's font): its cell (or the wall
+  // cell, or where the pyramid grows), its generation, what it read (the cells it reads, left to right) and
+  // what it became. `p` the reference's position (a ring and walls: cell p + 1; the pyramid counted from the
+  // start cell, as CAUSAL's events say it).
+  /** @type {Logic["lineCloseHeader"]} */
+  function lineCloseHeader(kind, edge, p, g, reads, becomes) {
+    const word = (/** @type {number} */ v) => (v ? "alive" : "dead");
+    const cell = edge === "cone" ? (p === 0 ? "the start cell" : "cell " + p) : "cell " + (p + 1);
+    const what = kind === "wall" ? "The wall cell " + (p < 0 ? "left" : "right") : kind === "grow" ? "The pyramid grows at " + cell : cell.charAt(0).toUpperCase() + cell.slice(1);
+    const list = reads.map(word);
+    const read = list.length > 1 ? list.slice(0, -1).join(", ") + " and " + list[list.length - 1] : list[0];
+    return what + ", generation " + g.toLocaleString("en-US") + ": read " + read + (kind === "wall" ? ", answered dead" : ", became " + word(becomes));
+  }
+  // The marks of the close-up at `scale` pixels a column: everything plain as PLAIN draws and REPLACEMENT's
+  // heads that are seen (lineReplacementMarks at two units a column: a node a tenth of a column, a head half
+  // a unit and at least LINE_REPLACEMENT_HEAD pixels); the event's piece heavier (the developer: "the arrows
+  // nodes for the change should be highlighted"; their choice, the read colour): its lines LINE_CLOSE_HEAVY
+  // times as thick, its heads half again as long, a ring round each of its nodes as thick as its lines
+  // (Kuroi, which tells it by shape: `rings` 2, a double ring).
+  const LINE_CLOSE_HEAVY = 2.2;
+  /** @type {Logic["lineCloseMarks"]} */
+  function lineCloseMarks(scale, rings = 1) {
+    const plain = lineReplacementMarks(Math.max(1, scale / 2));
+    const line = Math.max(plain.line + 1.5, plain.line * LINE_CLOSE_HEAVY), head = plain.head * 1.5;
+    return { plain, marked: { node: plain.node, line, head, wing: 0.45 * head, ring: line, gap: line + 1, rings } };
+  }
+
   // What the arrows of rule 90's graph say alive (model_elementary: a join's middle says its sender's
   // state; 2026-12-08, GRAPH RULES drawn as GRAPH): the middles pointed at by both nodes of their join
   // (alive), and the sender of each, the node of the two whose link leaves it (an alive cell's node,
@@ -19985,7 +20383,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //   step-form (-1 or 1), step-world (-1 or 1), set-view (the number of the screen, from 0), turn-stamp,
   //   flip-stamp, across-fit, fit, next-theme (the next look), next-edge (the next edge of the world),
   //   next-map (the next map of the world), show-alone, leave-alone (the picture alone; `alone`: it is shown),
-  //   toggle-fullscreen (Shift+F; `fullscreen`: the browser has full screen).
+  //   toggle-fullscreen (Shift+F; `fullscreen`: the browser has full screen), close-change (Esc: CAUSAL's
+  //   close-up of an event, `closeUp`, closes; 2026-12-13).
   /** @type {Logic["keyAction"]} */
   function keyAction(key, s) {
     // a text field keeps its keys (Space types a space, Backspace deletes one)
@@ -20033,6 +20432,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       return ["big-key"];
     }
     if (s.learn && !["Escape", " ", ".", "ArrowLeft", "ArrowRight"].includes(key)) return null;
+    // CAUSAL's close-up of an event (2026-12-13): Esc closes it before it does anything else (a sheet open
+    // over it is closed first: it lies on top)
+    if (s.closeUp && key === "Escape" && !s.shade) return ["close-change"];
     // the picture alone (2026-12-08): Esc and P leave it, P anywhere else shows it (F mirrors a
     // formation, as before: the developer's answer); the other keys do as ever (the keys of time on the
     // picture; M, N and A open their sheet, which the picture alone gives way to: app-sheets.js)
@@ -20222,6 +20624,12 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     LINE_CAUSAL_EVENT, LINE_CAUSAL_LEAST, LINE_CAUSAL_OPEN, LINE_CAUSAL_NEAR, lineCausalDetail, lineCausalRegion, lineCausalLimits, lineCausalFitted, LINE_CAUSAL_ACROSS, lineCausalMaxSteps, lineCausalClamped, lineCausalPage,
     // (CAUSAL far out, the cone, 2026-12-13)
     LINE_CAUSAL_FLOOR, lineCausalShapes, lineCausalCentred, LINE_CAUSAL_SLICE_GAP, lineCausalSliceEvery,
+    // (an event opened, 2026-12-13)
+    LINE_CLOSE_CELLS, lineCloseWindow, LINE_CLOSE_X, LINE_CLOSE_HEADER, LINE_CLOSE_LABEL, LINE_CLOSE_ARROW, LINE_CLOSE_BOX, LINE_CLOSE_ROWS, LINE_CLOSE_MOST,
+    lineCloseHalves, LINE_CLOSE_ZOOM, lineCloseFitted, lineCloseClamped, lineCloseZoomed, lineClosePanned, lineCloseTap, lineCloseShut, lineCloseHeader,
+    LINE_CLOSE_HEAVY, lineCloseMarks,
+    // (one change switched by a button of its own, 2026-12-13)
+    lineEventForm, lineEventPress, lineEventButton,
     // (the surfaces of 1D AUTOMATA, stage 2, 2026-12-09)
     lineSurfaceOff, lineSurfaceFor, lineSurfaceInks, LINE_SURFACE_GRID, lineMarkHalf, LINE_SHEET_MOST, linePyramidSheet, LINE_PYRAMID_FORM,
     // (its screen, stage 3, 2026-12-10)
@@ -29207,7 +29615,7 @@ window.RetroLife.app.organism = function (ctx) {
     const body = document.body.dataset;
     const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
     const world = ctx.universeOn() ? "wolfram" : state.world.rule;
-    const chosen = logic.graphLegend(body.split === "1", state.view, world, ctx.lineCausalOn() ? "causal" : state.mode, off);
+    const chosen = logic.graphLegend(body.split === "1", state.view, world, ctx.lineCausalOn() ? (ctx.lineChangeOpen() ? "change" : "causal") : state.mode, off);
     // (Life's NORMAL: the colours of age with the faces, in the same place, 2026-12-09: "in game of life
     // graphs view, the NORMAL mode should explain the colors: young,..., old with the faces as icon")
     const ages = !chosen && logic.ageLegendShown(body.split === "1", state.view, world, state.mode, off);
@@ -33697,6 +34105,8 @@ window.RetroLife.app.lineGraph = function (ctx) {
     forgetLineGraph,
     lineGraphView,
     lineGraphRoom: room,
+    // (GRAPH's places, for CAUSAL's close-up of a change, 2026-12-13: the same places as GRAPH)
+    lineGraphPlaces: placesOf,
     init() {
       // a drag on the picture moves the window, a cell for each cell's width the hand went (the row
       // follows the hand); a tap names the nearest node. (Two fingers zoom: app-organism.js.)
@@ -33840,6 +34250,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
   /** @type {LineCausalLook | null} */
   let last = null;
   let hinted = false;
+  let ownKey = "";  // (the run the changes switched one by one belong to)
 
   // what the camera and a tap are kept for: the world, its edge, rule and first row (another of them
   // opens the picture anew)
@@ -33880,6 +34291,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
   function setLineCausalClose(close) {
     if (!logic.LINE_CAUSAL_CLOSE.includes(close)) throw new Error("setLineCausalClose: no close-up " + close);
     state.lineCausalClose = close;
+    state.lineCausalOwn.clear();  // (the switch for all: every change follows it again, 2026-12-13)
     showSwitches();
     requestDraw();
   }
@@ -33952,6 +34364,15 @@ window.RetroLife.app.lineCausal = function (ctx) {
     c.fillStyle = paint.ground;
     c.fillRect(0, 0, box.width, box.height);
     if (!causal.causalKind(r)) return drawCard(c, room, paint, begin);
+    // (a change opened, 2026-12-13: its close-up in the picture's place, until it closes; CAUSAL's camera and
+    // the selection are kept as they were for when it closes)
+    if (opened && logic.lineCloseShut(true, opened.key === keyOf(r), causal.timeOf(r), r.floor, opened.generation)) shutChange();
+    if (opened) {
+      const took = drawCloseUp(c, r, box, room, paint, theme, begin);
+      if (took !== null) return took;
+      c.fillStyle = paint.ground;
+      c.fillRect(0, 0, box.width, box.height);
+    }
     const layout = layoutOf(r);
     const region = regionOf(r, layout);
     const time = causal.timeOf(r);
@@ -33988,12 +34409,21 @@ window.RetroLife.app.lineCausal = function (ctx) {
     let cones = null;
     const pick = chosen && chosen.key === key && chosen.generation <= time && chosen.generation >= top ? chosen : null;
     let events = 0, arrows = 0;
+    /** @type {LineCausalLook["button"]} */
+    let button = null;
+    /** @type {LineCausalLook["forms"]} */
+    let forms = [];
     /** @type {LineCausalLook["cone"]} */
     let far = null;
     if (detail === "cone") far = drawCausalCone(c, r, { X, Y, s, g0, g1, top, time, room, ratio, layout }, paint, pick);
     else {
       if (pick) cones = { past: causal.pastOf(r, pick.position, pick.generation, g0 - 1), future: causal.futureOf(r, pick.position, pick.generation, g1 + 1), position: pick.position, generation: pick.generation };
-      ({ events, arrows } = drawCausalGraph(c, r, { X, Y, s, g0, g1, p0, p1, detail, top, layout, unit }, paint, cones));
+      // (the changes switched one by one, kept for one run; 2026-12-13)
+      if (ownKey !== keyOf(r)) {
+        ownKey = keyOf(r);
+        state.lineCausalOwn.clear();
+      }
+      ({ events, arrows, button, forms } = drawCausalGraph(c, r, { X, Y, s, g0, g1, p0, p1, detail, top, layout, unit, widest: pictures ? pictures.widest : 0 }, paint, cones));
     }
     c.restore();
     const counts = causal.countsOf(r);
@@ -34013,9 +34443,342 @@ window.RetroLife.app.lineCausal = function (ctx) {
       shown: { g0, g1, p0, p1 }, slices: state.lineSlices, card: "", drawMs: performance.now() - begin,
       chosen: cones ? { position: cones.position, generation: cones.generation, past: [...cones.past.entries()], future: [...cones.future.entries()] }
         : far && pick ? { position: pick.position, generation: pick.generation, past: [], future: [] } : null,
-      cone: far,
+      cone: far, button, own: [...state.lineCausalOwn], forms,
     };
+    showChange();
     return last.drawMs;
+  }
+
+  // ---- a change opened (2026-12-13; the developer: "would it be possible to link an event to the hypergraph
+  // that was created? or maybe also before and after graphs?", then "How would the close up panel activated
+  // and where would it be displayed? it should be also well displayed and the arrows nodes for the change
+  // should be highlighted"; the design they liked: a second tap on the selected change, or on a desktop
+  // SHOW CHANGE, opens it in the whole picture area; the X, Esc or a tap beside the graph close it; CAUSAL
+  // comes back as it was). The graph of two rows round the change's cell at the generation before (BEFORE)
+  // and at its own (AFTER), written from the run as GRAPH writes it, at GRAPH's places, both halves at the
+  // same places and under one camera (linecausal.closeUp, held to the model and the engine by
+  // tests/test_js_line_close_up.py); drawn the PLAIN way, the change's piece in the read colour, heavier
+  // (Kuroi: thick, a double ring). It appears and goes in one step, in place; nothing in it moves by itself.
+
+  const GONE = "This change cannot be opened: the run no longer keeps the generation before it (a long run keeps its newest rows only).";
+  // the change opened: by the run's key (not the placing: BY CELL and GENERAL show the same change), its
+  // cell's position and its generation, and the close-up's camera (null: fitted at the next picture)
+  /** @type {{ key: string, position: number, generation: number, camera: Camera | null } | null} */
+  let opened = null;
+  // its data, made once (the rows of generations g - 1 and g do not change while the world plays on)
+  /** @type {{ id: string, up: LineCloseUp, column: number, positions: number[] } | null} */
+  let closeData = null;
+  /** @type {LineCloseLook | null} */
+  let closeLast = null;
+  let changeWords = "SHOW CHANGE";  // (as index.html's data-px writes it at the start)
+  let legendOpen = false;
+
+  // whether a change of the run can be opened: its generation before still kept, a picture of its rule
+  /** @param {LineRun} r @param {number} p @param {number} g */
+  function openable(r, p, g) {
+    return Boolean(picturesOf(r)) && g >= 1 && g - 1 >= r.floor && g <= causal.timeOf(r) && causal.stateAt(r, p, g) >= 0 && causal.pictureKey(r, p, g) !== null;
+  }
+
+  // the change selected, if it is selected in this run and placing
+  const chosenNow = () => (held && chosen && chosen.key === held.key ? chosen : null);
+
+  /** @type {LineCausalPart["openLineChange"]} */
+  function openLineChange() {
+    const pick = chosenNow();
+    if (!pick || opened) return;
+    const r = run();
+    if (!openable(r, pick.position, pick.generation)) {
+      hint(GONE, 6400);
+      return;
+    }
+    opened = { key: keyOf(r), position: pick.position, generation: pick.generation, camera: null };
+    showChange();
+    requestDraw();
+  }
+
+  // closed without a new picture asked for (inside a drawing, or the view left)
+  function shutChange() {
+    opened = null;
+    closeLast = null;
+    if (organismCanvas.dataset.closeUp) delete organismCanvas.dataset.closeUp;
+  }
+
+  /** @type {LineCausalPart["closeLineChange"]} */
+  function closeLineChange() {
+    if (!opened) return;
+    shutChange();
+    showChange();
+    requestDraw();
+  }
+
+  /** @type {LineCausalPart["lineChangeOpen"]} */
+  const lineChangeOpen = () => Boolean(opened);
+
+  // A change selected as a tap selects it, wherever the camera stands (for the page check: a change at a
+  // wall of a long row lies outside the room as CAUSAL opens)
+  /** @type {LineCausalPart["chooseLineEvent"]} */
+  function chooseLineEvent(p, g) {
+    const r = run();
+    if (!held || !lineCausalOn() || causal.stateAt(r, p, g) < 0 || g < 1) return;
+    chosen = { key: held.key, position: p, generation: g };
+    showChange();
+    requestDraw();
+  }
+
+  /** @type {LineCausalPart["keepLineChange"]} */
+  function keepLineChange(shown) {
+    if (shown) return;
+    if (opened) shutChange();
+    legendOpen = false;
+    state.lineCausalOwn.clear();  // (the view left: the changes switched one by one follow the switch again)
+    if (document.body.dataset.causalChosen === "1") document.body.dataset.causalChosen = "0";
+    if (!$("causal-close").hidden) $("causal-close").hidden = true;
+  }
+
+  // SHOW CHANGE in the desktop's column (seen while a change is selected or opened: data-causal-chosen), its
+  // words and whether it can be used now (greyed with the reason in its title where the change cannot be
+  // opened), and the X (shown at once while a change is opened)
+  function showChange() {
+    const pick = chosenNow();
+    const on = lineCausalOn();
+    const flag = on && (pick || opened) ? "1" : "0";
+    if (document.body.dataset.causalChosen !== flag) document.body.dataset.causalChosen = flag;
+    const words = opened ? "CLOSE CHANGE" : "SHOW CHANGE";
+    if (changeWords !== words) {
+      changeWords = words;
+      setPixels("line-change", words);
+    }
+    const button = $("line-change");
+    button.setAttribute("aria-pressed", String(Boolean(opened)));
+    const can = Boolean(opened) || Boolean(pick && openable(run(), pick.position, pick.generation));
+    button.setAttribute("aria-disabled", String(!can));
+    button.title = opened ? "Back to the causal graph (Esc)" : can ? "The selected change close up: the graph round its cell before and after it, its piece marked (or tap the change again)" : GONE;
+    const x = $("causal-close");
+    if (x.hidden !== !(opened && on)) x.hidden = !(opened && on);
+    // (the legend in the desktop's column: the close-up's lines while it is open, CAUSAL's otherwise)
+    if (legendOpen !== Boolean(opened)) {
+      legendOpen = Boolean(opened);
+      ctx.showGraphLegend();
+    }
+  }
+
+  // a text in the page's pixel letters on the canvas, `size` pixels a pixel, its middle at x, y (Kuroi, which
+  // has no pixel art: the device's letters, bold)
+  /** @param {CanvasRenderingContext2D} c @param {string} text @param {number} x @param {number} y @param {number} size @param {string} colour @param {boolean} plain */
+  function pixelText(c, text, x, y, size, colour, plain) {
+    c.fillStyle = colour;
+    if (plain) {
+      c.font = "bold " + Math.round(size * 6.5) + "px system-ui, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(text, x, y);
+      return;
+    }
+    const glyphs = window.RetroLife.pixel.GLYPHS;
+    const letters = Array.from(text);
+    const left = Math.round(x - ((letters.length * 6 - 1) * size) / 2), top = Math.round(y - 3.5 * size);
+    letters.forEach((letter, k) => {
+      const rows = (glyphs[letter.toUpperCase()] || glyphs["?"]).split("/");
+      rows.forEach((row, j) => {
+        for (let i = 0; i < row.length; i++) if (row[i] !== ".") c.fillRect(left + (6 * k + i) * size, top + j * size, size, size);
+      });
+    });
+  }
+
+  // the words of the header broken into lines that fit `width` (at most two; a third cut with an ellipsis)
+  /** @param {CanvasRenderingContext2D} c @param {string} text @param {number} width */
+  function linesOf(c, text, width) {
+    /** @type {string[]} */
+    const lines = [];
+    let now = "";
+    for (const word of text.split(" ")) {
+      const next = now ? now + " " + word : word;
+      if (now && c.measureText(next).width > width) {
+        lines.push(now);
+        now = word;
+      } else now = next;
+    }
+    if (now) lines.push(now);
+    if (lines.length > 2) lines.splice(1, lines.length - 1, lines.slice(1).join(" ").slice(0, 60) + "…");
+    return lines;
+  }
+
+  /**
+   * The close-up of the change opened, in the picture's room: the header, BEFORE and AFTER with their labels,
+   * the arrow between them. The milliseconds it took, or null where it cannot be drawn (the change closed:
+   * its generation before no longer kept; CAUSAL is drawn instead).
+   * @param {CanvasRenderingContext2D} c @param {LineRun} r @param {DOMRect} box @param {Room} room
+   * @param {LineGraphPaint} paint @param {Theme} theme @param {number} begin
+   * @returns {number | null}
+   */
+  function drawCloseUp(c, r, box, room, paint, theme, begin) {
+    const o = /** @type {NonNullable<typeof opened>} */ (opened);
+    const p = o.position, g = o.generation;
+    const id = o.key + "|" + p + "|" + g;
+    if (!closeData || closeData.id !== id) {
+      const now = causal.runAt(r, g);
+      const span = window.RetroLife.lineGraphs.span(now);
+      const shown = logic.lineCloseWindow(r.edge, now.rows[now.rows.length - 1].length, span.low, span.high, p);
+      const set = picturesOf(r);
+      const up = set ? causal.closeUp(r, p, g, shown, set.pictures) : null;
+      if (!up) {
+        shutChange();
+        showChange();
+        hint(GONE, 6400);
+        return null;
+      }
+      closeData = { id, up, column: shown.column, positions: shown.positions };
+    }
+    const { up, column } = closeData;
+    const plan = logic.lineCloseHalves(room);
+    const unit = plan.unit;
+    o.camera = logic.lineCloseClamped(o.camera || logic.lineCloseFitted(unit), unit);
+    const camera = o.camera, s = camera.scale;
+    const marks = logic.lineCloseMarks(s, paint.readRings);
+    const gap = logic.LINE_PLAIN_GAP;
+    const plain = Boolean(theme.plain);
+    // the header: which change, what it read and became (the device's font)
+    const header = logic.lineCloseHeader(up.kind, r.edge, p, g, up.reads, up.becomes);
+    c.font = "14px system-ui, sans-serif";
+    c.fillStyle = paint.ink;
+    c.textAlign = "left";
+    c.textBaseline = "top";
+    linesOf(c, header, plan.header.width).forEach((line, k) => c.fillText(line, plan.header.left, plan.header.top + k * 17));
+    /** @type {LineCloseLook["halves"]} */
+    const halves = [];
+    for (const [k, half] of /** @type {[number, LineCloseHalf][]} */ ([[0, up.before], [1, up.after]])) {
+      const hb = plan.halves[k];
+      pixelText(c, k ? "AFTER" : "BEFORE", hb.label[0], hb.label[1], 2, paint.ink, plain);
+      // (the half's box: a thin grey outline, so that the two read as two pictures of one place)
+      c.strokeStyle = paint.rock;
+      c.lineWidth = 1;
+      c.strokeRect(hb.left + 0.5, hb.top + 0.5, hb.right - hb.left - 1, hb.bottom - hb.top - 1);
+      c.save();
+      c.beginPath();
+      c.rect(hb.left, hb.top, hb.right - hb.left, hb.bottom - hb.top);
+      c.clip();
+      const cx = (hb.left + hb.right) / 2, cy = (hb.top + hb.bottom) / 2;
+      // GRAPH's places, the change's column in the half's middle, the same in both halves
+      const at = ctx.lineGraphPlaces(half.window, (col, row) => [cx + (col - column - camera.x) * s, cy + (row * gap - camera.y) * s], s);
+      const marked = new Set(half.marked), markedNodes = new Set(half.nodes);
+      const present = new Set(half.window.arrows.map((a) => a.nodes[0] + ">" + a.nodes[1]));
+      // the arrows: plain ones in the ink, then the change's in the read colour, heavier (shafts, then heads)
+      for (const heavy of [false, true]) {
+        const m = heavy ? marks.marked : marks.plain;
+        const shafts = new Path2D(), heads = new Path2D();
+        half.window.arrows.forEach((arrow, n) => {
+          if (marked.has(n) !== heavy) return;
+          const [a, b] = arrow.nodes;
+          const pa = at.get(a), pb = at.get(b);
+          if (!pa || !pb) return;
+          const drawn = logic.lineReplacementArrow(pa, pb, m, present.has(b + ">" + a));
+          shafts.moveTo(drawn.from[0], drawn.from[1]);
+          if (drawn.via) shafts.quadraticCurveTo(drawn.via[0], drawn.via[1], drawn.to[0], drawn.to[1]);
+          else shafts.lineTo(drawn.to[0], drawn.to[1]);
+          heads.moveTo(drawn.tip[0], drawn.tip[1]);
+          heads.lineTo(drawn.wings[0][0], drawn.wings[0][1]);
+          heads.lineTo(drawn.wings[1][0], drawn.wings[1][1]);
+          heads.closePath();
+        });
+        c.strokeStyle = c.fillStyle = heavy ? paint.read : paint.ink;
+        c.lineWidth = m.line;
+        c.lineCap = "butt";
+        c.stroke(shafts);
+        c.fill(heads);
+      }
+      // the nodes: every one alike, hollow, the ink's outline; the change's outlined heavier in the read
+      // colour (Kuroi: a second ring beyond it)
+      /** @type {LineCloseLook["halves"][number]["places"]} */
+      const places = [];
+      const plainNodes = new Path2D(), heavyNodes = new Path2D(), rings = new Path2D();
+      for (const node of half.window.nodes) {
+        const place = at.get(node.node);
+        if (!place) continue;
+        const [x, y] = place;
+        const heavy = markedNodes.has(node.node);
+        places.push({ node: node.node, kind: node.kind, position: node.position, parity: node.parity, x, y, marked: heavy });
+        const path = heavy ? heavyNodes : plainNodes;
+        path.moveTo(x + marks.plain.node, y);
+        path.arc(x, y, marks.plain.node, 0, 2 * Math.PI);
+        for (let ring = 1; heavy && ring < marks.marked.rings; ring++) {
+          const radius = marks.plain.node + ring * marks.marked.gap + marks.marked.line / 2;
+          rings.moveTo(x + radius, y);
+          rings.arc(x, y, radius, 0, 2 * Math.PI);
+        }
+      }
+      c.fillStyle = paint.ground;
+      c.fill(plainNodes);
+      c.fill(heavyNodes);
+      c.strokeStyle = paint.ink;
+      c.lineWidth = marks.plain.line;
+      c.stroke(plainNodes);
+      c.strokeStyle = paint.read;
+      c.lineWidth = marks.marked.line;
+      c.stroke(heavyNodes);
+      c.lineWidth = marks.marked.ring;
+      c.stroke(rings);
+      c.restore();
+      halves.push({
+        box: { left: hb.left, top: hb.top, right: hb.right, bottom: hb.bottom },
+        nodes: half.window.nodes.length, arrows: half.window.arrows.length, marked: half.marked.length, markedNodes: half.nodes.length, places,
+      });
+    }
+    // the arrow from BEFORE to AFTER, in the ink
+    const [from, to] = [plan.arrow.from, plan.arrow.to];
+    const arrow = logic.lineReplacementArrow(from, to, { node: 0, head: 12, wing: 6 });
+    c.strokeStyle = c.fillStyle = paint.ink;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(arrow.from[0], arrow.from[1]);
+    c.lineTo(arrow.to[0], arrow.to[1]);
+    c.stroke();
+    c.beginPath();
+    c.moveTo(arrow.tip[0], arrow.tip[1]);
+    c.lineTo(arrow.wings[0][0], arrow.wings[0][1]);
+    c.lineTo(arrow.wings[1][0], arrow.wings[1][1]);
+    c.closePath();
+    c.fill();
+    c.lineCap = "round";
+    // the card at the top as on CAUSAL (time plays on behind it), the zoom's buttons for the close-up's camera
+    const counts = causal.countsOf(r);
+    setPixels("hud-nodes", number(counts.events) + " EVENTS");
+    setPixels("hud-relations", number(counts.arrows) + " ARROWS");
+    setPixels("zoom-size", closeData.positions.length + " CELLS");
+    $("zoom-in").disabled = s >= unit * logic.LINE_CLOSE_ZOOM[1];
+    $("zoom-out").disabled = s <= unit * logic.LINE_CLOSE_ZOOM[0];
+    const fitted = logic.lineCloseFitted(unit);
+    $("zoom-fit").disabled = camera.x === fitted.x && camera.y === fitted.y && camera.scale === fitted.scale;
+    // the X in the room's top right corner (left of the picture alone's X while that shows)
+    const x = $("causal-close"), stage = $("stage").getBoundingClientRect();
+    const left = Math.round(box.left - stage.left + room.right - 52 - 4 - (state.alone ? 62 : 0)) + "px", top = Math.round(box.top - stage.top + room.top + 2) + "px";
+    if (x.style.left !== left) x.style.left = left;
+    if (x.style.top !== top) x.style.top = top;
+    showChange();
+    organismCanvas.dataset.causal = ["close", causal.timeOf(r), 0, 0].join(",");
+    organismCanvas.dataset.closeUp = [p, g, ...halves.flatMap((h) => [h.nodes, h.arrows, h.marked])].join(",");
+    closeLast = {
+      position: p, generation: g, kind: up.kind, key: up.key, rule: up.rule, header, way: plan.way, unit, camera: { ...camera }, room: { ...room },
+      positions: closeData.positions, column, halves, marks, drawMs: performance.now() - begin,
+    };
+    return closeLast.drawMs;
+  }
+
+  // the close-up's camera moved by the hand: a drag, or a zoom by `factor` about a place of the picture (the
+  // wheel at the pointer, two fingers' middle; CSS pixels of the canvas), counted from the middle of the half
+  // it lies in (or the nearer one)
+  /** @param {number} dx @param {number} dy */
+  function moveClose(dx, dy) {
+    if (!opened || !opened.camera || !closeLast) return;
+    opened.camera = logic.lineClosePanned(opened.camera, dx, dy, closeLast.unit);
+    requestDraw();
+  }
+  /** @param {number} x @param {number} y @param {number} factor */
+  function zoomClose(x, y, factor) {
+    if (!opened || !opened.camera || !closeLast) return;
+    const middles = closeLast.halves.map((h) => [(h.box.left + h.box.right) / 2, (h.box.top + h.box.bottom) / 2]);
+    const [cx, cy] = middles.reduce((best, m) => (Math.hypot(m[0] - x, m[1] - y) < Math.hypot(best[0] - x, best[1] - y) ? m : best));
+    opened.camera = logic.lineCloseZoomed(opened.camera, x - cx, y - cy, factor, closeLast.unit);
+    requestDraw();
   }
 
   /**
@@ -34213,6 +34976,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
       room: { ...room }, camera: { x: 0, y: 0, scale: 1 }, region: { left: 0, right: 0, top: 0, bottom: 0 }, detail: "marks",
       close: state.lineCausalClose, layout: { families: 1, offsets: [0], name: state.lineCausalLayout }, unit: null, marks: null, near: logic.LINE_CAUSAL_NEAR, time: 0, top: 0, events: 0, arrows: 0,
       counts: { events: 0, arrows: 0 }, shown: { g0: 0, g1: -1, p0: 0, p1: -1 }, slices: state.lineSlices, card: RINGS_CARD, drawMs: performance.now() - begin, chosen: null, cone: null,
+      button: null, own: [], forms: [],
     };
     return last.drawMs;
   }
@@ -34221,7 +34985,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
    * SLICES (if on), the start row, the arrows (a ring's across its seam in two pieces), the nodes
    * or, close up, the events themselves; the cones of a tapped event on top.
    * @param {CanvasRenderingContext2D} c @param {LineRun} r
-   * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, detail: string, top: number, layout: LineCausalLayout, unit: number | null }} at
+   * @param {{ X: (x: number) => number, Y: (y: number) => number, s: number, g0: number, g1: number, p0: number, p1: number, detail: string, top: number, layout: LineCausalLayout, unit: number | null, widest: number }} at
    * @param {LineGraphPaint} paint
    * @param {{ past: Map<number, number[]>, future: Map<number, number[]>, position: number, generation: number } | null} cones
    */
@@ -34349,6 +35113,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
     // the events (the nodes in three paths, alive, dead and a wall's, each filled and outlined once: since
     // 2026-12-12 thousands of them at the least scale, while it plays at the map's speeds)
     let events = 0;
+    /** @type {[number, number, string][]} what each change in the room shows close up (for the page check) */
+    const forms = [];
     const rings = paint.readRings;
     const nodes = { alive: new Path2D(), dead: new Path2D(), wall: new Path2D() };
     const ringed = new Path2D();
@@ -34360,8 +35126,16 @@ window.RetroLife.app.lineCausal = function (ctx) {
         events++;
         const wall = causal.kindAt(r, p, g) === "wall";
         const x = X(p, family(p, g)), y = Y(g);
-        if (near && at.unit) drawReplacement(c, r, p, g, x, y, s, line, paint, wall, at.unit);
-        else if (near) drawEvent(c, r, p, g, x, y, s, line, paint, wall);
+        // (a change switched by its own button, 2026-12-13: the other form than the switch's, where it reads)
+        let mine = detail, unit = at.unit;
+        if (s >= logic.LINE_CAUSAL_EVENT && state.lineCausalOwn.has(p + "," + g)) {
+          mine = logic.lineCausalDetail(s, logic.lineEventForm(state.lineCausalClose, true), at.widest);
+          unit = mine === "replacement" ? logic.lineReplacementUnit(at.widest, s) : null;
+        }
+        const boxed = mine === "events" || mine === "replacement";
+        if (boxed) forms.push([p, g, unit ? "replacement" : "events"]);
+        if (boxed && unit) drawReplacement(c, r, p, g, x, y, s, line, paint, wall, unit);
+        else if (boxed) drawEvent(c, r, p, g, x, y, s, line, paint, wall);
         else if (wall) nodes.wall.rect(x - NODE * s, y - NODE * s, 2 * NODE * s, 2 * NODE * s);
         else {
           const path = v ? nodes.alive : nodes.dead;
@@ -34372,7 +35146,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
           const own = p === cones.position && g === cones.generation;
           for (let k = 0; k < rings + (own ? 1 : 0); k++) {
             const grow = (0.07 + 0.07 * k) * s;
-            if (near) ringed.rect(x - BOX[0] / 2 * s - grow, y - BOX[1] / 2 * s - grow, BOX[0] * s + 2 * grow, BOX[1] * s + 2 * grow);
+            if (boxed) ringed.rect(x - BOX[0] / 2 * s - grow, y - BOX[1] / 2 * s - grow, BOX[0] * s + 2 * grow, BOX[1] * s + 2 * grow);
             else {
               ringed.moveTo(x + NODE * s + grow, y);
               ringed.arc(x, y, NODE * s + grow, 0, 2 * Math.PI);
@@ -34381,7 +35155,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
         }
       }
     }
-    if (!near) {
+    {
+      // (every node drawn as a node; close up a change switched to a form that does not read is one, 2026-12-13)
       c.lineWidth = line;
       for (const [path, fill, stroke] of /** @type {[Path2D, string, string][]} */ ([
         [nodes.alive, paint.cellAlive, paint.cellAlive], [nodes.dead, paint.ground, paint.ink], [nodes.wall, paint.ground, paint.rock],
@@ -34397,7 +35172,114 @@ window.RetroLife.app.lineCausal = function (ctx) {
       c.lineWidth = line * 1.4;
       c.stroke(ringed);
     }
-    return { events, arrows };
+    // the selected change's own button (2026-12-13), from the zoom at which a change shows what it is
+    const button = cones ? drawEventButton(c, X(cones.position, family(cones.position, cones.generation)), Y(cones.generation), s, line, paint, cones.position, cones.generation) : null;
+    return { events, arrows, button, forms };
+  }
+
+  /**
+   * The button of the selected change (2026-12-13, later; the developer: "there should be a small button to
+   * switch this single cell to graph representation ... it should be in the design of the cell"): just under
+   * its box, drawn as part of it (the box's line and ink on the ground, no retro control): TO REPLACEMENT or
+   * TO CELLS where the words fit (logic.lineEventButton), else an icon: a small graph (two nodes and an arrow)
+   * for REPLACEMENT, three small squares for CELLS. Null below the zoom at which changes show what they are.
+   * @param {CanvasRenderingContext2D} c @param {number} x @param {number} y the change's middle
+   * @param {number} s @param {number} line @param {LineGraphPaint} paint @param {number} p @param {number} g
+   * @returns {LineCausalLook["button"]}
+   */
+  function drawEventButton(c, x, y, s, line, paint, p, g) {
+    const switched = state.lineCausalOwn.has(p + "," + g);
+    const form = logic.lineEventForm(state.lineCausalClose, switched);
+    const words = form === "cells" ? "TO REPLACEMENT" : "TO CELLS";
+    const size = Math.max(9, Math.min(13, 0.11 * s));
+    c.font = size + "px system-ui, sans-serif";
+    const at = logic.lineEventButton(s, c.measureText(words).width);
+    if (!at) return null;
+    const left = x + at.left, top = y + at.top;
+    c.fillStyle = paint.ground;
+    c.strokeStyle = paint.ink;
+    c.lineWidth = Math.max(1, line);
+    c.beginPath();
+    c.rect(left, top, at.width, at.height);
+    c.fill();
+    c.stroke();
+    c.fillStyle = paint.ink;
+    const mx = left + at.width / 2, my = top + at.height / 2;
+    if (at.words) {
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(words, mx, my + 0.5);
+    } else if (form === "cells") {
+      // (to REPLACEMENT: a small graph, two hollow nodes and an arrow between them)
+      const r = at.height * 0.16, d = Math.min(at.width, at.height * 2.2) * 0.32;
+      c.beginPath();
+      c.moveTo(mx - d + r, my);
+      c.lineTo(mx + d - r - 2.5, my);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(mx + d - r, my);
+      c.lineTo(mx + d - r - 4, my - 2.5);
+      c.lineTo(mx + d - r - 4, my + 2.5);
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(mx - d + r, my);
+      c.arc(mx - d, my, r, 0, 2 * Math.PI);
+      c.moveTo(mx + d + r, my);
+      c.arc(mx + d, my, r, 0, 2 * Math.PI);
+      c.stroke();
+    } else {
+      // (to CELLS: three small squares, the middle one filled)
+      const side = at.height * 0.34, step = side * 1.35;
+      for (const k of [-1, 0, 1]) {
+        if (k === 0) c.fillRect(mx - side / 2, my - side / 2, side, side);
+        else c.strokeRect(mx + k * step - side / 2, my - side / 2, side, side);
+      }
+    }
+    return {
+      position: p, generation: g, form, switched, words: at.words,
+      box: { left, top, width: at.width, height: at.height },
+      tap: { left: x + at.tap.left, top: y + at.tap.top, width: at.tap.width, height: at.tap.height },
+    };
+  }
+
+  // what the button does, from the form the change shows now (its title on a desktop, the hint of a press)
+  /** @param {string} form */
+  const eventButtonWords = (form) => (form === "cells"
+    ? "Show this change as its replacement (zoomed in to where it reads, if it does not yet); the switch CELLS / REPLACEMENT sets every change again"
+    : "Show this change as its cells; the switch CELLS / REPLACEMENT sets every change again");
+
+  // whether a place of the window (client pixels) lies on the selected change's button's place for a tap
+  /** @param {number} clientX @param {number} clientY */
+  function onEventButton(clientX, clientY) {
+    if (!last || !last.button || opened || !lineCausalOn()) return false;
+    const box = organismCanvas.getBoundingClientRect();
+    const x = clientX - box.left, y = clientY - box.top, t = last.button.tap;
+    return x >= t.left && x <= t.left + t.width && y >= t.top && y <= t.top + t.height && y >= last.room.top && y <= last.room.bottom;
+  }
+
+  // A press of the selected change's button: that change switched to the other form (or back); where that is
+  // REPLACEMENT and its pictures do not read at this zoom, the camera zoomed in about the change, in one step,
+  // to the first zoom at which they do, the change where it was on the screen (logic.lineEventPress). The
+  // selection stays; nothing is ringed anew.
+  function pressEventButton() {
+    if (!last || !last.button || !held) return;
+    const { position: p, generation: g, switched } = last.button;
+    const r = run();
+    const set = picturesOf(r);
+    const does = logic.lineEventPress(state.lineCausalClose, switched, held.camera.scale, set ? set.widest : 0);
+    if (does.switched) state.lineCausalOwn.add(p + "," + g);
+    else state.lineCausalOwn.delete(p + "," + g);
+    hint(does.switched ? "This change as its " + (does.form === "replacement" ? "replacement" : "cells") + "; the others as the switch says." : "This change as the switch says again.", 4800);
+    if (does.scale !== null) {
+      const view = { width: last.room.right - last.room.left, height: last.room.bottom - last.room.top };
+      const layout = last.layout;
+      const px = (logic.lineCausalX(layout, p, logic.lineCausalFamily(layout, p, g)) - held.camera.x) * held.camera.scale + view.width / 2;
+      const py = (g - held.camera.y) * held.camera.scale + view.height / 2;
+      const factor = does.scale / held.camera.scale;
+      hand((camera, v, limits) => logic.zoomedCamera(camera, v, px, py, factor, limits));
+    }
+    requestDraw();
   }
 
   /**
@@ -34576,11 +35458,22 @@ window.RetroLife.app.lineCausal = function (ctx) {
 
   /** @type {LineCausalPart["zoomLineCausal"]} */
   function zoomLineCausal(by) {
+    // (a change opened: its close-up zooms about the halves' middles)
+    if (opened && closeLast) {
+      const h = closeLast.halves[0].box;
+      return zoomClose((h.left + h.right) / 2, (h.top + h.bottom) / 2, ZOOM_STEP ** by);
+    }
     hand((camera, view, limits) => logic.zoomedCamera(camera, view, view.width / 2, view.height / 2, ZOOM_STEP ** by, limits), true);
   }
 
   /** @type {LineCausalPart["fitLineCausal"]} */
   function fitLineCausal() {
+    // (a change opened: its close-up fitted again, CAUSAL's camera kept for when it closes)
+    if (opened) {
+      opened.camera = null;
+      requestDraw();
+      return;
+    }
     // (opened anew at the next picture, from the graph as it is then: logic.lineCausalFitted)
     held = null;
     requestDraw();
@@ -34592,7 +35485,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
   let pageMade = -Infinity;
   /** @type {LineCausalPart["lineCausalSteps"]} */
   function lineCausalSteps(now) {
-    if (!lineCausalOn() || !last || last.card || !held) return null;
+    // (a change opened: the frame's pace; CAUSAL's pages are turned when it closes)
+    if (!lineCausalOn() || !last || last.card || !held || opened) return null;
     const high = last.room.bottom - last.room.top;
     const steps = logic.lineCausalMaxSteps(held.camera, high, causal.timeOf(run()), ctx.lineStop() !== null, now - pageMade);
     if (steps) pageMade = now;
@@ -34607,15 +35501,26 @@ window.RetroLife.app.lineCausal = function (ctx) {
 
   // what was drawn last (for the page check)
   /** @type {LineCausalPart["lineCausalView"]} */
-  const lineCausalView = () => (last && lineCausalOn() ? { ...last, chosenKey: chosen ? chosen.key : "" } : null);
+  const lineCausalView = () => (last && lineCausalOn() ? { ...last, chosenKey: chosen ? chosen.key : "", opened: opened ? closeLast : null } : null);
 
-  // A tap: the nearest event (zoomed in far enough to see one), its cones marked; again, or on the
-  // ground, they go
+  // A tap: the nearest event (zoomed in far enough to see one), its cones marked; on the ground they go;
+  // since 2026-12-13 a tap on the selected event opens its change (logic.lineCloseTap; until then it took the
+  // marks away), and in the close-up a tap beside its nodes closes it
   /** @param {number} clientX @param {number} clientY */
   function tapAt(clientX, clientY) {
-    if (!last || last.card || !held) return;
-    const r = run();
     const box = organismCanvas.getBoundingClientRect();
+    if (opened) {
+      const x = clientX - box.left, y = clientY - box.top;
+      const near = closeLast ? Math.max(14, closeLast.marks.plain.node + 8) : 0;
+      const onNode = Boolean(closeLast && closeLast.halves.some((h) => h.places.some((place) => Math.hypot(place.x - x, place.y - y) <= near)));
+      if (logic.lineCloseTap(true, onNode, null, null, false) === "close") closeLineChange();
+      return;
+    }
+    if (!last || last.card || !held) return;
+    // (the selected change's own button takes its tap first: never the second tap that opens, the selection
+    // kept, 2026-12-13)
+    if (onEventButton(clientX, clientY)) return pressEventButton();
+    const r = run();
     const mx = last.room.left + (last.room.right - last.room.left) / 2, my = last.room.top + (last.room.bottom - last.room.top) / 2;
     const s = last.camera.scale;
     const g = Math.round(last.camera.y + (clientY - box.top - my) / s);
@@ -34623,15 +35528,20 @@ window.RetroLife.app.lineCausal = function (ctx) {
     const [low, high] = g >= 0 ? causal.rangeAt(r, g) : [0, -1];
     const p = logic.lineCausalNearest(last.layout, last.camera.x + (clientX - box.left - mx) / s, g, low, high);
     const v = g >= Math.max(1, last.top) && g <= last.time ? causal.stateAt(r, p, g) : -1;
-    const again = chosen && chosen.key === held.key && chosen.position === p && chosen.generation === g;
-    if (v < 0 || again) {
+    const pick = chosenNow();
+    const does = logic.lineCloseTap(false, false, v >= 0 ? [p, g] : null, pick ? [pick.position, pick.generation] : null, v >= 0 && openable(r, p, g));
+    if (does === "open") return openLineChange();
+    if (does === "refuse") return hint(GONE, 6400);
+    if (does === "clear") {
       const had = chosen;
       chosen = null;
       if (had) requestDraw();
+      showChange();
       if (g === 0 && v < 0 && causal.stateAt(r, p, 0) >= 0) hint("The first row: the start of the graph, no change of it. Every change below needs only changes above it.", 6400);
       return;
     }
     chosen = { key: held.key, position: p, generation: g };
+    showChange();
     requestDraw();
     const kind = causal.kindAt(r, p, g);
     const read = causal.readsOf(r, p, g);
@@ -34639,7 +35549,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
     const what = kind === "wall" ? "The wall cell's change" : kind === "grow" ? "A change where the pyramid grows" : "The change of cell " + (r.edge === "cone" ? p : p + 1);
     hint(what + " at generation " + number(g) + (read ? ": it read " + read.reads.map(words).join(", ") + " and became " + words(read.becomes) : "") +
       (last.detail === "cone" ? ". Tinted: its past, where the changes it needed lie (above), and its future, where the changes that needed it lie (below)."
-        : ". Ringed: its past, every change it needed (above), and its future, every change that needed it (below)."), 7200);
+        : ". Ringed: its past, every change it needed (above), and its future, every change that needed it (below).") +
+      (openable(r, p, g) ? " Tap it again for its graph before and after." : ""), 7200);
   }
 
   return {
@@ -34654,7 +35565,31 @@ window.RetroLife.app.lineCausal = function (ctx) {
     forgetLineCausal,
     lineCausalSteps,
     lineCausalView,
+    openLineChange,
+    closeLineChange,
+    lineChangeOpen,
+    keepLineChange,
+    chooseLineEvent,
     init() {
+      // the change opened and closed (2026-12-13): SHOW CHANGE in the desktop's column (a press where it
+      // cannot be opened says why), the X
+      showChange();
+      $("line-change").addEventListener("click", () => {
+        if (opened) return closeLineChange();
+        const pick = chosenNow();
+        if (pick && !openable(run(), pick.position, pick.generation)) return hint(GONE, 6400);
+        openLineChange();
+      });
+      $("causal-close").addEventListener("click", () => closeLineChange());
+      // (a desktop's pointer says the selected change's own button can be pressed, 2026-12-13)
+      organismCanvas.addEventListener("pointermove", (event) => {
+        const on = onEventButton(event.clientX, event.clientY);
+        const cursor = on ? "pointer" : "";
+        if (organismCanvas.style.cursor !== cursor) organismCanvas.style.cursor = cursor;
+        // (its title, as a button's: what a press does)
+        const title = on && last && last.button ? eventButtonWords(last.button.form) : "";
+        if (organismCanvas.title !== title) organismCanvas.title = title;
+      });
       $("line-slices-lamp").setAttribute("aria-pressed", String(state.lineSlices));
       $("line-slices-lamp").addEventListener("click", () => {
         setLineSlices(!state.lineSlices);
@@ -34696,11 +35631,20 @@ window.RetroLife.app.lineCausal = function (ctx) {
         if (!lineCausalOn() || !last) return;
         touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
         one = touching.size === 1 ? { x: event.clientX, y: event.clientY, start: { x: event.clientX, y: event.clientY }, moved: false } : null;
-        grip = touching.size === 2 && held ? { from: { ...held.camera }, ...fingers() } : null;
+        grip = touching.size === 2 && (held || opened) ? { from: held ? { ...held.camera } : { x: 0, y: 0, scale: 1 }, ...fingers() } : null;
       });
       window.addEventListener("pointermove", (event) => {
         if (!touching.has(event.pointerId) || !last) return;
         touching.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (grip && touching.size === 2 && opened) {
+          // (the close-up: zoomed by how much the fingers moved apart since the last move, about their middle)
+          const now = fingers();
+          const origin = organismCanvas.getBoundingClientRect();
+          const [a, b] = Array.from(touching.values());
+          zoomClose((a.x + b.x) / 2 - origin.left, (a.y + b.y) / 2 - origin.top, now.distance / grip.distance);
+          grip.distance = now.distance;
+          return;
+        }
         if (grip && touching.size === 2) {
           const now = fingers();
           const from = fromCorner(grip.from);
@@ -34714,6 +35658,7 @@ window.RetroLife.app.lineCausal = function (ctx) {
         one.moved = true;
         one.x = event.clientX;
         one.y = event.clientY;
+        if (opened) return moveClose(dx, dy);  // (the close-up: both halves follow the hand)
         hand((camera, _view, limits) => logic.pannedCamera(camera, dx, dy, limits));
       });
       for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
@@ -34731,6 +35676,8 @@ window.RetroLife.app.lineCausal = function (ctx) {
           const wheel = /** @type {WheelEvent} */ (event);
           if (!lineCausalOn() || !wheel.deltaY || !last) return;
           const origin = organismCanvas.getBoundingClientRect();
+          // (the close-up: about the pointer, in the half it lies in)
+          if (opened) return zoomClose(wheel.clientX - origin.left, wheel.clientY - origin.top, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey));
           const x = wheel.clientX - origin.left - last.room.left, y = wheel.clientY - origin.top - last.room.top;
           hand((camera, view, limits) => logic.zoomedCamera(camera, view, x, y, logic.wheelFactor(wheel.deltaY, wheel.deltaMode, wheel.ctrlKey), limits), true);
         }, { passive: true });
@@ -38834,6 +39781,8 @@ window.RetroLife.app.draw = function (ctx) {
     // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world, app-linegraph.js)
     const lineGraph = line && !off && state.view === "organism";
     document.body.dataset.linegraph = lineGraph ? "1" : "0";
+    // (CAUSAL's close-up of a change, 2026-12-13: it closes where CAUSAL is not shown, the view, world or screen left)
+    ctx.keepLineChange(lineGraph && ctx.lineCausalOn());
     // its surfaces (2026-12-10, app-linesurface.js): a tube, a donut or a sheet in space
     const lineSurface = line && !off && state.view === "donut";
     document.body.dataset.linesurface = lineSurface ? "1" : "0";
@@ -42328,6 +43277,7 @@ window.RetroLife.app.buttons = function (ctx) {
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
           inText, world: ctx.universeOn() ? "wolfram" : state.world.rule, fullscreen: ctx.canFullscreen(),
+          closeUp: ctx.lineChangeOpen() && ctx.lineCausalOn(),
         });
         if (!does) return;
         const what = does[0];
@@ -42380,6 +43330,8 @@ window.RetroLife.app.buttons = function (ctx) {
             "leave-alone": () => ctx.setAlone(false),
             // Shift+F (2026-12-09: "add a hotkey for full screen mode"): the browser's full screen, in and out
             "toggle-fullscreen": () => ctx.toggleFullscreen(),
+            // CAUSAL's close-up of a change (2026-12-13): Esc closes it first
+            "close-change": () => ctx.closeLineChange(),
           };
           acts[what]();
         }
@@ -42817,6 +43769,8 @@ window.RetroLife.app.probe = function (ctx) {
         lineCausalView: ctx.lineCausalView, setLineCausal: ctx.setLineCausal, setLineSlices: ctx.setLineSlices,
         setLineCausalClose: ctx.setLineCausalClose, setLineCausalLayout: ctx.setLineCausalLayout,
         lineCausalPaint: () => ctx.logic.lineGraphPaint(renderer.theme()),
+        // (a change opened, 2026-12-13: SHOW CHANGE's work and the X's; lineCausalView().opened what it drew)
+        openLineChange: ctx.openLineChange, closeLineChange: ctx.closeLineChange, chooseLineEvent: ctx.chooseLineEvent,
         lineGraphDrawn: () => ({
           line: graphSvg.dataset.line === "1", arrows: Number(graphSvg.dataset.arrows || 0), nodes: Number(graphSvg.dataset.nodes || 0),
           kinds: Array.from(graphSvg.querySelectorAll(".line-node"), (node) => node.getAttribute("class")),
@@ -43050,6 +44004,7 @@ window.RetroLife.app.probe = function (ctx) {
     lineCausal: false,   // 1D AUTOMATA's GRAPH shows CAUSAL, the causal graph (2026-12-12; saved)
     lineSlices: false,   // CAUSAL: SLICES, a band a generation (2026-12-12; saved, off by default)
     lineCausalClose: "cells",  // CAUSAL: an event close up, CELLS or REPLACEMENT (2026-12-13; saved)
+    lineCausalOwn: new Set(),  // CAUSAL: the changes switched one by one to the other form (2026-12-13; not saved)
     lineCausalLayout: "cell",  // CAUSAL: the events BY CELL or GENERAL (2026-12-13; saved)
     alone: false,        // the picture alone, every control hidden (2026-12-08; never saved)
     lessonAt: 0,         // the lesson the tutorial opens at (from the saved preferences below)
