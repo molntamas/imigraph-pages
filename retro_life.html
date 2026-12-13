@@ -889,6 +889,12 @@ body[data-playing="1"] #mascot { animation: hop 0.8s steps(1) infinite; }
 #view-kana { font-size: 12px; line-height: 1; color: var(--dim); font-weight: 700; }
 .hud-line { display: flex; flex-wrap: wrap; gap: 5px 12px; max-width: calc(100vw - 170px); }  /* (clear of the menu's button at the top right, round 50) */
 body[data-view="map"] .donut-only { display: none; }  /* the second line: ring and organism */
+/* On the map and the surfaces too the card must not change its size because a number got longer
+   (2026-12-13: at MAX on a phone the counts wrapped and unwrapped as their digits changed, the card
+   grew and shrank by a line and 1D AUTOMATA's picture, laid out below it, jumped up and down): the
+   two counts each on a line of their own, as on the third screen (in the desktop's column too: the key
+   of the rule lies below the card). Not in the compact split (below). */
+body:not([data-universe="1"]):is([data-view="map"], [data-view="donut"]) .hud-line { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
 /* the second screen says no counts and not whose turn it is (2026-12-05, the developer: "Remove Even
    Block, Odd Block Text from Surface View - Remove Nodes and Links from the surface view") */
 body[data-view="donut"] .hud-line.donut-only { display: none !important; }
@@ -1314,6 +1320,9 @@ body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px
   body[data-split="1"] .hud-world .px { height: 11px; }
   body[data-split="1"] #view-kana { display: none; }  /* (the name on one line: BOUNCE GAS 3D) */
   body[data-split="1"] .hud-line.donut-only { display: none !important; }  /* (the counts of the nodes: little text on a phone, round 53) */
+  /* (the counts on one line here, as before 2026-12-13: the stamp bar and the universe's name lie at a
+     fixed place under the card, and nothing is laid out from its height) */
+  body[data-split="1"]:is([data-view="map"], [data-view="donut"]) .hud-line { flex-direction: row; flex-wrap: wrap; align-items: normal; }
   body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
   /* (the stamp bar on one line, its name cut where it is long: on two it lay on the hint below) */
   body[data-split="1"][data-view] #stamp-bar { flex-wrap: nowrap; gap: 4px; padding: 4px; }
