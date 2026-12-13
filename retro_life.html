@@ -361,6 +361,11 @@ body[data-theme="kuroi"] button.lamp::before { border-radius: 3px; }
 #stage { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: var(--bg); }
 #view, #donut, #organism { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline-offset: -4px; }
 #view { cursor: crosshair; }
+/* (2026-12-13) a picture of the stage the screen does not show, by the one table logic.stagePictures
+   (app-draw.js, showPictures): hidden at once whatever the flags below would show, and takes no touch; it
+   keeps its box (parts measure their room from a canvas not seen). A fade out of the ring or the organism
+   still runs: a transition outranks this. */
+#stage [data-shown="0"] { visibility: hidden !important; pointer-events: none !important; }
 /* (a screen that fades out takes no touch while it fades: a tap on the map in that quarter of a
    second went to the ring, unseen; 2026-11-25, docs/code-quality.md) */
 #donut { image-rendering: pixelated; image-rendering: crisp-edges; cursor: grab; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s steps(5), visibility 0s 0.25s; }
@@ -19852,8 +19857,60 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return /** @type {string} */ (list[(list.indexOf(now) + 1) % list.length]);
   }
 
+  // ---- the pictures of the stage (2026-12-13, the developer: "I could see the drawings from
+  // Conway's life graph view on the visualization of the casual graph of 150 Graph view. The graph
+  // animations for those separate worlds shouldn't mix"; docs/code-quality.md, "Pictures of two
+  // screens mixed")
+  //
+  // Every canvas and SVG of the stage that a screen draws on (the ids in index.html), and the card that
+  // stands in for a picture (#screen-off). Which of them a screen shows is this one table: the frame
+  // (app-draw.js, showPictures) hides every other one on every drawing, and empties the shared SVG of
+  // the graph views when the screen's owner of it changes. A new view is a row here.
+  /** @type {Logic["STAGE_PICTURES"]} */
+  const STAGE_PICTURES = Object.freeze([
+    "view", "bigmap", "donut", "cube", "cube-graph", "line", "line-surface", "universe",
+    "organism", "organism-graph", "plain", "rules", "wolfram-rules", "screen-off",
+  ]);
+  const STAGE_WORLDS = Object.freeze(["life", "critters", "bounce", "bounce3d", "line"]);
+  const STAGE_VIEWS = Object.freeze(["map", "donut", "organism", "rules"]);
+  const STAGE_MODES = Object.freeze(["normal", "numbers", "graph", "plain"]);
+  // who draws into the shared SVG #organism-graph: the rings of Life's GRAPH (app-rings.js), the graph
+  // of the flat block rules (app-blockgraph.js), the graph of two rows of 1D AUTOMATA, NORMAL and PLAIN
+  // (app-linegraph.js); CAUSAL draws on the canvas alone (app-linecausal.js)
+  /** @type {Record<string, StageGraph>} */
+  const GRAPH_OWNER = { life: "rings", critters: "blocks", bounce: "blocks", line: "line" };
+
+  // The pictures a screen shows, and who may hold the shared SVG of the graph views ("" none: it is
+  // empty). `off`: the screen's card says why it is not available (logic.screenOff, universeOff), and
+  // nothing of it is drawn. Unknown values throw.
+  /** @type {Logic["stagePictures"]} */
+  function stagePictures(s) {
+    if (!STAGE_VIEWS.includes(s.view)) throw new Error("stagePictures: no screen " + s.view);
+    if (!STAGE_WORLDS.includes(s.world)) throw new Error("stagePictures: no world " + s.world);
+    if (!STAGE_MODES.includes(s.mode)) throw new Error("stagePictures: no view " + s.mode);
+    /** @param {string[]} shown @param {StageGraph} [graph] @returns {StagePlan} */
+    const plan = (shown, graph = "") => ({ shown, graph });
+    if (s.big) return plan(["bigmap"]);  // (a big map is one screen of its own)
+    if (s.off) return plan(["screen-off"]);
+    // the mode WOLFRAM (round 48): a universe on the map, its rules on GRAPH RULES
+    if (s.universe && !s.learn) return plan([s.view === "rules" ? "wolfram-rules" : s.view === "map" ? "universe" : "screen-off"]);
+    // (the tutorial is Conway's Life, and has no PLAIN)
+    const world = s.learn ? "life" : s.world;
+    if (s.view === "rules") return plan(["rules"]);
+    if (s.view === "map") return plan([world === "bounce3d" ? "cube" : world === "line" ? "line" : "view"]);
+    if (s.view === "donut") return plan([world === "bounce3d" ? "cube" : world === "line" ? "line-surface" : "donut"]);
+    // the third screen
+    if (world === "line") return s.causal ? plan(["organism"]) : plan(["organism", "organism-graph"], "line");
+    if (s.mode === "plain" && !s.learn) return plan(["plain"]);
+    if (world === "bounce3d") return plan(["cube-graph"]);
+    if (world === "life" && s.mode !== "graph") return plan(["organism"]);
+    return plan(["organism", "organism-graph"], GRAPH_OWNER[world]);
+  }
+
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   root.RetroLife.logic = {
+    // (the pictures of the stage, 2026-12-13)
+    STAGE_PICTURES, stagePictures,
     TYPED_WORDS, typedWord, nextInRound,
     nearestAlive, sortedHas, nearestOf, organismMiddle, organismFate, majorityLabel, keepsName,
     zoomSteps, snapAcross, zoomTarget, dragSteps, panMiddle, keptPan, organismRoom, SPLIT_MARGIN, tapAction, nearestMiddle,
@@ -38035,7 +38092,7 @@ window.RetroLife.app.plain = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.draw = function (ctx) {
-  const { $, ORGANISM_RATE, SPEEDS, donut, forms, graph, life, logic, number, picture, pixel, renderer, requestDraw, ring, setPixels, state } = ctx;
+  const { $, ORGANISM_RATE, SPEEDS, cellGraph, donut, forms, graph, graphSvg, life, logic, number, picture, pixel, renderer, requestDraw, ring, setPixels, state } = ctx;
   const FRAME_BUDGET = 12;   // ms a frame may spend on computing generations
 
   const SPIN = 0.00012;      // the ring turns by itself while the world plays: radians a ms
@@ -38232,6 +38289,39 @@ window.RetroLife.app.draw = function (ctx) {
     }
   }
 
+  // ---- which pictures of the stage the screen shows (2026-12-13; docs/code-quality.md, "Pictures of two screens
+  // mixed"): logic.stagePictures is the one table. Here, on every drawing and before it, every other picture
+  // of the stage is hidden (data-shown="0", one rule of app.css; it is hidden, takes no touch, and keeps its
+  // box, which some parts measure) and the shared SVG of the graph views is emptied whenever the screen's
+  // owner of it changes, so that nothing drawn for another screen or world stays under or over this one.
+  // A part draws only inside drawNow, after this. (A big map is its own mode: bigmap.js draws #bigmap and
+  // app.css shows it alone, so it is not flagged here.)
+  /** @param {boolean} off */
+  function showPictures(off) {
+    const plan = logic.stagePictures({
+      view: state.view, world: state.world.rule, universe: ctx.universeOn(), big: Boolean(state.big), learn: Boolean(state.learn),
+      off, mode: state.mode, causal: state.lineCausal,
+    });
+    for (const id of logic.STAGE_PICTURES) {
+      if (id === "bigmap") continue;
+      const element = $(id);
+      const shown = plan.shown.includes(id) ? "1" : "0";
+      if (element.dataset.shown !== shown) element.dataset.shown = shown;
+    }
+    if ((graphSvg.dataset.holds || "") !== plan.graph) {
+      // (the rings of Life's GRAPH, the graph of the block rules and 1D AUTOMATA's graph each cleared only
+      // what it drew itself; CAUSAL draws none and left the SVG of the world before shown: 2026-12-13)
+      graphSvg.dataset.holds = plan.graph;
+      cellGraph.clear(graphSvg);
+      graphSvg.dataset.line = "0";
+      graphSvg.dataset.blocks = "0";
+      state.ringsView = null;
+      ctx.forgetRings();
+      ctx.forgetBlockGraph();
+      ctx.forgetLineGraph();
+    }
+  }
+
   /** @type {DrawPart["drawNow"]} */
   function drawNow(now) {
     state.dirty = false;
@@ -38241,6 +38331,7 @@ window.RetroLife.app.draw = function (ctx) {
       for (const key of ["blocks", "cube", "plain", "line", "linesurface"]) document.body.dataset[key] = "0";
       const off = logic.universeOff(state.view);
       document.body.dataset.off = off ? "1" : "0";
+      showPictures(Boolean(off));
       if (off && $("screen-off-text").textContent !== off) $("screen-off-text").textContent = off;
       showOffButton(Boolean(off), true);
       // (GRAPH RULES of the universe, stage 3: its rules and the walk; the map: the universe)
@@ -38270,6 +38361,7 @@ window.RetroLife.app.draw = function (ctx) {
     const off = state.learn || state.big ? null
       : logic.screenOff(where.rule, where.edge, state.view, where.gluing, where.lineRule, where.lineCard);
     document.body.dataset.off = off ? "1" : "0";
+    showPictures(Boolean(off));
     // GRAPH of 1D AUTOMATA under rule 90 (round 3 of the world, app-linegraph.js)
     const lineGraph = line && !off && state.view === "organism";
     document.body.dataset.linegraph = lineGraph ? "1" : "0";
