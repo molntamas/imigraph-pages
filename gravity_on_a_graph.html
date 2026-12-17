@@ -1,0 +1,1563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity on a graph: step through the rules</title>
+<style>
+:root {
+  --bg: #15181c; --panel: #1d2127; --ink: #e6e8eb; --muted: #9aa3ad; --line: #333a43;
+  --btn: #232830; --btn-line: #3b434d; --on: #2f5d86; --on-ink: #ffffff; --off-ink: #5d6570;
+  --mark: #ff4f9a; --lamp-off: #3a3f45; --lamp-on: #f2c14e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1840px; margin: 0 auto; padding: 14px; }
+.text { max-width: 980px; }
+h1 { font-size: 1.55rem; margin: 0.3em 0 0.2em; }
+h2 { font-size: 1.2rem; margin: 1.6em 0 0.4em; border-top: 1px solid var(--line); padding-top: 0.8em; }
+p, li { max-width: 46em; }
+.lead { color: var(--muted); margin-top: 0; }
+a { color: #8cc4ff; }
+code, .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 10px 0 8px; }
+@media (min-width: 920px) { .app { grid-template-columns: minmax(0, 1fr) 380px; } }
+@media (min-width: 1700px) { .app { grid-template-columns: minmax(0, 1fr) 440px; } }
+.stage { align-self: start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-width: 0; }
+#view { display: block; width: 100%; touch-action: none; background: #111418; border-radius: 6px; cursor: crosshair; }
+.side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 6px 0 3px; }
+.label:first-child { margin-top: 0; }
+.seg { display: flex; width: 100%; }
+.seg button { flex: 1 1 0; min-width: 0; margin: 0; border-radius: 0; border-left-width: 0; }
+.seg button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button:only-child { border-radius: 6px; }
+button { font: inherit; font-size: 0.86rem; line-height: 1.2; color: var(--ink); background: var(--btn); border: 1px solid var(--btn-line); padding: 7px 4px; cursor: pointer; border-radius: 6px; }
+button.on { background: var(--on); color: var(--on-ink); border-color: #4b7fae; }
+button:disabled { color: var(--off-ink); cursor: default; background: #1a1e23; }
+.lamprow { display: flex; gap: 8px; flex-wrap: wrap; }
+.lamp { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; }
+.lamp i { width: 11px; height: 11px; border-radius: 50%; background: var(--lamp-off); display: inline-block; border: 1px solid #555c66; }
+.lamp.lit i { background: var(--lamp-on); border-color: #ffe7a3; }
+.row2 { display: flex; gap: 8px; }
+.row2 > * { flex: 1 1 0; }
+#play.on { background: #7a3d2a; border-color: #b0603f; }
+.tools { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+.tools .seg { width: auto; flex: 0 0 auto; }
+.tools .seg button { flex: 0 0 auto; padding: 6px 12px; }
+.hint { color: var(--muted); font-size: 0.8rem; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend svg { flex: 0 0 auto; }
+#fieldkey { display: none; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+#fieldkey canvas { width: 140px; height: 10px; border-radius: 2px; }
+.event { font-size: 0.88rem; min-height: 6.2em; }
+.event .name { font-weight: 700; }
+.ruletext { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.8rem; background: #15191e; border-left: 3px solid var(--mark); padding: 3px 8px; margin: 4px 0; overflow-wrap: anywhere; }
+table.read { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+table.read td { padding: 2px 4px; border-bottom: 1px solid #2a3037; vertical-align: top; }
+table.read td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#chart { display: block; width: 100%; height: 150px; }
+.status { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
+.rules dt { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.85rem; overflow-wrap: anywhere; margin-top: 0.6em; }
+.rules dd { margin: 0 0 0.2em 1.2em; }
+@media (max-width: 600px) { .wrap { padding: 8px; } h1 { font-size: 1.3rem; } button { font-size: 0.8rem; padding: 7px 2px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="text">
+<h1>Gravity on a graph: step through the rules</h1>
+<p class="lead">A graph of nodes and arrows is the space. A mass makes little <em>tokens</em> that
+wander over the graph at random; a test body steps toward tokens next to it and uses them up. Four
+rewriting rules, nothing else, no numbers stored on the nodes. On average there are more tokens
+near the mass, so the body drifts in: it falls. Press a step button or PLAY; nothing moves until
+you do.</p>
+</div>
+
+<div class="app">
+<div class="stage">
+<canvas id="view" aria-label="the graph with the mass, the body and the tokens"></canvas>
+<div class="tools">
+<div class="seg"><button id="zin" title="zoom in">zoom in</button><button id="zout" title="zoom out">zoom out</button><button id="zall">whole graph</button></div>
+<span class="hint" id="taphint">Drag to move, wheel or pinch to zoom; tap a node (while stopped) to put the body there.</span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="fieldkey"><span>time-averaged tokens per node:</span><span id="fk0">0</span><canvas id="fieldbar" width="140" height="10"></canvas><span id="fk1">1</span></div>
+</div>
+
+<div class="side">
+<div class="box">
+<div class="label">scenario</div>
+<div class="seg" id="scenario"><button data-v="FALL">FALL</button><button data-v="DUST">DUST</button><button data-v="PAIR">PAIR</button></div>
+<div class="label">graph</div>
+<div class="seg" id="graph"><button data-v="GRID">GRID</button><button data-v="TRIANGLES">TRIANGLES</button><button data-v="RANDOM">RANDOM</button></div>
+<div class="label">size (nodes)</div>
+<div class="seg" id="size"><button data-v="S">S</button><button data-v="M">M</button><button data-v="L">L</button></div>
+<div class="label" id="weightlabel">mass weight (mass relations on its node)</div>
+<div class="seg" id="weight"><button data-v="1">1</button><button data-v="4">4</button><button data-v="16">16</button></div>
+<div class="label">start</div>
+<div class="row2"><button id="reset">RESET</button><button id="newseed">NEW SEED</button></div>
+<div class="lamprow" style="margin-top:8px"><button class="lamp" id="grow"><i></i>GROW FIELD FIRST</button><button class="lamp" id="fieldlamp"><i></i>FIELD</button></div>
+<div class="status" id="status"></div>
+</div>
+
+<div class="box">
+<div class="label">step</div>
+<div class="seg" id="steps"><button data-n="e1">1 event</button><button data-n="e100">100 events</button><button data-n="t1">1 unit of time</button><button data-n="t10">10 units of time</button></div>
+<div class="label">play</div>
+<div class="row2"><button id="play">PLAY</button></div>
+<div class="label">speed (events a second)</div>
+<div class="seg" id="speed"><button data-v="1">1</button><button data-v="20">20</button><button data-v="1000">1k</button><button data-v="10000">10k</button><button data-v="30000">30k</button><button data-v="100000">100k</button><button data-v="1000000">1M</button></div>
+<div class="label" id="taplabel">a tap puts</div>
+<div class="seg" id="tap"><button data-v="body">BODY</button><button data-v="mass">MASS</button></div>
+</div>
+
+<div class="box event" id="event"><div class="label">last step</div><div id="eventtext" class="hint">Nothing has happened yet. Press "1 event".</div></div>
+
+<div class="box">
+<table class="read" id="read"></table>
+<div class="label" id="chartlabel">distance against model time</div>
+<canvas id="chart" aria-label="distance against model time"></canvas>
+</div>
+</div>
+</div>
+
+<div class="text">
+<h2>What you see</h2>
+<ul>
+<li><strong>The graph</strong> is the space: grey dots are nodes, thin lines are edges. Every
+edge is two arrows, one each way. The positions on the screen are drawing hints only: the rules
+know only who is joined to whom.</li>
+<li><strong>Exit nodes</strong> (small violet squares): the outer nodes. A token that reaches one may leave
+the graph, as if space went on.</li>
+<li><strong>Tokens</strong>: small dots on nodes, larger and brighter for more tokens on one
+node; when zoomed in far enough, their number. With the lamp <strong>FIELD</strong> on, every node
+is coloured by its tokens averaged over the time since the last reset instead: the
+<em>potential</em> of the mass appears as you play.</li>
+<li><strong>One event</strong> is one rule applied at one place. Of all the places where some rule
+fits (the <em>matches</em>), the next one is picked at random, each equally likely.
+<strong>Model time</strong> grows by 1 / (number of matches) with every event, so every match
+happens on average once per unit of time, however big the graph.</li>
+<li><strong>GROW FIELD FIRST</strong> (on at the start): before the body is put down, the mass ran
+alone for a while (only EMIT, HOP and LEAVE could happen), so the tokens are spread out already.
+Switch it off and press RESET to watch the field grow from nothing.</li>
+</ul>
+
+<h2>The four rules</h2>
+<p>A pure Wolfram model has no labels, so kinds of relation are told apart by their size alone:
+an arrow <code>{x,y}</code>, a token <code>{x}</code>, a mass <code>{m,m,m}</code>, a test body
+<code>{b,b,b,b}</code>, an exit mark <code>{w,w,w,w,w}</code> on every exit node. A heavier mass
+is several mass relations on the same node, so it makes tokens more often.</p>
+<dl class="rules">
+<dt>EMIT {{m,m,m}} -&gt; {{m,m,m},{m}}</dt><dd>a mass makes a token on its node.</dd>
+<dt>HOP {{x},{x,y}} -&gt; {{y},{x,y}}</dt><dd>a token moves along one arrow to a neighbour.</dd>
+<dt>LEAVE {{w,w,w,w,w},{w}} -&gt; {{w,w,w,w,w}}</dt><dd>a token on an exit node is deleted.</dd>
+<dt>FALL {{b,b,b,b},{b,y},{y}} -&gt; {{y,y,y,y},{b,y}}</dt><dd>a body steps to a neighbour that
+holds a token, and uses that token up.</dd>
+</dl>
+<p>In PAIR both masses make tokens and both fall: mass A <code>{a,a,a}</code> makes tokens
+<code>{x}</code> and falls toward B's tokens <code>{x,x,x,x,x,x}</code>; mass B
+<code>{b,b,b,b}</code> makes those and falls toward A's. Eight rules, the same four twice. In PAIR
+each mass is a single relation: several relations would each fall on their own and drift apart,
+as nothing holds them together.</p>
+
+<h2>What to try</h2>
+<ul>
+<li>FALL, press "1 event" a few times: almost every event is a HOP; once in a while the mass
+makes a token. Then press "10 units of time" until the body moves.</li>
+<li>Turn FIELD on and PLAY: the averaged tokens settle into a hill around the mass, highest at
+the mass, falling off slowly toward the rim. The body climbs that hill: next to it there are a
+few more tokens on the side toward the mass than on the other.</li>
+<li>Stop, tap a node far from the mass and play again: the farther out, the weaker and noisier
+the pull. Compare weight 1 and 16: the heavier mass brings the body in about 14 times sooner in
+model time (median 25 against 347 units from 10 steps out), but not in fewer steps of its
+own.</li>
+<li>DUST at speed 100k: thirty bodies drift in. The first ones near the mass eat most of its
+tokens, so the outer ones are fed less and fall later.</li>
+</ul>
+
+<h2>The honest limits</h2>
+<ul>
+<li><strong>The body has no inertia.</strong> It forgets where it came from, so it falls, but it
+cannot orbit. Nor does it stop at the mass: it keeps wandering about it, at times far off.</li>
+<li><strong>It mostly jitters.</strong> Measured on GRID M, weight 16, 40 runs: a body 10 steps
+out needs a median of 160 steps of its own to reach the mass (one run in ten under 60, one in
+ten over 530), most of them back and forth. The pull is a small surplus of tokens on the side
+toward the mass; the chart of the distance shows the trend better than the body itself. At the
+default speed a fall takes about 18 seconds of PLAY, but one run in ten takes more than a
+minute and a half.</li>
+<li><strong>On a flat graph the pull falls like 1/r, not 1/r².</strong> The force law is the
+dimension of the graph; a 3D graph would give 1/r² (the research page measures both).</li>
+<li><strong>The field is made by the rules, not by the shape of the graph.</strong> The tokens
+are a second thing written into the rules beside space; gravity that comes out of the shape of
+space alone is still open.</li>
+<li><strong>Direct code, held to the engine.</strong> This page does not run the project's
+rewriting engine (it would be about a thousand times slower). It runs the same rules as direct
+code, which a check compares with a Python reference event for event, and, on small graphs, with
+the engine <code>wolfram_physics</code> itself: the number of matches of every rule at every event,
+and the graph after every event.</li>
+</ul>
+
+<p class="lead">Written on 2026-12-17 by an AI research pass of the imigraph project (Claude Fable
+5.2 leading Claude Opus 5.5 agents). The research behind it, with the measurements and the
+sources: <a href="gravity_as_graph_rules.html">Gravity from local rules on a graph</a>.</p>
+</div>
+</div>
+
+<script>
+// The engine of the page gravity_on_a_graph.html: the rule set of rewriting.py (EMIT, HOP, LEAVE,
+// FALL; for two masses PAIR_RULES with two kinds of token) as direct code. The same algorithm as
+// stepper_reference.py, event for event from a seed; check_stepper.py holds both to each other and
+// to the engine wolfram_physics. Runs in the page and in Node (loaded as text by stepper_runner.cjs).
+//
+// Matches are counted as the engine counts them: EMIT one per emitting object (a mass relation);
+// HOP one per token and arrow out of its node; LEAVE one per token on an exit node; FALL one per
+// falling object, arrow out of its node and token of the kind it falls toward at the arrow's end.
+// The next event is one of all matches, each equally likely; model time grows by 1/M per event.
+(function (root) {
+  "use strict";
+
+  const EMIT = 0, HOP = 1, LEAVE = 2, FALL = 3;
+  const NAMES = ["EMIT", "HOP", "LEAVE", "FALL"];
+  const SIZES = {
+    GRID: { S: 21, M: 41, L: 81 },
+    TRIANGLES: { S: 11, M: 23, L: 46 },
+    RANDOM: { S: 400, M: 1700, L: 6500 },
+  };
+  const DUST_BODIES = 30;
+  const WARM_FACTOR = 0.5;
+  const UNIT = 1000;
+  const NEAREST = 6;
+  const TWO32 = 4294967296;
+
+  // ------------------------------------------------------------------ chance
+
+  function Rng(seed) {
+    this.s = seed >>> 0;
+  }
+  Rng.prototype.next = function () {
+    this.s = (this.s + 0x6d2b79f5) >>> 0;
+    let t = this.s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (t ^ (t >>> 14)) >>> 0;
+  };
+  Rng.prototype.below = function (n) {
+    const limit = TWO32 - (TWO32 % n);
+    for (;;) {
+      const x = this.next();
+      if (x < limit) return x % n;
+    }
+  };
+
+  // ------------------------------------------------------------------ graphs
+
+  function fromLists(kind, adj, exit, x, y) {
+    const n = adj.length;
+    const off = new Int32Array(n + 1);
+    let m = 0;
+    for (let v = 0; v < n; v++) { off[v] = m; m += adj[v].length; }
+    off[n] = m;
+    const nbr = new Int32Array(m);
+    for (let v = 0; v < n; v++) nbr.set(adj[v], off[v]);
+    return { kind, n, off, nbr, exit: Uint8Array.from(exit), x: Float64Array.from(x), y: Float64Array.from(y) };
+  }
+
+  function grid(side) {
+    const adj = [], exit = [], x = [], y = [];
+    for (let i = 0; i < side; i++) {
+      for (let j = 0; j < side; j++) {
+        const a = [];
+        if (j + 1 < side) a.push(i * side + j + 1);
+        if (j > 0) a.push(i * side + j - 1);
+        if (i + 1 < side) a.push((i + 1) * side + j);
+        if (i > 0) a.push((i - 1) * side + j);
+        adj.push(a);
+        exit.push(i === 0 || i === side - 1 || j === 0 || j === side - 1 ? 1 : 0);
+        x.push(j);
+        y.push(i);
+      }
+    }
+    return fromLists("GRID", adj, exit, x, y);
+  }
+
+  const TRI_DIRS = [[1, 0], [-1, 0], [0, 1], [-1, 1], [0, -1], [1, -1]];
+
+  function triangles(radius) {
+    const ids = new Map();
+    const coords = [];
+    const key = (q, r) => q * 100003 + r;
+    for (let r = -radius; r <= radius; r++) {
+      for (let q = Math.max(-radius, -r - radius); q <= Math.min(radius, -r + radius); q++) {
+        ids.set(key(q, r), coords.length);
+        coords.push([q, r]);
+      }
+    }
+    const adj = [], exit = [], x = [], y = [];
+    for (const [q, r] of coords) {
+      const a = [];
+      for (const [dq, dr] of TRI_DIRS) {
+        const id = ids.get(key(q + dq, r + dr));
+        if (id !== undefined) a.push(id);
+      }
+      adj.push(a);
+      exit.push(Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) === radius ? 1 : 0);
+      x.push(q + r / 2);
+      y.push(r * 0.8660254037844386);
+    }
+    return fromLists("TRIANGLES", adj, exit, x, y);
+  }
+
+  function floorDiv(a, b) {
+    return Math.floor(a / b);
+  }
+
+  function randomGraph(target, seed) {
+    const rng = new Rng((seed ^ 0x2545f491) >>> 0);
+    const d2 = UNIT * UNIT;
+    const radius = Math.floor(UNIT * Math.sqrt(target / 1.53));
+    const cell = new Map();
+    const ckey = (i, j) => i * 65536 + j;
+    const px = [], py = [];
+    let tries = 0;
+    const r2 = radius * radius;
+    while (px.length < target && tries < 60 * target) {
+      tries++;
+      const a = rng.below(2 * radius + 1) - radius;
+      const b = rng.below(2 * radius + 1) - radius;
+      if (a * a + b * b > r2) continue;
+      const ca = floorDiv(a, UNIT), cb = floorDiv(b, UNIT);
+      let ok = true;
+      for (let i = ca - 1; i <= ca + 1 && ok; i++) {
+        for (let j = cb - 1; j <= cb + 1 && ok; j++) {
+          const list = cell.get(ckey(i, j));
+          if (!list) continue;
+          for (const k of list) {
+            const dx = px[k] - a, dy = py[k] - b;
+            if (dx * dx + dy * dy < d2) { ok = false; break; }
+          }
+        }
+      }
+      if (ok) {
+        const kk = ckey(ca, cb);
+        if (!cell.has(kk)) cell.set(kk, []);
+        cell.get(kk).push(px.length);
+        px.push(a);
+        py.push(b);
+      }
+    }
+    const n = px.length;
+    const links = [];
+    for (let v = 0; v < n; v++) links.push(new Set());
+    for (let v = 0; v < n; v++) {
+      const ca = floorDiv(px[v], UNIT), cb = floorDiv(py[v], UNIT);
+      let reach = 2;
+      let cand;
+      for (;;) {
+        cand = [];
+        for (let i = ca - reach; i <= ca + reach; i++) {
+          for (let j = cb - reach; j <= cb + reach; j++) {
+            const list = cell.get(ckey(i, j));
+            if (!list) continue;
+            for (const k of list) {
+              if (k !== v) {
+                const dx = px[k] - px[v], dy = py[k] - py[v];
+                cand.push([dx * dx + dy * dy, k]);
+              }
+            }
+          }
+        }
+        cand.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+        if (cand.length >= NEAREST && cand[NEAREST - 1][0] <= (reach * UNIT) * (reach * UNIT)) break;
+        if (reach > 50) break;
+        reach++;
+      }
+      for (const [, k] of cand.slice(0, NEAREST)) {
+        links[v].add(k);
+        links[k].add(v);
+      }
+    }
+    for (;;) {
+      const seen = new Uint8Array(n);
+      seen[0] = 1;
+      const queue = [0];
+      for (let h = 0; h < queue.length; h++) {
+        for (const u of links[queue[h]]) if (!seen[u]) { seen[u] = 1; queue.push(u); }
+      }
+      if (queue.length === n) break;
+      let best = null;
+      for (let v = 0; v < n; v++) {
+        if (seen[v]) continue;
+        for (let u = 0; u < n; u++) {
+          if (!seen[u]) continue;
+          const dx = px[u] - px[v], dy = py[u] - py[v];
+          const key = [dx * dx + dy * dy, v, u];
+          if (best === null || key[0] < best[0] || (key[0] === best[0] && (key[1] < best[1] || (key[1] === best[1] && key[2] < best[2])))) best = key;
+        }
+      }
+      links[best[1]].add(best[2]);
+      links[best[2]].add(best[1]);
+    }
+    const rim = (radius - UNIT) * (radius - UNIT);
+    const adj = links.map((s) => Array.from(s).sort((p, q) => p - q));
+    const exit = px.map((a, v) => (a * a + py[v] * py[v] >= rim ? 1 : 0));
+    return fromLists("RANDOM", adj, exit, px.map((a) => a / UNIT), py.map((b) => b / UNIT));
+  }
+
+  function makeGraph(kind, size, seed) {
+    const value = SIZES[kind][size];
+    if (kind === "GRID") return grid(value);
+    if (kind === "TRIANGLES") return triangles(value);
+    return randomGraph(value, seed === undefined ? 1 : seed);
+  }
+
+  function bfs(g, src) {
+    const dist = new Int32Array(g.n).fill(-1);
+    const queue = new Int32Array(g.n);
+    dist[src] = 0;
+    queue[0] = src;
+    let head = 0, tail = 1;
+    while (head < tail) {
+      const v = queue[head++];
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+        const u = g.nbr[p];
+        if (dist[u] < 0) { dist[u] = dist[v] + 1; queue[tail++] = u; }
+      }
+    }
+    return dist;
+  }
+
+  function extent(arr) {
+    let lo = Infinity, hi = -Infinity;
+    for (const v of arr) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    return [lo, hi];
+  }
+
+  function centre(g) {
+    const [x0, x1] = extent(g.x), [y0, y1] = extent(g.y);
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    let best = 0, key = Infinity;
+    for (let v = 0; v < g.n; v++) {
+      const dx = g.x[v] - mx, dy = g.y[v] - my;
+      const k = dx * dx + dy * dy;
+      if (k < key) { best = v; key = k; }
+    }
+    return best;
+  }
+
+  // ------------------------------------------------------------------ the stepper
+
+  function Stepper(g, kinds, seed) {
+    this.g = g;
+    this.kinds = kinds;
+    this.seed = seed;
+    this.rng = new Rng(seed);
+    this.rate = new Int32Array(g.n);
+    let rmax = 0;
+    for (let v = 0; v < g.n; v++) {
+      this.rate[v] = g.off[v + 1] - g.off[v] + g.exit[v];
+      if (this.rate[v] > rmax) rmax = this.rate[v];
+    }
+    this.rmax = rmax;
+    this.pos = [];
+    this.ntok = [];
+    this.cnt = [];
+    this.adjEat = [];
+    this.integral = [];
+    this.last = [];
+    for (let k = 0; k < kinds; k++) {
+      this.pos.push(new Int32Array(1024));
+      this.ntok.push(0);
+      this.cnt.push(new Int32Array(g.n));
+      this.adjEat.push(new Int32Array(g.n));
+      this.integral.push(new Float64Array(g.n));
+      this.last.push(new Float64Array(g.n));
+    }
+    this.objNode = [];
+    this.objEmits = [];
+    this.objEats = [];
+    this.emitters = [];
+    this.tMatches = 0;
+    this.fMatches = 0;
+    this.events = 0;
+    this.time = 0;
+    this.fieldStart = 0;
+  }
+
+  const S = Stepper.prototype;
+
+  S.addObject = function (node, emits, eats) {
+    const o = this.objNode.length;
+    this.objNode.push(node);
+    this.objEmits.push(emits);
+    this.objEats.push(-1);
+    if (emits >= 0) this.emitters.push(o);
+    if (eats >= 0) this.setEats(o, eats);
+    return o;
+  };
+
+  S._reach = function (o, sign) {
+    const k = this.objEats[o];
+    if (k < 0) return;
+    const g = this.g, c = this.cnt[k], a = this.adjEat[k];
+    const v = this.objNode[o];
+    for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+      const u = g.nbr[p];
+      a[u] += sign;
+      this.fMatches += sign * c[u];
+    }
+  };
+
+  S.setEats = function (o, eats) {
+    this._reach(o, -1);
+    this.objEats[o] = eats;
+    this._reach(o, 1);
+  };
+
+  S.moveObject = function (o, node) {
+    this._reach(o, -1);
+    this.objNode[o] = node;
+    this._reach(o, 1);
+  };
+
+  S._touch = function (k, v) {
+    // the time-averaged field: credit the count held since the last change
+    this.integral[k][v] += this.cnt[k][v] * (this.time - this.last[k][v]);
+    this.last[k][v] = this.time;
+  };
+
+  S._added = function (k, v) {
+    this._touch(k, v);
+    this.cnt[k][v]++;
+    this.tMatches += this.rate[v];
+    this.fMatches += this.adjEat[k][v];
+  };
+
+  S._removed = function (k, v) {
+    this._touch(k, v);
+    this.cnt[k][v]--;
+    this.tMatches -= this.rate[v];
+    this.fMatches -= this.adjEat[k][v];
+  };
+
+  S._push = function (k, v) {
+    let p = this.pos[k];
+    if (this.ntok[k] === p.length) {
+      const q = new Int32Array(p.length * 2);
+      q.set(p);
+      this.pos[k] = p = q;
+    }
+    p[this.ntok[k]++] = v;
+  };
+
+  S._removeAt = function (k, i) {
+    const n = --this.ntok[k];
+    if (i < n) this.pos[k][i] = this.pos[k][n];
+  };
+
+  S.matches = function () {
+    return this.emitters.length + this.tMatches + this.fMatches;
+  };
+
+  // matches per rule (rule, kind) -> count, from the maintained sums
+  S.matchCounts = function () {
+    const out = { EMIT: [0, 0], HOP: [0, 0], LEAVE: [0, 0], FALL: [0, 0] };
+    for (const o of this.emitters) out.EMIT[this.objEmits[o]]++;
+    const g = this.g;
+    for (let k = 0; k < this.kinds; k++) {
+      const p = this.pos[k];
+      let hop = 0, leave = 0;
+      for (let i = 0; i < this.ntok[k]; i++) {
+        const v = p[i];
+        hop += g.off[v + 1] - g.off[v];
+        leave += g.exit[v];
+      }
+      out.HOP[k] = hop;
+      out.LEAVE[k] = leave;
+    }
+    for (let o = 0; o < this.objEats.length; o++) {
+      const k = this.objEats[o];
+      if (k < 0) continue;
+      const v = this.objNode[o];
+      for (let q = g.off[v]; q < g.off[v + 1]; q++) out.FALL[k] += this.cnt[k][g.nbr[q]];
+    }
+    return out;
+  };
+
+  // the next event, each match equally likely; not applied. Returns [rule, kind, a, b, obj]
+  // (HOP and LEAVE: obj = the token's index), or null when nothing matches.
+  S.draw = function () {
+    const g = this.g, rmax = this.rmax;
+    const e = this.emitters.length;
+    const s0 = this.ntok[0] * rmax;
+    const s1 = this.kinds > 1 ? this.ntok[1] * rmax : 0;
+    const total = e + s0 + s1 + this.fMatches;
+    if (total === 0 || this.matches() === 0) return null;
+    for (;;) {
+      let r = this.rng.below(total);
+      if (r < e) {
+        const o = this.emitters[r];
+        return [EMIT, this.objEmits[o], this.objNode[o], -1, o];
+      }
+      r -= e;
+      let k = -1;
+      if (r < s0) k = 0;
+      else {
+        r -= s0;
+        if (r < s1) k = 1;
+        else r -= s1;
+      }
+      if (k >= 0) {
+        const i = Math.floor(r / rmax);
+        const j = r - i * rmax;
+        const v = this.pos[k][i];
+        const d = g.off[v + 1] - g.off[v];
+        if (j < d) return [HOP, k, v, g.nbr[g.off[v] + j], i];
+        if (j === d && g.exit[v]) return [LEAVE, k, v, -1, i];
+        continue;
+      }
+      for (let o = 0; o < this.objEats.length; o++) {
+        const kk = this.objEats[o];
+        if (kk < 0) continue;
+        const b = this.objNode[o], c = this.cnt[kk];
+        for (let q = g.off[b]; q < g.off[b + 1]; q++) {
+          const y = g.nbr[q];
+          if (r < c[y]) return [FALL, kk, b, y, o];
+          r -= c[y];
+        }
+      }
+      throw new Error("FALL slot out of range");
+    }
+  };
+
+  S.apply = function (ev) {
+    this.time += 1 / this.matches();
+    this.events++;
+    const rule = ev[0], k = ev[1], a = ev[2], b = ev[3], obj = ev[4];
+    if (rule === EMIT) {
+      this._push(k, a);
+      this._added(k, a);
+    } else if (rule === HOP) {
+      this.pos[k][obj] = b;
+      this._removed(k, a);
+      this._added(k, b);
+    } else if (rule === LEAVE) {
+      this._removeAt(k, obj);
+      this._removed(k, a);
+    } else {
+      const p = this.pos[k];
+      let i = this.ntok[k] - 1;
+      while (p[i] !== b) i--;
+      this._removeAt(k, i);
+      this._removed(k, b);
+      this.moveObject(obj, b);
+    }
+  };
+
+  S.step = function () {
+    const ev = this.draw();
+    if (ev !== null) this.apply(ev);
+    return ev;
+  };
+
+  // run up to n events; counts per rule go to tally (length 4) if given; returns events run
+  S.run = function (n, tally) {
+    let done = 0;
+    for (; done < n; done++) {
+      const ev = this.draw();
+      if (ev === null) break;
+      this.apply(ev);
+      if (tally) tally[ev[0]]++;
+    }
+    return done;
+  };
+
+  // run until the model time reaches t, or cap events; returns events run
+  S.runUntil = function (t, cap, tally) {
+    let done = 0;
+    while (this.time < t && done < cap) {
+      const ev = this.draw();
+      if (ev === null) break;
+      this.apply(ev);
+      if (tally) tally[ev[0]]++;
+      done++;
+    }
+    return done;
+  };
+
+  S.tokens = function () {
+    let t = 0;
+    for (let k = 0; k < this.kinds; k++) t += this.ntok[k];
+    return t;
+  };
+
+  S.resetField = function () {
+    for (let k = 0; k < this.kinds; k++) {
+      this.integral[k].fill(0);
+      this.last[k].fill(this.time);
+    }
+    this.fieldStart = this.time;
+  };
+
+  // time-averaged tokens per node since resetField, summed over the kinds
+  S.field = function (out) {
+    const span = this.time - this.fieldStart;
+    out.fill(0);
+    if (span <= 0) {
+      for (let k = 0; k < this.kinds; k++) for (let v = 0; v < this.g.n; v++) out[v] += this.cnt[k][v];
+      return out;
+    }
+    for (let k = 0; k < this.kinds; k++) {
+      const I = this.integral[k], L = this.last[k], c = this.cnt[k];
+      for (let v = 0; v < this.g.n; v++) out[v] += (I[v] + c[v] * (this.time - L[v])) / span;
+    }
+    return out;
+  };
+
+  S.relations = function () {
+    const g = this.g, rels = [];
+    for (let v = 0; v < g.n; v++) {
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) rels.push([v, g.nbr[p]]);
+      if (g.exit[v]) rels.push([v, v, v, v, v]);
+    }
+    for (let o = 0; o < this.objNode.length; o++) {
+      const v = this.objNode[o];
+      rels.push(new Array(this.objEmits[o] === 0 ? 3 : 4).fill(v));
+    }
+    for (let k = 0; k < this.kinds; k++) {
+      for (let i = 0; i < this.ntok[k]; i++) rels.push(new Array(k === 0 ? 1 : 6).fill(this.pos[k][i]));
+    }
+    return rels;
+  };
+
+  S.checksum = function () {
+    let h = 2166136261;
+    for (let k = 0; k < this.kinds; k++) {
+      for (let i = 0; i < this.ntok[k]; i++) h = Math.imul((h ^ this.pos[k][i]) >>> 0, 16777619) >>> 0;
+      h = Math.imul((h ^ 0xffff) >>> 0, 16777619) >>> 0;
+    }
+    for (const v of this.objNode) h = Math.imul((h ^ v) >>> 0, 16777619) >>> 0;
+    return h >>> 0;
+  };
+
+  // ------------------------------------------------------------------ scenarios
+
+  function exitDistance(g, dist) {
+    let h = Infinity;
+    for (let v = 0; v < g.n; v++) if (g.exit[v] && dist[v] < h) h = dist[v];
+    return h;
+  }
+
+  function pick(g, dist, d, right) {
+    const [y0, y1] = extent(g.y);
+    const my = (y0 + y1) / 2;
+    let best = -1, k0 = 0, k1 = 0;
+    for (let v = 0; v < g.n; v++) {
+      if (dist[v] !== d) continue;
+      const a = right ? -g.x[v] : g.x[v], b = Math.abs(g.y[v] - my);
+      if (best < 0 || a < k0 || (a === k0 && b < k1)) { best = v; k0 = a; k1 = b; }
+    }
+    return best;
+  }
+
+  // Python's round(): halves to even
+  function roundHalfEven(x) {
+    const f = Math.floor(x), d = x - f;
+    if (d > 0.5) return f + 1;
+    if (d < 0.5) return f;
+    return f % 2 === 0 ? f : f + 1;
+  }
+
+  // the start of a scenario as the page makes it (same as stepper_reference.setup)
+  function setup(g, scenario, weight, seed, warmTime) {
+    const mid = centre(g);
+    const dist = bfs(g, mid);
+    const h = exitDistance(g, dist);
+    if (warmTime === undefined || warmTime === null) warmTime = WARM_FACTOR * h * h;
+    let s, a = -1, b = -1;
+    if (scenario === "PAIR") {
+      s = new Stepper(g, 2, seed);
+      const q = Math.max(1, roundHalfEven(h / 4));
+      a = s.addObject(pick(g, dist, q, false), 0, -1);
+      b = s.addObject(pick(g, dist, q, true), 1, -1);
+    } else {
+      s = new Stepper(g, 1, seed);
+      for (let i = 0; i < weight; i++) s.addObject(mid, 0, -1);
+    }
+    while (s.time < warmTime) if (s.step() === null) break;
+    s.warmEvents = s.events;
+    s.warmTime = s.time;
+    if (scenario === "PAIR") {
+      s.setEats(a, 1);
+      s.setEats(b, 0);
+    } else if (scenario === "FALL") {
+      s.addObject(pick(g, dist, Math.max(1, roundHalfEven(h / 2)), true), -1, 0);
+    } else {
+      const lo = Math.max(1, roundHalfEven(h / 4)), hi = roundHalfEven(0.8 * h);
+      const cand = [];
+      for (let v = 0; v < g.n; v++) if (dist[v] >= lo && dist[v] <= hi && !g.exit[v]) cand.push(v);
+      const place = new Rng((seed ^ 0x5bd1e995) >>> 0);
+      const m = Math.min(DUST_BODIES, cand.length);
+      for (let i = 0; i < m; i++) {
+        const j = place.below(cand.length);
+        s.addObject(cand[j], -1, 0);
+        cand[j] = cand[cand.length - 1];
+        cand.pop();
+      }
+    }
+    s.events = 0;
+    s.time = 0;
+    s.resetField();
+    s.mid = mid;
+    s.exitSteps = h;
+    return s;
+  }
+
+  const api = {
+    EMIT, HOP, LEAVE, FALL, NAMES, SIZES, DUST_BODIES, WARM_FACTOR,
+    Rng, Stepper, grid, triangles, randomGraph, makeGraph, bfs, centre, pick, setup, roundHalfEven,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.GravityStepper = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+// The controls and drawing of gravity_on_a_graph.html (put into the page by build_stepper.py).
+// Every model fact comes from stepper_engine.js; this file only draws and counts what it shows.
+(function () {
+  "use strict";
+  const E = window.GravityStepper;
+  const $ = (id) => document.getElementById(id);
+
+  // ------------------------------------------------------------------ rules in words
+
+  const SINGLE = [
+    ["EMIT", "{{m,m,m}}", "{{m,m,m},{m}}", "the mass makes a token on its node"],
+    ["HOP", "{{x},{x,y}}", "{{y},{x,y}}", "a token moves along one arrow to a neighbour"],
+    ["LEAVE", "{{w,w,w,w,w},{w}}", "{{w,w,w,w,w}}", "a token on an exit node is deleted"],
+    ["FALL", "{{b,b,b,b},{b,y},{y}}", "{{y,y,y,y},{b,y}}", "the body steps to a neighbour that holds a token, and uses that token up"],
+  ];
+  // [rule][kind]; for FALL the kind is the kind of token used up
+  const PAIR = [
+    [["EMIT_A", "{{a,a,a}}", "{{a,a,a},{a}}", "mass A makes an A-token on its node"],
+     ["EMIT_B", "{{b,b,b,b}}", "{{b,b,b,b},{b,b,b,b,b,b}}", "mass B makes a B-token on its node"]],
+    [["HOP_A", "{{x},{x,y}}", "{{y},{x,y}}", "an A-token moves along one arrow"],
+     ["HOP_B", "{{x,x,x,x,x,x},{x,y}}", "{{y,y,y,y,y,y},{x,y}}", "a B-token moves along one arrow"]],
+    [["LEAVE_A", "{{w,w,w,w,w},{w}}", "{{w,w,w,w,w}}", "an A-token on an exit node is deleted"],
+     ["LEAVE_B", "{{w,w,w,w,w},{w,w,w,w,w,w}}", "{{w,w,w,w,w}}", "a B-token on an exit node is deleted"]],
+    [["FALL_B", "{{b,b,b,b},{b,y},{y}}", "{{y,y,y,y},{b,y}}", "mass B steps to a neighbour that holds an A-token, and uses it up"],
+     ["FALL_A", "{{a,a,a},{a,y},{y,y,y,y,y,y}}", "{{y,y,y},{a,y}}", "mass A steps to a neighbour that holds a B-token, and uses it up"]],
+  ];
+
+  // ------------------------------------------------------------------ colours
+
+  const C = {
+    edge: "#2a3139", node: "#5a636e", exit: "#9b87e0", mass: "#ff8c42", massRim: "#ffe0c8",
+    body: "#3fe0bd", bodyRim: "#e2fff6", b: "#5aa9ff", bRim: "#dcecff", mark: "#ff4f9a",
+    tokA: ["#a8842f", "#d4a63c", "#f2c653", "#ffe69a"],
+    tokB: ["#4f82c4", "#5c97dc", "#78b2ff", "#bcdbff"],
+    field: ["#18202b", "#1d3550", "#21506f", "#2a6c86", "#468a8f", "#74a389", "#b0bc72", "#f0d35c"],
+  };
+
+  function fieldColour(f) {
+    const p = C.field;
+    const x = Math.max(0, Math.min(1, f)) * (p.length - 1);
+    const i = Math.min(p.length - 2, Math.floor(x));
+    const t = x - i;
+    const a = parseInt(p[i].slice(1), 16), b = parseInt(p[i + 1].slice(1), 16);
+    const mix = (sh) => Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t);
+    return `rgb(${mix(16)},${mix(8)},${mix(0)})`;
+  }
+
+  // ------------------------------------------------------------------ state
+
+  const ui = { scenario: "FALL", graph: "GRID", size: "M", weight: 16, seed: 1, speed: 10000, tap: "body", grow: true, field: false };
+  // default speeds: the fall, the dust's drift and the pair's meeting take about 5 to 30 s
+  const ZOOM_NUMBERS = 36; // pixels between neighbours from which counts are written
+  const SPEED_OF = { FALL: 10000, DUST: 100000, PAIR: 30000 };
+  const graphs = new Map();
+  let g = null, s = null, distMass = null, fieldBuf = null;
+  let view = { scale: 1, ox: 0, oy: 0 };
+  let mark = null; // the last single event
+  let batch = null; // {events, time, tally}
+  let totals = [0, 0, 0, 0];
+  let chart = [];
+  let playing = false, playTally = null, playStart = 0, lastFrame = 0, budget = 0;
+  let staticKey = "", staticCanvas = null;
+
+  const view$ = $("view"), ctx = view$.getContext("2d");
+  const chart$ = $("chart"), cctx = chart$.getContext("2d");
+  let W = 300, H = 300, dpr = 1;
+
+  function getGraph() {
+    const key = ui.graph + ui.size + (ui.graph === "RANDOM" ? ":" + ui.seed : "");
+    if (!graphs.has(key)) {
+      if (graphs.size > 6) graphs.clear();
+      graphs.set(key, E.makeGraph(ui.graph, ui.size, ui.seed));
+    }
+    return graphs.get(key);
+  }
+
+  function bodies() {
+    const out = [];
+    for (let o = 0; o < s.objNode.length; o++) if (s.objEats[o] >= 0 && s.objEmits[o] < 0) out.push(o);
+    return out;
+  }
+
+  function massNode() {
+    return s.objNode[s.emitters[0]];
+  }
+
+  function distance() {
+    if (ui.scenario === "PAIR") return E.bfs(g, s.objNode[0])[s.objNode[1]];
+    const bs = bodies();
+    if (bs.length === 0) return 0;
+    let sum = 0;
+    for (const o of bs) sum += distMass[s.objNode[o]];
+    return sum / bs.length;
+  }
+
+  function addPoint() {
+    const p = [s.time, distance()];
+    const last = chart[chart.length - 1];
+    if (last && last[0] === p[0] && last[1] === p[1]) return;
+    chart.push(p);
+    if (chart.length > 3000) chart = chart.filter((_, i) => i % 2 === 0 || i === chart.length - 1);
+  }
+
+  // ------------------------------------------------------------------ building
+
+  function rebuild(refit) {
+    stop();
+    $("status").textContent = "making the graph and growing the field…";
+    setTimeout(() => {
+      const before = g;
+      g = getGraph();
+      const t0 = performance.now();
+      s = E.setup(g, ui.scenario, ui.weight, ui.seed, ui.grow ? null : 0);
+      const took = performance.now() - t0;
+      distMass = E.bfs(g, massNode());
+      fieldBuf = new Float64Array(g.n);
+      mark = null;
+      batch = null;
+      totals = [0, 0, 0, 0];
+      chart = [];
+      addPoint();
+      if (refit || before !== g) fit();
+      const grown = s.warmEvents > 0
+        ? `Field grown first: ${fmt(s.warmTime, 0)} units of time, ${s.warmEvents.toLocaleString("en")} events (EMIT, HOP, LEAVE only; ${Math.round(took)} ms).`
+        : "The field starts empty.";
+      $("status").textContent = `${g.n.toLocaleString("en")} nodes, seed ${ui.seed}. ${grown}`;
+      $("eventtext").innerHTML = '<span class="hint">Nothing has happened yet. Press "1 event".</span>';
+      draw();
+      update();
+      window.gravityPage.builds += 1;
+      window.gravityPage.setupMs = took;
+    }, 20);
+  }
+
+  function fmt(x, d) {
+    return x.toLocaleString("en", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  // ------------------------------------------------------------------ stepping
+
+  function doEvents(n) {
+    const tally = [0, 0, 0, 0];
+    const t0 = s.time;
+    let last = null;
+    if (n === 1) {
+      last = s.step();
+      if (last) tally[last[0]]++;
+    } else {
+      s.run(n, tally);
+    }
+    finish(tally, s.time - t0, last);
+  }
+
+  function doTime(dt) {
+    const tally = [0, 0, 0, 0];
+    const t0 = s.time;
+    s.runUntil(t0 + dt, 2e8, tally);
+    finish(tally, s.time - t0, null);
+  }
+
+  function finish(tally, dt, last) {
+    for (let i = 0; i < 4; i++) totals[i] += tally[i];
+    const n = tally[0] + tally[1] + tally[2] + tally[3];
+    if (last && n === 1) {
+      mark = last;
+      batch = null;
+    } else {
+      mark = null;
+      batch = { events: n, time: dt, tally };
+    }
+    addPoint();
+    showEvent();
+    draw();
+    update();
+  }
+
+  function ruleOf(rule, kind) {
+    if (ui.scenario !== "PAIR") return SINGLE[rule];
+    return PAIR[rule][kind]; // FALL: kind = the kind of token used up
+  }
+
+  function showEvent() {
+    const el = $("eventtext");
+    if (mark) {
+      const [rule, kind, a, b] = mark;
+      const [name, before, after, words] = ruleOf(rule, kind);
+      let where;
+      if (rule === E.HOP) where = `token from node ${a} to node ${b}`;
+      else if (rule === E.FALL) where = `from node ${a} to node ${b}`;
+      else where = `at node ${a}`;
+      el.innerHTML = `<div><span class="name">${name}</span>: ${words}; ${where}.</div>` +
+        `<div class="ruletext">BEFORE ${before}<br>AFTER&nbsp; ${after}</div>` +
+        `<div class="hint">Marked on the graph${rule === E.HOP || rule === E.FALL ? " with the arrow used" : ""}.</div>`;
+    } else if (batch) {
+      const names = ui.scenario === "PAIR" ? ["EMIT", "HOP", "LEAVE", "FALL"] : SINGLE.map((r) => r[0]);
+      const parts = names.map((nm, i) => `${nm} ${batch.tally[i].toLocaleString("en")}`).join(", ");
+      el.innerHTML = `<div><span class="name">${batch.events.toLocaleString("en")} events</span> in ${fmt(batch.time, 2)} units of time.</div>` +
+        `<div>${parts}</div><div class="hint">Too many to mark one by one; press "1 event" to see a single rule.</div>`;
+    }
+  }
+
+  // ------------------------------------------------------------------ play
+
+  function play() {
+    if (playing) { stop(); return; }
+    playing = true;
+    $("play").textContent = "STOP";
+    $("play").classList.add("on");
+    playTally = [0, 0, 0, 0];
+    playStart = s.time;
+    lastFrame = performance.now();
+    budget = 0;
+    requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    $("play").textContent = "PLAY";
+    $("play").classList.remove("on");
+  }
+
+  function frame(ts) {
+    if (!playing) return;
+    const dt = Math.min(0.1, Math.max(0, (ts - lastFrame) / 1000));
+    lastFrame = ts;
+    budget += ui.speed * dt;
+    let n = Math.floor(budget);
+    budget -= n;
+    let last = null;
+    const t0 = performance.now();
+    const tally = [0, 0, 0, 0];
+    if (ui.speed <= 20) {
+      for (let i = 0; i < n; i++) { last = s.step(); if (last) tally[last[0]]++; }
+    } else {
+      while (n > 0) {
+        const k = Math.min(n, 20000);
+        s.run(k, tally);
+        n -= k;
+        if (performance.now() - t0 > 14) { budget = 0; break; }
+      }
+    }
+    const done = tally[0] + tally[1] + tally[2] + tally[3];
+    if (done > 0) {
+      for (let i = 0; i < 4; i++) { totals[i] += tally[i]; playTally[i] += tally[i]; }
+      if (ui.speed <= 20 && last) { mark = last; batch = null; }
+      else { mark = null; batch = { events: playTally.reduce((a, b) => a + b, 0), time: s.time - playStart, tally: playTally }; }
+      addPoint();
+      showEvent();
+      draw();
+      update();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ------------------------------------------------------------------ drawing
+
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    const stage = view$.parentElement;
+    const w = Math.max(200, stage.clientWidth - 16);
+    const h = Math.min(w, Math.max(280, Math.round(window.innerHeight * 0.82)));
+    if (w === W && h === H && view$.width === Math.round(w * dpr)) return false;
+    W = w; H = h;
+    view$.style.height = h + "px";
+    view$.width = Math.round(w * dpr);
+    view$.height = Math.round(h * dpr);
+    const cw = chart$.clientWidth || 300;
+    chart$.width = Math.round(cw * dpr);
+    chart$.height = Math.round(150 * dpr);
+    return true;
+  }
+
+  function fit() {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (let v = 0; v < g.n; v++) {
+      if (g.x[v] < x0) x0 = g.x[v]; if (g.x[v] > x1) x1 = g.x[v];
+      if (g.y[v] < y0) y0 = g.y[v]; if (g.y[v] > y1) y1 = g.y[v];
+    }
+    const pad = 14;
+    const scale = Math.min((W - 2 * pad) / Math.max(1, x1 - x0), (H - 2 * pad) / Math.max(1, y1 - y0));
+    view = { scale, ox: W / 2 - ((x0 + x1) / 2) * scale, oy: H / 2 - ((y0 + y1) / 2) * scale };
+  }
+
+  function zoomAt(f, px, py) {
+    const scale = Math.max(0.5, Math.min(200, view.scale * f));
+    const k = scale / view.scale;
+    view = { scale, ox: px - (px - view.ox) * k, oy: py - (py - view.oy) * k };
+    draw();
+  }
+
+  const sx = (v) => g.x[v] * view.scale + view.ox;
+  const sy = (v) => g.y[v] * view.scale + view.oy;
+
+  function drawStatic() {
+    const key = `${W}x${H}x${dpr}:${view.scale}:${view.ox}:${view.oy}:${g.kind}${g.n}:${ui.seed}`;
+    if (key === staticKey && staticCanvas) return staticCanvas;
+    if (!staticCanvas) staticCanvas = document.createElement("canvas");
+    staticCanvas.width = view$.width;
+    staticCanvas.height = view$.height;
+    const c = staticCanvas.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = "#111418";
+    c.fillRect(0, 0, W, H);
+    const sc = view.scale;
+    c.strokeStyle = C.edge;
+    c.lineWidth = sc > 30 ? 1.5 : 1;
+    c.beginPath();
+    for (let v = 0; v < g.n; v++) {
+      const x = sx(v), y = sy(v);
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+        const u = g.nbr[p];
+        if (u < v) continue;
+        c.moveTo(x, y);
+        c.lineTo(sx(u), sy(u));
+      }
+    }
+    c.stroke();
+    const r = Math.max(0.7, Math.min(3.5, sc * 0.12));
+    c.fillStyle = C.node;
+    c.beginPath();
+    for (let v = 0; v < g.n; v++) {
+      if (g.exit[v]) continue;
+      c.moveTo(sx(v) + r, sy(v));
+      c.arc(sx(v), sy(v), r, 0, 6.2832);
+    }
+    c.fill();
+    // exit nodes: small violet squares (tokens are round and amber)
+    const re = Math.max(1.3, Math.min(4.5, sc * 0.16));
+    c.fillStyle = C.exit;
+    c.beginPath();
+    for (let v = 0; v < g.n; v++) if (g.exit[v]) c.rect(sx(v) - re, sy(v) - re, 2 * re, 2 * re);
+    c.fill();
+    staticKey = key;
+    return staticCanvas;
+  }
+
+  function step4(n) {
+    return n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3;
+  }
+
+  function draw() {
+    if (!g || !s) return;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(drawStatic(), 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sc = view.scale;
+    const inView = (v) => { const x = sx(v), y = sy(v); return x > -20 && x < W + 20 && y > -20 && y < H + 20; };
+    if (ui.field) {
+      s.field(fieldBuf);
+      let max = 0;
+      for (let v = 0; v < g.n; v++) if (fieldBuf[v] > max) max = fieldBuf[v];
+      const lm = Math.log1p(max);
+      const r = Math.max(1.3, sc * 0.45);
+      for (let v = 0; v < g.n; v++) {
+        if (!inView(v)) continue;
+        ctx.fillStyle = fieldColour(lm > 0 ? Math.log1p(fieldBuf[v]) / lm : 0);
+        if (r < 3) ctx.fillRect(sx(v) - r, sy(v) - r, 2 * r, 2 * r);
+        else { ctx.beginPath(); ctx.arc(sx(v), sy(v), r, 0, 6.2832); ctx.fill(); }
+      }
+      $("fk1").textContent = fmt(max, max < 10 ? 2 : 1);
+    } else {
+      const showNum = sc >= ZOOM_NUMBERS;
+      for (let k = 0; k < s.kinds; k++) {
+        const cnt = s.cnt[k], pal = k === 0 ? C.tokA : C.tokB;
+        const base = showNum ? sc * 0.24 : Math.max(1.3, Math.min(9, sc * 0.2));
+        const off = s.kinds > 1 ? (k === 0 ? -0.18 : 0.18) * sc : 0;
+        for (let v = 0; v < g.n; v++) {
+          const n = cnt[v];
+          if (n === 0 || !inView(v)) continue;
+          const st = step4(n);
+          const r = showNum ? base : base * [1, 1.3, 1.6, 1.9][st];
+          const x = sx(v) + off, y = sy(v) - off;
+          ctx.fillStyle = pal[st];
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, 6.2832);
+          ctx.fill();
+          if (showNum) {
+            ctx.fillStyle = "#15181c";
+            ctx.font = `${Math.round(Math.min(16, r * 1.2))}px system-ui, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(String(n), x, y + 0.5);
+          }
+        }
+      }
+    }
+    // objects
+    const at = new Map();
+    for (let o = 0; o < s.objNode.length; o++) {
+      const v = s.objNode[o];
+      let kind;
+      if (ui.scenario === "PAIR") kind = o === 0 ? "A" : "B";
+      else kind = s.objEmits[o] === 0 ? "mass" : "body";
+      const key = kind + ":" + v;
+      at.set(key, (at.get(key) || 0) + 1);
+    }
+    for (const [key, n] of at) {
+      const [kind, vs] = key.split(":");
+      const v = +vs;
+      const x = sx(v), y = sy(v);
+      const isMass = kind !== "body";
+      const fill = kind === "B" ? C.b : isMass ? C.mass : C.body;
+      if (sc >= ZOOM_NUMBERS) {
+        // zoomed in: an outline around the node, so the tokens on it stay readable
+        const r = sc * 0.4;
+        ctx.strokeStyle = fill;
+        ctx.lineWidth = Math.max(3, sc * 0.07);
+        ctx.beginPath();
+        if (kind === "body") ctx.rect(x - r, y - r, 2 * r, 2 * r);
+        else ctx.arc(x, y, r, 0, 6.2832);
+        ctx.stroke();
+        const label = kind === "mass" ? `mass ×${n}` : kind === "body" ? (n > 1 ? `${n} bodies` : "body") : `mass ${kind}`;
+        ctx.fillStyle = fill;
+        ctx.font = `bold ${Math.round(Math.min(15, sc * 0.18))}px system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(label, x, y + r + ctx.lineWidth + 2);
+        continue;
+      }
+      const r = isMass ? Math.max(5.5, sc * 0.42) : Math.max(4.5, sc * 0.34);
+      ctx.fillStyle = fill;
+      ctx.strokeStyle = kind === "B" ? C.bRim : isMass ? C.massRim : C.bodyRim;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      if (kind === "body") ctx.rect(x - r, y - r, 2 * r, 2 * r);
+      else ctx.arc(x, y, r, 0, 6.2832);
+      ctx.fill();
+      ctx.stroke();
+      if (sc >= 14 && (n > 1 || kind === "A" || kind === "B")) {
+        ctx.fillStyle = "#101316";
+        ctx.font = `bold ${Math.round(Math.min(14, r * 0.95))}px system-ui, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(kind === "A" || kind === "B" ? kind : String(n), x, y + 0.5);
+      }
+    }
+    if (mark) drawMark();
+  }
+
+  function drawMark() {
+    const [, , a, b] = mark;
+    const sc = view.scale;
+    const r = Math.max(6, sc * 0.42);
+    ctx.strokeStyle = C.mark;
+    ctx.fillStyle = C.mark;
+    ctx.lineWidth = 2;
+    const ring = (v) => { ctx.beginPath(); ctx.arc(sx(v), sy(v), r, 0, 6.2832); ctx.stroke(); };
+    ring(a);
+    if (b >= 0) {
+      ring(b);
+      const x0 = sx(a), y0 = sy(a), x1 = sx(b), y1 = sy(b);
+      const d = Math.hypot(x1 - x0, y1 - y0) || 1;
+      const ux = (x1 - x0) / d, uy = (y1 - y0) / d;
+      const sx0 = x0, sy0 = y0, ex = x1 - ux * r, ey = y1 - uy * r; // from the centre of a to the ring of b
+      if (Math.hypot(ex - sx0, ey - sy0) > 2) {
+        ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.lineTo(ex, ey); ctx.stroke();
+        const h = Math.min(8, Math.max(5, sc * 0.2));
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - ux * h - uy * h * 0.6, ey - uy * h + ux * h * 0.6);
+        ctx.lineTo(ex - ux * h + uy * h * 0.6, ey - uy * h - ux * h * 0.6);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ readouts
+
+  function update() {
+    if (!s) return;
+    const m = s.matchCounts();
+    const pair = ui.scenario === "PAIR";
+    const both = (arr) => (pair ? `A ${arr[0].toLocaleString("en")} · B ${arr[1].toLocaleString("en")}` : arr[0].toLocaleString("en"));
+    const fallBoth = pair ? `A ${m.FALL[1]} · B ${m.FALL[0]}` : String(m.FALL[0]);
+    const rows = [
+      ["events so far", s.events.toLocaleString("en")],
+      ["model time", fmt(s.time, s.time < 100 ? 2 : 1)],
+      ["tokens now", pair ? `A ${s.ntok[0]} · B ${s.ntok[1]}` : s.tokens().toLocaleString("en")],
+      ["<b>matches now</b> (what could happen next)", (s.matches()).toLocaleString("en")],
+      ["&nbsp; EMIT", both(m.EMIT)],
+      ["&nbsp; HOP", both(m.HOP)],
+      ["&nbsp; LEAVE", both(m.LEAVE)],
+      ["&nbsp; FALL", fallBoth],
+    ];
+    const d = distance();
+    if (ui.scenario === "FALL") {
+      rows.push(["body to mass (steps of the graph)", String(d)]);
+      rows.push(["moves of the body so far", totals[E.FALL].toLocaleString("en")]);
+    } else if (ui.scenario === "DUST") {
+      const bs = bodies();
+      let home = 0;
+      for (const o of bs) if (distMass[s.objNode[o]] <= 1) home++;
+      rows.push(["bodies", String(bs.length)]);
+      rows.push(["mean distance to the mass (steps)", fmt(d, 2)]);
+      rows.push(["bodies at the mass or next to it", String(home)]);
+    } else {
+      rows.push(["A to B (steps of the graph)", String(d)]);
+      rows.push(["moves of the two masses so far", totals[E.FALL].toLocaleString("en")]);
+    }
+    $("read").innerHTML = rows.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+    $("chartlabel").textContent = ui.scenario === "DUST" ? "mean distance against model time" : ui.scenario === "PAIR" ? "distance A to B against model time" : "distance body to mass against model time";
+    drawChart();
+  }
+
+  function drawChart() {
+    const cw = chart$.clientWidth || 300, ch = 150;
+    if (chart$.width !== Math.round(cw * dpr)) { chart$.width = Math.round(cw * dpr); chart$.height = Math.round(ch * dpr); }
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cctx.fillStyle = "#1d2127";
+    cctx.fillRect(0, 0, cw, ch);
+    const l = 34, r = 10, t = 8, b = 22;
+    let tmax = 1, dmax = 1;
+    for (const [tt, dd] of chart) { if (tt > tmax) tmax = tt; if (dd > dmax) dmax = dd; }
+    dmax = Math.ceil(dmax);
+    const px = (tt) => l + (tt / tmax) * (cw - l - r);
+    const py = (dd) => t + (1 - dd / dmax) * (ch - t - b);
+    cctx.strokeStyle = "#333a43";
+    cctx.lineWidth = 1;
+    cctx.beginPath();
+    for (const dd of [0, dmax / 2, dmax]) { cctx.moveTo(l, py(dd)); cctx.lineTo(cw - r, py(dd)); }
+    cctx.stroke();
+    cctx.fillStyle = "#9aa3ad";
+    cctx.font = "11px system-ui, sans-serif";
+    cctx.textAlign = "right";
+    cctx.textBaseline = "middle";
+    for (const dd of [0, dmax / 2, dmax]) cctx.fillText(fmt(dd, dd % 1 ? 1 : 0), l - 5, py(dd));
+    cctx.textAlign = "left";
+    cctx.textBaseline = "alphabetic";
+    cctx.fillText("0", l, ch - 6);
+    cctx.textAlign = "right";
+    cctx.fillText(`${fmt(tmax, tmax < 10 ? 2 : 0)} units of time`, cw - r, ch - 6);
+    cctx.strokeStyle = ui.scenario === "PAIR" ? C.b : C.body;
+    cctx.lineWidth = 1.5;
+    cctx.beginPath();
+    chart.forEach(([tt, dd], i) => { if (i) cctx.lineTo(px(tt), py(dd)); else cctx.moveTo(px(tt), py(dd)); });
+    cctx.stroke();
+  }
+
+  function legend() {
+    const dot = (fill, r, rim, square) => `<svg width="18" height="18" viewBox="0 0 18 18">${square ? `<rect x="${9 - r}" y="${9 - r}" width="${2 * r}" height="${2 * r}" fill="${fill}" stroke="${rim || "none"}" stroke-width="1.5"/>` : `<circle cx="9" cy="9" r="${r}" fill="${fill}" stroke="${rim || "none"}" stroke-width="1.5"/>`}</svg>`;
+    const ring = `<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="${C.mark}" stroke-width="2"/></svg>`;
+    const items = [[dot(C.node, 2.5), "node"], [dot(C.exit, 3, null, true), "exit node"]];
+    if (ui.scenario === "PAIR") {
+      items.push([dot(C.mass, 7, C.massRim), "mass A"], [dot(C.tokA[0], 3) + dot(C.tokA[3], 5.5), "A-tokens (1, 8 or more)"]);
+      items.push([dot(C.b, 7, C.bRim), "mass B"], [dot(C.tokB[0], 3) + dot(C.tokB[3], 5.5), "B-tokens"]);
+    } else {
+      items.push([dot(C.mass, 7, C.massRim), "mass"], [dot(C.body, 5.5, C.bodyRim, true), ui.scenario === "DUST" ? "bodies" : "body"]);
+      items.push([dot(C.tokA[0], 3) + dot(C.tokA[3], 5.5), "tokens (1, 8 or more on a node)"]);
+    }
+    items.push([ring, "the last event"]);
+    $("legend").innerHTML = items.map(([svg, t]) => `<span>${svg}${t}</span>`).join("");
+  }
+
+  // ------------------------------------------------------------------ controls
+
+  function setRow(id, value) {
+    for (const b of $(id).querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === String(value));
+  }
+
+  function setLamp(id, on) {
+    $(id).classList.toggle("lit", on);
+    $(id).setAttribute("aria-pressed", on ? "true" : "false");
+  }
+
+  function syncControls() {
+    setRow("scenario", ui.scenario);
+    setRow("graph", ui.graph);
+    setRow("size", ui.size);
+    setRow("weight", ui.weight);
+    setRow("speed", ui.speed);
+    setRow("tap", ui.tap);
+    setLamp("grow", ui.grow);
+    setLamp("fieldlamp", ui.field);
+    const pair = ui.scenario === "PAIR";
+    for (const b of $("weight").querySelectorAll("button")) b.disabled = pair;
+    $("weightlabel").textContent = pair ? "mass weight (PAIR: one relation per mass)" : "mass weight (mass relations on its node)";
+    const [t0, t1] = pair ? ["MASS A", "MASS B"] : ui.scenario === "DUST" ? ["ADD BODY", "MASS"] : ["BODY", "MASS"];
+    const tb = $("tap").querySelectorAll("button");
+    tb[0].textContent = t0;
+    tb[1].textContent = t1;
+    $("taphint").textContent = "Drag to move, wheel or pinch to zoom; tap a node (while stopped) to " +
+      (pair ? (ui.tap === "body" ? "move mass A there." : "move mass B there.") : ui.tap === "mass" ? "move the mass there." : ui.scenario === "DUST" ? "add a body there." : "put the body there.");
+    $("fieldkey").style.display = ui.field ? "flex" : "none";
+    legend();
+  }
+
+  function rowClick(id, fn) {
+    $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.disabled) return;
+      fn(b.dataset.v, b);
+    });
+  }
+
+  rowClick("scenario", (v) => { ui.scenario = v; ui.speed = SPEED_OF[v]; ui.tap = "body"; syncControls(); rebuild(false); });
+  rowClick("graph", (v) => { ui.graph = v; syncControls(); rebuild(true); });
+  rowClick("size", (v) => { ui.size = v; syncControls(); rebuild(true); });
+  rowClick("weight", (v) => { ui.weight = +v; syncControls(); rebuild(false); });
+  rowClick("speed", (v) => { ui.speed = +v; budget = 0; syncControls(); });
+  rowClick("tap", (v) => { ui.tap = v; syncControls(); });
+  rowClick("steps", (_, b) => {
+    stop();
+    const n = b.dataset.n;
+    if (n === "e1") doEvents(1);
+    else if (n === "e100") doEvents(100);
+    else if (n === "t1") doTime(1);
+    else doTime(10);
+  });
+  $("reset").addEventListener("click", () => rebuild(false));
+  $("newseed").addEventListener("click", () => { ui.seed += 1; rebuild(ui.graph === "RANDOM"); });
+  $("grow").addEventListener("click", () => { ui.grow = !ui.grow; syncControls(); rebuild(false); });
+  $("fieldlamp").addEventListener("click", () => { ui.field = !ui.field; syncControls(); draw(); });
+  $("play").addEventListener("click", play);
+  $("zin").addEventListener("click", () => zoomAt(1.5, W / 2, H / 2));
+  $("zout").addEventListener("click", () => zoomAt(1 / 1.5, W / 2, H / 2));
+  $("zall").addEventListener("click", () => { fit(); draw(); });
+
+  // ------------------------------------------------------------------ pointer
+
+  const pointers = new Map();
+  let drag = null, pinch = null;
+
+  function local(e) {
+    const rect = view$.getBoundingClientRect();
+    return [e.clientX - rect.left, e.clientY - rect.top];
+  }
+
+  view$.addEventListener("pointerdown", (e) => {
+    view$.setPointerCapture(e.pointerId);
+    const [x, y] = local(e);
+    pointers.set(e.pointerId, [x, y]);
+    if (pointers.size === 1) drag = { x, y, ox: view.ox, oy: view.oy, moved: false, t: performance.now() };
+    else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, scale: view.scale };
+      if (drag) drag.moved = true;
+    }
+  });
+  view$.addEventListener("pointermove", (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    const [x, y] = local(e);
+    pointers.set(e.pointerId, [x, y]);
+    if (pointers.size === 2 && pinch) {
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+      zoomAt((pinch.scale * d) / pinch.d / view.scale, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    } else if (pointers.size === 1 && drag) {
+      if (Math.hypot(x - drag.x, y - drag.y) > 6) drag.moved = true;
+      if (drag.moved) { view.ox = drag.ox + x - drag.x; view.oy = drag.oy + y - drag.y; draw(); }
+    }
+  });
+  function release(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (pointers.size === 0) {
+      if (drag && !drag.moved && performance.now() - drag.t < 700 && e.type === "pointerup") tap(...local(e));
+      drag = null;
+    } else if (pointers.size === 1) {
+      const [p] = [...pointers.values()];
+      drag = { x: p[0], y: p[1], ox: view.ox, oy: view.oy, moved: true, t: 0 };
+    }
+  }
+  view$.addEventListener("pointerup", release);
+  view$.addEventListener("pointercancel", release);
+  view$.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const [x, y] = local(e);
+    zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, x, y);
+  }, { passive: false });
+
+  function tap(x, y) {
+    if (playing) { $("status").textContent = "Stop first, then tap a node."; return; }
+    let best = -1, bd = Infinity;
+    for (let v = 0; v < g.n; v++) {
+      const d = Math.hypot(sx(v) - x, sy(v) - y);
+      if (d < bd) { bd = d; best = v; }
+    }
+    if (best < 0 || bd > Math.max(14, view.scale)) return;
+    if (ui.scenario === "PAIR") s.moveObject(ui.tap === "body" ? 0 : 1, best);
+    else if (ui.tap === "mass") {
+      for (const o of s.emitters) s.moveObject(o, best);
+      distMass = E.bfs(g, best);
+    } else if (ui.scenario === "DUST") {
+      if (bodies().length < 60) s.addObject(best, -1, 0);
+    } else s.moveObject(bodies()[0], best);
+    mark = null;
+    batch = null;
+    $("eventtext").innerHTML = `<span class="hint">Moved by hand to node ${best} (not an event of the rules).</span>`;
+    addPoint();
+    draw();
+    update();
+  }
+
+  // ------------------------------------------------------------------ start
+
+  function drawFieldBar() {
+    const c = $("fieldbar").getContext("2d");
+    for (let i = 0; i < 140; i++) { c.fillStyle = fieldColour(i / 139); c.fillRect(i, 0, 1, 10); }
+  }
+
+  let lastWidth = 0;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    if (resize() && g) { fit(); draw(); update(); }
+  });
+
+  // for check_stepper_page.py
+  window.gravityPage = {
+    builds: 0,
+    setupMs: 0,
+    stepper: () => s,
+    distance: () => distance(),
+    bench(n) {
+      const t0 = performance.now();
+      const done = s.run(n);
+      const ms = performance.now() - t0;
+      addPoint(); draw(); update();
+      return { events: done, ms };
+    },
+  };
+
+  lastWidth = window.innerWidth;
+  drawFieldBar();
+  resize();
+  syncControls();
+  rebuild(true);
+})();
+
+</script>
+</body>
+</html>
