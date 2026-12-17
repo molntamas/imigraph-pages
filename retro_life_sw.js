@@ -1,6 +1,6 @@
-// The service worker of Retro Life as an installed app (a Progressive Web App; round 57).
-// Not part of the page: `retro_game.webapp` writes it beside the page as retro_life_sw.js, and
-// app-browser.js registers it only where the page is served over http(s) (never from a file).
+// The service worker of Retro Life as an installed app (a Progressive Web App). Not part of the
+// page: `retro_game.webapp` writes it beside the page as retro_life_sw.js, and app-browser.js
+// registers it only where the page is served over http(s) (never from a file).
 //
 // What it does: it answers the requests for the app's own files (the page and the files beside it,
 // FILES) from the network first, and keeps a copy of each answer; only when the network does not
