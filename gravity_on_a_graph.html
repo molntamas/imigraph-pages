@@ -74,31 +74,335 @@ table.read td:last-child { text-align: right; font-variant-numeric: tabular-nums
 .rules dt { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.85rem; overflow-wrap: anywhere; margin-top: 0.6em; }
 .rules dd { margin: 0 0 0.2em 1.2em; }
 @media (max-width: 600px) { .wrap { padding: 8px; } h1 { font-size: 1.3rem; } button { font-size: 0.8rem; padding: 7px 2px; } }
+.whatfield { border-left: 3px solid var(--line); padding: 2px 12px; max-width: 46em; margin: 8px 0 4px; font-size: 0.92rem; }
+.whatfield p { margin: 0.35em 0; }
+.kinds { border-collapse: collapse; margin: 8px 0; max-width: 980px; width: 100%; }
+.kinds th, .kinds td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; font-size: 0.9rem; }
+.kinds th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.kinds canvas { display: block; border-radius: 4px; }
+.kinds td.how { min-width: 140px; }
+@media (max-width: 700px) {
+  .kinds thead { display: none; }
+  .kinds tr { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .kinds td { border: 0; padding: 0; }
+  .kinds td.what { grid-column: 1 / -1; }
+}
+.rule { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 6px 10px; align-items: center; margin: 10px 0; max-width: 980px; }
+.rule .to { color: var(--muted); font-size: 1.2rem; }
+.rule canvas { display: block; border-radius: 4px; }
+.rule .ruletext { margin: 0 0 4px; }
+@media (max-width: 700px) { .rule { grid-template-columns: auto auto auto; } .rule .words { grid-column: 1 / -1; } }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0; max-width: 1180px; }
+@media (min-width: 900px) { .demo { grid-template-columns: minmax(0, 700px) minmax(0, 1fr); } }
+.dpics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 520px) { .dpics { grid-template-columns: 1fr; } }
+.dpics figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px; min-width: 0; }
+.dpics figcaption { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.dpics canvas { display: block; margin: 0 auto; }
+.removed { color: #ff4f9a; text-decoration: line-through; }
+.pinkword { color: #ff4f9a; font-weight: 600; }
+.added { color: #8be04f; font-weight: 600; }
+.kept { color: #ffffff; font-weight: 600; }
+.swatch { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; vertical-align: -0.1em; margin-right: 3px; }
+#dbag { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.78rem; overflow-wrap: anywhere; }
+#dbag div { margin: 2px 0; }
+#dbag b { font-family: system-ui, sans-serif; color: var(--muted); font-weight: 600; }
+#dtext { font-size: 0.9rem; min-height: 7.5em; }
+#dmatches { font-size: 0.9rem; margin-top: 6px; }
+.layoutwhy { margin-top: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="text">
 <h1>Gravity on a graph: step through the rules</h1>
-<p class="lead">A graph of nodes and edges is the space; local rules on it make things fall. Two
-models of the research, to step through tick by tick or to play. Nothing moves until you press a
-button.</p>
+<p class="lead">A graph of nodes and links is the space; local rules on it make things fall. Two
+models of the research, to step through one event at a time or to play. Nothing moves until you
+press a button.</p>
 <div class="limit" id="biglimit">
 <p><strong>The big limit: this is not yet a graph that simulates gravity.</strong> Neither model
 does the whole thing.</p>
+<p><strong>TOKENS</strong> (shown first) is all graph: the space, the mass, the body and the
+little tokens are all relations of one hypergraph, changed only by four rewriting rules. But a
+body there has no speed: it drifts to the mass with jitter and cannot orbit.</p>
 <p><strong>FIELD</strong> shows orbits, but only the pull is a graph rule. <strong>The bodies are
 not part of the graph</strong>: each is a point with a place (x, y) and a speed, floating over
 the drawing, and it needs the places of the nodes on the screen to read its pull. A graph has no
 such places, only who is linked to whom.</p>
-<p><strong>TOKENS</strong> is all graph, bodies too, but a body there has no speed: it drifts to
-the mass with jitter and cannot orbit.</p>
 <p>A graph rule that gives a body its speed is the missing step.</p>
 </div>
 <div class="modelrow"><div class="label">model</div>
-<div class="seg" id="model"><button data-v="FIELD">FIELD</button><button data-v="TOKENS">TOKENS</button></div></div>
+<div class="seg" id="model"><button data-v="TOKENS">TOKENS</button><button data-v="FIELD">FIELD</button></div></div>
+<div class="whatfield" id="whatfield">
+<p><strong>The word "field" on this page</strong> means the hill of tokens around the mass: on
+average there are more tokens near the mass than far away (the <em>potential</em>, in physics).
+It is used twice:</p>
+<p>In TOKENS, the lamp <strong>FIELD</strong> is only a way of looking: it colours every node by
+its token count averaged over the time since the last reset. Nothing is stored for it and the
+rules never see it.</p>
+<p>The model <strong>FIELD</strong> is a different simulation: it stores that hill directly, as
+one number on every node, and adds bodies that are points with places and speeds, not parts of
+the graph. It is the smoothed shortcut of TOKENS: much faster, and it can orbit, but it is no
+longer only a graph.</p>
+</div>
 </div>
 
-<div id="mfield">
+<div id="mtokens">
+<div class="text">
+<p class="intro"><strong>TOKENS</strong>: no numbers anywhere, only rewriting rules on a
+hypergraph. A mass makes little <em>tokens</em> that wander over the graph at random; a test body
+steps onto a neighbour that holds a token and uses it up. On average there are more tokens near
+the mass, so the body drifts in. How the graph is written and how each rule works is explained
+under the graph, with a small graph of 9 nodes to step through.</p>
+</div>
+
+<div class="app">
+<div class="stage">
+<canvas id="view" aria-label="the graph with the mass, the body and the tokens"></canvas>
+<div class="tools">
+<div class="seg"><button id="zin" title="zoom in">zoom in</button><button id="zout" title="zoom out">zoom out</button><button id="zall">whole graph</button></div>
+<span class="hint" id="taphint">Drag to move, wheel or pinch to zoom; tap a node (while stopped) to put the body there.</span>
+</div>
+<div class="legend" id="legend"></div>
+<div id="fieldkey"><span>time-averaged tokens per node:</span><span id="fk0">0</span><canvas id="fieldbar" width="140" height="10"></canvas><span id="fk1">1</span></div>
+</div>
+
+<div class="side">
+<div class="box">
+<div class="label">scenario</div>
+<div class="seg" id="scenario"><button data-v="FALL">FALL</button><button data-v="DUST">DUST</button><button data-v="PAIR">PAIR</button></div>
+<div class="label">graph</div>
+<div class="seg" id="graph"><button data-v="GRID">GRID</button><button data-v="TRIANGLES">TRIANGLES</button><button data-v="RANDOM">RANDOM</button></div>
+<div class="label">size (nodes)</div>
+<div class="seg" id="size"><button data-v="XS">XS</button><button data-v="S">S</button><button data-v="M">M</button><button data-v="L">L</button><button data-v="XL">XL</button></div>
+<div class="hint" id="sizenote">XS about 100 nodes, S 400, M 1,700, L 6,500, XL 25,000 (plays at 1M events a second).</div>
+<div class="label">view</div>
+<div class="seg" id="viewrow"><button data-v="PICTURE">PICTURE</button><button data-v="PLAIN">PLAIN GRAPH</button></div>
+<div id="layoutbox" hidden>
+<div class="label">layout (where the nodes are drawn)</div>
+<div class="seg" id="layoutrow"><button data-v="GIVEN">GIVEN PLACES</button><button data-v="LINKS">FROM LINKS</button></div>
+<div class="hint layoutwhy">A graph has no places, only who is linked to whom. FROM LINKS
+places the nodes using nothing but the links: if it still looks like a grid, the grid is in the
+links, not in the drawing.</div>
+<div class="hint" id="layoutnote"></div>
+</div>
+<div class="label" id="weightlabel">mass weight (mass relations on its node)</div>
+<div class="seg" id="weight"><button data-v="1">1</button><button data-v="4">4</button><button data-v="16">16</button></div>
+<div class="label">start</div>
+<div class="row2"><button id="reset">RESET</button><button id="newseed">NEW SEED</button></div>
+<div class="lamprow" style="margin-top:8px"><button class="lamp" id="grow"><i></i>GROW FIELD FIRST</button><button class="lamp" id="fieldlamp"><i></i>FIELD</button></div>
+<div class="hint">The lamp FIELD only colours the nodes by their average tokens; the rules never
+see it.</div>
+<div class="status" id="status"></div>
+</div>
+
+<div class="box">
+<div class="label">step</div>
+<div class="seg" id="steps"><button data-n="e1">1 event</button><button data-n="e100">100 events</button><button data-n="t1">1 unit of time</button><button data-n="t10">10 units of time</button></div>
+<div class="label">play</div>
+<div class="row2"><button id="play">PLAY</button></div>
+<div class="label">speed (events a second)</div>
+<div class="seg" id="speed"><button data-v="1">1</button><button data-v="20">20</button><button data-v="1000">1k</button><button data-v="10000">10k</button><button data-v="30000">30k</button><button data-v="100000">100k</button><button data-v="1000000">1M</button></div>
+<div class="label" id="taplabel">a tap puts</div>
+<div class="seg" id="tap"><button data-v="body">BODY</button><button data-v="mass">MASS</button></div>
+</div>
+
+<div class="box event" id="event"><div class="label">last step</div><div id="eventtext" class="hint">Nothing has happened yet. Press "1 event".</div></div>
+
+<div class="box">
+<table class="read" id="read"></table>
+<div class="label" id="chartlabel">distance against model time</div>
+<canvas id="chart" aria-label="distance against model time"></canvas>
+</div>
+</div>
+</div>
+
+<div class="text">
+<h2 id="relations">What the graph is made of: relations</h2>
+<p>The whole world of TOKENS is one <em>bag of relations</em>. A relation is a short list of
+nodes, written in braces: <code>{4,5}</code> is a list of two nodes, <code>{4}</code> a list of
+one. There are no labels and no numbers stored anywhere: the kinds of relation are told apart by
+their <strong>length</strong> only. Equal relations may be in the bag several times: five tokens
+on node 4 are five copies of <code>{4}</code>. A rule takes some relations out of the bag and
+puts others in; that is all that ever happens.</p>
+<table class="kinds">
+<thead><tr><th>plain graph</th><th>picture</th><th>written</th><th class="what">what it stands for</th></tr></thead>
+<tbody>
+<tr><td><canvas data-plain="edge"></canvas></td><td><canvas data-pic="edge"></canvas></td><td><code>{x,y}</code> and <code>{y,x}</code></td>
+<td class="what"><strong>Arrow</strong> (length 2): x is linked to y. Every link of the space is two arrows, one each way, so a token can hop both ways. The plain graph of the demo draws the two as two thin curves; the big graph draws them as one line with a head at each end. The picture view draws one grey line.</td></tr>
+<tr><td><canvas data-plain="token"></canvas></td><td><canvas data-pic="token"></canvas></td><td><code>{x}</code></td>
+<td class="what"><strong>Token</strong> (length 1): a token sits on node x. Plain graph: a ring round the node. Picture: an amber dot.</td></tr>
+<tr><td><canvas data-plain="tokens3"></canvas></td><td><canvas data-pic="tokens3"></canvas></td><td><code>{x},{x},{x}</code></td>
+<td class="what"><strong>Three tokens</strong> on one node: three equal relations. Plain graph: three rings inside each other; from four on (big graph) one thick ring, with the count when zoomed in. Picture: a bigger, brighter dot, with the count when zoomed in.</td></tr>
+<tr><td><canvas data-plain="mass"></canvas></td><td><canvas data-pic="mass"></canvas></td><td><code>{m,m,m}</code></td>
+<td class="what"><strong>Mass</strong> (length 3, one node three times). Plain graph: a loop of two petals (a node repeated k times is drawn as k−1 petals, as Wolfram's pictures draw a relation that comes back to the same node). A heavier mass is several equal mass relations: weight 16 is "×16". Picture: an orange disc.</td></tr>
+<tr><td><canvas data-plain="body"></canvas></td><td><canvas data-pic="body"></canvas></td><td><code>{b,b,b,b}</code></td>
+<td class="what"><strong>Test body</strong> (length 4): three petals. Picture: a teal square.</td></tr>
+<tr><td><canvas data-plain="exit"></canvas></td><td><canvas data-pic="exit"></canvas></td><td><code>{w,w,w,w,w}</code></td>
+<td class="what"><strong>Exit mark</strong> (length 5) on every node of the rim: four petals. A token there may leave, as if space went on. Picture: a small violet square.</td></tr>
+<tr><td><canvas data-plain="btoken"></canvas></td><td><canvas data-pic="btoken"></canvas></td><td><code>{x,x,x,x,x,x}</code></td>
+<td class="what">Only in PAIR: <strong>B-token</strong> (length 6), the tokens of the second mass: five petals. Mass A is <code>{a,a,a}</code>, mass B <code>{b,b,b,b}</code> (B has a body's length: it is the thing that falls toward A's tokens). Picture: a blue dot.</td></tr>
+</tbody>
+</table>
+<p>Colours are only an aid for the eye: in the bag itself, and for the rules, a relation is
+nothing but its list of nodes. The node numbers are names, not places: where a node is drawn is
+up to the drawing.</p>
+
+<section id="rulessec">
+<h2 id="rules">The four rules, and a small graph to step through</h2>
+<p>A rule says: if these relations are in the bag (left of the arrow), take them out and put
+these in (right). The letters are placeholders for any node; the same letter means the same
+node. In the pictures, <span class="pinkword">pink</span> is what the rule takes out and
+<span class="added">green</span> what it puts in; the rest stays.</p>
+<div class="rule"><canvas data-rule="EMIT" data-side="before"></canvas><span class="to">→</span><canvas data-rule="EMIT" data-side="after"></canvas>
+<div class="words"><div class="ruletext">EMIT {{m,m,m}} -&gt; {{m,m,m},{m}}</div>A mass makes a token on its node. The mass stays.</div></div>
+<div class="rule"><canvas data-rule="HOP" data-side="before"></canvas><span class="to">→</span><canvas data-rule="HOP" data-side="after"></canvas>
+<div class="words"><div class="ruletext">HOP {{x},{x,y}} -&gt; {{y},{x,y}}</div>A token moves along one arrow to the next node. The arrow stays.</div></div>
+<div class="rule"><canvas data-rule="LEAVE" data-side="before"></canvas><span class="to">→</span><canvas data-rule="LEAVE" data-side="after"></canvas>
+<div class="words"><div class="ruletext">LEAVE {{w,w,w,w,w},{w}} -&gt; {{w,w,w,w,w}}</div>A token on an exit node is deleted.</div></div>
+<div class="rule"><canvas data-rule="FALL" data-side="before"></canvas><span class="to">→</span><canvas data-rule="FALL" data-side="after"></canvas>
+<div class="words"><div class="ruletext">FALL {{b,b,b,b},{b,y},{y}} -&gt; {{y,y,y,y},{b,y}}</div>The body steps along an arrow to a node that holds a token, and uses that token up.</div></div>
+<p>A <em>match</em> is one way a rule fits the bag: one choice of relations for its left side.
+Two tokens on node 4 with four arrows out of it give 8 HOP matches. Every event, one match of
+all the rules together is picked at random, each equally likely, and applied. In PAIR the same
+four rules come twice, once for each kind of token: eight rules.</p>
+
+<h3>The demo: 9 nodes, one event at a time</h3>
+<p>A 3 × 3 grid: node 4 in the middle carries the mass, node 5 the body, the eight outer nodes an
+exit mark each. It runs on the same code as the big graph (same rules, same random choice,
+seed 1; RESET starts it over the same way). STEP applies one event; PLAY applies one a second
+(or 2 or 5) until you press STOP. The left picture is the bag before the last event, with what
+the rule matched marked (<span class="pinkword">pink</span>: taken out; <span class="kept">white</span>: matched and kept);
+the right one is the bag now, with what it put in in <span class="added">green</span>.</p>
+<div class="demo">
+<div>
+<div class="dpics">
+<figure><figcaption>before the last event</figcaption><canvas id="dbefore" aria-label="the demo graph before the last event"></canvas></figure>
+<figure><figcaption>now</figcaption><canvas id="dafter" aria-label="the demo graph now"></canvas></figure>
+</div>
+<div class="tools">
+<div class="seg"><button id="dstep">STEP</button><button id="dplay">PLAY</button><button id="dreset">RESET</button></div>
+<span class="hint">events a second:</span>
+<div class="seg" id="dspeed"><button data-v="1">1</button><button data-v="2">2</button><button data-v="5">5</button></div>
+</div>
+</div>
+<div class="box">
+<div id="dtext"></div>
+<div id="dmatches"></div>
+<div id="dbag"></div>
+</div>
+</div>
+</section>
+
+<h2 id="plain">The view PLAIN GRAPH</h2>
+<p>PLAIN GRAPH draws the big graph as its bag of relations and nothing else, as the demo does:
+nodes as dots, every link as a line with a head at each end (its two arrows), tokens as rings,
+masses, bodies and exit marks as petals. Heads are drawn only once a link is at least 18 pixels
+long on the screen. XS (about 100 nodes) is small enough to read without zooming; on bigger sizes
+zoom in.</p>
+<p>LAYOUT decides where the nodes are drawn. GIVEN PLACES uses the places the graph was made
+with. FROM LINKS forgets them and computes places from the links alone: it counts steps along
+the links from 50 far-apart nodes and places the nodes so that their distances on the screen
+match the counted steps as well as possible (the method is called stress majorization, started
+from pivot MDS; seeded, so the picture is the same every time). Grid and triangles come out as a
+grid and a triangle mesh again, only turned or mirrored: their shape is in the links. The random
+graph comes out as a disc, with uneven links. It is computed once per graph, then shown finished;
+nothing moves on the screen. Measured in the Chromium of the project's container (<code>check_stepper_page.py</code>), all three graph kinds: under 30 ms up to S, under 90 ms at M, 105 to 175 ms at L, 400 to 550 ms at XL (25,000 nodes; two runs). So FROM LINKS is offered on every size.</p>
+
+<h2>What you see in the picture view</h2>
+<ul>
+<li><strong>The graph</strong> is the space: grey dots are nodes, thin lines are links (two
+arrows each). The positions on the screen are drawing hints only: the rules know only who is
+joined to whom.</li>
+<li><strong>Exit nodes</strong> (small violet squares): the outer nodes. A token that reaches one
+may leave the graph, as if space went on.</li>
+<li><strong>Tokens</strong>: small dots on nodes, larger and brighter for more tokens on one
+node; when zoomed in far enough, their number. With the lamp <strong>FIELD</strong> on, every node
+is coloured by its tokens averaged over the time since the last reset instead: the
+<em>potential</em> of the mass appears as you play.</li>
+<li><strong>One event</strong> is one rule applied at one place. Of all the matches, the next one
+is picked at random, each equally likely. <strong>Model time</strong> grows by 1 / (number of
+matches) with every event, so every match happens on average once per unit of time, however big
+the graph.</li>
+<li><strong>GROW FIELD FIRST</strong> (on at the start): before the body is put down, the mass ran
+alone for a while (only EMIT, HOP and LEAVE could happen), so the tokens are spread out already.
+Switch it off and press RESET to watch the field grow from nothing.</li>
+</ul>
+
+<h2>Sizes</h2>
+<p>XS has about 100 nodes (grid 11 × 11, 91 triangles, 100 random), S about 400, M 1,700, L 6,500,
+XL 25,000 (grid 159 × 159, 25,117 triangles, 25,000 random). The body starts halfway between the
+mass and the rim, so on a bigger graph it starts farther out, where fewer tokens reach. On XL the
+field is grown for 400 units of time only (the full warm-up, half the square of the steps from
+mass to rim, is 200 to 365 million events and took 15 to 25 seconds in Node), so at the start it reaches only part way out.
+Measured (<code>stepper_sizes.py</code>, FALL on GRID, weight 16, 10 runs a size; every run arrived): the body starts 2 steps out on XS and arrives after a median of 1 unit of model time; 5 steps out on S, 5 units; 10 on M, 18 units; 20 on L, 134 units; 40 on XL, 659 units (the runs between 180 and 2,048), some 37 times as long as on M. In events that is a median of 28 million on XL (5.5 to 137 million) against 130,000 on M, because every unit of time holds an event for every match and XL has many more tokens. XL therefore plays at 1 million events a second: a fall takes about half a minute of PLAY there, from a few seconds to over two minutes. Speed in Chromium (two runs of the check): 13 to 19 million events a second on the grid at every size and on the triangles up to L, 9 to 15 million on triangles XL, 5 to 15 million on the random graph; XL loads in 0.4 to 1.5 s.</p>
+
+<h2>What to try</h2>
+<ul>
+<li>Start with the demo above: STEP a few times and read which rule fired and where.</li>
+<li>Big graph, XS, PLAIN GRAPH: the same drawing as the demo, 100 nodes. Press "1 event" and
+find the pink ring. Switch LAYOUT to FROM LINKS: the grid comes back from its links alone.</li>
+<li>FALL, press "10 units of time" until the body moves. Turn FIELD on and PLAY: the averaged
+tokens settle into a hill around the mass. The body climbs that hill: next to it there are a few
+more tokens on the side toward the mass than on the other.</li>
+<li>Stop, tap a node far from the mass and play again: the farther out, the weaker and noisier
+the pull. Compare weight 1 and 16: the heavier mass brings the body in about 14 times sooner in
+model time (median 25 against 347 units from 10 steps out), but not in fewer steps of its
+own.</li>
+<li>DUST at speed 100k: thirty bodies drift in. The first ones near the mass eat most of its
+tokens, so the outer ones are fed less and fall later.</li>
+</ul>
+
+<h2 id="beside">What is there beside the rules</h2>
+<p>The four rules are the model. These things are on the page too, and are not rules:</p>
+<ul>
+<li><strong>The random choice.</strong> Which match fires next is drawn at random, each equally
+likely (the order "Random" of the project's engine). The rules themselves do not say which
+match goes first; another choice would give other runs.</li>
+<li><strong>The start graph.</strong> The grid, triangle mesh or random graph, the exit marks on
+its rim, where the mass and the body start: all given, made by ordinary code, not grown by
+rules.</li>
+<li><strong>GROW FIELD FIRST</strong>: the rules run before the body is put down (shortened on
+XL); putting the body down is done by the page.</li>
+<li><strong>A fast engine of its own.</strong> The page does not run the project's rewriting
+engine (it would be about a thousand times slower). It runs the same rules as direct code,
+which a check compares with a Python reference event for event, and, on small graphs (the demo's
+3 × 3 grid among them), with the engine <code>wolfram_physics</code> itself: the number of matches
+of every rule at every event, and the bag after every event.</li>
+<li><strong>Model time</strong> is bookkeeping: 1 / (number of matches) added at each event. The
+rules do not see it.</li>
+<li><strong>The drawing</strong>: places of nodes (given, or computed from the links), colours,
+sizes, the lamp FIELD (a time average the page computes; the rules do not see it), the chart and
+the readouts, the mark of the last event.</li>
+<li><strong>Taps</strong>: putting the body or the mass on a node by hand is not an event of the
+rules.</li>
+</ul>
+
+<h2>The honest limits</h2>
+<ul>
+<li><strong>The body has no inertia</strong> (the big limit at the top). It forgets where it came
+from, so it falls, but it cannot orbit. Nor does it stop at the mass: it keeps wandering about
+it, at times far off.</li>
+<li><strong>It mostly jitters.</strong> Measured on GRID M, weight 16, 40 runs: a body 10 steps
+out needs a median of 160 steps of its own to reach the mass (one run in ten under 60, one in
+ten over 530), most of them back and forth. The pull is a small surplus of tokens on the side
+toward the mass; the chart of the distance shows the trend better than the body itself. At the
+default speed a fall takes about 18 seconds of PLAY, but one run in ten takes more than a
+minute and a half.</li>
+<li><strong>On a flat graph the pull falls like 1/r, not 1/r².</strong> The force law is the
+dimension of the graph; a 3D graph would give 1/r² (the research page measures both).</li>
+<li><strong>The field is made by the rules, not by the shape of the graph.</strong> The tokens
+are a second thing written into the rules beside space; gravity that comes out of the shape of
+space alone is still open.</li>
+</ul>
+</div>
+</div>
+
+<div id="mfield" hidden>
+<div class="text">
+<p class="intro">FIELD is the smoothed shortcut of TOKENS: the hill of tokens is stored as one
+number on every node, and bodies are points with places and speeds beside the graph.</p>
+</div>
 <div class="text">
 <p class="intro"><strong>FIELD</strong> looks like gravity: bodies fall faster and faster, and
 orbit. Every node holds a number, the <em>field</em>; the mass feeds it, every node takes the
@@ -215,146 +519,12 @@ not on this page. PAIR runs on sizes S and M only.</li>
 </div>
 </div>
 
-<div id="mtokens" hidden>
-<div class="text">
-<p class="intro"><strong>TOKENS</strong> is the same field made of countable tokens and a body
-without speed: no numbers at all, only rewriting rules, but the body only jitters inward. A mass
-makes little <em>tokens</em> that wander over the graph at random; a test body steps toward tokens
-next to it and uses them up. On average there are more tokens near the mass, so the body drifts
-in.</p>
-</div>
-
-<div class="app">
-<div class="stage">
-<canvas id="view" aria-label="the graph with the mass, the body and the tokens"></canvas>
-<div class="tools">
-<div class="seg"><button id="zin" title="zoom in">zoom in</button><button id="zout" title="zoom out">zoom out</button><button id="zall">whole graph</button></div>
-<span class="hint" id="taphint">Drag to move, wheel or pinch to zoom; tap a node (while stopped) to put the body there.</span>
-</div>
-<div class="legend" id="legend"></div>
-<div id="fieldkey"><span>time-averaged tokens per node:</span><span id="fk0">0</span><canvas id="fieldbar" width="140" height="10"></canvas><span id="fk1">1</span></div>
-</div>
-
-<div class="side">
-<div class="box">
-<div class="label">scenario</div>
-<div class="seg" id="scenario"><button data-v="FALL">FALL</button><button data-v="DUST">DUST</button><button data-v="PAIR">PAIR</button></div>
-<div class="label">graph</div>
-<div class="seg" id="graph"><button data-v="GRID">GRID</button><button data-v="TRIANGLES">TRIANGLES</button><button data-v="RANDOM">RANDOM</button></div>
-<div class="label">size (nodes)</div>
-<div class="seg" id="size"><button data-v="S">S</button><button data-v="M">M</button><button data-v="L">L</button></div>
-<div class="label" id="weightlabel">mass weight (mass relations on its node)</div>
-<div class="seg" id="weight"><button data-v="1">1</button><button data-v="4">4</button><button data-v="16">16</button></div>
-<div class="label">start</div>
-<div class="row2"><button id="reset">RESET</button><button id="newseed">NEW SEED</button></div>
-<div class="lamprow" style="margin-top:8px"><button class="lamp" id="grow"><i></i>GROW FIELD FIRST</button><button class="lamp" id="fieldlamp"><i></i>FIELD</button></div>
-<div class="status" id="status"></div>
-</div>
-
-<div class="box">
-<div class="label">step</div>
-<div class="seg" id="steps"><button data-n="e1">1 event</button><button data-n="e100">100 events</button><button data-n="t1">1 unit of time</button><button data-n="t10">10 units of time</button></div>
-<div class="label">play</div>
-<div class="row2"><button id="play">PLAY</button></div>
-<div class="label">speed (events a second)</div>
-<div class="seg" id="speed"><button data-v="1">1</button><button data-v="20">20</button><button data-v="1000">1k</button><button data-v="10000">10k</button><button data-v="30000">30k</button><button data-v="100000">100k</button><button data-v="1000000">1M</button></div>
-<div class="label" id="taplabel">a tap puts</div>
-<div class="seg" id="tap"><button data-v="body">BODY</button><button data-v="mass">MASS</button></div>
-</div>
-
-<div class="box event" id="event"><div class="label">last step</div><div id="eventtext" class="hint">Nothing has happened yet. Press "1 event".</div></div>
-
-<div class="box">
-<table class="read" id="read"></table>
-<div class="label" id="chartlabel">distance against model time</div>
-<canvas id="chart" aria-label="distance against model time"></canvas>
-</div>
-</div>
-</div>
-
-<div class="text">
-<h2>What you see</h2>
-<ul>
-<li><strong>The graph</strong> is the space: grey dots are nodes, thin lines are edges. Every
-edge is two arrows, one each way. The positions on the screen are drawing hints only: the rules
-know only who is joined to whom.</li>
-<li><strong>Exit nodes</strong> (small violet squares): the outer nodes. A token that reaches one may leave
-the graph, as if space went on.</li>
-<li><strong>Tokens</strong>: small dots on nodes, larger and brighter for more tokens on one
-node; when zoomed in far enough, their number. With the lamp <strong>FIELD</strong> on, every node
-is coloured by its tokens averaged over the time since the last reset instead: the
-<em>potential</em> of the mass appears as you play.</li>
-<li><strong>One event</strong> is one rule applied at one place. Of all the places where some rule
-fits (the <em>matches</em>), the next one is picked at random, each equally likely.
-<strong>Model time</strong> grows by 1 / (number of matches) with every event, so every match
-happens on average once per unit of time, however big the graph.</li>
-<li><strong>GROW FIELD FIRST</strong> (on at the start): before the body is put down, the mass ran
-alone for a while (only EMIT, HOP and LEAVE could happen), so the tokens are spread out already.
-Switch it off and press RESET to watch the field grow from nothing.</li>
-</ul>
-
-<h2>The four rules</h2>
-<p>A pure Wolfram model has no labels, so kinds of relation are told apart by their size alone:
-an arrow <code>{x,y}</code>, a token <code>{x}</code>, a mass <code>{m,m,m}</code>, a test body
-<code>{b,b,b,b}</code>, an exit mark <code>{w,w,w,w,w}</code> on every exit node. A heavier mass
-is several mass relations on the same node, so it makes tokens more often.</p>
-<dl class="rules">
-<dt>EMIT {{m,m,m}} -&gt; {{m,m,m},{m}}</dt><dd>a mass makes a token on its node.</dd>
-<dt>HOP {{x},{x,y}} -&gt; {{y},{x,y}}</dt><dd>a token moves along one arrow to a neighbour.</dd>
-<dt>LEAVE {{w,w,w,w,w},{w}} -&gt; {{w,w,w,w,w}}</dt><dd>a token on an exit node is deleted.</dd>
-<dt>FALL {{b,b,b,b},{b,y},{y}} -&gt; {{y,y,y,y},{b,y}}</dt><dd>a body steps to a neighbour that
-holds a token, and uses that token up.</dd>
-</dl>
-<p>In PAIR both masses make tokens and both fall: mass A <code>{a,a,a}</code> makes tokens
-<code>{x}</code> and falls toward B's tokens <code>{x,x,x,x,x,x}</code>; mass B
-<code>{b,b,b,b}</code> makes those and falls toward A's. Eight rules, the same four twice. In PAIR
-each mass is a single relation: several relations would each fall on their own and drift apart,
-as nothing holds them together.</p>
-
-<h2>What to try</h2>
-<ul>
-<li>FALL, press "1 event" a few times: almost every event is a HOP; once in a while the mass
-makes a token. Then press "10 units of time" until the body moves.</li>
-<li>Turn FIELD on and PLAY: the averaged tokens settle into a hill around the mass, highest at
-the mass, falling off slowly toward the rim. The body climbs that hill: next to it there are a
-few more tokens on the side toward the mass than on the other.</li>
-<li>Stop, tap a node far from the mass and play again: the farther out, the weaker and noisier
-the pull. Compare weight 1 and 16: the heavier mass brings the body in about 14 times sooner in
-model time (median 25 against 347 units from 10 steps out), but not in fewer steps of its
-own.</li>
-<li>DUST at speed 100k: thirty bodies drift in. The first ones near the mass eat most of its
-tokens, so the outer ones are fed less and fall later.</li>
-</ul>
-
-<h2>The honest limits</h2>
-<ul>
-<li><strong>The body has no inertia.</strong> It forgets where it came from, so it falls, but it
-cannot orbit. Nor does it stop at the mass: it keeps wandering about it, at times far off.</li>
-<li><strong>It mostly jitters.</strong> Measured on GRID M, weight 16, 40 runs: a body 10 steps
-out needs a median of 160 steps of its own to reach the mass (one run in ten under 60, one in
-ten over 530), most of them back and forth. The pull is a small surplus of tokens on the side
-toward the mass; the chart of the distance shows the trend better than the body itself. At the
-default speed a fall takes about 18 seconds of PLAY, but one run in ten takes more than a
-minute and a half.</li>
-<li><strong>On a flat graph the pull falls like 1/r, not 1/r².</strong> The force law is the
-dimension of the graph; a 3D graph would give 1/r² (the research page measures both).</li>
-<li><strong>The field is made by the rules, not by the shape of the graph.</strong> The tokens
-are a second thing written into the rules beside space; gravity that comes out of the shape of
-space alone is still open.</li>
-<li><strong>Direct code, held to the engine.</strong> This page does not run the project's
-rewriting engine (it would be about a thousand times slower). It runs the same rules as direct
-code, which a check compares with a Python reference event for event, and, on small graphs, with
-the engine <code>wolfram_physics</code> itself: the number of matches of every rule at every event,
-and the graph after every event.</li>
-</ul>
-
-</div>
-</div>
-
 <div class="text">
 <p class="lead">Written on 2026-12-17 by an AI research pass of the imigraph project (Claude Fable
-5.2 leading Claude Opus 5.5 agents). The research behind it, with the measurements and the
-sources: <a href="gravity_as_graph_rules.html">Gravity from local rules on a graph</a>.</p>
+5.2 leading Claude Opus 5.5 agents); TOKENS first, the relations and rules explained, the demo
+and the view PLAIN GRAPH added the same day on the developer's request. The research behind it,
+with the measurements and the sources: <a href="gravity_as_graph_rules.html">Gravity from local
+rules on a graph</a>.</p>
 </div>
 </div>
 
@@ -374,12 +544,13 @@ sources: <a href="gravity_as_graph_rules.html">Gravity from local rules on a gra
   const EMIT = 0, HOP = 1, LEAVE = 2, FALL = 3;
   const NAMES = ["EMIT", "HOP", "LEAVE", "FALL"];
   const SIZES = {
-    GRID: { S: 21, M: 41, L: 81 },
-    TRIANGLES: { S: 11, M: 23, L: 46 },
-    RANDOM: { S: 400, M: 1700, L: 6500 },
+    GRID: { XS: 11, S: 21, M: 41, L: 81, XL: 159 },
+    TRIANGLES: { XS: 5, S: 11, M: 23, L: 46, XL: 91 },
+    RANDOM: { XS: 100, S: 400, M: 1700, L: 6500, XL: 25000 },
   };
   const DUST_BODIES = 30;
   const WARM_FACTOR = 0.5;
+  const WARM_XL = 400; // the page grows the field of size XL this long only (the full warm-up takes seconds)
   const UNIT = 1000;
   const NEAREST = 6;
   const TWO32 = 4294967296;
@@ -968,11 +1139,436 @@ sources: <a href="gravity_as_graph_rules.html">Gravity from local rules on a gra
   }
 
   const api = {
-    EMIT, HOP, LEAVE, FALL, NAMES, SIZES, DUST_BODIES, WARM_FACTOR,
+    EMIT, HOP, LEAVE, FALL, NAMES, SIZES, DUST_BODIES, WARM_FACTOR, WARM_XL,
     Rng, Stepper, grid, triangles, randomGraph, makeGraph, bfs, centre, pick, setup, roundHalfEven,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GravityStepper = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+<script>
+// The plain graph drawing of gravity_on_a_graph.html (put into the page by build_stepper.py):
+// every relation drawn as itself, in the manner of Wolfram's hypergraph pictures, and a layout
+// computed from the links alone. Used by the big graph's view PLAIN GRAPH (stepper_page.js) and
+// by the relations, the rules and the small demo graph (demo_page.js). Nothing here knows the
+// rules; it draws relations and places nodes.
+//
+// How a relation is drawn (the kinds are told apart by length; the colour is only an aid):
+//   {x,y}   an arrow from x to y: a line with a head at y
+//   {x}     a ring round x; several equal ones are rings inside each other
+//   {v,..,v} one node repeated k times: a loop of k-1 petals at v (mass 2, body 3, exit mark 4,
+//           B-token of PAIR 5)
+//
+// The layout FROM LINKS: distances counted in steps of the graph from a few far-apart nodes
+// (pivots), placed by classical scaling of those distances (pivot MDS), then made even by
+// stress majorization on the links and the pivots (sparse stress). Seeded, the same every time;
+// it reads nothing but the links. Positions are arrays (x, y) that a third one could join.
+(function (root) {
+  "use strict";
+
+  const COLOUR = {
+    edge: "#56606b", node: "#a7b0ba", token: "#f2c653", tokenB: "#78b2ff", mass: "#ff8c42",
+    massB: "#5aa9ff", body: "#3fe0bd", exit: "#9b87e0", label: "#c9d0d8",
+    removed: "#ff4f9a", added: "#8be04f", matched: "#ffffff",
+  };
+
+  // the loops of a relation that repeats one node: petals, length (share of a link), turn
+  const FLOWER = {
+    3: { petals: 2, len: 0.46, turn: (3 * Math.PI) / 4, colour: COLOUR.mass, name: "mass" },
+    4: { petals: 3, len: 0.4, turn: 0.26, colour: COLOUR.body, name: "body" },
+    5: { petals: 4, len: 0.3, turn: Math.PI / 4, colour: COLOUR.exit, name: "exit mark" },
+    6: { petals: 5, len: 0.34, turn: 0, colour: COLOUR.tokenB, name: "B-token" },
+  };
+  const RING0 = 0.1, RING_GAP = 0.045; // ring radii in shares of a link
+  const HEAD_FROM = 18; // pixels a link from which arrowheads are drawn
+
+  // ------------------------------------------------------------------ marks
+
+  function lineWidth(unit) {
+    return Math.max(1, Math.min(2.2, unit * 0.025));
+  }
+
+  function nodeRadius(unit) {
+    return Math.max(1, Math.min(4, unit * 0.055));
+  }
+
+  // where a head ends, measured from the node it points to (outside the rings)
+  function headGap(unit) {
+    return unit * (RING0 + 2 * RING_GAP + 0.04);
+  }
+
+  function head(ctx, x0, y0, x1, y1, unit) {
+    const d = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const ux = (x1 - x0) / d, uy = (y1 - y0) / d;
+    const tip = Math.min(headGap(unit), d * 0.4);
+    const ex = x1 - ux * tip, ey = y1 - uy * tip;
+    const h = Math.max(4, Math.min(8, unit * 0.11));
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - ux * h - uy * h * 0.5, ey - uy * h + ux * h * 0.5);
+    ctx.lineTo(ex - ux * h + uy * h * 0.5, ey - uy * h - ux * h * 0.5);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // an edge as one straight line with a head at each end (the big graph)
+  function edge(ctx, x0, y0, x1, y1, unit, colour) {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = lineWidth(unit);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+    if (unit >= HEAD_FROM) {
+      ctx.fillStyle = colour;
+      head(ctx, x0, y0, x1, y1, unit);
+      head(ctx, x1, y1, x0, y0, unit);
+    }
+  }
+
+  // one arrow as a thin curve bent to its left, so the two arrows of an edge lie side by side
+  function arrow(ctx, x0, y0, x1, y1, unit, colour, width) {
+    const d = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const nx = (y1 - y0) / d, ny = -(x1 - x0) / d;
+    const bend = d * 0.09;
+    const cx = (x0 + x1) / 2 + nx * bend, cy = (y0 + y1) / 2 + ny * bend;
+    ctx.strokeStyle = colour;
+    ctx.fillStyle = colour;
+    ctx.lineWidth = width || lineWidth(unit);
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo(cx, cy, x1, y1);
+    ctx.stroke();
+    // the head follows the curve's last direction
+    const t = 1 - Math.min(0.45, headGap(unit) / d);
+    const px = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+    const py = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+    const tx = 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx);
+    const ty = 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy);
+    const tl = Math.hypot(tx, ty) || 1;
+    const ux = tx / tl, uy = ty / tl;
+    const h = Math.max(4.5, Math.min(9, unit * 0.12));
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(px - ux * h - uy * h * 0.5, py - uy * h + ux * h * 0.5);
+    ctx.lineTo(px - ux * h + uy * h * 0.5, py - uy * h - ux * h * 0.5);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // rings round a node: colours[i] is the colour of ring i (inner first); more than `most`
+  // rings are drawn as one thick ring with the count written beside it
+  function rings(ctx, x, y, colours, unit, most) {
+    const n = colours.length;
+    if (n === 0) return;
+    const lim = most || 3;
+    const w = lineWidth(unit);
+    if (n <= lim) {
+      for (let i = 0; i < n; i++) {
+        ctx.strokeStyle = colours[i];
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(2.5 + i * 2.2, unit * (RING0 + i * RING_GAP)), 0, 6.2832);
+        ctx.stroke();
+      }
+      return;
+    }
+    const r = Math.max(4, unit * (RING0 + RING_GAP));
+    ctx.strokeStyle = colours[n - 1];
+    ctx.lineWidth = Math.max(2.5, unit * RING_GAP * 1.4);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.2832);
+    ctx.stroke();
+    if (unit >= 30) label(ctx, String(n), x + r * 0.9, y - r * 0.9, colours[n - 1], unit, "left");
+  }
+
+  // `count` equal rings of one colour (the big graph's tokens)
+  const SAME = [];
+  function ringsOf(ctx, x, y, count, colour, unit, most) {
+    const lim = most || 3;
+    if (count <= lim) {
+      while (SAME.length <= lim) SAME.push([]);
+      const cols = SAME[count];
+      cols.length = count;
+      cols.fill(colour);
+      rings(ctx, x, y, cols, unit, lim);
+      return;
+    }
+    const r = Math.max(4, unit * (RING0 + RING_GAP));
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = Math.max(2.5, unit * RING_GAP * 1.4);
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, 6.2832);
+    ctx.stroke();
+    if (unit >= 30) label(ctx, String(count), x + r * 0.9, y - r * 0.9, colour, unit, "left");
+  }
+
+  // a relation that repeats node (x, y) `len` times: len-1 petals
+  function flower(ctx, x, y, len, unit, colour, count) {
+    const f = FLOWER[len];
+    if (!f) return;
+    const L = Math.max(5, unit * f.len);
+    const a = Math.min(0.42, (Math.PI / f.petals) * 0.7);
+    ctx.strokeStyle = colour || f.colour;
+    ctx.lineWidth = lineWidth(unit) * 1.15;
+    ctx.beginPath();
+    for (let i = 0; i < f.petals; i++) {
+      const t = f.turn + (2 * Math.PI * i) / f.petals;
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(
+        x + 1.3 * L * Math.cos(t - a), y + 1.3 * L * Math.sin(t - a),
+        x + 1.3 * L * Math.cos(t + a), y + 1.3 * L * Math.sin(t + a),
+        x, y,
+      );
+    }
+    ctx.stroke();
+    if (count > 1 && unit >= 26) {
+      const t = f.turn;
+      label(ctx, "×" + count, x + L * 1.05 * Math.cos(t), y + L * 1.05 * Math.sin(t), colour || f.colour, unit, Math.cos(t) >= 0 ? "left" : "right");
+    }
+  }
+
+  function label(ctx, text, x, y, colour, unit, align) {
+    ctx.fillStyle = colour;
+    ctx.font = `bold ${Math.round(Math.max(10, Math.min(15, unit * 0.16)))}px system-ui, sans-serif`;
+    ctx.textAlign = align || "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+  }
+
+  function dot(ctx, x, y, unit, colour) {
+    ctx.fillStyle = colour || COLOUR.node;
+    ctx.beginPath();
+    ctx.arc(x, y, nodeRadius(unit), 0, 6.2832);
+    ctx.fill();
+  }
+
+  // a small bag of relations, each {r: [nodes], c: colour or null}, at places place(v) = [x, y];
+  // the arrows of an edge as two curves (each arrow can be marked), up to `most` rings a node;
+  // with o.labels every node a small disc with its name written in it
+  function bag(ctx, rels, place, unit, nodes, opts) {
+    const o = opts || {};
+    const ringsAt = new Map(), flowers = new Map();
+    for (const rel of rels) {
+      const r = rel.r;
+      if (r.length === 2 && r[0] !== r[1]) {
+        const [x0, y0] = place(r[0]), [x1, y1] = place(r[1]);
+        arrow(ctx, x0, y0, x1, y1, unit, rel.c || COLOUR.edge, rel.c ? lineWidth(unit) * 1.8 : 0);
+      } else if (r.length === 1) {
+        if (!ringsAt.has(r[0])) ringsAt.set(r[0], []);
+        ringsAt.get(r[0]).push(rel.c || COLOUR.token);
+      } else {
+        const key = r[0] + ":" + r.length + ":" + (rel.c || "");
+        flowers.set(key, (flowers.get(key) || 0) + 1);
+      }
+    }
+    for (const [key, n] of flowers) {
+      const [v, len, c] = key.split(":");
+      const [x, y] = place(+v);
+      flower(ctx, x, y, +len, unit, c || null, n);
+    }
+    for (const [v, cols] of ringsAt) {
+      // marked rings outermost, so they show
+      cols.sort((a, b) => (a === COLOUR.token ? 0 : 1) - (b === COLOUR.token ? 0 : 1));
+      const [x, y] = place(v);
+      rings(ctx, x, y, cols, unit, o.most || 5);
+    }
+    const disc = Math.max(nodeRadius(unit), unit * 0.075);
+    for (const v of nodes) {
+      const [x, y] = place(v);
+      if (!o.labels) { dot(ctx, x, y, unit); continue; }
+      ctx.fillStyle = "#2b323b";
+      ctx.strokeStyle = COLOUR.node;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(x, y, disc, 0, 6.2832);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `bold ${Math.round(Math.max(9, disc * 1.25))}px system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(o.labels(v), x, y + 0.5);
+    }
+  }
+
+  // ------------------------------------------------------------------ layout from the links
+
+  function Rng(seed) { this.s = seed >>> 0; }
+  Rng.prototype.next = function () {
+    this.s = (this.s + 0x6d2b79f5) >>> 0;
+    let t = this.s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (t ^ (t >>> 14)) >>> 0;
+  };
+
+  function bfsInto(g, src, dist, queue) {
+    dist.fill(-1);
+    dist[src] = 0;
+    queue[0] = src;
+    let head = 0, tail = 1;
+    while (head < tail) {
+      const v = queue[head++];
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+        const u = g.nbr[p];
+        if (dist[u] < 0) { dist[u] = dist[v] + 1; queue[tail++] = u; }
+      }
+    }
+  }
+
+  // the median length of the links at the places (x, y): one "link" on the screen
+  function unitOf(g, x, y) {
+    const lens = [];
+    const stride = Math.max(1, Math.floor(g.n / 4000));
+    for (let v = 0; v < g.n; v += stride) {
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+        const u = g.nbr[p];
+        if (u > v) lens.push(Math.hypot(x[u] - x[v], y[u] - y[v]));
+      }
+    }
+    lens.sort((a, b) => a - b);
+    return lens.length ? lens[lens.length >> 1] : 1;
+  }
+
+  const PIVOTS = 50, ROUNDS = 40;
+
+  function layout(g, seed) {
+    const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const n = g.n;
+    const k = Math.min(n, PIVOTS);
+    const rng = new Rng((seed ^ 0x51ed27) >>> 0);
+    // pivots: the first by the seed, each next the node farthest from those chosen
+    const piv = new Int32Array(k);
+    const D = [];
+    const minD = new Int32Array(n).fill(0x3fffffff);
+    const near = new Int32Array(n);
+    const queue = new Int32Array(n);
+    piv[0] = rng.next() % n;
+    for (let i = 0; i < k; i++) {
+      const d = new Int32Array(n);
+      bfsInto(g, piv[i], d, queue);
+      D.push(d);
+      let best = 0, far = -1;
+      for (let v = 0; v < n; v++) {
+        if (d[v] < minD[v]) { minD[v] = d[v]; near[v] = i; }
+        if (minD[v] > far) { far = minD[v]; best = v; }
+      }
+      if (i + 1 < k) piv[i + 1] = best;
+    }
+    // pivot MDS: double-centred squared distances C (n x k), the top two eigenvectors of C'C
+    const C = new Float64Array(n * k);
+    const colMean = new Float64Array(k);
+    let total = 0;
+    for (let v = 0; v < n; v++) {
+      let row = 0;
+      for (let j = 0; j < k; j++) { const q = D[j][v] * D[j][v]; C[v * k + j] = q; row += q; colMean[j] += q; }
+      row /= k;
+      for (let j = 0; j < k; j++) C[v * k + j] -= row;
+      total += row;
+    }
+    total /= n;
+    for (let j = 0; j < k; j++) colMean[j] /= n;
+    for (let v = 0; v < n; v++) for (let j = 0; j < k; j++) C[v * k + j] = -0.5 * (C[v * k + j] - colMean[j] + total);
+    const M = new Float64Array(k * k);
+    for (let v = 0; v < n; v++) {
+      const o = v * k;
+      for (let a = 0; a < k; a++) {
+        const ca = C[o + a];
+        if (ca === 0) continue;
+        for (let b = a; b < k; b++) M[a * k + b] += ca * C[o + b];
+      }
+    }
+    for (let a = 0; a < k; a++) for (let b = 0; b < a; b++) M[a * k + b] = M[b * k + a];
+    const vecs = [], vals = [];
+    for (let e = 0; e < 2; e++) {
+      let w = new Float64Array(k);
+      for (let j = 0; j < k; j++) w[j] = 1 + ((j * 7919 + e * 104729) % 1000) / 1000;
+      let lam = 0;
+      for (let it = 0; it < 300; it++) {
+        for (const u of vecs) { let dd = 0; for (let j = 0; j < k; j++) dd += u[j] * w[j]; for (let j = 0; j < k; j++) w[j] -= dd * u[j]; }
+        const z = new Float64Array(k);
+        for (let a = 0; a < k; a++) { let sum = 0; for (let b = 0; b < k; b++) sum += M[a * k + b] * w[b]; z[a] = sum; }
+        let norm = 0;
+        for (let j = 0; j < k; j++) norm += z[j] * z[j];
+        norm = Math.sqrt(norm) || 1;
+        lam = norm;
+        for (let j = 0; j < k; j++) z[j] /= norm;
+        w = z;
+      }
+      vecs.push(w);
+      vals.push(lam);
+    }
+    const x = new Float64Array(n), y = new Float64Array(n);
+    const sx = 1 / Math.pow(vals[0] || 1, 0.25), sy = 1 / Math.pow(vals[1] || 1, 0.25);
+    for (let v = 0; v < n; v++) {
+      let a = 0, b = 0;
+      for (let j = 0; j < k; j++) { a += C[v * k + j] * vecs[0][j]; b += C[v * k + j] * vecs[1][j]; }
+      x[v] = a * sx;
+      y[v] = b * sy;
+    }
+    // to the scale of the distances: least squares over the pivot distances
+    let num = 0, den = 0;
+    for (let j = 0; j < k; j++) {
+      const p = piv[j];
+      for (let v = 0; v < n; v += Math.max(1, Math.floor(n / 2000))) {
+        const dd = D[j][v];
+        if (dd === 0) continue;
+        const e = Math.hypot(x[v] - x[p], y[v] - y[p]);
+        num += e * dd; den += e * e;
+      }
+    }
+    const s = den > 0 ? num / den : 1;
+    for (let v = 0; v < n; v++) { x[v] *= s; y[v] *= s; }
+    // sparse stress: each node against its neighbours (distance 1) and every pivot, a pivot
+    // weighted by the nodes of its region at most half as far from it as this node
+    const maxD = new Int32Array(k);
+    for (let j = 0; j < k; j++) { let m = 0; for (let v = 0; v < n; v++) if (D[j][v] > m) m = D[j][v]; maxD[j] = m; }
+    const within = [];
+    for (let j = 0; j < k; j++) {
+      const c = new Float64Array(maxD[j] + 1);
+      for (let v = 0; v < n; v++) if (near[v] === j) c[D[j][v]] += 1;
+      for (let dd = 1; dd <= maxD[j]; dd++) c[dd] += c[dd - 1];
+      within.push(c);
+    }
+    for (let round = 0; round < ROUNDS; round++) {
+      for (let v = 0; v < n; v++) {
+        let ax = 0, ay = 0, ws = 0;
+        const xv = x[v], yv = y[v];
+        for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+          const u = g.nbr[p];
+          const dx = xv - x[u], dy = yv - y[u];
+          const e = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+          ax += x[u] + dx / e; ay += y[u] + dy / e; ws += 1;
+        }
+        for (let j = 0; j < k; j++) {
+          const p = piv[j];
+          const dd = D[j][v];
+          if (dd <= 1) continue;
+          const w = within[j][dd >> 1] / (dd * dd);
+          if (w === 0) continue;
+          const dx = xv - x[p], dy = yv - y[p];
+          const e = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+          ax += w * (x[p] + (dd * dx) / e); ay += w * (y[p] + (dd * dy) / e); ws += w;
+        }
+        x[v] = ax / ws;
+        y[v] = ay / ws;
+      }
+    }
+    // one link long on average (median), centred
+    const u = unitOf(g, x, y) || 1;
+    let mx = 0, my = 0;
+    for (let v = 0; v < n; v++) { mx += x[v]; my += y[v]; }
+    mx /= n; my /= n;
+    for (let v = 0; v < n; v++) { x[v] = (x[v] - mx) / u; y[v] = (y[v] - my) / u; }
+    const t1 = typeof performance !== "undefined" ? performance.now() : Date.now();
+    return { x, y, ms: t1 - t0, pivots: k, rounds: ROUNDS };
+  }
+
+  const api = { COLOUR, FLOWER, HEAD_FROM, lineWidth, nodeRadius, head, edge, arrow, rings, ringsOf, flower, label, dot, bag, unitOf, layout };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.PlainGraph = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 </script>
@@ -1450,12 +2046,16 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
   // ------------------------------------------------------------------ state
 
-  const ui = { scenario: "FALL", graph: "GRID", size: "M", weight: 16, seed: 1, speed: 10000, tap: "body", grow: true, field: false };
+  const ui = { scenario: "FALL", graph: "GRID", size: "M", weight: 16, seed: 1, speed: 10000, tap: "body", grow: true, field: false, view: "PICTURE", layout: "GIVEN" };
   // default speeds: the fall, the dust's drift and the pair's meeting take about 5 to 30 s
   const ZOOM_NUMBERS = 36; // pixels between neighbours from which counts are written
   const SPEED_OF = { FALL: 10000, DUST: 100000, PAIR: 30000 };
+  const LAYOUT_SEED = 1; // the layout FROM LINKS is the same every time for the same graph
+  const PG = window.PlainGraph, PC = PG.COLOUR;
   const graphs = new Map();
+  const layouts = new WeakMap(); // graph -> {x, y, ms, unit}
   let g = null, s = null, distMass = null, fieldBuf = null;
+  let P = null; // the places drawn: {x, y, unit} (the given ones, or the layout from the links)
   let view = { scale: 1, ox: 0, oy: 0 };
   let mark = null; // the last single event
   let batch = null; // {events, time, tally}
@@ -1475,6 +2075,51 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
       graphs.set(key, E.makeGraph(ui.graph, ui.size, ui.seed));
     }
     return graphs.get(key);
+  }
+
+  // the given places (g.x, g.y) carry their link length along
+  function givenPlaces() {
+    if (!g.places) g.places = { x: g.x, y: g.y, unit: PG.unitOf(g, g.x, g.y), given: true };
+    return g.places;
+  }
+
+  function linkPlaces() {
+    if (!layouts.has(g)) {
+      const lay = PG.layout(g, LAYOUT_SEED);
+      layouts.set(g, { x: lay.x, y: lay.y, ms: lay.ms, unit: 1, given: false });
+    }
+    return layouts.get(g);
+  }
+
+  // which places to draw: FROM LINKS only in PLAIN GRAPH
+  function choosePlaces() {
+    const before = P;
+    P = ui.view === "PLAIN" && ui.layout === "LINKS" ? linkPlaces() : givenPlaces();
+    return before !== P;
+  }
+
+  function layoutNote() {
+    const el = $("layoutnote");
+    if (ui.view !== "PLAIN") { el.textContent = ""; return; }
+    if (ui.layout === "LINKS") {
+      const lay = layouts.get(g);
+      el.textContent = lay ? `Laid out from the links alone in ${Math.round(lay.ms)} ms (seeded: the same picture every time). Turn and mirror are arbitrary.` : "";
+    } else {
+      el.textContent = "The places the graph was made with (a grid, a triangle mesh, or random points in a disc).";
+    }
+  }
+
+  // switch the places; the layout from the links is computed once per graph, with a status
+  function placesChanged() {
+    if (ui.view === "PLAIN" && ui.layout === "LINKS" && g && !layouts.has(g)) {
+      $("layoutnote").textContent = "laying out…";
+      setTimeout(() => { choosePlaces(); fit(); draw(); layoutNote(); window.gravityPage.layouts += 1; }, 20);
+      return;
+    }
+    if (g && choosePlaces()) fit();
+    layoutNote();
+    draw();
+    window.gravityPage.layouts += 1;
   }
 
   function bodies() {
@@ -1508,13 +2153,17 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
   function rebuild(refit) {
     stop();
-    $("status").textContent = "making the graph and growing the field…";
+    $("status").textContent = ui.view === "PLAIN" && ui.layout === "LINKS" ? "making the graph, growing the field, laying out…" : "making the graph and growing the field…";
     setTimeout(() => {
       const before = g;
-      g = getGraph();
       const t0 = performance.now();
-      s = E.setup(g, ui.scenario, ui.weight, ui.seed, ui.grow ? null : 0);
+      g = getGraph();
+      // size XL: the field is grown for WARM_XL units only (the full warm-up takes many seconds)
+      const warm = !ui.grow ? 0 : ui.size === "XL" ? E.WARM_XL : null;
+      s = E.setup(g, ui.scenario, ui.weight, ui.seed, warm);
       const took = performance.now() - t0;
+      const placesMoved = choosePlaces();
+      layoutNote();
       distMass = E.bfs(g, massNode());
       fieldBuf = new Float64Array(g.n);
       mark = null;
@@ -1522,9 +2171,10 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
       totals = [0, 0, 0, 0];
       chart = [];
       addPoint();
-      if (refit || before !== g) fit();
+      if (refit || before !== g || placesMoved) fit();
+      const short = ui.size === "XL" ? ` (shortened on XL; the full warm-up would be ${fmt(E.WARM_FACTOR * s.exitSteps * s.exitSteps, 0)})` : "";
       const grown = s.warmEvents > 0
-        ? `Field grown first: ${fmt(s.warmTime, 0)} units of time, ${s.warmEvents.toLocaleString("en")} events (EMIT, HOP, LEAVE only; ${Math.round(took)} ms).`
+        ? `Field grown first: ${fmt(s.warmTime, 0)} units of time${short}, ${s.warmEvents.toLocaleString("en")} events (EMIT, HOP, LEAVE only). Made in ${Math.round(took)} ms.`
         : "The field starts empty.";
       $("status").textContent = `${g.n.toLocaleString("en")} nodes, seed ${ui.seed}. ${grown}`;
       $("eventtext").innerHTML = '<span class="hint">Nothing has happened yet. Press "1 event".</span>';
@@ -1676,11 +2326,12 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
   function fit() {
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    const X = P.x, Y = P.y;
     for (let v = 0; v < g.n; v++) {
-      if (g.x[v] < x0) x0 = g.x[v]; if (g.x[v] > x1) x1 = g.x[v];
-      if (g.y[v] < y0) y0 = g.y[v]; if (g.y[v] > y1) y1 = g.y[v];
+      if (X[v] < x0) x0 = X[v]; if (X[v] > x1) x1 = X[v];
+      if (Y[v] < y0) y0 = Y[v]; if (Y[v] > y1) y1 = Y[v];
     }
-    const pad = 14;
+    const pad = ui.view === "PLAIN" ? 14 + 0.5 * Math.min(W, H) / Math.max(8, Math.sqrt(g.n)) : 14;
     const scale = Math.min((W - 2 * pad) / Math.max(1, x1 - x0), (H - 2 * pad) / Math.max(1, y1 - y0));
     view = { scale, ox: W / 2 - ((x0 + x1) / 2) * scale, oy: H / 2 - ((y0 + y1) / 2) * scale };
   }
@@ -1692,12 +2343,15 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     draw();
   }
 
-  const sx = (v) => g.x[v] * view.scale + view.ox;
-  const sy = (v) => g.y[v] * view.scale + view.oy;
+  const sx = (v) => P.x[v] * view.scale + view.ox;
+  const sy = (v) => P.y[v] * view.scale + view.oy;
+  // pixels of one link on the screen (the plain marks scale with it)
+  const unitPx = () => P.unit * view.scale;
 
   function drawStatic() {
-    const key = `${W}x${H}x${dpr}:${view.scale}:${view.ox}:${view.oy}:${g.kind}${g.n}:${ui.seed}`;
+    const key = `${W}x${H}x${dpr}:${view.scale}:${view.ox}:${view.oy}:${g.kind}${g.n}:${ui.seed}:${ui.view}:${P.given}`;
     if (key === staticKey && staticCanvas) return staticCanvas;
+    if (ui.view === "PLAIN") return drawStaticPlain(key);
     if (!staticCanvas) staticCanvas = document.createElement("canvas");
     staticCanvas.width = view$.width;
     staticCanvas.height = view$.height;
@@ -1738,6 +2392,103 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     return staticCanvas;
   }
 
+  // PLAIN GRAPH, the part that does not change with the events: links, nodes, exit marks
+  function drawStaticPlain(key) {
+    if (!staticCanvas) staticCanvas = document.createElement("canvas");
+    staticCanvas.width = view$.width;
+    staticCanvas.height = view$.height;
+    const c = staticCanvas.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = "#111418";
+    c.fillRect(0, 0, W, H);
+    const unit = unitPx();
+    const m = unit * 0.6;
+    const seen = (x, y) => x > -m && x < W + m && y > -m && y < H + m;
+    // every edge one straight line (its two arrows); heads from HEAD_FROM pixels a link
+    c.strokeStyle = PC.edge;
+    c.lineWidth = PG.lineWidth(unit);
+    c.beginPath();
+    for (let v = 0; v < g.n; v++) {
+      const x = sx(v), y = sy(v);
+      for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+        const u = g.nbr[p];
+        if (u < v) continue;
+        const xu = sx(u), yu = sy(u);
+        if (!seen(x, y) && !seen(xu, yu)) continue;
+        c.moveTo(x, y);
+        c.lineTo(xu, yu);
+      }
+    }
+    c.stroke();
+    if (unit >= PG.HEAD_FROM) {
+      c.fillStyle = PC.edge;
+      for (let v = 0; v < g.n; v++) {
+        const x = sx(v), y = sy(v);
+        if (!seen(x, y)) continue;
+        for (let p = g.off[v]; p < g.off[v + 1]; p++) PG.head(c, sx(g.nbr[p]), sy(g.nbr[p]), x, y, unit);
+      }
+    }
+    for (let v = 0; v < g.n; v++) {
+      const x = sx(v), y = sy(v);
+      if (seen(x, y)) PG.dot(c, x, y, unit);
+    }
+    for (let v = 0; v < g.n; v++) {
+      if (!g.exit[v]) continue;
+      const x = sx(v), y = sy(v);
+      if (seen(x, y)) PG.flower(c, x, y, 5, unit, null, 1);
+    }
+    staticKey = key;
+    return staticCanvas;
+  }
+
+  // PLAIN GRAPH, what the events change: tokens as rings, masses and bodies as petals
+  function drawPlain() {
+    const unit = unitPx();
+    const m = unit * 0.6;
+    const seen = (v) => { const x = sx(v), y = sy(v); return x > -m && x < W + m && y > -m && y < H + m; };
+    if (ui.field) {
+      drawFieldDiscs(unit * 0.32, seen);
+    } else {
+      for (let k = 0; k < s.kinds; k++) {
+        const cnt = s.cnt[k];
+        for (let v = 0; v < g.n; v++) {
+          const n = cnt[v];
+          if (n === 0 || !seen(v)) continue;
+          if (k === 0) PG.ringsOf(ctx, sx(v), sy(v), n, PC.token, unit, 3);
+          else PG.flower(ctx, sx(v), sy(v), 6, unit, null, n);
+        }
+      }
+    }
+    const at = new Map();
+    for (let o = 0; o < s.objNode.length; o++) {
+      const v = s.objNode[o];
+      // the relation's length: a mass {m,m,m} 3, a body {b,b,b,b} 4; PAIR: mass A 3, mass B 4
+      const len = ui.scenario === "PAIR" ? (o === 0 ? 3 : 4) : s.objEmits[o] === 0 ? 3 : 4;
+      const colour = ui.scenario === "PAIR" && o === 1 ? PC.massB : null;
+      const key = v + ":" + len + ":" + (colour || "");
+      at.set(key, (at.get(key) || 0) + 1);
+    }
+    for (const [key, n] of at) {
+      const [v, len, colour] = key.split(":");
+      if (seen(+v)) PG.flower(ctx, sx(+v), sy(+v), +len, unit, colour || null, n);
+    }
+  }
+
+  function drawFieldDiscs(r0, seen) {
+    s.field(fieldBuf);
+    let max = 0;
+    for (let v = 0; v < g.n; v++) if (fieldBuf[v] > max) max = fieldBuf[v];
+    const lm = Math.log1p(max);
+    const r = Math.max(1.3, r0);
+    for (let v = 0; v < g.n; v++) {
+      if (!seen(v)) continue;
+      ctx.fillStyle = fieldColour(lm > 0 ? Math.log1p(fieldBuf[v]) / lm : 0);
+      if (r < 3) ctx.fillRect(sx(v) - r, sy(v) - r, 2 * r, 2 * r);
+      else { ctx.beginPath(); ctx.arc(sx(v), sy(v), r, 0, 6.2832); ctx.fill(); }
+    }
+    $("fk1").textContent = fmt(max, max < 10 ? 2 : 1);
+  }
+
   function step4(n) {
     return n <= 1 ? 0 : n <= 3 ? 1 : n <= 7 ? 2 : 3;
   }
@@ -1747,21 +2498,15 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(drawStatic(), 0, 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (ui.view === "PLAIN") {
+      drawPlain();
+      if (mark) drawMark();
+      return;
+    }
     const sc = view.scale;
     const inView = (v) => { const x = sx(v), y = sy(v); return x > -20 && x < W + 20 && y > -20 && y < H + 20; };
     if (ui.field) {
-      s.field(fieldBuf);
-      let max = 0;
-      for (let v = 0; v < g.n; v++) if (fieldBuf[v] > max) max = fieldBuf[v];
-      const lm = Math.log1p(max);
-      const r = Math.max(1.3, sc * 0.45);
-      for (let v = 0; v < g.n; v++) {
-        if (!inView(v)) continue;
-        ctx.fillStyle = fieldColour(lm > 0 ? Math.log1p(fieldBuf[v]) / lm : 0);
-        if (r < 3) ctx.fillRect(sx(v) - r, sy(v) - r, 2 * r, 2 * r);
-        else { ctx.beginPath(); ctx.arc(sx(v), sy(v), r, 0, 6.2832); ctx.fill(); }
-      }
-      $("fk1").textContent = fmt(max, max < 10 ? 2 : 1);
+      drawFieldDiscs(sc * 0.45, inView);
     } else {
       const showNum = sc >= ZOOM_NUMBERS;
       for (let k = 0; k < s.kinds; k++) {
@@ -1944,6 +2689,7 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   function legend() {
     const dot = (fill, r, rim, square) => `<svg width="18" height="18" viewBox="0 0 18 18">${square ? `<rect x="${9 - r}" y="${9 - r}" width="${2 * r}" height="${2 * r}" fill="${fill}" stroke="${rim || "none"}" stroke-width="1.5"/>` : `<circle cx="9" cy="9" r="${r}" fill="${fill}" stroke="${rim || "none"}" stroke-width="1.5"/>`}</svg>`;
     const ring = `<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="${C.mark}" stroke-width="2"/></svg>`;
+    if (ui.view === "PLAIN") { $("legend").innerHTML = plainLegend(ring); return; }
     const items = [[dot(C.node, 2.5), "node"], [dot(C.exit, 3, null, true), "exit node"]];
     if (ui.scenario === "PAIR") {
       items.push([dot(C.mass, 7, C.massRim), "mass A"], [dot(C.tokA[0], 3) + dot(C.tokA[3], 5.5), "A-tokens (1, 8 or more)"]);
@@ -1954,6 +2700,37 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     }
     items.push([ring, "the last event"]);
     $("legend").innerHTML = items.map(([svg, t]) => `<span>${svg}${t}</span>`).join("");
+  }
+
+  // small pictures of the plain marks, drawn by the same code as the graph
+  function glyph(paint, w) {
+    const c = document.createElement("canvas");
+    const k = 2;
+    c.width = (w || 34) * k;
+    c.height = 22 * k;
+    const x = c.getContext("2d");
+    x.scale(k, k);
+    paint(x, (w || 34) / 2, 11);
+    return `<img alt="" width="${w || 34}" height="22" src="${c.toDataURL()}">`;
+  }
+
+  function plainLegend(ring) {
+    const u = 34;
+    const items = [
+      [glyph((x, cx, cy) => { PG.edge(x, cx - 15, cy, cx + 15, cy, 26, PC.edge); PG.dot(x, cx - 15, cy, u); PG.dot(x, cx + 15, cy, u); }), "an edge = two arrows {x,y} and {y,x}: one line, a head at each end (heads only when zoomed in)"],
+      [glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.ringsOf(x, cx, cy, 1, PC.token, 50, 3); }), "token {x}: a ring; 2 and 3 tokens: rings inside each other; 4 or more: a thick ring (with the count when zoomed in)"],
+      [glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.flower(x, cx, cy, 3, 22, null, 1); }), ui.scenario === "PAIR" ? "mass A {a,a,a}: 2 petals" : "mass {m,m,m}: 2 petals (×16: sixteen equal ones)"],
+    ];
+    if (ui.scenario === "PAIR") {
+      items.push([glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.flower(x, cx, cy, 4, 22, PC.massB, 1); }), "mass B {b,b,b,b}: 3 petals"]);
+      items.push([glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.flower(x, cx, cy, 6, 22, null, 1); }), "B-token {x,x,x,x,x,x}: 5 petals (the count beside)"]);
+    } else {
+      items.push([glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.flower(x, cx, cy, 4, 22, null, 1); }), "body {b,b,b,b}: 3 petals"]);
+    }
+    items.push([glyph((x, cx, cy) => { PG.dot(x, cx, cy, u); PG.flower(x, cx, cy, 5, 22, null, 1); }), "exit mark {w,w,w,w,w}: 4 petals"]);
+    items.push([ring, "the last event"]);
+    return items.map(([svg, t]) => `<span>${svg}${t}</span>`).join("") +
+      '<span class="hint">Colour is only an aid: the length of a relation (1, 2, 3, 4, 5 or 6 nodes) is what tells the kinds apart; a petal is the same node again.</span>';
   }
 
   // ------------------------------------------------------------------ controls
@@ -1976,6 +2753,9 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     setRow("tap", ui.tap);
     setLamp("grow", ui.grow);
     setLamp("fieldlamp", ui.field);
+    setRow("viewrow", ui.view);
+    setRow("layoutrow", ui.layout);
+    $("layoutbox").hidden = ui.view !== "PLAIN";
     const pair = ui.scenario === "PAIR";
     for (const b of $("weight").querySelectorAll("button")) b.disabled = pair;
     $("weightlabel").textContent = pair ? "mass weight (PAIR: one relation per mass)" : "mass weight (mass relations on its node)";
@@ -1997,12 +2777,15 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     });
   }
 
-  rowClick("scenario", (v) => { ui.scenario = v; ui.speed = SPEED_OF[v]; ui.tap = "body"; syncControls(); rebuild(false); });
+  rowClick("scenario", (v) => { ui.scenario = v; ui.speed = ui.size === "XL" ? 1000000 : SPEED_OF[v]; ui.tap = "body"; syncControls(); rebuild(false); });
   rowClick("graph", (v) => { ui.graph = v; syncControls(); rebuild(true); });
-  rowClick("size", (v) => { ui.size = v; syncControls(); rebuild(true); });
+  // XL: a fall takes some 30 million events (stepper_sizes.py), so it plays at 1M a second
+  rowClick("size", (v) => { ui.size = v; if (v === "XL") ui.speed = 1000000; else if (ui.speed === 1000000) ui.speed = SPEED_OF[ui.scenario]; syncControls(); rebuild(true); });
   rowClick("weight", (v) => { ui.weight = +v; syncControls(); rebuild(false); });
   rowClick("speed", (v) => { ui.speed = +v; budget = 0; syncControls(); });
   rowClick("tap", (v) => { ui.tap = v; syncControls(); });
+  rowClick("viewrow", (v) => { ui.view = v; syncControls(); placesChanged(); });
+  rowClick("layoutrow", (v) => { ui.layout = v; syncControls(); placesChanged(); });
   rowClick("steps", (_, b) => {
     stop();
     const n = b.dataset.n;
@@ -2114,8 +2897,17 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   // for check_stepper_page.py
   window.gravityPage = {
     builds: 0,
+    layouts: 0,
     setupMs: 0,
     stepper: () => s,
+    places: () => ({ given: P.given, ms: P.ms || 0, n: g.n, view: ui.view, unitPx: unitPx() }),
+    zoom(f) { zoomAt(f, W / 2, H / 2); },
+    // milliseconds of one whole picture (the cached part drawn anew), the mean of n
+    drawMs(n) {
+      const t0 = performance.now();
+      for (let i = 0; i < n; i++) { staticKey = ""; draw(); }
+      return (performance.now() - t0) / n;
+    },
     distance: () => distance(),
     bench(n) {
       const t0 = performance.now();
@@ -2141,6 +2933,308 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
     },
     hide() { stop(); },
   };
+})();
+
+</script>
+<script>
+// The explaining parts of the model TOKENS of gravity_on_a_graph.html (put into the page by
+// build_stepper.py): the small pictures of the relations, the rules as "before -> after"
+// pictures, and the demo graph of 9 nodes run by the same engine (stepper_engine.js) as the big
+// graph, one event at a time. Drawing by plain_graph.js; nothing moves unless a button is pressed.
+(function () {
+  "use strict";
+  const E = window.GravityStepper, PG = window.PlainGraph, PC = PG.COLOUR;
+  const $ = (id) => document.getElementById(id);
+  const DEMO_SEED = 1;
+
+  // the colours of the picture view (stepper_page.js), for its small pictures
+  const PIC = { edge: "#2a3139", node: "#5a636e", exit: "#9b87e0", mass: "#ff8c42", massRim: "#ffe0c8", body: "#3fe0bd", bodyRim: "#e2fff6", token: "#d4a63c" };
+
+  function canvasOf(el, w, h) {
+    const dpr = window.devicePixelRatio || 1;
+    el.width = Math.round(w * dpr);
+    el.height = Math.round(h * dpr);
+    el.style.width = w + "px";
+    el.style.height = h + "px";
+    const ctx = el.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#111418";
+    ctx.fillRect(0, 0, w, h);
+    return ctx;
+  }
+
+  // ------------------------------------------------------------------ the relations
+
+  // plain pictures of one kind each: [relations, node names, places in links]
+  const KINDS = {
+    edge: [[[0, 1], [1, 0]], ["x", "y"], [[-0.5, 0], [0.5, 0]]],
+    arrow: [[[0, 1]], ["x", "y"], [[-0.5, 0], [0.5, 0]]],
+    token: [[[0]], ["x"], [[0, 0]]],
+    tokens3: [[[0], [0], [0]], ["x"], [[0, 0]]],
+    mass: [[[0, 0, 0]], ["m"], [[0, 0]]],
+    body: [[[0, 0, 0, 0]], ["b"], [[0, 0]]],
+    exit: [[[0, 0, 0, 0, 0]], ["w"], [[0, 0]]],
+    btoken: [[[0, 0, 0, 0, 0, 0]], ["x"], [[0, 0]]],
+  };
+
+  function plainGlyph(el) {
+    const [rels, names, places] = KINDS[el.dataset.plain];
+    const w = 130, h = 74, unit = places.length > 1 ? 74 : 64;
+    const ctx = canvasOf(el, w, h);
+    const place = (v) => [w / 2 + places[v][0] * unit, h / 2 + places[v][1] * unit];
+    PG.bag(ctx, rels.map((r) => ({ r, c: null })), place, unit, names.map((_, i) => i), { labels: (v) => names[v] });
+  }
+
+  function pictureGlyph(el) {
+    const kind = el.dataset.pic;
+    const w = 90, h = 74;
+    const ctx = canvasOf(el, w, h);
+    const cx = w / 2, cy = h / 2;
+    const dot = (x, y, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); };
+    if (kind === "edge") {
+      ctx.strokeStyle = "#4a535e";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx - 30, cy); ctx.lineTo(cx + 30, cy); ctx.stroke();
+      dot(cx - 30, cy, 3, PIC.node); dot(cx + 30, cy, 3, PIC.node);
+      return;
+    }
+    if (kind === "exit") {
+      ctx.fillStyle = PIC.exit; ctx.fillRect(cx - 5, cy - 5, 10, 10);
+      return;
+    }
+    dot(cx, cy, 3, PIC.node);
+    if (kind === "token") dot(cx, cy, 6, PIC.token);
+    if (kind === "tokens3") { dot(cx, cy, 8, "#f2c653"); ctx.fillStyle = "#15181c"; ctx.font = "bold 11px system-ui"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("3", cx, cy + 0.5); }
+    if (kind === "mass") { dot(cx, cy, 11, PIC.mass); ctx.strokeStyle = PIC.massRim; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, 11, 0, 6.2832); ctx.stroke(); }
+    if (kind === "body") { ctx.fillStyle = PIC.body; ctx.fillRect(cx - 9, cy - 9, 18, 18); ctx.strokeStyle = PIC.bodyRim; ctx.lineWidth = 1.5; ctx.strokeRect(cx - 9, cy - 9, 18, 18); }
+    if (kind === "btoken") dot(cx, cy, 6, "#78b2ff");
+  }
+
+  // ------------------------------------------------------------------ the rules, before -> after
+
+  // per rule: node names, places, before and after (relations; c: "r" removed, "a" added)
+  const RULES = {
+    EMIT: [["m"], [[0, 0]], [{ r: [0, 0, 0] }], [{ r: [0, 0, 0] }, { r: [0], c: "a" }]],
+    HOP: [["x", "y"], [[-0.5, 0], [0.5, 0]], [{ r: [0], c: "r" }, { r: [0, 1] }], [{ r: [1], c: "a" }, { r: [0, 1] }]],
+    LEAVE: [["w"], [[0, 0]], [{ r: [0, 0, 0, 0, 0] }, { r: [0], c: "r" }], [{ r: [0, 0, 0, 0, 0] }]],
+    FALL: [["b", "y"], [[-0.5, 0], [0.5, 0]], [{ r: [0, 0, 0, 0], c: "r" }, { r: [0, 1] }, { r: [1], c: "r" }], [{ r: [1, 1, 1, 1], c: "a" }, { r: [0, 1] }]],
+  };
+  const MARK = { r: PC.removed, a: PC.added };
+
+  function ruleGlyph(el) {
+    const [names, places, before, after] = RULES[el.dataset.rule];
+    const w = 130, h = 84, unit = 74;
+    const ctx = canvasOf(el, w, h);
+    const place = (v) => [w / 2 + places[v][0] * unit, h / 2 + places[v][1] * unit];
+    const rels = (el.dataset.side === "before" ? before : after).map((x) => ({ r: x.r, c: x.c ? MARK[x.c] : null }));
+    PG.bag(ctx, rels, place, unit, names.map((_, i) => i), { labels: (v) => names[v] });
+  }
+
+  // ------------------------------------------------------------------ the demo graph
+
+  const WORDS = {
+    EMIT: "the mass made a token on its node",
+    HOP: "a token moved along one arrow",
+    LEAVE: "a token on an exit node was deleted",
+    FALL: "the body stepped onto a neighbour that held a token, and used it up",
+  };
+  const KEEP = "#ffffff"; // matched and kept
+  let g = null, s = null, last = null, before = null, removed = [], added = [], playing = null;
+  let speed = 1;
+
+  const key = (r) => r.join(",");
+  const brace = (r) => "{" + r.join(",") + "}";
+
+  function reset() {
+    stop();
+    g = E.grid(3);
+    s = E.setup(g, "FALL", 1, DEMO_SEED, 0);
+    last = null;
+    before = null;
+    removed = [];
+    added = [];
+    show();
+    window.demoPage.resets += 1;
+  }
+
+  // the bags before and after as multisets: what went, what came
+  function diff(a, b) {
+    const count = new Map();
+    for (const r of b) count.set(key(r), (count.get(key(r)) || 0) + 1);
+    const gone = [];
+    for (const r of a) {
+      const k = key(r);
+      if (count.get(k)) count.set(k, count.get(k) - 1);
+      else gone.push(r);
+    }
+    return gone;
+  }
+
+  function step() {
+    const rel0 = s.relations();
+    const ev = s.step();
+    if (!ev) return;
+    const rel1 = s.relations();
+    before = rel0;
+    last = ev;
+    removed = diff(rel0, rel1);
+    added = diff(rel1, rel0);
+    show();
+  }
+
+  // the relations the rule matched: its left-hand side with the event's nodes
+  function matched(ev) {
+    const [rule, , a, b] = ev;
+    if (rule === E.EMIT) return [[a, a, a]];
+    if (rule === E.HOP) return [[a], [a, b]];
+    if (rule === E.LEAVE) return [[a, a, a, a, a], [a]];
+    return [[a, a, a, a], [a, b], [b]];
+  }
+
+  function filled(ev) {
+    const [rule, , a, b] = ev;
+    const r = (...xs) => "{" + xs.map(brace).join(",") + "}";
+    if (rule === E.EMIT) return [`m = ${a}`, r([a, a, a]), r([a, a, a], [a])];
+    if (rule === E.HOP) return [`x = ${a}, y = ${b}`, r([a], [a, b]), r([b], [a, b])];
+    if (rule === E.LEAVE) return [`w = ${a}`, r([a, a, a, a, a], [a]), r([a, a, a, a, a])];
+    return [`b = ${a}, y = ${b}`, r([a, a, a, a], [a, b], [b]), r([b, b, b, b], [a, b])];
+  }
+
+  // mark one copy of each listed relation in a bag with a colour
+  function marked(rels, lists) {
+    const out = rels.map((r) => ({ r, c: null }));
+    for (const [list, colour] of lists) {
+      for (const want of list) {
+        const k = key(want);
+        const hit = out.find((x) => x.c === null && key(x.r) === k);
+        if (hit) hit.c = colour;
+      }
+    }
+    return out;
+  }
+
+  function drawDemo(el, rels, empty) {
+    const w = Math.max(150, Math.min(330, el.parentElement.clientWidth - 4));
+    const h = w;
+    const ctx = canvasOf(el, w, h);
+    if (empty) {
+      ctx.fillStyle = "#9aa3ad";
+      ctx.font = "13px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(empty, w / 2, h / 2);
+      return;
+    }
+    const unit = (w - 24) / 2.7;
+    const place = (v) => [w / 2 + (g.x[v] - 1) * unit, h / 2 + (g.y[v] - 1) * unit];
+    const nodes = [];
+    for (let v = 0; v < g.n; v++) nodes.push(v);
+    PG.bag(ctx, rels, place, unit, nodes, { labels: (v) => String(v), most: 5 });
+  }
+
+  function bagList(rels, gone, came) {
+    // the bag after the event, sorted by kind, with the removed relations struck through
+    const comeLeft = new Map();
+    for (const r of came) comeLeft.set(key(r), (comeLeft.get(key(r)) || 0) + 1);
+    const groups = [
+      ["arrows {x,y}", (r) => r.length === 2],
+      ["exit marks {w,w,w,w,w}", (r) => r.length === 5],
+      ["mass {m,m,m}", (r) => r.length === 3],
+      ["body {b,b,b,b}", (r) => r.length === 4],
+      ["tokens {x}", (r) => r.length === 1],
+    ];
+    const lines = [];
+    for (const [name, test] of groups) {
+      const items = [];
+      const sorted = rels.filter(test).slice().sort((p, q) => p[0] - q[0] || (p[1] || 0) - (q[1] || 0));
+      for (const r of sorted) {
+        const k = key(r);
+        if (comeLeft.get(k)) { comeLeft.set(k, comeLeft.get(k) - 1); items.push(`<span class="added">${brace(r)}</span>`); }
+        else items.push(brace(r));
+      }
+      for (const r of gone.filter(test)) items.push(`<span class="removed">${brace(r)}</span>`);
+      const count = sorted.length;
+      lines.push(`<div><b>${name}</b> (${count}): ${items.join(" ") || "none"}</div>`);
+    }
+    return lines.join("");
+  }
+
+  function show() {
+    const now = s.relations();
+    if (last) {
+      const keep = diff(matched(last), removed);
+      drawDemo($("dbefore"), marked(before, [[removed, PC.removed], [keep, KEEP]]));
+      drawDemo($("dafter"), marked(now, [[added, PC.added]]));
+      const name = E.NAMES[last[0]];
+      const [vars, lhs, rhs] = filled(last);
+      $("dtext").innerHTML =
+        `<div><b>Event ${s.events}: ${name}</b>, ${WORDS[name]}.</div>` +
+        `<div class="ruletext">${name} with ${vars}:<br>${lhs} -&gt; ${rhs}</div>` +
+        `<div>Matched: ${matched(last).map((r) => `<span class="${removed.some((x) => key(x) === key(r)) ? "removed" : "kept"}">${brace(r)}</span>`).join(" ")}. ` +
+        `Removed: ${removed.map((r) => `<span class="removed">${brace(r)}</span>`).join(" ") || "nothing"}. ` +
+        `Added: ${added.map((r) => `<span class="added">${brace(r)}</span>`).join(" ") || "nothing"}.</div>`;
+    } else {
+      drawDemo($("dbefore"), null, "no event yet");
+      drawDemo($("dafter"), marked(now, []));
+      $("dtext").innerHTML = '<div class="hint">Nothing has happened yet. Only EMIT fits: press STEP.</div>';
+    }
+    const m = s.matchCounts();
+    const total = s.matches();
+    $("dmatches").innerHTML =
+      `<div><b>Matches now</b> (places where a rule fits): EMIT ${m.EMIT[0]} · HOP ${m.HOP[0]} · LEAVE ${m.LEAVE[0]} · FALL ${m.FALL[0]} = <b>${total}</b>.</div>` +
+      `<div>The next event is one of these ${total}, each equally likely (1 in ${total}).</div>`;
+    $("dbag").innerHTML = `<div class="label">the whole bag now: ${now.length} relations</div>` + bagList(now, removed, added);
+  }
+
+  // ------------------------------------------------------------------ controls
+
+  function play() {
+    if (playing) { stop(); return; }
+    $("dplay").textContent = "STOP";
+    $("dplay").classList.add("on");
+    playing = setInterval(step, 1000 / speed);
+  }
+
+  function stop() {
+    if (!playing) return;
+    clearInterval(playing);
+    playing = null;
+    $("dplay").textContent = "PLAY";
+    $("dplay").classList.remove("on");
+  }
+
+  function setSpeed(v) {
+    speed = v;
+    for (const b of $("dspeed").querySelectorAll("button")) b.classList.toggle("on", +b.dataset.v === v);
+    if (playing) { clearInterval(playing); playing = setInterval(step, 1000 / speed); }
+  }
+
+  $("dstep").addEventListener("click", () => { stop(); step(); });
+  $("dplay").addEventListener("click", play);
+  $("dreset").addEventListener("click", reset);
+  $("dspeed").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setSpeed(+b.dataset.v); });
+
+  let started = false, lastWidth = 0;
+  window.demoPage = {
+    resets: 0,
+    stepper: () => s,
+    show() {
+      if (!started) {
+        started = true;
+        lastWidth = window.innerWidth;
+        for (const el of document.querySelectorAll("canvas[data-plain]")) plainGlyph(el);
+        for (const el of document.querySelectorAll("canvas[data-pic]")) pictureGlyph(el);
+        for (const el of document.querySelectorAll("canvas[data-rule]")) ruleGlyph(el);
+        setSpeed(1);
+        reset();
+      }
+    },
+    hide() { stop(); },
+  };
+  window.addEventListener("resize", () => {
+    if (!started || window.innerWidth === lastWidth || $("dafter").offsetParent === null) return;
+    lastWidth = window.innerWidth;
+    show();
+  });
 })();
 
 </script>
@@ -2869,22 +3963,22 @@ window.GRAVITY_LAYERS = {"GRID:S": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 <script>
 (function () {
   "use strict";
-  // the row MODEL: FIELD (default) or TOKENS; each model starts when first shown
-  const models = { FIELD: [document.getElementById("mfield"), window.fieldPage], TOKENS: [document.getElementById("mtokens"), window.gravityPage] };
+  // the row MODEL: TOKENS (default) or FIELD; each model starts when first shown
+  const models = { TOKENS: [document.getElementById("mtokens"), [window.gravityPage, window.demoPage]], FIELD: [document.getElementById("mfield"), [window.fieldPage]] };
   function choose(name) {
-    for (const [key, [el, pg]] of Object.entries(models)) {
+    for (const [key, [el, pages]] of Object.entries(models)) {
       el.hidden = key !== name;
-      if (key !== name && pg.hide) pg.hide();
+      if (key !== name) for (const pg of pages) if (pg.hide) pg.hide();
     }
     for (const b of document.querySelectorAll("#model button")) b.classList.toggle("on", b.dataset.v === name);
-    models[name][1].show();
+    for (const pg of models[name][1]) pg.show();
   }
   document.getElementById("model").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) choose(b.dataset.v);
   });
   window.chooseModel = choose;
-  choose("FIELD");
+  choose("TOKENS");
 })();
 </script>
 </body>
