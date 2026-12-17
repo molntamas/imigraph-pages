@@ -265,7 +265,8 @@ node. In the pictures, <span class="pinkword">pink</span> is what the rule takes
 <p>A <em>match</em> is one way a rule fits the bag: one choice of relations for its left side.
 Two tokens on node 4 with four arrows out of it give 8 HOP matches. Every event, one match of
 all the rules together is picked at random, each equally likely, and applied. In PAIR the same
-four rules come twice, once for each kind of token: eight rules.</p>
+four rules come twice, once for each kind of token: eight rules. Which known methods these
+rules re-use: <a href="#origins">Where the ideas come from</a>.</p>
 
 <h3>The demo: 9 nodes, one event at a time</h3>
 <p>A 3 × 3 grid: node 4 in the middle carries the mass, node 5 the body, the eight outer nodes an
@@ -473,7 +474,8 @@ is, read from the nodes around it and mixed smoothly by how near each is.</dd>
 <p>Unlike in TOKENS, a body here sits <em>between</em> nodes, so the places of the nodes matter
 for reading the slope (in TOKENS they are drawing hints only). One unit of the pull is chosen so
 that the body on the circle of ORBIT takes 200 ticks a round (a choice of units, like Newton's
-constant).</p>
+constant). Which known methods FIELD re-uses: <a href="#origins">Where the ideas come
+from</a>.</p>
 
 <h2>What to try</h2>
 <ul>
@@ -517,6 +519,64 @@ like the square of the distance). The research's cure is a field that travels as
 not on this page. PAIR runs on sizes S and M only.</li>
 </ul>
 </div>
+</div>
+
+<div class="text" id="origins">
+<h2>Where the ideas come from</h2>
+<p>Most pieces of both models are known methods, re-used on purpose. The name to search for,
+where it is used, and a place to read about it (how each was checked, and the full list: <a
+href="gravity_as_graph_rules.html#reused">What is re-used here, and what is ours</a> on the
+research page).</p>
+<p><strong>TOKENS</strong></p>
+<ul>
+<li><strong>Wolfram model</strong> (hypergraph rewriting): the bag of relations and the four
+rules. Wolfram's <a href="https://www.wolframphysics.org/technical-introduction/">technical
+introduction</a>; <a href="https://github.com/maxitg/SetReplace">SetReplace</a>. The page is held
+to the project's own engine <code>wolfram_physics</code>.</li>
+<li><strong>Random walks and electric networks</strong>: tokens that hop at random from a mass;
+how often they visit a node, on average, is the potential (the Green's function of the graph
+Laplacian). Doyle and Snell, <a href="https://arxiv.org/abs/math/0001057">Random Walks and
+Electric Networks</a>.</li>
+<li><strong>Gillespie algorithm, kinetic Monte Carlo</strong>: one event picked at random from
+all matches, model time 1/M. Wikipedia: <a href="https://en.wikipedia.org/wiki/Gillespie_algorithm">Gillespie
+algorithm</a>, <a href="https://en.wikipedia.org/wiki/Kinetic_Monte_Carlo">Kinetic Monte Carlo</a>.</li>
+<li><strong>FALL</strong> seems to be ours. A relative, in our reading and not its source: walkers
+that follow a spreading chemical (<em>chemotaxis</em>; <a href="https://en.wikipedia.org/wiki/Keller%E2%80%93Segel_model">Keller–Segel</a>).</li>
+<li><strong>The graphs</strong>: <a href="https://www.redblobgames.com/grids/hexagons/">hexagonal
+grids</a> in axial coordinates (TRIANGLES); random points no closer than one unit (Poisson-disk
+sampling), each joined to its 6 nearest (a <a href="https://en.wikipedia.org/wiki/Nearest_neighbor_graph">k-nearest-neighbour
+graph</a>) (RANDOM).</li>
+<li><strong>PLAIN GRAPH</strong>: the look of Wolfram's hypergraph pictures and of Retro Life's
+PLAIN GRAPH (ideas, no code). FROM LINKS: pivot MDS (Brandes and Pich), <a href="https://en.wikipedia.org/wiki/Stress_majorization">stress
+majorization</a> (Gansner, Koren and North), <a href="https://arxiv.org/abs/1608.08909">sparse
+stress</a> (Ortmann, Klimenta and Brandes).</li>
+<li><strong>Chance</strong>: the generator <a href="https://gist.github.com/tommyettinger/46a874533244883189143505d203312c">mulberry32</a>,
+whole numbers drawn without bias by <a href="https://en.wikipedia.org/wiki/Rejection_sampling">rejection</a>.</li>
+</ul>
+<p><strong>FIELD</strong></p>
+<ul>
+<li><strong>Jacobi method</strong> (relaxation of Poisson's equation): the rule FIELD. Wikipedia:
+<a href="https://en.wikipedia.org/wiki/Jacobi_method">Jacobi method</a>, <a href="https://en.wikipedia.org/wiki/Discrete_Poisson_equation">Discrete
+Poisson equation</a>.</li>
+<li><strong>Particle-mesh method</strong>: the whole model (masses feed a field on a grid,
+bodies read its slope). Wikipedia: <a href="https://en.wikipedia.org/wiki/Particle-in-cell">Particle-in-cell</a>;
+book: Hockney and Eastwood, Computer Simulation Using Particles.</li>
+<li><strong>Reading between nodes</strong>: <a href="https://en.wikipedia.org/wiki/Bilinear_interpolation">bilinear</a>
+(GRID) and <a href="https://en.wikipedia.org/wiki/Barycentric_coordinate_system">barycentric</a>
+(TRIANGLES) weights of a <a href="https://ntrs.nasa.gov/citations/20040070704">least-squares
+gradient</a>; on RANDOM a <a href="https://en.wikipedia.org/wiki/Kernel_regression">kernel-weighted
+average</a>.</li>
+<li><strong>KICK then DRIFT</strong>: the <a href="https://en.wikipedia.org/wiki/Semi-implicit_Euler_method">semi-implicit
+(symplectic) Euler method</a>, as in Retro Life's Gravity world.</li>
+<li><strong>Turning ovals, DISK</strong>: <a href="https://en.wikipedia.org/wiki/Bertrand%27s_theorem">Bertrand's
+theorem</a> (only 1/r² closes ovals), <a href="https://en.wikipedia.org/wiki/Apsidal_precession">apsidal
+precession</a>, Kepler's third law.</li>
+<li><strong>PAIR with few sweeps</strong>: Laplace's argument on the <a href="https://en.wikipedia.org/wiki/Speed_of_gravity">speed
+of gravity</a> (a pull toward where the other body was pushes the orbit outward).</li>
+<li><strong>The 3D layers</strong>, computed ahead: <a href="https://en.wikipedia.org/wiki/Discrete_sine_transform">sine
+transform</a> (GRID) and <a href="https://en.wikipedia.org/wiki/Conjugate_gradient_method">conjugate
+gradients</a> (TRIANGLES).</li>
+</ul>
 </div>
 
 <div class="text">
