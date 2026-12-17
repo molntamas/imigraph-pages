@@ -2797,6 +2797,15 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
         <!-- which surfaces are greyed out now and why, written by showForm (app-screens.js)-->
         <p class="note" id="form-why"></p>
       </div>
+      <!-- what the surfaces show: GRAPH the nodes and links of the hypergraph, CELLS every cell a
+           patch painted as on the map (logic.ringCells, app-draw.js) -->
+      <div id="surfaces-shown" class="menu-group">
+        <h4 data-px="SHOWN"></h4>
+        <div id="ring-view" class="row" role="group" aria-label="What the surfaces show">
+          <button type="button" data-ring-view="graph" aria-pressed="true" title="Graph: every cell a node, with the links of the hypergraph" data-px="GRAPH"></button>
+          <button type="button" data-ring-view="cells" aria-pressed="false" title="Cells: every cell a patch of the surface, painted in the colours of the map; no links" data-px="CELLS"></button>
+        </div>
+      </div>
       <div id="surfaces-views" class="menu-group">
         <h4 data-px="SEEN FROM"></h4>
         <p class="note">A drag turns it any way you like; these buttons go straight to a view.</p>
@@ -3258,6 +3267,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="5" r="0.9" data-fill="star"/><circle cx="20" cy="4" r="0.7" data-fill="star"/><circle cx="25" cy="14" r="0.9" data-fill="star"/><circle cx="11" cy="15" r="0.7" data-fill="star"/></svg><span><b>Stars</b> (in Hiru sky and sun): background that stands for nothing.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round nodes that follow the pointer</b>: the plus's formation, on the cells it would fill; a tap lays it, a drag turns.</span></p>
         </div>
+        <p class="mark-line" id="surfaces-cells-mark"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M5 5H15V15H5Z" data-fill="young"/><path d="M15 5H25V15H15Z" data-fill="lineDead"/></svg><span><b>CELLS</b>: cells as coloured patches.</span></p>
         <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · R F turn/mirror</p>
       </div>
       <div id="surfaces-blocks" data-rule-only="bounce critters" hidden>
@@ -3273,6 +3283,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 6H27" fill="none" stroke-width="3" data-stroke="border"/><path d="M3 15H27" fill="none" stroke-width="3" stroke-dasharray="4 4" data-stroke="border"/></svg><span><b>A thick line</b>: a wall; <b>dashed</b>: the open edge (aids: no link crosses).</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect x="9.5" y="2.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="15.5" y="8.5" width="6" height="6" fill="none" stroke-width="1" data-stroke="star"/><rect x="11.5" y="4.5" width="2" height="2" data-fill="rock"/><rect x="17.5" y="10.5" width="2" height="2" data-fill="rock"/></svg><span><b>Frames round points that follow the pointer</b>: a piece of the plus where it lands (the next step's blocks); a tap lays it, a drag turns.</span></p>
         </div>
+        <p class="mark-line" id="surfaces-blocks-cells-mark"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M5 5H15V15H5Z" data-fill="young"/><path d="M15 5H25V15H15Z" data-fill="lineDead"/></svg><span><b>CELLS</b>: cells as coloured patches.</span></p>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ surfaces · A add · R F turn/mirror</p>
       </div>
       <!-- under Bounce Gas 3D: the cube's cells as points and its blocks as links-->
@@ -17332,6 +17343,20 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (!RING_DRAWINGS.includes(drawing)) throw new Error("ringFine: no drawing " + drawing);
     return plain || drawing === "fine";
   }
+
+  // ---- what the surfaces show: the row GRAPH / CELLS of the menu's part SURFACES (group SHOWN),
+  // kept by the browser, GRAPH by default. GRAPH: the hypergraph, a node per cell and its links;
+  // CELLS: every cell a patch of the surface, painted as on the map (alive in the colours of its
+  // age, dead in the map's dead ink: the dead patch of 1D AUTOMATA's surfaces), no links.
+  const RING_VIEWS = Object.freeze(["graph", "cells"]);
+  /** @type {Logic["ringViewAtStart"]} */
+  const ringViewAtStart = (kept) => (typeof kept === "string" && RING_VIEWS.includes(kept) ? kept : "graph");
+  // What donut.js is given as `scene.cells` for a choice in a look: null under GRAPH. Another choice throws.
+  /** @type {Logic["ringCells"]} */
+  function ringCells(view, theme) {
+    if (!RING_VIEWS.includes(view)) throw new Error("ringCells: no view " + view);
+    return view === "cells" ? { dead: theme.field === theme.bg ? theme.grid : theme.field } : null;
+  }
   // A low window: the compact split (app.css, max-height: 599px).
   const LOW_QUERY = "(max-height: 599px)";
 
@@ -17527,9 +17552,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { id: "surfaces-part", tab: "surfaces", place: "lead", screens: ["donut"], groups: [
       // (1D AUTOMATA too: the tube, the donut and the sheets of a row of fixed width)
       { id: "surfaces-forms", title: "", controls: [{ id: "form-list", worlds: ["life", "bounce", "critters", "line"] }] },
+      // GRAPH / CELLS: every flat world's surfaces (1D AUTOMATA's are drawn as cells already)
+      { id: "surfaces-shown", title: "SHOWN", controls: [{ id: "ring-view", worlds: ["life", "bounce", "critters"] }] },
       { id: "surfaces-views", title: "SEEN FROM", controls: [{ id: "ring-views", worlds: ["life", "bounce", "critters"] }] },
       { id: "surfaces-lamps", title: "WHILE IT PLAYS", controls: [
-        { id: "signals", worlds: ["life"] },  // (life signals are Life's: under a rule of blocks nothing is sent)
+        { id: "signals", worlds: ["life"], needs: "graph" },  // (life signals are Life's: under a rule of blocks nothing is sent; CELLS draws no links)
         { id: "spin", worlds: ["life", "bounce", "critters"] },
       ] },
       // FINE / PIXEL: every flat world's surfaces, not in Kuroi (always fine: `pixels`)
@@ -17713,7 +17740,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean; graph: boolean }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -17724,7 +17751,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (TWO RINGS: `rings` the shape shown is two rings, `oneRow` it is not)
     const rings = s.rings === true;
     // (CAUSAL on 1D AUTOMATA's GRAPH: its lamp SLICES)
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true };
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true, graph: s.cells !== true };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !logic.UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -17815,7 +17842,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     LOW_QUERY, swipedAway, firstTime, WORLD_ORDER, LEVELS, FIRST_LEVEL, LEVEL_WORDS, levelOf, levelAtStart,
     levelWorlds, levelViews, levelModes, levelOff, ALONE_X_MS, aloneXShown, READ_ONLY_WORDS, readOnlyRefuses,
-    SURFACES_OFF_WORDS, surfacesOff, RING_DRAWINGS, ringDrawingAtStart, ringFine, menuBlinker, menuScroll,
+    SURFACES_OFF_WORDS, surfacesOff, RING_DRAWINGS, ringDrawingAtStart, ringFine, RING_VIEWS, ringViewAtStart, ringCells, menuBlinker, menuScroll,
     MENU, menuPlan, menuParts, menuIds, menuShown, MENU_TABS, menuTabOf, menuTabs, menuTab, menuKnown,
     MENU_WORLDS,
   }));
@@ -22236,6 +22263,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 // right), and the lights have no glow. A formation on the finger (the plus) is a
 // frame in the ink of the screen round the node of every cell it would fill (`scene.ghost`).
 //
+// CELLS (`scene.cells`, the row GRAPH / CELLS of the menu): instead of nodes and links, every
+// cell a patch of the surface between the places of its node and its neighbours (cellCorners),
+// painted in the colour of the map, solid; the far side hidden.
+//
 // It is drawn with WebGL on a canvas of few pixels, shown enlarged with hard edges, so
 // that the picture is pixel art like the rest of the game. On a large screen with a mouse
 // (FINE) the canvas has the screen's own pixels instead, and a node is a
@@ -22314,6 +22345,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const END_LEAST = 2;
   const END_DASH = 5;
   const END_DASH_LEAST = 3;
+  // CELLS: the lines between the patches are drawn where a patch is this many pixels of the picture
+  // across or more (where it is nearest); below, they would be all there is to see
+  const CELL_GRID_FROM = 5;
 
   // The colours of the links of the even and of the odd blocks, [r, g, b] each, in a look
   // (`theme`); `blocks` {next, marked}: the phase whose blocks act next, and whether to mark it
@@ -22467,6 +22501,56 @@ void main() {
     float light = p.y < 0.34 ? 1.3 : (p.y > 0.72 || p.x > 0.72 ? 0.6 : 1.0);
     gl_FragColor = vec4(vColour * light, vSeen);
   }
+}`;
+
+  // CELLS (scene.cells): every cell a patch of the surface, its four corners halfway to the nodes
+  // round it (cellCorners), painted in the colour of the map (just born, young, old; a dead cell
+  // the dead ink of the look), fainter with distance as the lights are, and hiding what lies
+  // behind it. Six ends a patch (two triangles), each with its corner of the patch (aUv, 0 or 1
+  // across and down), so that the patch draws a darker rim of uGrid of its side where the patches
+  // are large enough: the lines between cells.
+  const CELL_VERTEX = `
+attribute vec3 aPlace;
+attribute vec2 aUv;
+attribute float aShade;
+uniform vec3 uAcross;
+uniform vec3 uUp;
+uniform vec3 uTowards;
+uniform float uEye;
+uniform float uFocus;
+uniform vec2 uHalf;
+uniform float uRadius;
+uniform float uDepth;
+uniform float uAgeCap;
+uniform float uOldAge;
+uniform mediump float uDay;
+uniform vec3 uBg;
+uniform vec3 uBorn;
+uniform vec3 uYoung;
+uniform vec3 uOld;
+uniform vec3 uDead;
+varying vec3 vColour;
+varying vec2 vUv;
+void main() {
+  vec3 e = vec3(dot(uAcross, aPlace), dot(uUp, aPlace), dot(uTowards, aPlace));
+  float w = uEye - e.z;
+  float near = clamp((e.z + uDepth) / (2.0 * uDepth), 0.0, 1.0);
+  bool alive = aShade > 0.5 && aShade < uAgeCap + 0.5;
+  vec3 colour = !alive ? uDead : aShade < 1.5 ? uBorn : mix(uYoung, uOld, clamp((aShade - 2.0) / (uOldAge - 2.0), 0.0, 1.0));
+  float light = uDay > 0.5 ? 0.7 + 0.3 * near : 0.4 + 0.6 * near;
+  vColour = mix(uBg, colour, light);
+  vUv = aUv / 255.0;  // (the corners come as bytes, 0 or 255)
+  gl_Position = vec4(e.xy * uFocus / uHalf, -e.z / (3.0 * uRadius) * w, w);
+}`;
+
+  const CELL_FRAGMENT = `
+precision mediump float;
+uniform float uGrid;
+varying vec3 vColour;
+varying vec2 vUv;
+void main() {
+  float edge = min(min(vUv.x, vUv.y), min(1.0 - vUv.x, 1.0 - vUv.y));
+  gl_FragColor = vec4(edge < uGrid ? vColour * 0.6 : vColour, 1.0);
 }`;
 
   // A piece of a line. A straight link is one piece: each end carries the shade of its own
@@ -22873,19 +22957,19 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
    */
   /**
    * @typedef {"places" | "seeds" | "sizes" | "shade" | "lines" | "ends" | "along" | "dash" | "stars" | "starSeeds" | "corners"
-   *   | "ghostPlaces" | "ghostSizes" | "endPieces"} RingBufferName
+   *   | "ghostPlaces" | "ghostSizes" | "endPieces" | "cellPlaces" | "cellUvs" | "cellShades"} RingBufferName
    */
   /**
    * What the ring draws with on the graphics card: the context, its programs, its buffers and the two
    * pictures of the day (the sky and the sun); made once by `cardOf`, null where there is no WebGL.
    * @typedef {{ gl: WebGLRenderingContext, nodes: RingProgram, lines: RingProgram, stars: RingProgram, sky: RingProgram,
-   *   ghosts: RingProgram, endLines: RingProgram, buffers: Record<RingBufferName, WebGLBuffer>, skyTexture: WebGLTexture,
+   *   ghosts: RingProgram, endLines: RingProgram, cells: RingProgram, buffers: Record<RingBufferName, WebGLBuffer>, skyTexture: WebGLTexture,
    *   sunTexture: WebGLTexture }} RingCard
    */
 
   // the programs, each [vertex shader, fragment shader]
   /** @type {[string, string][]} */
-  const PROGRAMS = [[NODE_VERTEX, NODE_FRAGMENT], [LINE_VERTEX, LINK_FRAGMENT], [STAR_VERTEX, LINE_FRAGMENT], [SKY_VERTEX, SKY_FRAGMENT], [GHOST_VERTEX, GHOST_FRAGMENT], [END_VERTEX, END_FRAGMENT]];
+  const PROGRAMS = [[NODE_VERTEX, NODE_FRAGMENT], [LINE_VERTEX, LINK_FRAGMENT], [STAR_VERTEX, LINE_FRAGMENT], [SKY_VERTEX, SKY_FRAGMENT], [GHOST_VERTEX, GHOST_FRAGMENT], [END_VERTEX, END_FRAGMENT], [CELL_VERTEX, CELL_FRAGMENT]];
 
   /**
    * What WebGL made, or an error that says what it did not make (it makes nothing once the context is lost).
@@ -22972,11 +23056,13 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       sky: program(gl, SKY_VERTEX, SKY_FRAGMENT),
       ghosts: program(gl, GHOST_VERTEX, GHOST_FRAGMENT),
       endLines: program(gl, END_VERTEX, END_FRAGMENT),
+      cells: program(gl, CELL_VERTEX, CELL_FRAGMENT),
       buffers: {
         places: buffer(), seeds: buffer(), sizes: buffer(), shade: buffer(),
         lines: buffer(), ends: buffer(), along: buffer(), dash: buffer(),
         stars: buffer(), starSeeds: buffer(), corners: buffer(),
         ghostPlaces: buffer(), ghostSizes: buffer(), endPieces: buffer(),
+        cellPlaces: buffer(), cellUvs: buffer(), cellShades: buffer(),
       },
       skyTexture: madeBy(gl.createTexture(), "texture"),
       sunTexture: madeBy(gl.createTexture(), "texture"),
@@ -23042,6 +23128,9 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
    * @property {RingLineEnds | null} lineEnds on the graphics card where there are links, else null
    * @property {number} shaded the version of the world whose shades the card has
    * @property {number} signalled the version of the world whose signals the card has
+   * @property {Float32Array | null} corners CELLS: the four corners of every cell's patch (cellCorners), made when first drawn
+   * @property {Uint8Array | null} cellShades CELLS: on the graphics card, the shade of every end of the patches
+   * @property {number} celled the version of the world whose shades the patches on the card have
    */
   /**
    * The numbers of the camera, in pixels of the picture.
@@ -23058,6 +23147,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
    * @property {string} skyKey what they were made for
    * @property {string} skyOnCard what the sky on the graphics card was made for
    * @property {Record<EndKind, number>} endsDrawn the pieces of the surface's ends the last picture drew
+   * @property {boolean} cellsDrawn whether the last picture drew the cells as patches (CELLS: no links)
    */
 
   /** @type {DonutApi["create"]} */
@@ -23073,6 +23163,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       skyKey: "",
       skyOnCard: "",
       endsDrawn: { walls: 0, open: 0 },
+      cellsDrawn: false,
     };
     canvas.classList.toggle("fine", state.fine);
     /** @type {RingPrepared | null} */
@@ -23203,7 +23294,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       /** @type {RingPrepared} */
       const made = {
         world, width, height, form, rule, radius: graph.reachOf(form) + MARGIN, places, seeds, sizes, step, linked,
-        pairs, always, evenPairs, lineEnds: null, shaded: -1, signalled: -1,
+        pairs, always, evenPairs, lineEnds: null, shaded: -1, signalled: -1, corners: null, cellShades: null, celled: -1,
       };
       ready = made;
       if (card) toCard(card, made);
@@ -23381,6 +23472,217 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
       gl.bindBuffer(gl.ARRAY_BUFFER, card.buffers.ends);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, shades);
       made.signalled = world.version;
+    }
+
+    // ---- CELLS: every cell a patch of the surface (scene.cells)
+
+    // The four corners of every cell's patch, [x, y, z] each, in the order top left, top right,
+    // bottom right, bottom left of the map: each the middle of the node and of its three nodes
+    // towards that corner. Inside the map the neighbours are the map's own (row and column one
+    // off). At a border of the map the neighbour over it is the one the gluing gives
+    // (graph.neighboursInto: 0 up, 2 right, 4 down, 6 left), taken only where it lies on the side
+    // away from the neighbour opposite (the Klein bottles glue with a mirror, where "right" lies on
+    // the left). A neighbour not taken, not there (a wall) or far away (over the door of two donuts,
+    // over the borders of the sheet: further than FAR times the node opposite it) is the
+    // mirror of the one opposite; a diagonal one not inside the map the corner of a parallelogram.
+    // So every patch lies where its node is, unfolded. A help for the eye, as the places are.
+    /** @param {RingPrepared} made */
+    function cellCorners(made) {
+      if (made.corners) return made.corners;
+      const { width, height, places: p, form } = made;
+      const count = width * height;
+      const corners = new Float32Array(count * 12);
+      /** @type {number[]} */
+      const around = new Array(8);
+      const FAR = 2.5;
+      /** @param {number} a @param {number} b */
+      const apart = (a, b) => Math.hypot(p[a * 3] - p[b * 3], p[a * 3 + 1] - p[b * 3 + 1], p[a * 3 + 2] - p[b * 3 + 2]);
+      /** @param {number} r @param {number} c */
+      const inMap = (r, c) => (r >= 0 && r < height && c >= 0 && c < width ? r * width + c : -1);
+      // the gluing's neighbour that way: [row step, column step] to its index in `around`
+      /** @param {number} dr @param {number} dc */
+      const glueIndex = (dr, dc) => (dr < 0 ? 0 : dr > 0 ? 4 : dc > 0 ? 2 : 6);
+      for (let i = 0; i < count; i++) {
+        const r = Math.floor(i / width), c = i - r * width;
+        graph.neighboursInto(around, width, height, i, form);
+        // the node one step (dr, dc) away before any test: the map's own, else the gluing's
+        /** @param {number} dr @param {number} dc */
+        const raw = (dr, dc) => {
+          const own = inMap(r + dr, c + dc);
+          return own >= 0 ? own : around[glueIndex(dr, dc)];
+        };
+        // near: not further than FAR times the node opposite it (the grid may be stretched one way,
+        // as along the bottle's neck, but not one side of a node alone)
+        /** @param {number} n @param {number} dr @param {number} dc */
+        const near = (n, dr, dc) => {
+          if (n < 0 || n === i) return false;
+          const o = raw(-dr, -dc);
+          return o < 0 || o === i || apart(i, n) <= FAR * apart(i, o);
+        };
+        // the node one step (dr, dc) away as the patch takes it, or -1 where it is made up (a mirror)
+        /** @param {number} dr @param {number} dc @returns {number} */
+        const neighbour = (dr, dc) => {
+          const own = inMap(r + dr, c + dc);
+          if (own >= 0) return near(own, dr, dc) ? own : -1;
+          const glued = around[glueIndex(dr, dc)];
+          const back = inMap(r - dr, c - dc);
+          if (!near(glued, dr, dc)) return -1;
+          if (back < 0) return glued;
+          let dot = 0;
+          for (let axis = 0; axis < 3; axis++) dot += (p[glued * 3 + axis] - p[i * 3 + axis]) * (p[i * 3 + axis] - p[back * 3 + axis]);
+          return dot > 0 ? glued : -1;
+        };
+        // [x, y, z] of that step: the node, or the mirror of the one opposite
+        /** @param {number} dr @param {number} dc @returns {number[]} */
+        const towards = (dr, dc) => {
+          const n = neighbour(dr, dc);
+          if (n >= 0) return [p[n * 3], p[n * 3 + 1], p[n * 3 + 2]];
+          const o = neighbour(-dr, -dc);
+          if (o >= 0) return [2 * p[i * 3] - p[o * 3], 2 * p[i * 3 + 1] - p[o * 3 + 1], 2 * p[i * 3 + 2] - p[o * 3 + 2]];
+          return [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]];
+        };
+        // the quarters in the order of the corners: [row step, column step]
+        [[-1, -1], [-1, 1], [1, 1], [1, -1]].forEach(([dr, dc], q) => {
+          const a = towards(0, dc), b = towards(dr, 0);
+          const diagonal = inMap(r + dr, c + dc);
+          // (the diagonal node only where both straight ones are the map's own and taken)
+          const whole = neighbour(0, dc) === inMap(r, c + dc) && neighbour(dr, 0) === inMap(r + dr, c) && diagonal >= 0
+            && apart(i, diagonal) <= FAR * Math.max(apart(i, inMap(r, c + dc)), apart(i, inMap(r + dr, c)));
+          for (let axis = 0; axis < 3; axis++) {
+            const own = p[i * 3 + axis];
+            const d = whole ? p[diagonal * 3 + axis] : a[axis] + b[axis] - own;
+            corners[i * 12 + q * 3 + axis] = (own + a[axis] + b[axis] + d) / 4;
+          }
+        });
+      }
+      made.corners = corners;
+      return corners;
+    }
+
+    // the patches on the graphics card, handed over once per world, size and form (two triangles a
+    // patch, top left, top right, bottom right and top left, bottom right, bottom left)
+    const PATCH_ENDS = [0, 1, 2, 0, 2, 3];
+    const PATCH_UV = [[0, 0], [255, 0], [255, 255], [0, 255]];
+    /**
+     * @param {RingCard} card
+     * @param {RingPrepared} made
+     */
+    function cellsToCard(card, made) {
+      if (made.cellShades) return made.cellShades;
+      const { gl, buffers } = card;
+      const corners = cellCorners(made);
+      const count = made.width * made.height;
+      const where = new Float32Array(count * 18);
+      const uv = new Uint8Array(count * 12);
+      for (let i = 0; i < count; i++) {
+        PATCH_ENDS.forEach((corner, j) => {
+          where.set(corners.subarray(i * 12 + corner * 3, i * 12 + corner * 3 + 3), (i * 6 + j) * 3);
+          uv.set(PATCH_UV[corner], (i * 6 + j) * 2);
+        });
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.cellPlaces);
+      gl.bufferData(gl.ARRAY_BUFFER, where, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.cellUvs);
+      gl.bufferData(gl.ARRAY_BUFFER, uv, gl.STATIC_DRAW);
+      const shades = new Uint8Array(count * 6);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffers.cellShades);
+      gl.bufferData(gl.ARRAY_BUFFER, shades, gl.DYNAMIC_DRAW);
+      made.cellShades = shades;
+      made.celled = -1;
+      return shades;
+    }
+
+    // how many pixels of the picture the side of a patch is, about, where the surface is nearest
+    /** @param {RingCamera} camera */
+    const patchSide = (camera) => ((camera.node / 0.62) * camera.focus) / (EYE - camera.depth);
+
+    /**
+     * @param {RingCard} card
+     * @param {RingPrepared} made
+     * @param {RingScene} scene
+     * @param {RingCamera} camera
+     * @param {RingCells} cells
+     */
+    function cellsGl(card, made, scene, camera, cells) {
+      const { gl, buffers } = card;
+      const program = card.cells;
+      const world = scene.world;
+      const count = world.width * world.height;
+      const shades = cellsToCard(card, made);
+      if (made.celled !== world.version) {
+        const shade = world.shade;
+        for (let i = 0; i < count; i++) shades.fill(shade[i], i * 6, i * 6 + 6);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffers.cellShades);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, shades);
+        made.celled = world.version;
+      }
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.depthMask(true);
+      cameraUniforms(gl, program, camera, scene.theme);
+      const u = program.uniforms;
+      ages(gl, u, scene.theme, made.rule);
+      gl.uniform1f(u.uDay, scene.theme.sky ? 1 : 0);
+      gl.uniform3fv(u.uDead, unit(render.rgbOf(cells.dead)));
+      // the lines between cells: a pixel of the picture on each side, two in all, where a patch is
+      // CELL_GRID_FROM pixels of the picture or more
+      const side = patchSide(camera);
+      gl.uniform1f(u.uGrid, side >= CELL_GRID_FROM ? Math.min(0.12, 1 / side) : 0);
+      attribute(gl, program, "aPlace", buffers.cellPlaces, 3);
+      attribute(gl, program, "aUv", buffers.cellUvs, 2, gl.UNSIGNED_BYTE);
+      attribute(gl, program, "aShade", buffers.cellShades, 1, gl.UNSIGNED_BYTE);
+      gl.drawArrays(gl.TRIANGLES, 0, count * 6);
+    }
+
+    // Without WebGL: the patches one by one, far ones first (above PLAIN_UP_TO cells the alive ones
+    // and a part of the dead ones), each in its colour faded with distance as cellsGl does
+    /**
+     * @param {CanvasRenderingContext2D} c
+     * @param {RingPrepared} made
+     * @param {RingScene} scene
+     * @param {RingCamera} camera
+     * @param {RingCells} cells
+     */
+    function cellsPlain(c, made, scene, camera, cells) {
+      const theme = scene.theme;
+      const world = scene.world;
+      const count = world.width * world.height;
+      const corners = cellCorners(made);
+      const colours = render.shadeColours(theme);
+      if (flat(made.rule)) colours[1] = render.rgbOf(theme.young);
+      const dead = render.rgbOf(cells.dead);
+      const air = render.rgbOf(airOf(theme));
+      const day = Boolean(theme.sky);
+      const every = Math.max(1, Math.ceil(count / PLAIN_UP_TO));
+      /** @type {[number, number[][], number][]} */
+      const shown = [];
+      for (let i = 0; i < count; i++) {
+        const shade = world.shade[i];
+        const alive = shade >= 1 && shade <= AGE_CAP;
+        if (!alive && i % every !== 0) continue;
+        const points = [0, 1, 2, 3].map((q) => seenAt(camera, corners, i * 4 + q, 1));
+        shown.push([i, points, points.reduce((sum, at) => sum + at[2], 0) / 4]);
+      }
+      shown.sort((a, b) => a[2] - b[2]);
+      const grid = patchSide(camera) >= CELL_GRID_FROM;
+      c.globalAlpha = 1;
+      c.lineWidth = 1;
+      for (const [i, points, z] of shown) {
+        const shade = world.shade[i];
+        const rgb = (shade >= 1 && shade <= AGE_CAP && colours[shade]) || dead;
+        const near = nearOf(camera, z);
+        const light = day ? 0.7 + 0.3 * near : 0.4 + 0.6 * near;
+        const mixed = rgb.map((value, n) => Math.round(air[n] + (value - air[n]) * light));
+        c.fillStyle = "rgb(" + mixed.join(",") + ")";
+        c.beginPath();
+        points.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
+        c.closePath();
+        c.fill();
+        if (grid) {
+          c.strokeStyle = "rgb(" + mixed.map((value) => Math.round(value * 0.6)).join(",") + ")";
+          c.stroke();
+        }
+      }
     }
 
     // the numbers of the camera, in pixels of the picture
@@ -23605,6 +23907,16 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
         attribute(gl, stars, "aSeed", buffers.starSeeds, 1);
         gl.drawArrays(gl.POINTS, 0, STARS);
       }
+
+      if (scene.cells) {
+        // CELLS: the patches, solid; no nodes, links or signals
+        cellsGl(card, made, scene, camera, scene.cells);
+        state.cellsDrawn = true;
+        endsGl(card, made, scene, camera);
+        if (scene.ghost && scene.ghost.length) ghostGl(card, made, scene.ghost, scene.theme, camera);
+        return;
+      }
+      state.cellsDrawn = false;
 
       /** @param {number} which */
       const pass = (which) => {
@@ -23878,6 +24190,13 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
         c.fillRect(0, 0, canvas.width, canvas.height);
       }
       if (flat(made.rule)) colours[1] = render.rgbOf(theme.young);  // a particle: one colour
+      state.cellsDrawn = Boolean(scene.cells);
+      if (scene.cells) {
+        endsPlain(c, made, scene, camera);
+        cellsPlain(c, made, scene, camera, scene.cells);
+        ghostsPlain(c, made, scene, camera);
+        return;
+      }
       // the links drawn at every size: two donuts the links through the door, which join
       // the two rings; the sheet its links over the borders, bent (under the signals).
       // Bounce Gas II: the squares of both kinds, up to PLAIN_LINES_UP_TO nodes (above, the
@@ -23945,15 +24264,26 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
         c.fillRect(Math.round(x - side / 2), Math.round(y - side / 2), side, side);
       }
       c.globalAlpha = 1;
-      // the formation on the finger: a frame round each node of its cells, on top
-      if (scene.ghost && scene.ghost.length) {
-        c.strokeStyle = theme.star;
-        c.lineWidth = 1;
-        for (const cell of scene.ghost) {
-          const [x, y, , size] = seen(made, camera, cell);
-          const side = Math.max(GHOST_LEAST, Math.round(size * (day ? GHOST_SIZE_DAY : GHOST_SIZE)));
-          c.strokeRect(Math.round(x - side / 2) + 0.5, Math.round(y - side / 2) + 0.5, side - 1, side - 1);
-        }
+      ghostsPlain(c, made, scene, camera);
+    }
+
+    // without WebGL: the formation on the finger, a frame round each node of its cells, on top
+    /**
+     * @param {CanvasRenderingContext2D} c
+     * @param {RingPrepared} made
+     * @param {RingScene} scene
+     * @param {RingCamera} camera
+     */
+    function ghostsPlain(c, made, scene, camera) {
+      if (!scene.ghost || !scene.ghost.length) return;
+      const day = Boolean(scene.theme.sky);
+      c.globalAlpha = 1;
+      c.strokeStyle = scene.theme.star;
+      c.lineWidth = 1;
+      for (const cell of scene.ghost) {
+        const [x, y, , size] = seen(made, camera, cell);
+        const side = Math.max(GHOST_LEAST, Math.round(size * (day ? GHOST_SIZE_DAY : GHOST_SIZE)));
+        c.strokeRect(Math.round(x - side / 2) + 0.5, Math.round(y - side / 2) + 0.5, side - 1, side - 1);
       }
     }
 
@@ -24039,7 +24369,7 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     // its squares (plainSquares) or the links drawn at every size. None before the first picture.
     /** @returns {{ pairs: Uint32Array | null, even: number }} */
     function linksDrawn() {
-      if (!ready) return { pairs: null, even: 0 };
+      if (!ready || state.cellsDrawn) return { pairs: null, even: 0 };
       if (card) return { pairs: ready.pairs, even: ready.evenPairs };
       return plainSquares(ready) || { pairs: ready.always, even: ready.evenPairs };
     }
@@ -24080,7 +24410,24 @@ void main() { gl_FragColor = texture2D(uSky, vAt); }`;
     }
 
     // (`fine`: how the last picture was drawn; it follows the look)
-    return { draw, pick, pointOf, linkPoint, endPoint, resize, webgl: Boolean(card), get fine() { return state.fine; }, linked: () => Boolean(ready && ready.linked), drawn, drawnPairs, linkCount };
+    // CELLS: where the corners of cell `index`'s patch are drawn (CSS pixels from the corner of the canvas)
+    /** @type {RingApi["patchOf"]} */
+    function patchOf(scene, index) {
+      takeFine(scene);
+      const made = prepare(scene.world);
+      const camera = cameraOf(made, scene);
+      const corners = cellCorners(made);
+      return [0, 1, 2, 3].map((q) => {
+        const at = seenAt(camera, corners, index * 4 + q, 1);
+        return { x: at[0] * state.pixel, y: at[1] * state.pixel };
+      });
+    }
+
+    // (`fine`: how the last picture was drawn; it follows the look; `cells`: whether it drew CELLS)
+    return {
+      draw, pick, pointOf, linkPoint, endPoint, patchOf, resize, webgl: Boolean(card), get fine() { return state.fine; },
+      get cells() { return state.cellsDrawn; }, linked: () => Boolean(ready && ready.linked), drawn, drawnPairs, linkCount,
+    };
   }
 
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
@@ -30092,6 +30439,7 @@ window.RetroLife.app.basics = function (ctx) {
       readOnly: state.readOnly, surfaces: state.surfaces,  // (the picture alone is not kept)
       rulesPaint: state.rulesPaint,  // (GRAPH RULES' NORMAL / PLAIN)
       ringDrawing: state.ringDrawing,  // (the surfaces FINE / PIXEL)
+      ringView: state.ringView,  // (the surfaces GRAPH / CELLS)
       lineSurface: state.lineSurface,  // (the surface of 1D AUTOMATA)
       lineCausal: state.lineCausal, lineSlices: state.lineSlices,  // (CAUSAL on its GRAPH, SLICES)
       lineCausalClose: state.lineCausalClose, lineCausalLayout: state.lineCausalLayout,  // (its two switches)
@@ -40806,6 +41154,8 @@ window.RetroLife.app.draw = function (ctx) {
         forms.doorOf(state.world.width, life.flatBlocks(state.world.rule))),
       // (the screen's own pixels or pixel art: logic.ringFine)
       fine: logic.ringFine(Boolean(renderer.theme().plain), state.ringDrawing),
+      // (GRAPH the nodes and links, CELLS every cell a painted patch: logic.ringCells)
+      cells: logic.ringCells(state.ringView, renderer.theme()),
     };
   }
 
@@ -41108,6 +41458,11 @@ window.RetroLife.app.draw = function (ctx) {
     } else if (cube || lineGraph || line) {
       // (Bounce Gas 3D and GRAPH of 1D AUTOMATA: their drawing wrote the counts of what it drew; the
       // surfaces of 1D AUTOMATA count nothing, as every surface)
+    } else if (state.view === "donut" && state.ringView === "cells") {
+      // CELLS: a patch per cell, no node and no link drawn
+      setPixels("hud-nodes", number(world.width * world.height) + " CELLS");
+      setPixels("hud-relations", blocks ? logic.blockTurnWords(life.phaseOf(world)) : "");
+      $("hud-nodes").title = "CELLS: every cell a patch of the surface, painted as on the map; GRAPH (the menu, SURFACES) shows the nodes and links";
     } else if (state.view === "donut" && blocks) {
       // Bounce Gas II: a node per cell and the links drawn (the squares), and whose turn it is
       setPixels("hud-nodes", number(world.width * world.height) + " NODES  " + number(ring.linkCount()) + " LINKS");
@@ -41144,6 +41499,19 @@ window.RetroLife.app.draw = function (ctx) {
     requestDraw();
   }
 
+  // GRAPH / CELLS of the surfaces: the row of the menu, kept by the browser; what donut.js is given
+  // for it is logic.ringCells. The menu follows (LIFE SIGNALS is not there under CELLS).
+  /** @type {DrawPart["setRingView"]} */
+  function setRingView(view) {
+    if (!logic.RING_VIEWS.includes(view)) return;
+    state.ringView = view;
+    for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("ring-view").querySelectorAll("[data-ring-view]"))) {
+      button.setAttribute("aria-pressed", String(button.dataset.ringView === view));
+    }
+    ctx.showMenu();
+    requestDraw();
+  }
+
   return {
     drawNow,
     frame,
@@ -41151,6 +41519,7 @@ window.RetroLife.app.draw = function (ctx) {
     numbersShown,
     ringScene,
     setRingDrawing,
+    setRingView,
     showPictures,
     stageSituation,
     sunPhase,
@@ -41159,6 +41528,12 @@ window.RetroLife.app.draw = function (ctx) {
         const button = /** @type {HTMLElement} */ (event.target).closest("[data-ring-drawing]");
         if (!button) return;
         setRingDrawing(/** @type {string} */ (button.dataset.ringDrawing));
+        ctx.savePrefs();
+      });
+      $("ring-view").addEventListener("click", (event) => {
+        const button = /** @type {HTMLElement} */ (event.target).closest("[data-ring-view]");
+        if (!button) return;
+        setRingView(/** @type {string} */ (button.dataset.ringView));
         ctx.savePrefs();
       });
     },
@@ -43945,6 +44320,8 @@ window.RetroLife.app.sheets = function (ctx) {
     rings: state.world.rule === "line" && ctx.life.lineShape(state.world) === "rings",
     // (CAUSAL on 1D AUTOMATA's GRAPH: its lamp SLICES)
     causal: ctx.lineCausalOn(),
+    // (CELLS on the surfaces: no LIFE SIGNALS, as no link is drawn)
+    cells: state.ringView === "cells",
   });
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
@@ -44943,6 +45320,16 @@ window.RetroLife.app.probe = function (ctx) {
         ringDrawn: () => ring.drawn(),
         // ... and as [a, b, ...], the even blocks' first under Bounce Gas II (ringDrawn().even of them)
         ringPairs: () => ring.drawnPairs(),
+        // GRAPH / CELLS of the surfaces: switched as the row of the menu does; whether the last
+        // picture drew CELLS; where a cell's patch is drawn (CSS pixels of the canvas); the colours
+        // a patch is painted in, before the fading with distance
+        setRingView: (/** @type {string} */ view) => ctx.setRingView(view),
+        ringCells: () => ring.cells,
+        ringPatch: (/** @type {number} */ index) => ring.patchOf(ctx.ringScene(), index),
+        ringCellInks: () => {
+          const theme = renderer.theme();
+          return { born: theme.born, young: theme.young, old: theme.old, air: theme.sky ? theme.sky[2] : theme.space, dead: logic.ringCells("cells", theme)?.dead || "" };
+        },
         // the screen GRAPH under Bounce Gas II: its window and counts as last drawn, its arrows,
         // and what the picture holds (the nodes' places in pixels of the screen, by node)
         blockView: ctx.blockView,
@@ -45196,6 +45583,7 @@ window.RetroLife.app.probe = function (ctx) {
     surfaces: true,      // SURFACES: the second screen is shown (saved)
     rulesPaint: "normal", // GRAPH RULES: NORMAL or PLAIN, one choice for every world (saved)
     ringDrawing: "fine", // the surfaces FINE or PIXEL (saved)
+    ringView: "graph",   // the surfaces GRAPH or CELLS (saved)
     lineSurface: "tube", // the surface of 1D AUTOMATA asked for (saved)
     lineCausal: false,   // 1D AUTOMATA's GRAPH shows CAUSAL, the causal graph (saved)
     lineSlices: false,   // CAUSAL: SLICES, a band a generation (saved, off by default)
@@ -45276,6 +45664,7 @@ window.RetroLife.app.probe = function (ctx) {
   state.surfaces = prefs.surfaces !== false;
   state.rulesPaint = ctx.logic.rulesPaintAtStart(prefs.rulesPaint);
   ctx.setRingDrawing(ctx.logic.ringDrawingAtStart(prefs.ringDrawing));  // (FINE by default)
+  ctx.setRingView(ctx.logic.ringViewAtStart(prefs.ringView));  // (GRAPH by default)
   // (the surface of 1D AUTOMATA: a surface of a row or of the game, else the tube)
   state.lineSurface = typeof prefs.lineSurface === "string" && (prefs.lineSurface === "tube" || forms.FORMS.includes(prefs.lineSurface)) ? prefs.lineSurface : "tube";
   state.lineCausal = prefs.lineCausal === true;  // (CAUSAL and its SLICES)
