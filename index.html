@@ -48,18 +48,20 @@
   }
   main { max-width: 46rem; margin: 0 auto; }
   h1 { font-size: 1.7rem; margin: 0 0 8px; text-wrap: balance; }
-  h2 { font-size: 1.2rem; margin: 0 0 6px; }
-  .lede { margin: 0 0 28px; color: var(--text-2); }
+  h2 { font-size: 1.3rem; margin: 36px 0 12px; }
+  h3 { font-size: 1.1rem; margin: 0 0 4px; }
+  h4 { font-size: 0.95rem; margin: 20px 0 10px; color: var(--text-2); }
+  .lede { margin: 0 0 8px; color: var(--text-2); }
   a { color: var(--accent); }
-  .pages { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .pages { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .page {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 18px 20px;
+    padding: 14px 18px;
   }
-  .page p { margin: 0 0 10px; color: var(--text-2); }
-  .page ul { margin: 0 0 12px; padding-left: 1.2rem; color: var(--text-2); }
+  .page p { margin: 0 0 6px; color: var(--text-2); }
+  .page p:last-child { margin-bottom: 0; }
   .page .open { font-weight: 600; }
   .small { font-size: 0.87rem; color: var(--muted); }
 </style>
@@ -67,476 +69,108 @@
 <body>
 <main>
   <h1>imigraph pages</h1>
-  <p class="lede">imigraph imitates systems with graphs: instead of computing a world the usual way,
-  it is written as nodes, relations between them, and rules that rewrite the relations. These pages
-  run in the browser; nothing has to be installed.</p>
+  <p class="lede">imigraph imitates systems with graphs: nodes, relations between them, and rules
+  that rewrite the relations. All pages run in the browser; nothing to install.</p>
 
+  <h2>Games</h2>
   <ul class="pages">
     <li class="page">
-      <h2><a href="retro_life.html">Retro Life: a Game of Life game that shows its hypergraph</a></h2>
-      <p>Conway's Game of Life as a small game for phone, tablet and desktop, in pixel art with
-      a Japanese touch. Three screens and six buttons.</p>
-      <ul>
-        <li><b>MAP</b>: alive cells are little faces. A finger or the mouse sets and unsets
-        cells; two fingers or the wheel zoom. It opens calmly, with one glider, one block and
-        one beacon that never meet.</li>
-        <li><b>The colours</b> of alive cells tell how long a cell has been alive: one colour
-        for a cell just born, one for a young cell, and one for an old cell that has been
-        alive for 12 generations or more. So what never changes soon looks different from
-        what moves and blinks.</li>
-        <li><b>DONUT</b>: the map with its edges glued. The world wraps round, so glue its
-        left and right edges and then its top and bottom, and it closes into a ring; every
-        cell keeps its eight neighbours and the rule stays the same. The same ring is the
-        world as a <b>hypergraph</b> in the manner of the Wolfram Physics Project, floating
-        in space: every cell is a node on a ring, a faint grey rock
-        while it is dead and a coloured light while it is alive, fainter the further away it
-        is. Thin dark lines are the relations that say which cells are neighbours; coloured
-        lines are the <b>life signals</b>, the lines along which an alive node tells its
-        eight neighbours that it is alive. Drag to turn the ring any way you like, also to
-        see it from the top; tap a node to set its cell. While the world plays, the ring
-        turns slowly by itself; a switch in the settings keeps it still. Up and down there
-        give the same cells another form: a <b>Klein bottle</b>, drawn two ways (as a ring
-        whose tube is a figure of eight, and as a hand-blown bottle whose neck passes through
-        its own wall), where what leaves on the
-        right comes back on the left upside down (in space its tube has to pass through
-        itself), or <b>two donuts</b> joined by a door, the upper and the lower half of the
-        map. A switch moves no cell, and switching back gives the same donut.</li>
-        <li><b>ORGANISM</b>: one organism of the world, a glider for instance, close up, in
-        a window on the grid of the ring, laid flat. A larger screen shows a larger piece
-        of the grid, and the picture stands still while the organism lives in it. The
-        world plays slowly there, one generation a second. Two arrow buttons or a tap on
-        the small map choose the organism. A row of three buttons changes what the
-        window shows, and nothing moves when you switch:
-          <ul>
-            <li><b>Normal</b>: the organism as it is, faces and rocks, with the life
-            signals.</li>
-            <li><b>Numbers</b>: a forecast. Every node carries the number of its alive
-            neighbours; a light tile stays alive, a red tile dies, a hollow tile is
-            born.</li>
-            <li><b>Graph</b>: every cell opened up. Here a cell is not one node but a
-            small graph of its own, as it could look inside when Life is played by a more
-            general kind of system that knows only nodes, arrows between them and rules
-            that rewrite small pieces of such a graph: a ring of eight nodes, one door
-            for each neighbour, with an arrow each way between the doors of two
-            neighbours. Four more arrows, the cords, lie across the ring while the cell
-            is alive and rest along its rim while it is dead; being born and dying only
-            swing them. A ring with its cords across cannot be drawn without crossings,
-            a knot of the kind the Wolfram Physics Project pictures particles as; here
-            it is the mark of life, tied and undone by the rules. An alive cell wears
-            its face in its ring, and the lines that carry life to its neighbours have a
-            colour of their own: count the coloured lines that arrive at a cell and you
-            have the rule of Life.</li>
-          </ul>
-        Minus and plus (or the wheel, or two fingers) show more of the world or look
-        closer, from a single cell to the whole world. Close up, the window keeps one
-        cell of the organism in its middle, and a tap on another cell goes there.</li>
-        <li>The plus adds one of 31 formations (gliders and spaceships, still lifes,
-        oscillators, two glider guns, two machines that turn or double a glider, shapes
-        that live long). The wheel holds everything else: speed, one generation back,
-        15 maps up to a world of 512 × 512 cells (one of them an AND gate built of
-        glider guns, with its truth table), three
-        looks (Yoru, the night, and Hiru, the day, with the ring in a blue sky and a sun,
-        in pixel art; Kuroi: black and white, plain and smooth), full screen (on a tablet
-        the game is then not left by mistake), ready views of the ring, saving, pattern text, and an explanation of what is
-        on the screen.</li>
-        <li><b>Learn Game of Life</b>, at the top of the settings, is a small tutorial
-        of 16 lessons on a world of its own. First what the Game of Life is, then the rule:
-        you keep a cell alive, let one be born, count the alive neighbours of every place,
-        say what the next generation will be, and build a shape that stays
-        and one that blinks. Then the game: what the colours of the cells mean, how to
-        add a shape with the plus and load a map from the menu, and a look at the two
-        other screens. The button to press next blinks, a solved lesson is cheered, and the
-        arrows go back and forward through the lessons. Your world waits until you come
-        back. The tutorial has a link of its own, to send to someone who wants to learn the
-        rule: <a href="retro_life.html#learn">retro_life.html#learn</a>.</li>
-        <li>Organisms: a book of the shapes of Life in the settings, a page for every
-        formation (what it is, what it does, the shapes it goes through, and a button to
-        try it). On the screen of an organism its name stands at the bottom when it is a
-        known one, a glider say (on a phone held upright at the top right); a tap opens
-        its page.</li>
-        <li>How the screens belong together: on the page below, 17 rewriting rules play
-        Life on exactly this hypergraph. This game turns that round: the ordinary rule
-        computes, which is far faster, and the hypergraph is shown as the rules would hold
-        it at that moment. The view Graph shows a second set of 17 rules the same way: one that plays Life on a graph of arrows only.</li>
-        <li><b>Big maps</b> (settings, part Big maps): patterns far larger than any world of the
-        game, shown as a map only on a plane without borders and computed by HashLife, an
-        algorithm that jumps over many generations at once. A <b>digital clock</b>
-        (10,016 &times; 6,796 cells), by an anonymous author, and the <b>Waterbear</b>, a
-        spaceship of 197,896 cells that crawls across the plane (by biggiemac42, from designs
-        of Dave Greene, codeholic and others, as its builder tells it); and <i>Open a file</i>
-        for a pattern of your own. The licences of these two patterns are not stated and are
-        being looked into; if you are their author and want one removed, tell the owner of
-        this site.</li>
-        <li><b>Wolfram universes</b> (settings, part World, the button WOLFRAM): eight
-        universes of the Wolfram Physics Project that grow their own space, among them a
-        flat sheet, surfaces that close up, a marker that walks while the space grows and a
-        ring with a kink that moves. Each is a run computed ahead and played back, forward
-        and back; it is drawn flat or in space, turned and zoomed by hand, and the plus
-        opens the next one. A press right leads to the universe's rules, each as a picture
-        with plain words, and a walk through its first steps. The menu explains every shape
-        and colour with a small picture. Your world of cells waits untouched. The page
-        behind them: <a href="physics_like_universes.html">Universes that grow their own
-        space</a>.</li>
-      </ul>
-      <p><a class="open" href="retro_life.html">Open the game</a> &middot;
+      <h3><a href="retro_life.html">Retro Life</a></h3>
+      <p>Conway's Game of Life as a pixel-art game for phone, tablet and desktop, that also shows
+      the world as the graph that could compute it. Besides Life: other automata and universes
+      that grow their own space.</p>
+      <p><a class="open" href="retro_life.html">Play</a> &middot;
       <a class="open" href="retro_life.html#learn">Learn the Game of Life</a></p>
-      <p class="small">One small file that loads nothing else: it starts at once and, once
-      open, needs no network.</p>
-      <p class="small">Kept versions: <a href="retro_life_v1.html">v1 of the game</a>, as it
-      first stood on 21 November 2026 (two screens; without the life signals and the
-      screen of an organism, with solid rocks and a ring that turned only part of the
-      way). It stays as it is; the link above is always
-      the latest version.</p>
+      <p class="small">Kept version: <a href="retro_life_v1.html">v1</a> (21 November 2026).</p>
     </li>
     <li class="page">
-      <h2><a href="pixel_gravity.html">Pixel Gravity: planets, stars and galaxies under Newton's gravity</a></h2>
-      <p>A 2D gravity sandbox for phone, tablet and desktop in pixel art. Not a graph model this
-      time: the ordinary physics, computed the way astronomers compute it, in real units (AU,
-      solar masses and years; for galaxies kiloparsecs and millions of years).</p>
-      <ul>
-        <li><b>Maps</b>: the Solar System as it stood on 1 January 2000 (the planets, the
-        Moon, 200 asteroids, Halley's comet), two stars, the figure-eight of three equal stars,
-        a pair of stars with a third far out, Jupiter's Trojans, a spiral galaxy and two
-        galaxies that collide. A link opens a map directly, for instance
-        <a href="pixel_gravity.html?map=figure-eight">pixel_gravity.html?map=figure-eight</a>.</li>
-        <li><b>Time</b>: pause, one step, slower and faster, from a hundredth to a thousand
-        times the map's own pace. When the device cannot keep up, the pace it reaches shows
-        in amber.</li>
-        <li><b>ADD</b>: bodies of nine kinds, from dust to a black hole, by size, material and
-        speed; a drag aims the throw and shows the path it will take. ORBIT-ASSIST starts a
-        body on a circular orbit.</li>
-        <li><b>Pick a body</b> to follow it and read its mass, speed and orbit.</li>
-        <li><b>LAB</b>: five ways of stepping time (Euler, semi-implicit Euler, RK4, Verlet,
-        Yoshida 4), exact gravity or the Barnes-Hut tree, trails, names, true or visible size, and how many background stars (SKY: none, faint, full).
-        Bodies that meet merge.</li>
-      </ul>
-      <p>The learning page explains, in ten short chapters, how it works and where the
-      numbers come from, with small sandboxes run by the game's own engine. The research
-      page says how planetary systems are simulated and drawn, with measurements.</p>
-      <p><a class="open" href="pixel_gravity.html">Open the game</a> &middot;
-      <a class="open" href="pixel_gravity_learn.html">How it works</a> &middot;
-      <a class="open" href="planetary_system_simulation.html">Simulating planetary systems</a></p>
-      <p class="small">Small files that load nothing else; nothing moves on the screen but
-      the physics.</p>
+      <h3><a href="pixel_gravity.html">Pixel Gravity</a></h3>
+      <p>A 2D gravity sandbox in pixel art: the Solar System, stars and galaxies under Newton's
+      gravity, in real units. Throw in bodies and watch them orbit.</p>
+      <p><a class="open" href="pixel_gravity.html">Play</a> &middot;
+      <a class="open" href="pixel_gravity_learn.html">How it works</a></p>
+    </li>
+  </ul>
+
+  <h4>Research behind the games</h4>
+  <ul class="pages">
+    <li class="page">
+      <h3><a href="game_of_graphs.html">Game of graphs</a></h3>
+      <p>The Game of Life computed normally and, side by side, by graph rewriting rules on a
+      hypergraph; also in 3D.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
     <li class="page">
-      <h2><a href="game_of_graphs.html">Game of graphs: the Game of Life on a Wolfram model</a></h2>
-      <p>Conway's Game of Life twice, side by side. On the left it is computed the ordinary way. On
-      the right the same world is a <b>hypergraph</b> in the manner of the Wolfram Physics Project:
-      every cell is a node, and 17 rewriting rules do what the rule of Life does. After every
-      generation the page checks that both sides agree in every cell.</p>
-      <ul>
-        <li>Set up a world (6 × 6 to 96 × 96 cells, ready patterns, random, or draw it), then start,
-        pause, step, restart, and play slower or faster. The patterns include spaceships, Diehard
-        and Acorn, the Gosper glider gun, a gun whose gliders an eater swallows, and crashes.</li>
-        <li>"Full window" shows a picture alone, as large as the browser window (the hypergraph fills it also on a phone held sideways; the 3D hypergraph has the button too); an X in the top right corner or Esc goes back, Start and Stop buttons at the bottom (or Space) play and pause, and Back and Forward move one generation (Back is in the button bar too); the buttons appear when you move the mouse or touch the screen.</li>
-        <li>Play step by step to watch how it is done: every cell sends its state to its eight
-        neighbours, a reader collects the eight messages and counts, and the count decides.</li>
-        <li>A second tab shows the hypergraph in 3D without the grid, placed only by which nodes
-        are related. The world wraps round, so it shows as a ring.</li>
-        <li>Click a node (or "Show an interesting cell") to see the relations of that one cell
-        drawn the way the Wolfram project draws a hypergraph, with its eight neighbours round
-        it. The picture follows the play, marks in red what each step made, and has its own
-        buttons to step back through the generation; a tick box colours every cell by its
-        distance from the chosen one.</li>
-        <li>Every picture of the hypergraph zooms with the mouse wheel or, on a phone, with two
-        fingers; a zoomed-in grid moves with a drag.</li>
-        <li>A switch at the top leads to a Game of Life in <b>three dimensions</b>: a box of cells,
-        each touching 26 others, played by Carter Bays' Life 5766 (or Life 4555, or B45/S456). Alive
-        cells are cubes on the left; on the right the hypergraph shows every node and every
-        relation. Both turn together, drawn on the graphics card (WebGL). Two gliders climb up
-        through the layers. <a href="game_of_graphs.html#3d">Open it in 3D</a>.</li>
-        <li>The page explains every mark in the picture, how a rule gets chosen and why ten steps
-        of the rules are one generation of Life, why the model looks the way it does, and what
-        was found of earlier work.</li>
-      </ul>
-      <p><a class="open" href="game_of_graphs.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
-      opens: allow a few seconds for the start.</p>
+      <h3><a href="bounce_gas.html">Bounce Gas II on a graph</a></h3>
+      <p>A block automaton of bouncing particles, played by graph rewriting rules.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
     <li class="page">
-      <h2><a href="bounce_gas.html">Bounce Gas II on a graph: a block automaton played by rewriting rules</a></h2>
-      <p>A second kind of cellular automaton next to the Game of Life: a <b>block automaton</b>. The
-      world is cut into blocks of 2 × 2 cells and every block is replaced by what a table of 16 entries
-      says; on the next step the cut moves by one cell. The rule is <i>Bounce Gas II</i> (by Tim Tyler):
-      single particles fly diagonally, two that meet head-on turn by 90 degrees, and a particle that
-      runs into two others stops for a step and flies back. On the right the same world is a
-      <b>directed graph</b>: every cell is three nodes and five arrows, and six rewriting rules do what
-      the table does. After every step the page checks that both sides agree in every cell.</p>
-      <ul>
-        <li>Worlds from 8 × 8 to 256 × 256 cells; patterns (one particle, a head-on collision, a pair
-        that parts, a block that flies apart, a wall that works as a mirror, a gas between walls, a gas
-        in a diamond-shaped room) or a random soup of a chosen density.</li>
-        <li>Start, stop, one step, and <b>Back</b>: the rule can be run backwards exactly, so Back
-        computes the past, also before the start. The number of particles never changes.</li>
-        <li>The page shows the table as 16 small pictures and says, sentence by sentence, what the rule
-        does and what it does not.</li>
-      </ul>
-      <p><a class="open" href="bounce_gas.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
-      opens: allow a few seconds for the start.</p>
+      <h3><a href="bounce_gas_3d.html">Bounce Gas 3D on a graph</a></h3>
+      <p>The same idea in three dimensions.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
     <li class="page">
-      <h2><a href="bounce_gas_3d.html">Bounce Gas 3D on a graph: a block automaton in three dimensions played by rewriting rules</a></h2>
-      <p>The block automaton of the page above, in three dimensions. The world is a box that wraps round
-      in every direction, cut into blocks of 2 × 2 × 2 cells; every block is replaced by what a table of
-      256 entries says, and on the next step the cut moves by one cell in all three directions. No
-      ready-made rule of this kind was found, so the rule, <i>Bounce Gas 3D</i>, is this project's own,
-      made after Bounce Gas II: single particles fly along the diagonals of the cube, two that meet at
-      an angle turn, and a crowded block stands for a step, so particles bounce off walls and crowds.
-      On the left the particles fly as small cubes in a box; on the right the same world is a
-      <b>directed graph</b>: every cell is three nodes and nine arrows, and 22 rewriting rules do what
-      the table does. On small worlds the page checks after every step that both sides agree in every
-      cell.</p>
-      <ul>
-        <li>Worlds from 4 × 4 × 4 to 32 × 32 × 32 cells; starts (one particle, two that meet at an angle,
-        two that meet head-on, a full block that bursts, a wall that works as a mirror, a gas in a room
-        cut out of a full world) or a random gas of a chosen density.</li>
-        <li>Start, stop, one step, and <b>Back</b>: the rule can be run backwards exactly. The number of
-        particles never changes.</li>
-        <li>Drag to turn both pictures together; nothing moves by itself. Drawn on the graphics card
-        (WebGL), with a plainer drawing where the browser has none.</li>
-      </ul>
-      <p><a class="open" href="bounce_gas_3d.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
-      opens: allow a few seconds for the start.</p>
+      <h3><a href="critters.html">Critters on a graph</a></h3>
+      <p>A block automaton with gliders, played by graph rewriting rules.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
     <li class="page">
-      <h2><a href="critters.html">Critters on a graph: a block automaton with gliders played by rewriting rules</a></h2>
-      <p><i>Critters</i> is a block automaton of Tommaso Toffoli and Norman Margolus: the world is cut
-      into blocks of 2 × 2 cells, every block is replaced by what a table says, and on the next step
-      the cut moves by one cell. In its book form the whole world flashes on every step; the page
-      shows the same automaton without the flashing, as two tables that take turns (the second one is
-      Bounce Gas II, the rule of the page above). Nothing is born and nothing dies, and four particles
-      together fly as a <b>glider</b>. On the left the cells; on the right the same world as a
-      <b>directed graph</b>: every cell is three nodes and five arrows, the squares of the two cuts
-      have two different shapes, and 15 rewriting rules do what the tables do (20 with walls or an
-      open edge). On small worlds the page checks after every step that both sides agree in every
-      cell.</p>
-      <ul>
-        <li>Worlds from 8 × 8 to 256 × 256 cells that wrap round, have walls, or have an open edge
-        where particles leave; starts with gliders, or a random soup of a chosen density.</li>
-        <li>Start, stop, one step, and <b>Back</b>: the rule can be run backwards exactly.</li>
-        <li>The page shows both tables, the rules with pictures of their blocks, and the other
-        graphs that were tried.</li>
-      </ul>
-      <p><a class="open" href="critters.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
-      opens: allow a few seconds for the start.</p>
+      <h3><a href="line_automata.html">One-dimensional automata</a></h3>
+      <p>A row of cells per generation, drawn as pictures (rules 90, 30, 110, ...); rule 90 also
+      as a graph.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
     <li class="page">
-      <h2><a href="line_automata.html">One-dimensional automata, and rule 90 as a graph</a></h2>
-      <p>A row of cells, each black or white; every generation each cell becomes what a
-      <b>rule</b> says for itself and its two neighbours. Drawn one row under the other, time
-      running downward as Stephen Wolfram draws them, the rows make pictures: a triangle of
-      triangles (rule 90), chaos from a single cell (rule 30), gliders on a background (rule 110),
-      traffic jams that drift back (rule 184). The page plays nine of Wolfram's 256 rules and 23
-      named maps, as a <b>pyramid</b> (the light cone from one cell, a triangle sized once that
-      fills from its tip) or at a <b>fixed width</b> (a ring or dead walls, from a full first row,
-      random by default; widths on which rule 90 never runs out; when the picture is full it jumps
-      up once by a third, it never crawls). For <b>rule 90</b> the same row is also played
-      as a <b>directed graph</b>: every cell is two nodes, joined to its neighbours by a link and a
-      middle node, and three rewriting rules (five with walls, five in the light cone, where the
-      graph makes its own space) do what the rule does. The page checks after every generation
-      that both agree in every cell.</p>
-      <ul>
-        <li>Rules 90, 30, 110, 150 and 60 in the pyramid; 90, 150, 184, 54, 110, 18, 30 and 73 at
-        a fixed width; Wolfram's icon of eight cases; maps that say how long each keeps going, or a
-        rule, a shape, an edge and a first row of your own (one cell, random with a density, a word
-        typed as text, and cells tapped on or off).</li>
-        <li>Why some rows die and others never stop: rule 90 on a power of two, the widths 58, 122
-        and 250, walls as mirrors, rule 90 copying a word.</li>
-        <li>One generation, ten, start and stop, and <b>Back</b>; nothing moves by itself.</li>
-        <li>The graph rules as before-and-after pictures, how a join, the clock, the wall's post and
-        the growing edge work, and the graph's <b>causal graph</b> drawn as space and time: the
-        picture of the automaton again.</li>
-        <li><b>Rule 150</b> as a graph too (one more join per cell, between its own two nodes),
-        and a third shape, <b>Two rings</b>: two rings that play rule 90 or rule 150, joined by a
-        door (one cell of each ring becomes a neighbour of the other), six maps, with the door
-        and without, and the graph that plays it, in which every node carries a sign of how many
-        joins it has.</li>
-      </ul>
-      <p><a class="open" href="line_automata.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), which is downloaded when the page
-      opens: allow a few seconds for the start.</p>
+      <h3><a href="automata_on_surfaces.html">A row on a surface</a></h3>
+      <p>One-dimensional automata painted on a tube, a donut and other surfaces.</p>
     </li>
     <li class="page">
-      <h2><a href="lean_and_graphs.html">Bounce Gas II, its graph, and Lean: a proof that the graph plays the automaton</a></h2>
-      <p>The pages above check, step by step and on the world you set up, that a graph rewritten
-      by rules does what a cellular automaton does. This page is about saying it once and for
-      all. The automaton <i>Bounce Gas II</i> and the directed graph that plays it with six
-      rewriting rules are written again in <b>Lean</b>, a programming language in which a
-      statement and its proof can be written down and a machine checks the proof. Proved there,
-      for worlds of every even size: whatever rule is applied wherever, in whatever order, every
-      cell of the graph holds exactly what the automaton has in that cell.</p>
-      <ul>
-        <li><b>Try it:</b> a small world and its graph side by side. A ring marks every block
-        that may act; you make the events yourself, one block at a time, in any order. A number
-        in each cell says how many events it has been through, and four lines say, for the world
-        on your screen, what was proved for all worlds.</li>
-        <li>The table of the rule and the six rewriting rules, drawn next to the Lean text that
-        says the same; one proof read line by line; the theorem and how its proof goes.</li>
-        <li>What is proved (146 statements, each checked by Lean), what each rests on, and what
-        is not proved.</li>
-        <li>What Lean is, in a few sentences, and where it is used in physics.</li>
-      </ul>
-      <p><a class="open" href="lean_and_graphs.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing: the part to play with runs on the
-      table that Lean wrote out.</p>
+      <h3><a href="combined_automata.html">Two rings and a door</a></h3>
+      <p>Two one-dimensional automata joined by one shared neighbour.</p>
     </li>
     <li class="page">
-      <h2><a href="physics_like_universes.html">Universes that grow their own space: how space and movement come out of rewriting rules</a></h2>
-      <p>The pages above put the space in by hand: a grid of cells, written into the start graph.
-      In the Wolfram Physics Project a single rewriting rule starts from two relations and grows
-      its own space. This page shows the results of a research pass on which of these universes
-      look like physics, how they can be drawn so that the picture stands still, and what is
-      known about things that move in them. Its plain finding: no rule is known, in the
-      project's sources or in our measurements, that makes both a space and something lasting
-      that moves through it.</p>
-      <ul>
-        <li><b>Space grows:</b> a rule that grows a flat mesh of triangles, drawn without a
-        single crossing, step by step; three ways of placing the nodes to compare.</li>
-        <li><b>A marker moves through it:</b> put in by hand, one hop per change, wandering when
-        the order of changes is random; you can move it yourself by tapping a node.</li>
-        <li><b>Curved and crumpled universes in 3D,</b> turned only by dragging; tap a node to
-        colour the others by their number of hops from it.</li>
-        <li><b>World lines:</b> the project's own example of a particle, a kink on a ring, with
-        time as height; beside each scene the graph of which change needed which.</li>
-        <li>What here is like physics and what is not, and what of another AI's claims about
-        particles could be found in the sources.</li>
-      </ul>
-      <p><a class="open" href="physics_like_universes.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing: the runs were computed ahead and the
-      page only draws them.</p>
+      <h3><a href="reading_rule_90.html">Reading rule 90's graph</a></h3>
+      <p>Ways to make the graph of an automaton easier to read.</p>
     </li>
     <li class="page">
-      <h2><a href="automaton_to_graphs.html">An automaton as graph rewriting: two ways compared</a></h2>
-      <p>A model published on the Wolfram Community ("How Do Particles Talk?", 2023) is often
-      read as the Game of Life on a hypergraph. It plays a smaller automaton: a ring on which
-      every cell has two neighbours (rule 90). This page plays its nine rules, a repaired
-      version and this project's own way of writing an automaton as rules, side by side on the
-      same rings, and shows where they differ.</p>
-      <ul>
-        <li><b>The same automaton, three rule sets,</b> step by step: the cells sit still on a
-        circle, marks on a node are small badges, and every change says in plain names what it
-        took and what it made.</li>
-        <li><b>Standard and random order:</b> in the standard order all three are right; in
-        random order the published rules let a neighbour's next message arrive too early, and
-        the page jumps to that moment and shows the wrong decisions it causes.</li>
-        <li><b>The automaton read off the graph,</b> cell by generation, wrong ones framed red.</li>
-        <li>A table of the differences, and the recipe by which this project's rules for Life,
-        Bounce Gas and Critters were found.</li>
-        <li><b>Could its logic give simpler rules for Life?</b> What earlier measurements say
-        (its handshake for eight neighbours: 4 rules more and slower; fewer rules only by
-        another idea), what is assumed, and what a real attempt would be.</li>
-      </ul>
-      <p><a class="open" href="automaton_to_graphs.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing: the runs were computed ahead and the
-      page only draws them.</p>
+      <h3><a href="physics_like_universes.html">Universes that grow their own space</a></h3>
+      <p>Wolfram-model rules that grow a space, and whether anything can move through it.</p>
     </li>
     <li class="page">
-      <h2><a href="automata_on_surfaces.html">A row on a surface: one-dimensional automata on a tube, a donut and more</a></h2>
-      <p>Wolfram's one-dimensional automata at a fixed width painted on a tube, a donut, a flat
-      sheet, a spring and a scroll: every cell of every generation a patch of the surface, the
-      newest row written at a place that walks on round a surface of fixed size. Drag to turn;
-      nothing turns by itself. With what each surface says truly, where its seam is, and what
-      painting costs.</p>
-      <p><a class="open" href="automata_on_surfaces.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing; the runs are held equal to the
-      project's Python reference.</p>
+      <h3><a href="wolfram_black_holes.html">Black holes in the Wolfram model</a></h3>
+      <p>What the papers really simulated, and the model's own black hole run step by step.</p>
     </li>
     <li class="page">
-      <h2><a href="combined_automata.html">Two rings and a door: two one-dimensional automata joined, and rule 150 as a graph</a></h2>
-      <p>Two rings of cells, each playing rule 90 or rule 150, joined by a door: one cell of each
-      ring becomes a neighbour of the other, so each of the two has three neighbours. What passes
-      the door, what comes back, which runs die with a door and without one, in six maps. And the
-      directed graphs that play it: rule 150's graph with one more join per cell, and the two
-      rings with a door, where every node carries a sign that says how many joins it has.</p>
-      <p><a class="open" href="combined_automata.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing; every sentence about a map was
-      measured, and the graphs were played by the project's rewriting engine and held equal to
-      the ordinary automaton.</p>
+      <h3><a href="gravity_as_graph_rules.html">Gravity from local rules on a graph</a></h3>
+      <p>Can graph rules make things fall and orbit? Partly: not yet a graph that simulates
+      gravity.</p>
+      <p><a class="open" href="gravity_on_a_graph.html">Step through the rules on a graph</a></p>
     </li>
     <li class="page">
-      <h2><a href="wolfram_black_holes.html">Black holes in the Wolfram model: what was simulated, and what runs here</a></h2>
-      <p>What the papers really did: Einstein's equations solved on a hypergraph used as a grid;
-      no rewriting rule grew a black hole. The Wolfram model's own black hole, a region of the
-      causal graph that things go into and nothing comes out of, run step by step on rules from
-      Wolfram's notes; and a wave ringing on a black hole put on a grid made by a rule.</p>
-      <p><a class="open" href="wolfram_black_holes.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing; every number was measured by the
-      project's code.</p>
+      <h3><a href="planetary_system_simulation.html">Simulating planetary systems</a></h3>
+      <p>How planetary systems are simulated and drawn, with measurements.</p>
+    </li>
+  </ul>
+
+  <h2>Other research</h2>
+  <ul class="pages">
+    <li class="page">
+      <h3><a href="lean_and_graphs.html">Bounce Gas II and Lean</a></h3>
+      <p>A machine-checked proof that the graph plays the automaton correctly, for every world.</p>
     </li>
     <li class="page">
-      <h2><a href="gravity_as_graph_rules.html">Gravity from local rules on a graph: a field that spreads, bodies that fall and orbit</a></h2>
-      <p>Can a cellular automaton or graph rewriting rules make things fall and orbit as gravity
-      does? What was found published (nothing of the kind), and what was measured here: a field
-      that spreads from place to neighbouring place gives a pull that falls like 1/r on a flat
-      graph and like 1/r&sup2; on a 3D graph; a planet orbits a fixed star as in the game's
-      gravity; two stars orbit each other on a whole-number wave field that can be run backwards
-      exactly; four pure rewriting rules make a body fall toward a mass. Gravity from the shape
-      of space alone stays an open question.</p>
-      <p><strong>Not yet a graph that simulates gravity:</strong> where a body orbits, only the
-      pull is a graph rule and the body is a point with a place and a speed beside the graph;
-      where the body is in the graph too (the rewriting rules), it has no speed and cannot
-      orbit.</p>
-      <p>A second page lets you step through it on a graph of about 100 to 25,000 nodes (a grid,
-      a mesh of triangles or a random graph). Its first model has no numbers at all, only four
-      rewriting rules: a mass makes tokens, the tokens wander, a body steps toward them. The
-      relations and the rules are explained with pictures and a small graph of 9 nodes to step
-      through, and the big graph can be drawn as a plain graph. Its second model keeps a number
-      on every node, which takes the average of its neighbours each tick: a body falls faster
-      and faster, bodies orbit a mass, a disk of thirty goes round, two stars circle each other.
-      It opens at rest; nothing moves until a button is pressed.</p>
-      <p><a class="open" href="gravity_as_graph_rules.html">Open the page</a> &middot;
-      <a class="open" href="gravity_on_a_graph.html">Step through the rules on a graph</a></p>
-      <p class="small">It starts at once and loads nothing; nothing moves by itself; every
-      number in the figures was measured by the project's scripts. Written by an AI research
-      pass.</p>
+      <h3><a href="automaton_to_graphs.html">An automaton as graph rewriting: two ways compared</a></h3>
+      <p>A published Wolfram model and this project's method, side by side on the same automaton.</p>
     </li>
     <li class="page">
-      <h2><a href="reading_rule_90.html">Reading rule 90's graph: colours, filled areas and other graph models</a></h2>
-      <p>How the graph that plays rule 90 can be made easier to read: two more colours for the
-      roles of its arrows, checked for contrast and for colour-blind readers; a still band
-      behind the two nodes of a cell; and other ways to write the automaton as a graph (typed
-      joins, a graph that keeps every generation, the causal graph, one node a cell), each
-      with a picture and what was measured when it was run.</p>
-      <p><a class="open" href="reading_rule_90.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing; every number was computed by the
-      project's scripts when the page was written.</p>
+      <h3><a href="brownian_vs_graph.html">Brownian motion imitated by a graph</a></h3>
+      <p>The first experiment: random walkers on a graph held against Brownian motion in a box.</p>
     </li>
     <li class="page">
-      <h2><a href="brownian_vs_graph.html">Brownian motion in a box, imitated by a graph</a></h2>
-      <p>The first experiment of this project: small things moving around. Walkers jump at random
-      on the nodes of a graph, moved by one rewriting rule, and the page holds them against
-      ordinary Brownian motion in a box.</p>
-      <ul>
-        <li><b>The reference:</b> Brownian motion in a box, and the rule explained.</li>
-        <li><b>The graph, step by step:</b> one walker on a small space, every application of the
-        rule in its four phases (state, match, choose, apply).</li>
-        <li><b>Side by side:</b> the walkers on their nodes next to the reference, with the same
-        recorded times.</li>
-        <li><b>The comparison:</b> how far they spread over time and where they are found, checked
-        within their statistical uncertainty; energy, momentum, entropy and the walls.</li>
-      </ul>
-      <p><a class="open" href="brownian_vs_graph.html">Open the page</a></p>
-      <p class="small">It starts at once and loads nothing: the runs were computed ahead.</p>
-    </li>
-    <li class="page">
-      <h2><a href="wolfram_explorer.html">Wolfram model explorer</a></h2>
-      <p>Hypergraph rewriting as in the Wolfram Physics Project: choose a rule and a start, and
-      watch the world it grows, step by step.</p>
-      <ul>
-        <li><b>The world after a chosen step:</b> the hypergraph, a dot a node, an arrow a
-        relation.</li>
-        <li><b>The causal graph:</b> every change a dot, an arrow where one change used what
-        another made.</li>
-        <li><b>What kind of world it is:</b> its dimension estimated by counting the nodes within a
-        few hops, and other numbers that tell worlds apart.</li>
-      </ul>
-      <p><a class="open" href="wolfram_explorer.html">Open the page</a></p>
-      <p class="small">It runs Python in the browser (Pyodide), loaded from the internet on the
-      first opening, which takes a little while.</p>
+      <h3><a href="wolfram_explorer.html">Wolfram model explorer</a></h3>
+      <p>Pick a rewriting rule and a start, watch the world it grows.</p>
+      <p class="small">Slow first start (Python in the browser).</p>
     </li>
   </ul>
 
