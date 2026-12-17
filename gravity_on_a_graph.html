@@ -66,6 +66,8 @@ table.read td:last-child { text-align: right; font-variant-numeric: tabular-nums
 .fieldkey { display: none; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); margin-top: 4px; flex-wrap: wrap; }
 .fieldkey canvas { width: 140px; height: 10px; border-radius: 2px; }
 .hint.warn { color: #e0b46a; margin-top: 4px; }
+.limit { border: 2px solid #e0b46a; border-radius: 4px; padding: 8px 12px; max-width: 46em; margin: 10px 0; }
+.limit p { margin: 0.3em 0; }
 #fspacenote { margin-top: 4px; }
 [hidden] { display: none !important; }
 .status { font-size: 0.8rem; color: var(--muted); min-height: 1.2em; }
@@ -81,6 +83,17 @@ table.read td:last-child { text-align: right; font-variant-numeric: tabular-nums
 <p class="lead">A graph of nodes and edges is the space; local rules on it make things fall. Two
 models of the research, to step through tick by tick or to play. Nothing moves until you press a
 button.</p>
+<div class="limit" id="biglimit">
+<p><strong>The big limit: this is not yet a graph that simulates gravity.</strong> Neither model
+does the whole thing.</p>
+<p><strong>FIELD</strong> shows orbits, but only the pull is a graph rule. <strong>The bodies are
+not part of the graph</strong>: each is a point with a place (x, y) and a speed, floating over
+the drawing, and it needs the places of the nodes on the screen to read its pull. A graph has no
+such places, only who is linked to whom.</p>
+<p><strong>TOKENS</strong> is all graph, bodies too, but a body there has no speed: it drifts to
+the mass with jitter and cannot orbit.</p>
+<p>A graph rule that gives a body its speed is the missing step.</p>
+</div>
 <div class="modelrow"><div class="label">model</div>
 <div class="seg" id="model"><button data-v="FIELD">FIELD</button><button data-v="TOKENS">TOKENS</button></div></div>
 </div>
@@ -90,7 +103,8 @@ button.</p>
 <p class="intro"><strong>FIELD</strong> looks like gravity: bodies fall faster and faster, and
 orbit. Every node holds a number, the <em>field</em>; the mass feeds it, every node takes the
 average of its neighbours, and a body is pulled up the slope of the field. Numbers are stored on
-the nodes and in the bodies.</p>
+the nodes and in the bodies, and <strong>the bodies are points over the drawing, not parts of
+the graph</strong>.</p>
 </div>
 <div class="app">
 <div class="stage">
@@ -177,6 +191,10 @@ and the bodies start to feel it only when it reaches them.</li>
 
 <h2>The honest limits of FIELD</h2>
 <ul>
+<li><strong>The bodies are not part of the graph</strong> (the biggest limit, see the top of the
+page): a body is a point with a place and a speed that can lie anywhere, also in the gap between
+nodes, and it reads its pull using where the nodes are drawn. Only the field is a graph
+rule.</li>
 <li><strong>Numbers are put on the nodes and in the bodies</strong> (the field, places, speeds):
 not a pure rewriting rule. TOKENS is the version without numbers, and it has no speed.</li>
 <li><strong>The field is put in by the rule</strong>: a second thing beside the graph; gravity
