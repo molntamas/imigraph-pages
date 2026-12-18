@@ -1243,6 +1243,8 @@ body[data-split="1"] :is(.hud-title, .hud-line) { max-width: none; }
 body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) {
   left: auto; right: 12px; top: 118px; bottom: auto; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box; text-align: left;
 }
+/* (the name of a universe below the card where a tap made the card a line taller: PAST n, FUTURE m) */
+body[data-split="1"][data-view] #universe-name { top: max(118px, var(--below-card, 118px)); }
 body[data-split="1"][data-view] #gravity-energy { left: auto; right: 12px; width: calc(var(--side) - 24px); max-width: none; box-sizing: border-box; }
 body[data-split="1"][data-view] #cube-legend { color: var(--ink); }
 body[data-split="1"][data-view] #stamp-bar { justify-content: flex-start; }
@@ -1282,6 +1284,7 @@ body[data-theme="kuroi"][data-split="1"][data-view] #universe-causal-layouts .pl
   /* */
   body[data-split="1"]:is([data-view="map"], [data-view="donut"]) .hud-line { flex-direction: row; flex-wrap: wrap; align-items: normal; }
   body[data-split="1"][data-view] :is(#universe-name, #stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
+  body[data-split="1"][data-view] #universe-name { top: max(76px, var(--below-card, 76px)); }
   /* (the stamp bar on one line, its name cut where it is long: on two it lay on the hint below) */
   body[data-split="1"][data-view] #stamp-bar { flex-wrap: nowrap; gap: 4px; padding: 4px; }
   body[data-split="1"][data-view] #stamp-bar button { flex: none; min-height: 34px; padding: 2px 8px; }
@@ -1394,6 +1397,9 @@ body[data-theme="kuroi"] #rule-key { border-radius: 10px; border-width: 1px; box
 .age-legend .px { height: 10.5px; }
 body[data-split="1"][data-rule-key="1"][data-view] #hint { top: var(--below-key, 190px); }
 body[data-split="1"][data-view="organism"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
+/* (the map of a universe with its legend in the column, logic.universeLegend: the hint over the foot of the
+   picture, as on the third screen, so that it never lies on the legend) */
+body[data-split="1"][data-legend="1"][data-universe="1"][data-view="map"] #hint { top: auto; bottom: 14px; left: calc((100% - var(--side)) / 2); right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - var(--side) - 40px); text-align: center; }
 /* GRAPH RULES: the screen's three columns, the last one in the column of the desktop; the picture's
    row (BEFORE / CHANGE / AFTER) and the rule's card in it, below the card at the top and up and down */
 body[data-split="1"][data-view="rules"] #rules {
@@ -1547,6 +1553,34 @@ body[data-alone="1"] #rules[data-shown="1"] { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
 body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
 body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
+/* The mode WOLFRAM, CAUSAL: a change opened (app-universe-change.js), its graph BEFORE and AFTER: over the
+   picture with a rim of the picture round it (a tap there closes it), above the controls of the picture
+   on a phone (the menu still above it), beside the column on a split desktop; shown at once, nothing
+   slides. BEFORE and AFTER side by side where it is wide, one above the other where it is high
+   (logic.universeChangeHalves, data-halves). */
+#universe-change {
+  position: absolute; z-index: 15; inset: 20px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px;
+  padding: 8px 10px 10px; background: var(--surface); color: var(--ink); border: var(--px) solid var(--ink);
+  box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 13px; line-height: 1.4; box-sizing: border-box;
+}
+#universe-change[hidden] { display: none; }
+body[data-split="1"] #universe-change { right: calc(var(--side) + 20px); }
+body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES: the map's panel waits unseen) */
+#universe-change-close { position: absolute; top: 4px; right: 4px; width: 52px; min-height: 48px; padding: 0; display: inline-flex; }
+#universe-change-head { margin: 0; min-height: 48px; display: flex; align-items: center; padding-right: 60px; font-weight: 700; color: var(--accent); }
+#universe-change-halves { display: flex; gap: 8px; min-height: 0; }
+#universe-change[data-halves="down"] #universe-change-halves { flex-direction: column; }
+#universe-change figure { flex: 1 1 0; min-width: 0; min-height: 0; margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#universe-change figcaption { font-weight: 700; color: var(--dim); }
+#universe-change canvas { display: block; width: 100%; height: 100%; min-height: 0; border: 1px solid var(--surface-2); box-sizing: border-box; }
+#universe-change-rule { font-size: 13px; overflow-wrap: anywhere; }
+#universe-change-says { margin: 0; overflow-y: auto; max-height: 7.2em; }
+/* (a low window, a phone on its side: the pictures keep most of the height, the words scroll in two lines) */
+@media (max-height: 599px) {
+  #universe-change { inset: 12px; gap: 4px; padding: 4px 8px 6px; }
+  body[data-split="1"] #universe-change { right: calc(var(--side) + 12px); }
+  #universe-change-says { max-height: 2.9em; }
+}
 
 </style>
 </head>
@@ -1588,8 +1622,9 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     </div>
     <!-- the mode WOLFRAM (app-universe.js): a universe on the map, a stored run played back-->
     <canvas id="universe" aria-label="A Wolfram universe in space, read only. Drag to turn it, zoom with two fingers or the wheel."></canvas>
-    <!-- the universe's name, a plate of one line (the explanation of the picture is not on the screen
-         any more, it takes room on a phone; "What this is" of the map in the menu has every mark,
+    <!-- the universe's name, a plate of one line (no legend typed on the screen: on a split desktop the
+         column copies the marks of "What this is" into #graph-legend, showGraphLegend; a phone keeps the
+         picture free: "What this is" of the map in the menu has every mark,
          #universe-marks) -->
     <p id="universe-name" title="The universe shown (the plus opens the next one)"></p>
     <!-- the world Gravity (app-gravity.js): its bodies on the map, a grid of cells fixed in space; its
@@ -1818,6 +1853,19 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     <!-- the X of CAUSAL's close-up of a change: shown at once while a change is opened, in the picture's
          top right corner, on no control (app-linecausal.js places it) -->
     <button type="button" id="causal-close" title="Back to the causal graph (Esc, or a tap beside the graph)" aria-label="Back to the causal graph" data-icon="close" hidden></button>
+    <!-- the mode WOLFRAM, CAUSAL: a change opened (a second tap on the change tapped), its graph BEFORE
+         and AFTER cut round it, drawn as the map draws a universe; over the picture with a rim of the
+         picture round it (a tap there closes it, as X and Esc do); app-universe-change.js -->
+    <section id="universe-change" aria-label="The change opened: its graph before and after it" hidden>
+      <button type="button" id="universe-change-close" title="Back to the causal graph (Esc, or a tap beside this)" aria-label="Back to the causal graph" data-icon="close"></button>
+      <p id="universe-change-head"></p>
+      <div id="universe-change-halves">
+        <figure><figcaption id="universe-change-before-says"></figcaption><canvas id="universe-change-before" aria-label="The graph round the change before it"></canvas></figure>
+        <figure><figcaption id="universe-change-after-says"></figcaption><canvas id="universe-change-after" aria-label="The graph round the change after it"></canvas></figure>
+      </div>
+      <code id="universe-change-rule"></code>
+      <p id="universe-change-says"></p>
+    </section>
   </main>
 
   <footer id="bar">
@@ -3160,6 +3208,9 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
           <button type="button" data-causal-layout="happened" aria-pressed="true" title="Each change where it happened: at the middle of the places of the nodes it made, its step as height (time down); a drag turns it" data-px="WHERE IT HAPPENED"></button>
           <button type="button" data-causal-layout="layered" aria-pressed="false" title="A row per step, time down; an arrow that reaches back further than one step bowed to its right; a drag moves it" data-px="LAYERED"></button>
         </div>
+        <div class="chips">
+          <button type="button" id="universe-slices-lamp" class="lamp" aria-pressed="false" title="LAYERED: a band per step (a slice, a foliation), two tints by turns: no change needs another of its own step, so the changes of a band all happen at once" data-px="SLICES"></button>
+        </div>
       </div>
       <div id="world-size" class="menu-group">
         <h4 data-px="WORLD SIZE"></h4>
@@ -3373,26 +3424,31 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
       <div id="universe-about" data-rule-only="wolfram" hidden>
         <p><b>Map</b> in the mode WOLFRAM: a universe, a stored run of a Wolfram model's rules, played back forward and back; it is read only. In space a drag turns it, flat a drag moves it; two fingers or the wheel zoom; a tap on a node colours the others by hops from it.</p>
         <p id="universe-rules"></p>
-        <p id="universe-causal-about"><b>CAUSAL</b>: what caused what (the causal graph), every change of the run a point, an arrow to every later change that took a relation it made, time down. <b>WHERE IT HAPPENED</b> stands a change where it happened, <b>LAYERED</b> a step a row. A tap on a change rings its past and future.</p>
+        <p id="universe-causal-about"><b>CAUSAL</b>: what caused what (the causal graph), every change of the run a point, an arrow to every later change that took a relation it made, time down. <b>WHERE IT HAPPENED</b> stands a change where it happened, <b>LAYERED</b> a step a row. A tap on a change rings its past and future; a second tap opens it: the graph round it before and after it.</p>
         <!-- what the shapes and colours of a universe mean, each with its mark as the map draws it -->
         <div class="marks" id="universe-marks">
           <p><b>What the shapes and colours mean</b></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="3.2" data-fill="young"/></svg><span><b>A point</b>: a node. Every node keeps one place for the whole run.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline points="4,15 15,5 26,13" fill="none" stroke-width="1.5" data-stroke="rock"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><circle cx="15" cy="5" r="2.4" data-fill="young"/><circle cx="26" cy="13" r="2.4" data-fill="young"/></svg><span><b>Lines</b>: a relation, drawn from each of its nodes to the next, in the order the relation lists them.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="15" x2="15" y2="10" stroke-width="1.5" data-stroke="rock"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><rect x="11" y="6" width="8" height="8" data-fill="old"/></svg><span><b>A square</b>: a node that one relation names twice, a loop: node 2 in {1,2,2}. On the flat piece of space (wm7714) the squares lie along the rim: its rule looks for a relation with such a doubled node, so the squares mark where the sheet can still grow.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="5,16 15,4 25,16" stroke-width="1.2" data-fill="face" data-stroke="rock"/><circle cx="5" cy="16" r="2.2" data-fill="young"/><circle cx="15" cy="4" r="2.2" data-fill="young"/><circle cx="25" cy="16" r="2.2" data-fill="young"/></svg><span><b>Filled</b> (FACES): a relation of three different nodes; a relation of four is filled as two triangles.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline class="trail" points="2,16 9,11 15,13" fill="none" stroke-width="2" data-stroke="born"/><circle cx="21" cy="9" r="5.5" data-fill="born"/></svg><span><b>The large point</b>: the marker, a relation of one node; <b>the line</b> leading to it (TRAIL): where it has been.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="10" r="3.2" data-fill="old"/><circle cx="15" cy="10" r="3.2" data-fill="born"/><circle cx="24" cy="10" r="3.2" data-fill="young"/></svg><span>With <b>AGE</b>: the nodes of the start, those made in the newest tenth of the steps played, and the rest, in this order, each in a colour of the look (not in Kuroi, which is black and white).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="4.5" cy="10" r="3" data-fill="born"/><circle cx="11.5" cy="10" r="3" data-fill="young"/><circle cx="18.5" cy="10" r="3" data-fill="old"/><circle cx="25.5" cy="10" r="3" data-fill="rock"/></svg><span>After <b>a tap on a node</b>: the others by how many hops away they are, 0 to 5, 6 to 11, 12 to 17, and the grey beyond or not reached; a tap on empty ground ends it (not in Kuroi).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="10" x2="25" y2="10" stroke-width="1.5" data-stroke="rock"/><polyline points="20,6 25,10 20,14" fill="none" stroke-width="1.5" data-stroke="rock"/></svg><span><b>ARROWHEADS</b>: the way a relation goes, from its first node to its last; only while at most 300 lines are drawn.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="14" x2="13" y2="8" stroke-width="1.5" data-stroke="rock"/><polyline class="horizon" points="13,8 21,14 27,5" fill="none" stroke-width="1.5" data-stroke="star"/><circle cx="3" cy="14" r="2.2" data-fill="young"/><circle cx="13" cy="8" r="2.2" data-fill="young"/><circle cx="21" cy="14" r="2.2" data-fill="young"/><circle cx="27" cy="5" r="2.2" data-fill="young"/></svg><span><b>HORIZON</b> (only where a universe has one): the relations made by changes of <b>the region nothing leaves</b>, in the ink of the look (Kuroi: dashed). No change after those, up to the end of the run, needs what they made; so it is known only from the whole run, and a relation is drawn so from the step it is made.</span></p>
-          <p><b>CAUSAL</b> (what caused what)</p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="2.4" data-fill="young"/></svg><span><b>A small point</b>: a change (an event), one use of a rule.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="4" x2="20" y2="16" stroke-width="1.2" data-stroke="rock"/><circle cx="10" cy="4" r="2.2" data-fill="young"/><circle cx="20" cy="16" r="2.2" data-fill="young"/></svg><span><b>A grey line</b>: an arrow down to a later change that took a relation this one made.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M8 3Q26 10 8 17" fill="none" stroke-width="1.2" data-stroke="rock"/><line x1="8" y1="3" x2="8" y2="17" stroke-width="1.2" data-stroke="rock"/><circle cx="8" cy="3" r="2.2" data-fill="young"/><circle cx="8" cy="10" r="2.2" data-fill="young"/><circle cx="8" cy="17" r="2.2" data-fill="young"/></svg><span><b>A bowed line</b> (LAYERED): an arrow that reaches back more than one step.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="5.5" data-fill="born"/></svg><span><b>The large point</b>: the change tapped.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="10" x2="22" y2="10" stroke-width="1.2" data-stroke="old"/><circle cx="8" cy="10" r="4.5" data-fill="old"/><circle cx="8" cy="10" r="2.2" data-fill="young"/><circle cx="22" cy="10" r="4.5" data-fill="old"/><circle cx="22" cy="10" r="2.2" data-fill="young"/></svg><span><b>Ringed</b>: its past and future, their arrows in the ring's colour (Kuroi: a square).</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="4" x2="14" y2="10" stroke-width="1.2" data-stroke="rock"/><line class="horizon" x1="14" y1="10" x2="23" y2="16" stroke-width="1.2" data-stroke="star"/><circle cx="6" cy="4" r="2.2" data-fill="young"/><circle cx="14" cy="10" r="2.2" data-fill="young"/><rect x="20.5" y="13.5" width="5" height="5" data-fill="star"/></svg><span><b>A square</b>, with HORIZON on: a change of the region nothing leaves; <b>the line</b> into it in the same ink (Kuroi: dashed), an arrow that falls in. No arrow comes out of the region.</span></p>
+          <p class="mark-line" data-view="map"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="3.2" data-fill="young"/></svg><span><b>A point</b>: a node. Every node keeps one place for the whole run.</span></p>
+          <p class="mark-line" data-view="map"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline points="4,15 15,5 26,13" fill="none" stroke-width="1.5" data-stroke="rock"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><circle cx="15" cy="5" r="2.4" data-fill="young"/><circle cx="26" cy="13" r="2.4" data-fill="young"/></svg><span><b>Lines</b>: a relation, drawn from each of its nodes to the next, in the order the relation lists them.</span></p>
+          <p class="mark-line" data-view="map"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="15" x2="15" y2="10" stroke-width="1.5" data-stroke="rock"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><rect x="11" y="6" width="8" height="8" data-fill="old"/></svg><span><b>A square</b>: a node that one relation names twice, a loop: node 2 in {1,2,2}. On the flat piece of space (wm7714) the squares lie along the rim: its rule looks for a relation with such a doubled node, so the squares mark where the sheet can still grow.</span></p>
+          <p class="mark-line" data-view="map" data-needs="faces"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="5,16 15,4 25,16" stroke-width="1.2" data-fill="face" data-stroke="rock"/><circle cx="5" cy="16" r="2.2" data-fill="young"/><circle cx="15" cy="4" r="2.2" data-fill="young"/><circle cx="25" cy="16" r="2.2" data-fill="young"/></svg><span><b>Filled</b> (FACES): a relation of three different nodes; a relation of four is filled as two triangles.</span></p>
+          <p class="mark-line" data-view="map" data-needs="marker"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline class="trail" points="2,16 9,11 15,13" fill="none" stroke-width="2" data-stroke="born"/><circle cx="21" cy="9" r="5.5" data-fill="born"/></svg><span><b>The large point</b>: the marker, a relation of one node; <b>the line</b> leading to it (TRAIL): where it has been.</span></p>
+          <p class="mark-line" data-view="map" data-needs="age"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="6" cy="10" r="3.2" data-fill="old"/><circle cx="15" cy="10" r="3.2" data-fill="born"/><circle cx="24" cy="10" r="3.2" data-fill="young"/></svg><span>With <b>AGE</b>: the nodes of the start, those made in the newest tenth of the steps played, and the rest, in this order, each in a colour of the look (not in Kuroi, which is black and white).</span></p>
+          <p class="mark-line" data-view="map" data-needs="colour"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="4.5" cy="10" r="3" data-fill="born"/><circle cx="11.5" cy="10" r="3" data-fill="young"/><circle cx="18.5" cy="10" r="3" data-fill="old"/><circle cx="25.5" cy="10" r="3" data-fill="rock"/></svg><span>After <b>a tap on a node</b>: the others by how many hops away they are, 0 to 5, 6 to 11, 12 to 17, and the grey beyond or not reached; a tap on empty ground ends it (not in Kuroi).</span></p>
+          <p class="mark-line" data-view="map" data-needs="heads"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="4" y1="10" x2="25" y2="10" stroke-width="1.5" data-stroke="rock"/><polyline points="20,6 25,10 20,14" fill="none" stroke-width="1.5" data-stroke="rock"/></svg><span><b>ARROWHEADS</b>: the way a relation goes, from its first node to its last; only while at most 300 lines are drawn.</span></p>
+          <p class="mark-line" data-view="map" data-needs="horizon"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="14" x2="13" y2="8" stroke-width="1.5" data-stroke="rock"/><polyline class="horizon" points="13,8 21,14 27,5" fill="none" stroke-width="1.5" data-stroke="star"/><circle cx="3" cy="14" r="2.2" data-fill="young"/><circle cx="13" cy="8" r="2.2" data-fill="young"/><circle cx="21" cy="14" r="2.2" data-fill="young"/><circle cx="27" cy="5" r="2.2" data-fill="young"/></svg><span><b>HORIZON</b> (only where a universe has one): the relations made by changes of <b>the region nothing leaves</b>, in the ink of the look (Kuroi: dashed). No change after those, up to the end of the run, needs what they made; so it is known only from the whole run, and a relation is drawn so from the step it is made.</span></p>
+          <p data-view="causal"><b>CAUSAL</b> (what caused what)</p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="2.4" data-fill="young"/></svg><span><b>A small point</b>: a change (an event), one use of a rule.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="10" y1="4" x2="20" y2="16" stroke-width="1.2" data-stroke="rock"/><circle cx="10" cy="4" r="2.2" data-fill="young"/><circle cx="20" cy="16" r="2.2" data-fill="young"/></svg><span><b>A grey line</b>: an arrow down to a later change that took a relation this one made.</span></p>
+          <p class="mark-line" data-view="causal" data-needs="layered"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M8 3Q26 10 8 17" fill="none" stroke-width="1.2" data-stroke="rock"/><line x1="8" y1="3" x2="8" y2="17" stroke-width="1.2" data-stroke="rock"/><circle cx="8" cy="3" r="2.2" data-fill="young"/><circle cx="8" cy="10" r="2.2" data-fill="young"/><circle cx="8" cy="17" r="2.2" data-fill="young"/></svg><span><b>A bowed line</b> (LAYERED): an arrow that reaches back more than one step.</span></p>
+          <p class="mark-line" data-view="causal" data-needs="slices"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><rect y="0" width="30" height="7" data-fill="slice1"/><rect y="7" width="30" height="6" data-fill="slice0"/><rect y="13" width="30" height="7" data-fill="slice1"/><circle cx="9" cy="3.5" r="2.2" data-fill="young"/><circle cx="21" cy="3.5" r="2.2" data-fill="young"/><circle cx="15" cy="10" r="2.2" data-fill="young"/><circle cx="15" cy="16.5" r="2.2" data-fill="young"/></svg><span><b>Bands</b> (SLICES, LAYERED): a step each, two tints by turns. No change needs another of its own step, so the changes of a band all happen at once (a slice of a foliation).</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="5.5" data-fill="born"/></svg><span><b>The large point</b> (yellow; Kuroi: white): the change tapped.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="4" x2="21" y2="14" stroke-width="1.2" data-stroke="old"/><circle cx="8" cy="4" r="3.6" data-fill="old"/><circle cx="8" cy="4" r="1.8" data-fill="young"/><circle cx="22" cy="15" r="3.6" data-fill="born"/></svg><span><b>Ringed green</b> (Kuroi: a square): its <b>past</b>, the changes it needed, directly or through others; the arrows among them green.</span></p>
+          <p class="mark-line" data-view="causal"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="5" x2="21" y2="15" stroke-width="1.2" data-stroke="seal"/><circle cx="8" cy="5" r="3.6" data-fill="born"/><circle cx="22" cy="15" r="3.6" data-fill="seal"/><circle cx="22" cy="15" r="1.8" data-fill="young"/></svg><span><b>Ringed red</b> (Kuroi: a diamond): its <b>future</b>, the changes that needed it, up to the step shown; the arrows among them red.</span></p>
+          <p class="mark-line" data-view="causal" data-needs="horizon"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="4" x2="14" y2="10" stroke-width="1.2" data-stroke="rock"/><line class="horizon" x1="14" y1="10" x2="23" y2="16" stroke-width="1.2" data-stroke="star"/><circle cx="6" cy="4" r="2.2" data-fill="young"/><circle cx="14" cy="10" r="2.2" data-fill="young"/><rect x="20.5" y="13.5" width="5" height="5" data-fill="star"/></svg><span><b>A square</b>, with HORIZON on: a change of the region nothing leaves; <b>the line</b> into it in the same ink (Kuroi: dashed), an arrow that falls in. No arrow comes out of the region.</span></p>
+          <p data-view="change"><b>A change opened</b> (a second tap on the change tapped): its graph BEFORE and AFTER</p>
+          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polyline points="4,15 15,5 26,13" fill="none" stroke-width="3" data-stroke="born"/><line x1="4" y1="15" x2="26" y2="13" stroke-width="1.5" data-stroke="rock"/><circle cx="4" cy="15" r="2.4" data-fill="young"/><circle cx="15" cy="5" r="2.4" data-fill="young"/><circle cx="26" cy="13" r="2.4" data-fill="young"/></svg><span><b>Drawn thick</b> (yellow; Kuroi: white): in BEFORE the relations the change took, in AFTER those it put in their place; the rest as on the map, every node where the map has it.</span></p>
+          <p class="mark-line" data-view="change"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="6" y1="10" x2="17" y2="10" stroke-width="3" data-stroke="born"/><circle cx="6" cy="10" r="2.4" data-fill="young"/><circle cx="19" cy="10" r="2.4" data-fill="young"/><circle cx="19" cy="10" r="6.5" fill="none" stroke-width="1.5" data-stroke="born"/></svg><span><b>A ring</b> (in AFTER): a node the change made.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · Backspace the start · + − speed · A the next universe (Shift+A the one before) · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · [ ] turn a flat universe · M menu · S look · N maps · 0 show all (CAUSAL: as it opened, at the step shown)</p>
       </div>
@@ -10703,6 +10759,81 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     return across;
   }
 
+  // ---- a change opened (CAUSAL: a second tap on a change), its graph BEFORE and AFTER
+  //
+  // The state of the step before the change and of its step, each cut round the change: the relations
+  // that lie within `reach` hops (along the lines a relation is drawn with) of the nodes of the
+  // relations it took (BEFORE) or put in (AFTER), every node of a relation within it, in the state's
+  // order; the change's own relations among them (`marked`: places in `relations`), and the nodes it
+  // made (numbered after every node of the state before). The relations it put in are its right side
+  // among those its step added at the end of the state, in the order of the step's changes (as
+  // `forward` adds them). Read from the stored run, nothing computed by a rule;
+  // retro_game.universes.change_close_up is its twin (tests/test_js_universe.py).
+  /** @param {number[][]} state @param {number[]} own @param {number} reach */
+  function cutOf(state, own, reach) {
+    /** @type {Map<number, Set<number>>} */
+    const links = new Map();
+    const link = (/** @type {number} */ a, /** @type {number} */ b) => {
+      let set = links.get(a);
+      if (!set) links.set(a, (set = new Set()));
+      set.add(b);
+    };
+    for (const relation of state) {
+      for (let k = 1; k < relation.length; k++) {
+        if (relation[k] === relation[k - 1]) continue;
+        link(relation[k - 1], relation[k]);
+        link(relation[k], relation[k - 1]);
+      }
+    }
+    const near = new Set(own.flatMap((place) => state[place]));
+    let edge = Array.from(near);
+    for (let hop = 0; hop < reach; hop++) {
+      /** @type {number[]} */
+      const next = [];
+      for (const node of edge) {
+        for (const other of links.get(node) || []) {
+          if (!near.has(other)) {
+            near.add(other);
+            next.push(other);
+          }
+        }
+      }
+      edge = next;
+    }
+    const wanted = new Set(own);
+    /** @type {number[][]} */
+    const relations = [];
+    /** @type {number[]} */
+    const marked = [];
+    state.forEach((relation, place) => {
+      if (!relation.every((node) => near.has(node))) return;
+      if (wanted.has(place)) marked.push(relations.length);
+      relations.push(relation.slice());
+    });
+    return { relations, marked };
+  }
+  /** @type {UniverseApi["changeCloseUp"]} */
+  function changeCloseUp(stored, change, reach) {
+    let first = 0, step = 0;
+    while (step < stored.steps.length && first + stored.steps[step].length <= change) first += stored.steps[step++].length;
+    if (step >= stored.steps.length || change < 0) throw new Error("no change " + change + " in the run");
+    const run = create(stored);
+    goTo(run, step);
+    const before = run.state.map((relation) => relation.slice());
+    forward(run);
+    const after = run.state;
+    const changes = stored.steps[step];
+    const [rule, ...places] = changes[change - first];
+    const added = changes.map(([r]) => run.rules[r].rhs.length);
+    let at = after.length;
+    for (const n of added) at -= n;
+    for (let k = 0; k < change - first; k++) at += added[k];
+    const own = Array.from({ length: added[change - first] }, (_, k) => at + k);
+    const old = new Set(before.flat());
+    const made = Array.from(new Set(own.flatMap((place) => after[place]))).filter((node) => !old.has(node)).sort((a, b) => a - b);
+    return { step: step + 1, rule, before: cutOf(before, places, reach), after: cutOf(after, own, reach), made };
+  }
+
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   // What the walk of GRAPH RULES marks in the state shown (stage 3), read from the stored run: the
   // places of the relations the next step takes (sorted), how many changes it makes, and of the step
@@ -10719,7 +10850,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
     return { taken, changes: next.length, put, made: made.sort((a, b) => a - b) };
   }
 
-  root.RetroLife.universe = { parseRule, create, forward, back, goTo, counts, layers, placesOf, bornAt, hops, trail, walkMarks, causalOf, pastOf, futureOf, happenedOf, layeredOf };
+  root.RetroLife.universe = { parseRule, create, forward, back, goTo, counts, layers, placesOf, bornAt, hops, trail, walkMarks, changeCloseUp, causalOf, pastOf, futureOf, happenedOf, layeredOf };
 })(typeof window !== "undefined" ? window : globalThis);
 
 </script>
@@ -18448,6 +18579,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       // CAUSAL of a universe: where the changes are placed (on a split desktop on the screen too)
       { id: "universe-causal", title: "WHAT CAUSED WHAT", controls: [
         { id: "universe-causal-list", screens: ["map"], worlds: ["wolfram"], needs: "universeCausal" },
+        // (SLICES: in LAYERED of a universe with a step of more than one change, logic.universeSlicesShown;
+        // hidden on the four chains and in WHERE IT HAPPENED)
+        { id: "universe-slices-lamp", screens: ["map"], worlds: ["wolfram"], needs: "universeSlices" },
       ] },
       // (under 1D AUTOMATA the width of a row of fixed width and its edge; in the pyramid both are
       // greyed out with their reason, which passes with the shape: the page's business)
@@ -18565,7 +18699,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean; graph: boolean; universeCausal: boolean; universeState: boolean; universeHorizon: boolean }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean; graph: boolean; universeCausal: boolean; universeState: boolean; universeHorizon: boolean; universeSlices: boolean }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -18576,7 +18710,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (TWO RINGS: `rings` the shape shown is two rings, `oneRow` it is not)
     const rings = s.rings === true;
     // (CAUSAL on 1D AUTOMATA's GRAPH: its lamp SLICES)
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true, graph: s.cells !== true, universeCausal: s.universeCausal === true, universeState: s.universeCausal !== true, universeHorizon: s.universeHorizon === true };
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true, graph: s.cells !== true, universeCausal: s.universeCausal === true, universeState: s.universeCausal !== true, universeHorizon: s.universeHorizon === true, universeSlices: s.universeSlices === true };
     // the mode WOLFRAM has the map and GRAPH RULES only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !logic.UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -19507,6 +19641,28 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     }
   }
 
+  // ---- the legend in the desktop's column of the mode's map (the developer, 2026-12-17: "please add
+  // the what is this section on the desktop layout on the right")
+
+  // Which marks of "What this is" (#universe-marks) the column shows: those of the map ("map"), of
+  // CAUSAL ("causal") or of a change opened ("change"); null where none shows. Only on the map, split and
+  // not in the compact split of a low window (a phone held sideways: little room; `low`, LOW_QUERY), as
+  // the rule as pictures (ruleKeyShown); a phone and a tablet (not split) keep them in the menu only.
+  /** @type {Logic["universeLegend"]} */
+  function universeLegend(split, low, view, causal, opened) {
+    if (!split || low || view !== "map") return null;
+    return !causal ? "map" : opened ? "change" : "causal";
+  }
+
+  // The lines the legend takes of the marks, as logic.legendLines reads them: for each child of the
+  // marks (`title`: the line "What the shapes and colours mean"; else its `view`, "map", "causal" or
+  // "change", and what it `needs` drawn, "" for nothing) "title", "line:<view>", or "hidden" where what
+  // it needs is not drawn now (`on`: a lamp on that can be on, "marker", "colour", "layered" ...).
+  /** @type {Logic["universeLegendItems"]} */
+  function universeLegendItems(lines, on) {
+    return lines.map((line) => line.title ? "title" : line.needs && !on.includes(line.needs) ? "hidden" : "line:" + (line.view || "map"));
+  }
+
   /** @type {Logic["universeNot"]} */
   function universeNot(what) {
     if (!(what in UNIVERSE_NOT)) throw new Error("no words for " + what + " in the mode WOLFRAM");
@@ -19517,7 +19673,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     universeViews, universeWords, universeEndWords, universeAfter, plusIs, universePlayFrom, universeCanRun,
     universeChosenPlays, UNIVERSE_OPENING, universeOpening, universeWalkAt, universeWalkWords,
     universeWalkPlay, universeOff, universeNot, universeHeads, universeBand, universeAge, universeLampOff,
-    universeFace, UNIVERSE_SCREENS, grouped,
+    universeFace, UNIVERSE_SCREENS, grouped, universeLegend, universeLegendItems,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -19617,11 +19773,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
   // How a kind of change is drawn: the colour of the look (a key of render.THEMES' looks), its shape and
   // size (in places of the layout; `least` pixels at least), and the ring under it (the past and future
-  // ringed: a larger point of the ring's colour under the change). Kuroi (`plain`) is black and white:
-  // the past and future ringed by a square, the one tapped larger. States by colour and shape, never by
-  // transparency. A change of the region nothing leaves (HORIZON) is a square in the colour of the
-  // region (universeHorizonLook: the ink of the look, star), in every look: in Kuroi the shape alone
-  // tells it, in the others colour and shape.
+  // ringed: a larger point of the ring's colour under the change). The past and the future apart (the
+  // developer, 2026-12-17: "if you think it works we can differentiate past and future"): the past
+  // ringed in `old` (green), the future in `seal` (red), the change tapped `born` (yellow) and larger.
+  // Kuroi (`plain`) is black and white: the past ringed by a square, the future by a diamond, the one
+  // tapped larger. States by colour and shape, never by transparency. A change of the region nothing
+  // leaves (HORIZON) is a square in the colour of the region (universeHorizonLook: the ink of the look,
+  // star), in every look: in Kuroi the shape alone tells it, in the others colour and shape.
   const CHANGE_SIZE = 0.42;
   /** @type {Logic["universeChangeLook"]} */
   function universeChangeLook(kind, plain) {
@@ -19629,16 +19787,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const change = { colour: "young", shape: "round", size: CHANGE_SIZE, least: 3, ring: null };
     /** @type {UniverseChangeLook} */
     const hidden = { ...change, colour: universeHorizonLook(plain).colour, shape: "square", least: 4 };
-    const ring = { colour: /** @type {UniverseColour} */ (plain ? "star" : "old"), shape: /** @type {"round" | "square"} */ (plain ? "square" : "round"), size: CHANGE_SIZE * 2, least: 7 };
+    const ring = (/** @type {"past" | "future"} */ side) => ({ colour: universeArrowColour(side, plain), shape: universeRingShape(side, plain), size: CHANGE_SIZE * 2, least: 7 });
     switch (kind) {
       case "change": return change;
       case "hidden": return hidden;
       case "tapped": return { ...change, colour: plain ? "star" : "born", size: CHANGE_SIZE * 4, least: 16 };  // (larger than a ring: seen among them)
-      case "past": case "future": return { ...change, ring };
-      case "pastHidden": case "futureHidden": return { ...hidden, ring };
+      case "past": return { ...change, ring: ring("past") };
+      case "future": return { ...change, ring: ring("future") };
+      case "pastHidden": return { ...hidden, ring: ring("past") };
+      case "futureHidden": return { ...hidden, ring: ring("future") };
       default: throw new Error("no kind of change " + kind);
     }
   }
+  // The shape of the ring of a past (round; Kuroi a square) and of a future (round; Kuroi a diamond)
+  /** @param {"past" | "future"} side @param {boolean} plain @returns {"round" | "square" | "diamond"} */
+  const universeRingShape = (side, plain) => (plain ? (side === "past" ? "square" : "diamond") : "round");
   // How the region nothing leaves is drawn (HORIZON): its changes (a square, universeChangeLook), the
   // arrows that end in it (from outside it: what falls in; and between its changes), and on the map the
   // lines of the relations its changes made, in the ink of the look (star: cream by night, dark blue by
@@ -19646,10 +19809,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // and arrows dashed. Never transparency.
   /** @type {Logic["universeHorizonLook"]} */
   const universeHorizonLook = (plain) => ({ colour: "star", dashed: plain });
-  // The colour of the arrows between the changes ringed (the past to the change tapped, the change
-  // tapped to its future): the ring's; every other arrow the rock's.
+  // The colour of an arrow: between the changes of the past (to the change tapped) the past's ring's,
+  // between those of the future (from it) the future's, every other arrow (`side` null) the rock's.
+  // Kuroi: both white (the rings' shapes tell the past from the future).
   /** @type {Logic["universeArrowColour"]} */
-  const universeArrowColour = (ringed, plain) => (ringed ? (plain ? "star" : "old") : "rock");
+  const universeArrowColour = (side, plain) => (side === null ? "rock" : plain ? "star" : side === "past" ? "old" : "seal");
 
   // How near LAYERED zooms: as near as a sixteenth of its rows fills the picture's height (a chain has
   // 1,500 rows), never less near than the map (12).
@@ -19668,15 +19832,23 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     };
   }
   // What a tap on a change says (and the line at the top): which change, its step, how many changes it
-  // needs and how many of those shown need it.
+  // needs (its past) and how many of those shown need it (its future), and how each is drawn in the
+  // look (`plain`: Kuroi, by shape); in a chain (every change needs the one before) that its past is
+  // every earlier change and its future every later one shown.
   /** @type {Logic["universeChangeWords"]} */
   function universeChangeWords(c) {
+    const s = (/** @type {number} */ n) => (n === 1 ? "" : "s");
+    const how = c.plain
+      ? { tapped: "large", past: "ringed by a square", future: "ringed by a diamond" }
+      : { tapped: "yellow, large", past: "ringed green", future: "ringed red" };
     return {
       top: "PAST " + grouped(c.past) + ", FUTURE " + grouped(c.future),
-      hint: "Change " + grouped(c.change + 1) + " of step " + grouped(c.step) + ": it needed " + grouped(c.past) + " earlier change" + (c.past === 1 ? "" : "s") +
-        " (its past), and " + grouped(c.future) + " change" + (c.future === 1 ? "" : "s") + " shown so far needed it (its future), both ringed." +
+      hint: "Change " + grouped(c.change + 1) + " of step " + grouped(c.step) + " (" + how.tapped + "). Its past, " + how.past + ": the " + grouped(c.past) +
+        " earlier change" + s(c.past) + " it needed, directly or through others. Its future, " + how.future + ": the " + grouped(c.future) +
+        " change" + s(c.future) + " shown so far that needed it." +
+        (c.chain ? " Here every change needs the one before (a chain): its past is every earlier change, its future every later one shown." : "") +
         (c.hidden ? " It lies in the region nothing leaves: no change after it, up to the end of the run, needs what it made, so its future stays in the region." : "") +
-        " A tap on empty ground ends it.",
+        " Tap it again to open it: its graph before and after. A tap on empty ground ends it.",
     };
   }
   // The line at the top with HORIZON on and nothing tapped (hops on the map say theirs): in CAUSAL the
@@ -19692,10 +19864,65 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["universeCausalMiss"]} */
   const universeCausalMiss = () => "A tap on a change (a point) rings its past and its future; on empty ground it ends that. Drag to turn it (LAYERED: to move it), two fingers or the wheel to zoom.";
 
+  // ---- a change opened (a second tap on the change tapped): its graph BEFORE and AFTER
+  //
+  // How far round the change its graph is shown: the relations whose every node lies within this many
+  // hops of the change's own nodes (along the lines a relation is drawn with). Two: the relations
+  // that touch what it took and their neighbours, enough to see where it sits, few enough to read
+  // (the universe, retro_game.universes.CHANGE_REACH).
+  const UNIVERSE_CHANGE_REACH = 2;
+  // What a tap in CAUSAL does: on the change tapped it opens it, on another change rings that one, on
+  // empty ground it ends a tap (or says what a tap does).
+  /** @type {Logic["universeChangeTap"]} */
+  function universeChangeTap(tapped, hit) {
+    if (hit === null) return tapped === null ? "miss" : "end";
+    return hit === tapped ? "open" : "ring";
+  }
+  // BEFORE and AFTER side by side where the panel is wider than high, one above the other otherwise.
+  /** @type {Logic["universeChangeHalves"]} */
+  const universeChangeHalves = (width, height) => (width >= height ? "across" : "down");
+  // The words of a change opened: its head, the captions of its halves, and what it did (the
+  // relations it took, those it put in, the nodes it made) with how they are marked.
+  /** @type {Logic["universeChangeSays"]} */
+  function universeChangeSays(c) {
+    const n = grouped(c.change + 1), s = grouped(c.step);
+    const took = c.taken === 1 ? "this relation" : "these " + grouped(c.taken) + " relations";
+    const put = c.put === 1 ? "this one" : "these " + grouped(c.put);
+    const thick = c.plain ? "Drawn thick" : "Drawn thick and yellow";
+    const made = c.made === 0 ? " It made no new node." : " It made " + grouped(c.made) + " new node" + (c.made === 1 ? "" : "s") + ", ringed in AFTER.";
+    return {
+      head: "CHANGE " + n + " OF STEP " + s,
+      before: "BEFORE (after step " + grouped(c.step - 1) + ")",
+      after: "AFTER (after step " + s + ")",
+      says: "Change " + n + " of step " + s + " took " + took + " and put " + put + " in their place, by the rule below." + made +
+        " " + thick + ": in BEFORE what it took, in AFTER what it put in. Shown is what lies within " + c.reach +
+        " hops of them, every node where the map has it. X, Esc or a tap beside this closes it.",
+    };
+  }
+
+  // ---- SLICES (a foliation) of LAYERED: a band per row, two tints by turns
+  //
+  // No change of a stored run needs another change of its own step (tests/test_universes.py), so the
+  // changes of a step can be taken as happening at once: a slice. Shown where a step has more than one
+  // change (on a chain a band would hold one point: nothing to see) and in LAYERED only: in WHERE IT
+  // HAPPENED a step is already a height, the changes of a step on one level, and planes drawn there
+  // would hide the changes behind them (no transparency).
+  /** @type {Logic["universeSlicesShown"]} */
+  const universeSlicesShown = (layout, widest) => layout === "layered" && widest > 1;
+  // The two tints of the bands by turns (a row's step even or odd): the look's ground mixed with its
+  // rock, little and more, so that the arrows and changes drawn over them stay plain (Kuroi: greys).
+  const UNIVERSE_SLICE_MIX = [0.22, 0.44];
+  /** @type {Logic["universeSliceTint"]} */
+  const universeSliceTint = (ground, rock, step) => {
+    const t = UNIVERSE_SLICE_MIX[step % 2];
+    return ground.map((g, k) => Math.round(g + (rock[k] - g) * t));
+  };
+
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     UNIVERSE_CAUSAL_LAYOUTS, universeCausalLayout, universeHappenedY, universeLayeredRow, universeLayeredY, universeLayeredStart,
     universeArrowPath, universeChangeKind, universeChangeLook, universeHorizonLook, universeArrowColour, universeCausalZoom,
     universeCausalWords, universeChangeWords, universeHorizonWords, universeCausalMiss,
+    UNIVERSE_CHANGE_REACH, universeChangeTap, universeChangeHalves, universeChangeSays, universeSlicesShown, universeSliceTint,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -22091,7 +22318,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //   flip-stamp, across-fit, fit, next-theme (the next look), next-edge (the next edge of the world),
   //   next-map (the next map of the world), show-alone, leave-alone (the picture alone; `alone`: it is shown),
   //   toggle-fullscreen (Shift+F; `fullscreen`: the browser has full screen), close-change (Esc: CAUSAL's
-  //   close-up of an event, `closeUp`, closes).
+  //   close-up of an event, or a change of a universe opened, `closeUp`, closes).
   /** @type {Logic["keyAction"]} */
   function keyAction(key, s) {
     // a text field keeps its keys (Space types a space, Backspace deletes one)
@@ -25688,7 +25915,8 @@ uniform float uRound;
 out vec4 outColour;
 void main() {
   vec2 d = gl_PointCoord - vec2(0.5);
-  if (uRound > 0.5 && dot(d, d) > 0.25) discard;
+  if (uRound > 0.5 && uRound < 1.5 && dot(d, d) > 0.25) discard;
+  if (uRound > 1.5 && abs(d.x) + abs(d.y) > 0.5) discard;
   outColour = vec4(vColour, 1.0);
 }`;
   const LINE_FRAGMENT = `#version 300 es
@@ -25811,7 +26039,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
         if (layer.type === "points") {
           gl.uniform1f(u.uSize, layer.size);
           gl.uniform1f(u.uLeast, (layer.least || 1.5) * ratio);
-          gl.uniform1f(u.uRound, layer.shape === "round" ? 1 : 0);
+          gl.uniform1f(u.uRound, layer.shape === "round" ? 1 : layer.shape === "diamond" ? 2 : 0);  // (a square, a disc, a diamond)
         }
         const entry = placesOf(layer);
         gl.bindBuffer(gl.ARRAY_BUFFER, entry.buffer);
@@ -25892,6 +26120,12 @@ void main() { outColour = vec4(vColour, 1.0); }`;
               if (layer.shape === "round") {
                 c.moveTo(x + r, y);
                 c.arc(x, y, r, 0, 2 * Math.PI);
+              } else if (layer.shape === "diamond") {
+                c.moveTo(x, y - r);
+                c.lineTo(x + r, y);
+                c.lineTo(x, y + r);
+                c.lineTo(x - r, y);
+                c.closePath();
               } else {
                 c.rect(x - r, y - r, 2 * r, 2 * r);
               }
@@ -25904,7 +26138,7 @@ void main() { outColour = vec4(vColour, 1.0); }`;
 
     // Draws a scene: {ground: [r, g, b], turn: {yaw, pitch}, zoom, radius (of what is shown, in
     // cells), layers: [{type: "points" | "lines", key, version, places (x, y, z, ...; two places
-    // a line), colour, size (cells across a point), least (pixels), shape: "round" | "square",
+    // a line), colour, size (cells across a point), least (pixels), shape: "round" | "square" | "diamond",
     // dashed}]}. Returns the milliseconds it took.
     /** @param {CubeScene} scene */
     function draw(scene) {
@@ -32385,7 +32619,10 @@ window.RetroLife.app.organism = function (ctx) {
     const body = document.body.dataset;
     const off = body.off === "1" || (body.plain === "1" && body.plainOff === "1");
     const world = ctx.universeOn() ? "wolfram" : state.world.rule;
-    const chosen = logic.graphLegend(body.split === "1", state.view, world, ctx.lineCausalOn() ? (ctx.lineChangeOpen() ? "change" : "causal") : state.mode, off);
+    // (the map of the mode WOLFRAM: the marks of what it draws now, logic.universeLegend)
+    const universe = ctx.universeLegendOf();
+    const chosen = universe ? { marks: "universe-marks", view: universe.view }
+      : logic.graphLegend(body.split === "1", state.view, world, ctx.lineCausalOn() ? (ctx.lineChangeOpen() ? "change" : "causal") : state.mode, off);
     // (Life's NORMAL: the colours of age with the faces, in the same place as the legend of a
     // graph view)
     const ages = !chosen && logic.ageLegendShown(body.split === "1", state.view, world, state.mode, off);
@@ -32394,8 +32631,10 @@ window.RetroLife.app.organism = function (ctx) {
       // what is in the column at its top and at its foot, shown now (the row of views and WHAT
       // IS THIS? at its top, the group of time alone at its foot)
       const stage = $("stage").getBoundingClientRect();
-      const above = ["hud", "organism-pick", "organism-map", "organism-name", "organism-ways"].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
-      const below = ["time", "organism-fate"].filter(shown).map((id) => $(id).getBoundingClientRect().top);
+      // (on the map of a universe: its name under the card; up and down, FLAT / IN SPACE / CAUSAL and
+      // CAUSAL's layouts above time)
+      const above = ["hud", "organism-pick", "organism-map", "organism-name", "organism-ways", ...(universe ? ["universe-name"] : [])].filter(shown).map((id) => $(id).getBoundingClientRect().bottom);
+      const below = ["time", "organism-fate", ...(universe ? ["world-steps", "universe-placings", "universe-causal-layouts"] : [])].filter(shown).map((id) => $(id).getBoundingClientRect().top);
       const room = logic.legendRoom(above, below, stage.bottom - 2);
       let drawn = Boolean(room);
       if (room && !chosen) {
@@ -32407,7 +32646,8 @@ window.RetroLife.app.organism = function (ctx) {
         if (legend.style.maxHeight !== height) legend.style.maxHeight = height;
       } else if (room && chosen) {
         const children = /** @type {HTMLElement[]} */ (Array.from($(chosen.marks).children));
-        const items = children.map((child) => child.hidden ? "hidden"
+        const items = universe ? logic.universeLegendItems(children.map((child, k) => ({ title: k === 0, view: child.dataset.view || "", needs: child.dataset.needs || "" })), universe.on)
+          : children.map((child) => child.hidden ? "hidden"
           : child.classList.contains("mark-line") ? (child.dataset.view ? "line:" + child.dataset.view : "line")
             : child.classList.contains("marks-view") ? "label:" + String(child.dataset.px).toLowerCase() : "title");
         const html = logic.legendLines(items, chosen.view).map((k) => children[k].outerHTML).join("");
@@ -39345,9 +39585,10 @@ window.RetroLife.app.universe = function (ctx) {
   // the ways to draw (lamps in World): faces on, age off, the marker's trail on, arrowheads on where
   // few lines are drawn (logic.universeHeads), HORIZON on (shown only for a universe with a region
   // nothing leaves, which shows nothing of that region without it); saved with the preferences
-  const lamps = { faces: true, age: false, trail: true, heads: true, horizon: true };
-  /** @type {("faces" | "heads" | "age" | "trail" | "horizon")[]} */
-  const LAMPS = ["faces", "heads", "age", "trail", "horizon"];
+  // (and SLICES of CAUSAL, off: shown in LAYERED of a universe with a step of more than one change)
+  const lamps = { faces: true, age: false, trail: true, heads: true, horizon: true, slices: false };
+  /** @type {("faces" | "heads" | "age" | "trail" | "horizon" | "slices")[]} */
+  const LAMPS = ["faces", "heads", "age", "trail", "horizon", "slices"];
 
   /** @type {Record<UniverseView, UniverseCamera>} */
   const cameras = { space: startOf("space"), flat: startOf("flat"), happened: startOf("happened"), layered: startOf("layered") };
@@ -39361,7 +39602,7 @@ window.RetroLife.app.universe = function (ctx) {
   const shapes = new Map();
   /** @type {Map<string, UniverseCausal>} the causal graph of each universe (and its region nothing leaves), made once */
   const graphs = new Map();
-  /** @type {{ id: string, layers: CubeLayer[], changes: number, arrows: number, ringed: number, past: number, future: number, hidden: number, fallIn: number, regionArrows: number } | null} */
+  /** @type {{ id: string, layers: CubeLayer[], changes: number, arrows: number, ringed: number, pastArrows: number, slices: number, past: number, future: number, hidden: number, fallIn: number, regionArrows: number } | null} */
   let causalShown = null;
   let causalStep = -1;  // the step LAYERED was last drawn at (its page turns as the run plays)
   let lastTook = 0;  // the milliseconds CAUSAL took to draw last (for the page check)
@@ -39460,19 +39701,24 @@ window.RetroLife.app.universe = function (ctx) {
       layered[3 * c] = across[c];
       layered[3 * c + 1] = logic.universeLayeredY(causal.steps[c], steps, each);
     }
-    // (LAYERED: the bowed arrows reach out to the right of the changes; the frame holds them too)
-    let bowed = 0;
+    // (LAYERED: the bowed arrows reach out to the right of the changes; the frame holds them too, and
+    // a band of SLICES reaches as far as both)
+    let bowed = 0, left = 0, right = 0;
+    for (let c = 0; c < causal.count; c++) [left, right] = [Math.min(left, layered[3 * c]), Math.max(right, layered[3 * c])];
     for (let k = 0; k < causal.pairs.length; k += 2) {
       const a = causal.pairs[k], b = causal.pairs[k + 1];
       const path = logic.universeArrowPath([layered[3 * a], layered[3 * a + 1]], [layered[3 * b], layered[3 * b + 1]], causal.steps[b] - causal.steps[a], each);
-      for (let i = 0; i < path.length; i += 2) bowed = Math.max(bowed, Math.hypot(path[i], path[i + 1]));
+      for (let i = 0; i < path.length; i += 2) {
+        bowed = Math.max(bowed, Math.hypot(path[i], path[i + 1]));
+        right = Math.max(right, path[i]);
+      }
     }
     const radiusOf = (/** @type {Float32Array} */ places, /** @type {number} */ least) => {
       let radius = least;
       for (let i = 0; i < places.length; i += 3) radius = Math.max(radius, Math.hypot(places[i], places[i + 1], places[i + 2]));
       return Math.max(1, radius);
     };
-    shape = { causal, each, happened: { places: happened, radius: radiusOf(happened, 0) }, layered: { places: layered, radius: radiusOf(layered, bowed) } };
+    shape = { causal, each, widest, left, right, happened: { places: happened, radius: radiusOf(happened, 0) }, layered: { places: layered, radius: radiusOf(layered, bowed) } };
     shapes.set(key, shape);
     return shape;
   }
@@ -39573,6 +39819,7 @@ window.RetroLife.app.universe = function (ctx) {
     state.universe = null;
     document.body.dataset.universe = "0";
     ctx.leaveUniverseRules();  // (the bar's start and one step as they were)
+    ctx.closeUniverseChange();  // (a change opened in CAUSAL)
     ctx.savePrefs();
     showEnd();
     ctx.showRule();
@@ -39641,7 +39888,8 @@ window.RetroLife.app.universe = function (ctx) {
     if (tapped !== null && tapped >= upto) tapped = null;  // (the change tapped is not shown any more)
     const plain = Boolean(theme.plain);
     const hidden = horizonOf(key);
-    const id = [key, causalLayout, run.step, tapped, theme.title, Boolean(hidden)].join("|");
+    const sliced = lamps.slices && logic.universeSlicesShown(causalLayout, shape.widest);
+    const id = [key, causalLayout, run.step, tapped, theme.title, Boolean(hidden), sliced].join("|");
     if (causalShown && causalShown.id === id) return causalShown;
     const places = shape[causalLayout].places;
     const past = tapped === null ? new Set() : new Set(engine.pastOf(causal, tapped));
@@ -39660,21 +39908,24 @@ window.RetroLife.app.universe = function (ctx) {
     /** @type {number[]} */
     const plainLines = [];
     /** @type {number[]} */
-    const ringedLines = [];
+    const pastLines = [];  // (the arrows between the changes of the past and the change tapped)
+    /** @type {number[]} */
+    const futureLines = [];  // (... between the change tapped and the changes of its future)
     /** @type {number[]} */
     const regionLines = [];  // (HORIZON: the arrows that end in the region)
-    let arrows = 0, ringed = 0, fallIn = 0;
+    let arrows = 0, ringed = 0, fallIn = 0, pastArrows = 0;
     const inPast = (/** @type {number} */ c) => c === tapped || past.has(c);
     const inFuture = (/** @type {number} */ c) => c === tapped || future.has(c);
     for (let k = 0; k < causal.pairs.length; k += 2) {
       const a = causal.pairs[k], b = causal.pairs[k + 1];
       if (b >= upto) break;  // (sorted by effect)
       arrows++;
-      const isRinged = tapped !== null && ((inPast(a) && inPast(b)) || (inFuture(a) && inFuture(b)));
-      if (isRinged) ringed++;
-      const intoRegion = !isRinged && Boolean(hidden && hidden[b]);
+      const side = tapped === null ? null : inPast(a) && inPast(b) ? "past" : inFuture(a) && inFuture(b) ? "future" : null;
+      if (side) ringed++;
+      if (side === "past") pastArrows++;
+      const intoRegion = !side && Boolean(hidden && hidden[b]);
       if (hidden && hidden[b] && !hidden[a]) fallIn++;
-      const out = isRinged ? ringedLines : intoRegion ? regionLines : plainLines;
+      const out = side === "past" ? pastLines : side === "future" ? futureLines : intoRegion ? regionLines : plainLines;
       if (causalLayout === "layered") {
         const path = logic.universeArrowPath([places[3 * a], places[3 * a + 1]], [places[3 * b], places[3 * b + 1]], causal.steps[b] - causal.steps[a], shape.each);
         for (let i = 2; i < path.length; i += 2) out.push(path[i - 2], path[i - 1], 0, path[i], path[i + 1], 0);
@@ -39682,11 +39933,25 @@ window.RetroLife.app.universe = function (ctx) {
         out.push(places[3 * a], places[3 * a + 1], places[3 * a + 2], places[3 * b], places[3 * b + 1], places[3 * b + 2]);
       }
     }
+    // SLICES: a band per row shown, under everything, two tints by turns (logic.universeSliceTint)
+    const bands = [/** @type {number[]} */ ([]), /** @type {number[]} */ ([])];
+    if (sliced) {
+      const steps = causal.upTo.length - 1;
+      const [x0, x1] = [shape.left - 1, shape.right + 1];
+      for (let s = 1; s <= run.step; s++) {
+        const y = logic.universeLayeredY(s, steps, shape.each), half = shape.each / 2;
+        bands[s % 2].push(x0, y - half, 0, x1, y - half, 0, x1, y + half, 0, x0, y - half, 0, x1, y + half, 0, x0, y + half, 0);
+      }
+    }
+    const [ground, rock] = [rgbOf(theme.space), rgbOf(theme.rock)];
     /** @type {CubeLayer[]} */
     const layers = [
-      { type: "lines", key: "causal-arrows", version: id, places: new Float32Array(plainLines), colour: rgbOf(theme[logic.universeArrowColour(false, plain)]) },
+      { type: "triangles", key: "causal-slices-even", version: id, places: new Float32Array(bands[0]), colour: logic.universeSliceTint(ground, rock, 0) },
+      { type: "triangles", key: "causal-slices-odd", version: id, places: new Float32Array(bands[1]), colour: logic.universeSliceTint(ground, rock, 1) },
+      { type: "lines", key: "causal-arrows", version: id, places: new Float32Array(plainLines), colour: rgbOf(theme[logic.universeArrowColour(null, plain)]) },
       { type: "lines", key: "causal-region", version: id, places: new Float32Array(regionLines), colour: rgbOf(theme[logic.universeHorizonLook(plain).colour]), dashed: logic.universeHorizonLook(plain).dashed },
-      { type: "lines", key: "causal-ringed", version: id, places: new Float32Array(ringedLines), colour: rgbOf(theme[logic.universeArrowColour(true, plain)]) },
+      { type: "lines", key: "causal-arrows-past", version: id, places: new Float32Array(pastLines), colour: rgbOf(theme[logic.universeArrowColour("past", plain)]) },
+      { type: "lines", key: "causal-arrows-future", version: id, places: new Float32Array(futureLines), colour: rgbOf(theme[logic.universeArrowColour("future", plain)]) },
     ];
     // the rings first (under their changes), then the changes; the kinds in a fixed order
     const kinds = /** @type {UniverseChangeKind[]} */ (["change", "hidden", "past", "pastHidden", "future", "futureHidden", "tapped"]);
@@ -39698,7 +39963,7 @@ window.RetroLife.app.universe = function (ctx) {
       const look = logic.universeChangeLook(kind, plain);
       layers.push({ type: "points", key: "causal-" + kind, version: id, places: new Float32Array(groups.get(kind) || []), colour: rgbOf(theme[look.colour]), size: look.size, least: look.least, shape: look.shape });
     }
-    causalShown = { id, layers, changes: upto, arrows, ringed, past: past.size, future: future.size, hidden: hidden ? inRegion : -1, fallIn: hidden ? fallIn : -1, regionArrows: regionLines.length / 6 };
+    causalShown = { id, layers, changes: upto, arrows, ringed, pastArrows, slices: sliced ? run.step : 0, past: past.size, future: future.size, hidden: hidden ? inRegion : -1, fallIn: hidden ? fallIn : -1, regionArrows: regionLines.length / 6 };
     return causalShown;
   }
 
@@ -39740,7 +40005,7 @@ window.RetroLife.app.universe = function (ctx) {
     $("hud-generation").title = words.timeTitle;
     $("hud-alive").title = words.aliveTitle;
     $("hud-nodes").title = words.nodesTitle;
-    $("hud-relations").title = said ? "The change tapped: how many changes it needed (its past) and how many shown needed it (its future), ringed" : region ? region.title : "";
+    $("hud-relations").title = said ? "The change tapped: how many changes it needed (its past) and how many shown needed it (its future), its past ringed apart from its future" : region ? region.title : "";
     return took;
   }
 
@@ -39768,21 +40033,24 @@ window.RetroLife.app.universe = function (ctx) {
   // many); on empty ground the rings end.
   /** @param {number} x @param {number} y */
   function tapCausal(x, y) {
+    // (a change opened: a tap on the picture beside it closes it, and only that)
+    if (ctx.universeChangeOpen()) return void ctx.closeUniverseChange();
     const change = changeAt(x, y);
-    if (change === null) {
-      if (tapped !== null) {
-        tapped = null;
-        requestDraw();
-      } else {
-        hint(logic.universeCausalMiss(), 5200);
-      }
+    const does = logic.universeChangeTap(tapped, change);
+    if (does === "miss") return void hint(logic.universeCausalMiss(), 5200);
+    if (does === "end") {
+      tapped = null;
+      requestDraw();
       return;
     }
+    if (does === "open") return void ctx.openUniverseChange(/** @type {number} */ (change));
+    if (change === null) return;
     tapped = change;
     const key = /** @type {{ key: string }} */ (state.universe).key;
     const { causal } = shapeOf(key);
     const run = /** @type {UniverseRun} */ (runNow());
-    const said = logic.universeChangeWords({ change, step: causal.steps[change], past: engine.pastOf(causal, change).length, future: engine.futureOf(causal, change, causal.upTo[run.step]).length, hidden: causal.region && causal.hidden[change] === 1 });
+    const said = logic.universeChangeWords({ change, step: causal.steps[change], past: engine.pastOf(causal, change).length, future: engine.futureOf(causal, change, causal.upTo[run.step]).length, hidden: causal.region && causal.hidden[change] === 1,
+      plain: Boolean(renderer.theme().plain), chain: causal.chain });
     hint(said.hint, 6400);
     requestDraw();
   }
@@ -39821,6 +40089,8 @@ window.RetroLife.app.universe = function (ctx) {
       $("universe-name").textContent = storedOf(key).title;
       showEnd();
       document.body.dataset.generation = String(run.step);
+      ctx.keepUniverseChange(key, tapped, causalOn);  // (a change opened: closed when it is not tapped any more)
+      showLegend();
       return took;
     }
     const placing = placingNow();
@@ -39916,12 +40186,14 @@ window.RetroLife.app.universe = function (ctx) {
     $("hud-nodes").title = words.nodesTitle;
     $("hud-relations").title = hopsOn ? "The nodes coloured by hops from the node tapped; a tap on empty ground ends it" : region ? region.title : "";
     // the universe's name at the top (after a press on the plus it says which one this is, at once,
-    // with nothing sliding in). What the marks mean is in the menu only (#universe-marks; the
-    // legend took the room of the picture on a phone).
+    // with nothing sliding in). What the marks mean is in the menu (#universe-marks), and on a split
+    // desktop in the legend of its column too (showLegend); a phone keeps the picture free of it.
     $("universe-name").textContent = storedOf(/** @type {{ key: string }} */ (state.universe).key).title;
     showLamps(off);
     showEnd();
     document.body.dataset.generation = String(run.step);
+    ctx.keepUniverseChange(key, tapped, causalOn);  // (CAUSAL left: a change opened closed)
+    showLegend();  // (the legend in the desktop's column: the marks of what is drawn now)
     return took;
   }
 
@@ -39943,7 +40215,7 @@ window.RetroLife.app.universe = function (ctx) {
     }
   }
 
-  /** @param {"faces" | "heads" | "age" | "trail" | "horizon"} lamp */
+  /** @param {"faces" | "heads" | "age" | "trail" | "horizon" | "slices"} lamp */
   function toggleLamp(lamp) {
     const why = shown && !causalOn ? shown.off[lamp] : null;
     if (why) return void hint(why, 6400);
@@ -39996,6 +40268,7 @@ window.RetroLife.app.universe = function (ctx) {
     if (!logic.UNIVERSE_CAUSAL_LAYOUTS.includes(layout)) throw new Error("setCausalLayout: no layout " + layout);
     causalLayout = layout;
     causalStep = -1;
+    ctx.showMenu();  // (SLICES: shown in LAYERED only)
     if (layout === "layered" && state.universe) cameras.layered = startOf("layered", state.universe.key);  // (at the step shown)
     ctx.savePrefs();
     showPlacing();
@@ -40224,8 +40497,10 @@ window.RetroLife.app.universe = function (ctx) {
       return {
         sight: flat ? logic.pictureSeen(flat.camera, flat.box, flat.room) : null,
         key: state.universe.key, ...c, causal: true, layout: causalLayout, changes: causalShown.changes, arrows: causalShown.arrows,
-        ringed: causalShown.ringed, tapped, past: causalShown.past, future: causalShown.future, chain: causal.chain, count: causal.count,
-        hidden: causalShown.hidden, fallIn: causalShown.fallIn, regionArrows: causalShown.regionArrows, region: causal.region, lamps: { ...lamps },
+        ringed: causalShown.ringed, pastArrows: causalShown.pastArrows, tapped, past: causalShown.past, future: causalShown.future, chain: causal.chain, count: causal.count,
+        hidden: causalShown.hidden, fallIn: causalShown.fallIn, regionArrows: causalShown.regionArrows, region: causal.region, lamps: { ...lamps }, slices: causalShown.slices,
+        // (what each layer drawn is drawn in: its colour, and a point's shape)
+        drawn: Object.fromEntries(causalShown.layers.filter((layer) => layer.places.length).map((layer) => [layer.key, { colour: Array.from(layer.colour), shape: layer.type === "points" ? layer.shape ?? "square" : null }])),
         kept: causal.kept, passed: causal.passed, camera: { ...camera, centre: camera.centre.slice() }, webgl: drawer().webgl, version: run.version,
         took: lastTook, zoomMost: zoomLimits().most,
       };
@@ -40264,10 +40539,47 @@ window.RetroLife.app.universe = function (ctx) {
 
   /** @type {UniversePart["universeCausalOn"]} */
   const universeCausalOn = () => causalOn;
+  // SLICES shown in the menu: LAYERED of a universe with a step of more than one change
+  /** @type {UniversePart["universeSlicesShown"]} */
+  const universeSlicesShown = () => Boolean(state.universe) && logic.universeSlicesShown(causalLayout, shapeOf(/** @type {{ key: string }} */ (state.universe).key).widest);
+
+  // ---- the legend in the desktop's column (logic.universeLegend; the developer, 2026-12-17): the marks
+  // of "What this is" of what is drawn now, copied there by showGraphLegend (app-organism.js), which
+  // lays it out; here what it shows: the map's marks or CAUSAL's, and of those only what is drawn now
+  // (a lamp on that can be on, the marker of a universe that has one, the colours of hops in a look
+  // with colours, HORIZON where there is a region, the bowed arrows in LAYERED)
+  /** @type {UniversePart["universeLegendOf"]} */
+  function universeLegendOf() {
+    if (!universeOn()) return null;
+    const low = Boolean(window.matchMedia && window.matchMedia(logic.LOW_QUERY).matches);
+    const view = logic.universeLegend(document.body.dataset.split === "1", low, state.view, causalOn, ctx.universeChangeOpen());
+    if (!view) return null;
+    const off = shown ? shown.off : {};
+    /** @type {string[]} */
+    const on = [];
+    for (const lamp of /** @type {("faces" | "heads" | "age")[]} */ (["faces", "heads", "age"])) if (lamps[lamp] && shown && !off[lamp]) on.push(lamp);
+    if (shown && !off.trail) on.push("marker");
+    if (!render.THEMES[state.theme].plain) on.push("colour");
+    if (lamps.horizon && universeHasRegion()) on.push("horizon");
+    if (causalLayout === "layered") on.push("layered");
+    if (lamps.slices && universeSlicesShown()) on.push("slices");
+    return { view, on };
+  }
+  // the legend laid out anew when what it shows changed (a lamp, a placing, CAUSAL, a layout, a look),
+  // not at every picture (it measures the column)
+  let legendKey = "";
+  function showLegend() {
+    const legend = universeLegendOf();
+    const key = legend ? legend.view + ":" + legend.on.join(",") : "";
+    if (key === legendKey) return;
+    legendKey = key;
+    ctx.showGraphLegend();
+  }
 
   return {
     universeOn,
     universeCausalOn,
+    universeSlicesShown,
     universeHasRegion,
     enterUniverse,
     leaveUniverse,
@@ -40287,6 +40599,7 @@ window.RetroLife.app.universe = function (ctx) {
     takeUniversePrefs,
     universeView,
     universePointOf,
+    universeLegendOf,
     init() {
       showPlacing();
       $("universe-placings").addEventListener("click", (event) => {
@@ -41159,9 +41472,166 @@ window.RetroLife.app.universeRules = function (ctx) {
     walkUniverse,
     openUniverseRules,
     universeRulesView,
+    drawUniverseRelations: drawRelations,
     init() {
       $("wolfram-walk-back").addEventListener("click", () => walkUniverse(-1));
       $("wolfram-walk-next").addEventListener("click", () => walkUniverse(1));
+    },
+  };
+};
+
+</script>
+<script id="script-app-universe-change">
+// The mode WOLFRAM, CAUSAL: a change opened. A second tap on the change tapped opens it: its graph
+// BEFORE (the state of the step before) and AFTER (the state of its step), each cut round the change
+// (universe.changeCloseUp: the relations within logic.UNIVERSE_CHANGE_REACH hops of what it took or put
+// in), drawn as the map draws a universe on the stored flat places (GRAPH RULES' drawRelations), the
+// relations it took thick in BEFORE, those it put in thick in AFTER, the nodes it made as rings; under
+// them its rule and what it did. X, Esc or a tap beside it closes it, and so does anything that ends
+// the tap (another universe, the step shown before the change, CAUSAL left, the mode left).
+//
+// Read from the stored run, nothing computed by a rule; one frame for both halves, so that a node
+// stands at the same place in both. Shown and gone at once (nothing slides).
+//
+// A section of the page (see app.js): window.RetroLife.app.universeChange(ctx) makes its functions
+// and returns the ones other sections call; `init` binds its events once all sections exist.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.universeChange = function (ctx) {
+  const { $, data, logic, renderer, state } = ctx;
+  const engine = window.RetroLife.universe;
+  const MARGIN = 24;  // CSS pixels between the frame and the rim of a half
+  const MOST = 60;    // CSS pixels a link at most (a change of few relations not drawn huge)
+
+  /** @type {{ key: string, change: number, close: UniverseCloseUp } | null} */
+  let opened = null;
+  let drawnLook = "";  // what the picture was drawn for (the change, the look, FACES, the sizes)
+  /** @type {{ halves: string, before: number[], after: number[], rings: number[], frame: number[] } | null} */
+  let drawn = null;
+
+  const storedOf = (/** @type {string} */ key) => /** @type {UniverseData} */ (data.universes.find((entry) => entry.key === key));
+
+  /** @type {UniverseChangePart["openUniverseChange"]} */
+  function openUniverseChange(change) {
+    const key = /** @type {{ key: string }} */ (state.universe).key;
+    const stored = storedOf(key);
+    opened = { key, change, close: engine.changeCloseUp(stored, change, logic.UNIVERSE_CHANGE_REACH) };
+    drawnLook = "";
+    $("universe-change").hidden = false;
+    document.body.dataset.universeChange = "1";
+    drawUniverseChange();
+    ctx.showGraphLegend();  // (the legend in the desktop's column: the marks of a change opened)
+  }
+
+  /** @type {UniverseChangePart["closeUniverseChange"]} */
+  function closeUniverseChange() {
+    if (!opened) return;
+    opened = null;
+    drawn = null;
+    $("universe-change").hidden = true;
+    delete document.body.dataset.universeChange;
+    ctx.showGraphLegend();
+  }
+
+  /** @type {UniverseChangePart["universeChangeOpen"]} */
+  const universeChangeOpen = () => Boolean(opened);
+
+  // At every picture of the map: closed when what it shows is not the change tapped any more, drawn
+  // again when the look or its size changed.
+  /** @type {UniverseChangePart["keepUniverseChange"]} */
+  function keepUniverseChange(key, tapped, causal) {
+    if (!opened) return;
+    if (!causal || key !== opened.key || tapped !== opened.change) return void closeUniverseChange();
+    drawUniverseChange();
+  }
+
+  // A canvas made sharp for the screen at the size the page gave it, its context set to CSS pixels.
+  /** @param {HTMLCanvasElement} canvas */
+  function prepared(canvas) {
+    const ratio = window.devicePixelRatio || 1;
+    const wide = Math.max(1, canvas.clientWidth), high = Math.max(1, canvas.clientHeight);
+    canvas.width = Math.round(wide * ratio);
+    canvas.height = Math.round(high * ratio);
+    const c = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return { c, wide, high };
+  }
+
+  function drawUniverseChange() {
+    if (!opened) return;
+    const panel = $("universe-change");
+    const halves = logic.universeChangeHalves(panel.clientWidth, panel.clientHeight);
+    if (panel.dataset.halves !== halves) panel.dataset.halves = halves;
+    const theme = renderer.theme();
+    const faces = ctx.universePrefs().lamps.faces;
+    const before = /** @type {HTMLCanvasElement} */ ($("universe-change-before"));
+    const after = /** @type {HTMLCanvasElement} */ ($("universe-change-after"));
+    const look = [opened.key, opened.change, state.theme, faces, halves, before.clientWidth, before.clientHeight, after.clientWidth, after.clientHeight].join("|");
+    if (look === drawnLook) return;
+    drawnLook = look;
+    const { close } = opened;
+    const stored = storedOf(opened.key);
+    const words = logic.universeChangeSays({
+      change: opened.change, step: close.step, taken: close.before.marked.length, put: close.after.marked.length, made: close.made.length,
+      reach: logic.UNIVERSE_CHANGE_REACH, plain: Boolean(theme.plain),
+    });
+    $("universe-change-head").textContent = words.head;
+    $("universe-change-before-says").textContent = words.before;
+    $("universe-change-after-says").textContent = words.after;
+    $("universe-change-rule").textContent = stored.rules[close.rule];
+    $("universe-change-says").textContent = words.says;
+    // one frame for both halves: every node of either, on the stored flat places
+    const placed = engine.placesOf(stored, "flat");
+    const place = (/** @type {number} */ node) => {
+      const i = /** @type {number} */ (placed.index.get(node));
+      return [placed.places[3 * i], placed.places[3 * i + 1]];
+    };
+    let [left, top, right, bottom] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const relation of [...close.before.relations, ...close.after.relations]) {
+      for (const node of relation) {
+        const [x, y] = place(node);
+        [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+      }
+    }
+    /** @type {number[]} */
+    let frame = [];
+    for (const [canvas, cut, rings] of /** @type {[HTMLCanvasElement, UniverseCloseCut, number[]][]} */ ([[before, close.before, []], [after, close.after, close.made]])) {
+      const { c, wide, high } = prepared(canvas);
+      c.fillStyle = theme.space;
+      c.fillRect(0, 0, wide, high);
+      const scale = Math.min((wide - 2 * MARGIN) / Math.max(1e-6, right - left), (high - 2 * MARGIN) / Math.max(1e-6, bottom - top), MOST);
+      const at = (/** @type {number} */ node) => {
+        const [x, y] = place(node);
+        return [wide / 2 + (x - (left + right) / 2) * scale, high / 2 - (y - (top + bottom) / 2) * scale];
+      };
+      ctx.drawUniverseRelations(c, cut.relations, at, { thick: new Set(cut.marked), rings: new Set(rings) });
+      frame = [wide, high, scale];
+    }
+    drawn = { halves, before: close.before.marked, after: close.after.marked, rings: close.made, frame };
+  }
+
+  // What the panel shows now, for the page check (null while closed).
+  /** @type {UniverseChangePart["universeChangeView"]} */
+  function universeChangeView() {
+    if (!opened || !drawn) return null;
+    const { close } = opened;
+    return {
+      change: opened.change, step: close.step, rule: close.rule, before: close.before, after: close.after, made: close.made,
+      halves: drawn.halves, frame: drawn.frame,
+    };
+  }
+
+  return {
+    openUniverseChange,
+    closeUniverseChange,
+    universeChangeOpen,
+    keepUniverseChange,
+    universeChangeView,
+    init() {
+      $("universe-change-close").addEventListener("click", () => closeUniverseChange());
+      // (the page laid out anew, a window made larger or turned: drawn again at its new size)
+      window.addEventListener("resize", () => { if (opened) drawUniverseChange(); });
     },
   };
 };
@@ -46394,6 +46864,8 @@ window.RetroLife.app.sheets = function (ctx) {
     universeCausal: ctx.universeOn() && ctx.universeCausalOn(),
     // (HORIZON, for a universe that has a region nothing leaves)
     universeHorizon: ctx.universeOn() && ctx.universeHasRegion(),
+    // (SLICES, in LAYERED of a universe with a step of more than one change)
+    universeSlices: ctx.universeOn() && ctx.universeCausalOn() && ctx.universeSlicesShown(),
   });
 
   // The plan applied to the page: every element of the table (logic.menuIds) that the plan does
@@ -46661,10 +47133,12 @@ window.RetroLife.app.sheets = function (ctx) {
     }
     // the small pictures of the marks of every "What this is" (for a universe; for every screen) and of
     // the World Explanations: the colours the screens draw them with, of this look ("face": a filled
-    // relation of a universe, logic.universeFace; "eyes": the theme's colour of the eyes of a face)
+    // relation of a universe, logic.universeFace; "slice0", "slice1": the two tints of SLICES of a universe,
+    // logic.universeSliceTint; "eyes": the theme's colour of the eyes of a face)
     const theme = render.THEMES[key];
     const paint = (/** @type {string} */ name) => (name === "face"
       ? "rgb(" + logic.universeFace(render.rgbOf(theme.space), render.rgbOf(theme.old), render.rgbOf(theme.rock), Boolean(theme.plain)).join(",") + ")"
+      : name === "slice0" || name === "slice1" ? "rgb(" + logic.universeSliceTint(render.rgbOf(theme.space), render.rgbOf(theme.rock), Number(name[5])).join(",") + ")"
       : name === "eyes" ? theme.face
         // ("lineDead": a dead cell of 1D AUTOMATA, the field, or in Kuroi, whose field is its ground, the grid: app-line.js)
         : name === "lineDead" ? (theme.field === theme.bg ? theme.grid : theme.field)
@@ -46940,7 +47414,7 @@ window.RetroLife.app.buttons = function (ctx) {
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
           inText, world: ctx.gravityOn() ? "gravity" : ctx.universeOn() ? "wolfram" : state.world.rule, fullscreen: ctx.canFullscreen(),
-          closeUp: ctx.lineChangeOpen() && ctx.lineCausalOn(),
+          closeUp: (ctx.lineChangeOpen() && ctx.lineCausalOn()) || (ctx.universeChangeOpen() && state.view === "map"),
         });
         if (!does) return;
         const what = does[0];
@@ -46993,8 +47467,8 @@ window.RetroLife.app.buttons = function (ctx) {
             "leave-alone": () => ctx.setAlone(false),
             // Shift+F: the browser's full screen, in and out
             "toggle-fullscreen": () => ctx.toggleFullscreen(),
-            // CAUSAL's close-up of a change: Esc closes it first
-            "close-change": () => ctx.closeLineChange(),
+            // CAUSAL's close-up of a change (1D AUTOMATA), a change opened (WOLFRAM): Esc closes it first
+            "close-change": () => (ctx.universeChangeOpen() ? ctx.closeUniverseChange() : ctx.closeLineChange()),
           };
           acts[what]();
         }
@@ -47296,6 +47770,8 @@ window.RetroLife.app.probe = function (ctx) {
         // the mode WOLFRAM
         universeView: ctx.universeView, universePointOf: ctx.universePointOf, turnUniverse: ctx.turnUniverse, rollUniverse: ctx.rollUniverse,
         universeRulesView: ctx.universeRulesView, walkUniverse: ctx.walkUniverse,
+        // (CAUSAL: a change opened, its graph BEFORE and AFTER)
+        universeChangeView: ctx.universeChangeView, openUniverseChange: ctx.openUniverseChange, closeUniverseChange: ctx.closeUniverseChange,
         enterUniverse: ctx.enterUniverse, leaveUniverse: ctx.leaveUniverse, universeOn: ctx.universeOn,
         // (where the run stands, read at once, drawn or not: a universe opens at step 0)
         universeTime: ctx.universeTime,
@@ -47715,7 +48191,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineCausal", "lineSurface", "ruleKey", "universe", "gravity", "universeRules", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineCausal", "lineSurface", "ruleKey", "universe", "gravity", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
     "screens", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
