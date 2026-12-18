@@ -180,6 +180,13 @@ relation of the model is drawn as itself.</p>
 #pushapp button { font: inherit; font-size: 0.86rem; line-height: 1.2; color: #e6e8eb; background: #232830; border: 1px solid #3b434d; padding: 7px 4px; cursor: pointer; border-radius: 6px; }
 #pushapp button.on { background: #2f5d86; color: #ffffff; border-color: #4b7fae; }
 #pushapp button.pa-playing { background: #7a3d2a; border-color: #b0603f; }
+#pushapp button.pa-primary { background: #2e7d4f; border-color: #58b884; color: #ffffff; font-weight: 700; letter-spacing: 0.04em; }
+#pushapp button.pa-primary::before { content: "\25B6\FE0E\00a0"; }
+#pushapp button.pa-primary.pa-playing { background: #7a3d2a; border-color: #b0603f; }
+#pushapp button.pa-primary.pa-playing::before { content: "\25A0\FE0E\00a0"; }
+#pushapp .pa-run { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; margin-top: 8px; }
+#pushapp .pa-run > .pa-primary { flex: 0 0 auto; min-width: 130px; font-size: 1.05rem; padding: 10px 18px; }
+#pushapp .pa-run > .pa-seg { flex: 1 1 260px; width: auto; }
 #pushapp .pa-lamps { display: flex; gap: 8px; flex-wrap: wrap; }
 #pushapp .pa-lamp { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; }
 #pushapp .pa-lamp i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f45; display: inline-block; border: 1px solid #555c66; }
@@ -282,7 +289,7 @@ relation of the model is drawn as itself.</p>
 <figure><figcaption>now</figcaption><canvas id="pa-dafter" aria-label="the demo graph now"></canvas></figure>
 </div>
 <div class="pa-tools">
-<div class="pa-seg"><button id="pa-dstep">STEP</button><button id="pa-dplay">PLAY</button><button id="pa-dreset">RESET</button></div>
+<div class="pa-seg"><button id="pa-dstep">STEP</button><button id="pa-dplay" class="pa-primary">PLAY</button><button id="pa-dreset">RESET</button></div>
 <span class="pa-hint">events a second:</span>
 <div class="pa-seg" id="pa-dspeed"><button data-v="1">1</button><button data-v="2">2</button><button data-v="5">5</button></div>
 </div>
@@ -316,6 +323,13 @@ relation of the model is drawn as itself.</p>
 <div class="pa-stage">
 <p class="pa-viewnote" id="pa-viewnote"></p>
 <canvas id="pa-view" aria-label="the big graph"></canvas>
+<div class="pa-run">
+<button id="pa-play" class="pa-primary">PLAY</button>
+<div class="pa-seg" id="pa-steps"><button data-n="1">1 event</button><button data-n="1000">1,000</button><button data-n="100000">100,000</button><button data-n="unit">1 unit of time</button></div>
+</div>
+<div class="pa-label">speed of PLAY (events a second)</div>
+<div class="pa-seg" id="pa-speed"><button data-v="1">1</button><button data-v="10">10</button><button data-v="100">100</button><button data-v="1000">1k</button><button data-v="10000">10k</button><button data-v="100000">100k</button><button data-v="1000000">1M</button><button data-v="10000000">10M</button></div>
+<div class="pa-status" id="pa-speednote"></div>
 <div class="pa-tools">
 <div class="pa-seg"><button id="pa-zin">zoom in</button><button id="pa-zout">zoom out</button><button id="pa-zall">whole graph</button></div>
 <span class="pa-hint">Drag to move, wheel or pinch to zoom.</span>
@@ -343,15 +357,6 @@ relation of the model is drawn as itself.</p>
 <div class="pa-status" id="pa-status"></div>
 </div>
 <div class="pa-panel pa-look" id="pa-look"></div>
-<div class="pa-panel">
-<div class="pa-label">step</div>
-<div class="pa-seg" id="pa-steps"><button data-n="1">1 event</button><button data-n="1000">1,000</button><button data-n="100000">100,000</button><button data-n="unit">1 unit of time</button></div>
-<div class="pa-label">play</div>
-<div class="pa-row2"><button id="pa-play">PLAY</button></div>
-<div class="pa-label">speed (events a second)</div>
-<div class="pa-seg" id="pa-speed"><button data-v="1">1</button><button data-v="10">10</button><button data-v="100">100</button><button data-v="1000">1k</button><button data-v="10000">10k</button><button data-v="100000">100k</button><button data-v="1000000">1M</button><button data-v="10000000">10M</button></div>
-<div class="pa-status" id="pa-speednote"></div>
-</div>
 <div class="pa-panel pa-event"><div class="pa-label">last step</div><div id="pa-event" class="pa-hint">Nothing has happened yet.</div></div>
 <div class="pa-panel">
 <table class="pa-read" id="pa-read"></table>
