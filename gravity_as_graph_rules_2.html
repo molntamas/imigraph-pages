@@ -155,12 +155,12 @@ Wolfram rules (section 14).</li>
 <p>The push rules on a small graph, one event at a time: which rule fired and on which nodes. Every
 relation of the model is drawn as itself.</p>
 <style>
-#pushapp { color: #e6e8eb; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#pushapp { color: #e6e8eb; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; container-type: inline-size; container-name: pushapp; }
 #pushapp * { box-sizing: border-box; }
 #pushapp h3 { font-size: 1.12rem; margin: 1.4em 0 0.4em; border-top: 1px solid #333a43; padding-top: 0.7em; }
 #pushapp h3:first-of-type { border-top: 0; }
 #pushapp p, #pushapp li { max-width: 48em; }
-#pushapp code, #pushapp .pa-mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.86em; }
+#pushapp code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.86em; }
 #pushapp .pa-limit { border: 2px solid #e0b46a; border-radius: 4px; padding: 8px 12px; max-width: 48em; margin: 10px 0; font-size: 0.93rem; }
 #pushapp .pa-limit p { margin: 0.3em 0; }
 #pushapp .pa-limit ul { margin: 0.3em 0; padding-left: 1.2em; }
@@ -180,7 +180,6 @@ relation of the model is drawn as itself.</p>
 #pushapp button { font: inherit; font-size: 0.86rem; line-height: 1.2; color: #e6e8eb; background: #232830; border: 1px solid #3b434d; padding: 7px 4px; cursor: pointer; border-radius: 6px; }
 #pushapp button.on { background: #2f5d86; color: #ffffff; border-color: #4b7fae; }
 #pushapp button.pa-playing { background: #7a3d2a; border-color: #b0603f; }
-#pushapp button:disabled { color: #5d6570; cursor: default; background: #1a1e23; }
 #pushapp .pa-lamps { display: flex; gap: 8px; flex-wrap: wrap; }
 #pushapp .pa-lamp { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; }
 #pushapp .pa-lamp i { width: 11px; height: 11px; border-radius: 50%; background: #3a3f45; display: inline-block; border: 1px solid #555c66; }
@@ -190,16 +189,17 @@ relation of the model is drawn as itself.</p>
 #pushapp .pa-tools { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
 #pushapp .pa-tools .pa-seg { width: auto; flex: 0 0 auto; }
 #pushapp .pa-tools .pa-seg button { flex: 0 0 auto; padding: 6px 12px; }
-#pushapp .pa-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0; }
-@media (min-width: 980px) { #pushapp .pa-demo { grid-template-columns: minmax(0, 720px) minmax(0, 1fr); } }
-#pushapp .pa-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-@media (max-width: 620px) { #pushapp .pa-pics { grid-template-columns: 1fr; } }
+#pushapp .pa-demo { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+#pushapp .pa-pics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+@container pushapp (min-width: 620px) { #pushapp .pa-pics { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 #pushapp figure { margin: 0; background: #1d2127; border: 1px solid #333a43; border-radius: 8px; padding: 6px; min-width: 0; }
-#pushapp figcaption { font-size: 0.78rem; color: #9aa3ad; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+#pushapp figcaption { font-size: 0.78rem; color: #9aa3ad; text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 4px; }
 #pushapp figure canvas { display: block; margin: 0 auto; }
-#pushapp .pa-event { font-size: 0.88rem; min-height: 6em; margin-top: 8px; }
+#pushapp .pa-eventrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container pushapp (min-width: 760px) { #pushapp .pa-eventrow { grid-template-columns: minmax(0, 1fr) 330px; } }
+#pushapp .pa-event { font-size: 0.88rem; min-height: 5em; }
 #pushapp .pa-ruletext { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.8rem; background: #15191e; border-left: 3px solid #ff4f9a; padding: 3px 8px; margin: 4px 0; overflow-wrap: anywhere; }
-#pushapp .pa-bag { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.76rem; overflow-wrap: anywhere; margin-top: 6px; }
+#pushapp .pa-bag { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.76rem; overflow-wrap: anywhere; }
 #pushapp .pa-bag div, #pushapp .pa-bag details { margin: 2px 0; }
 #pushapp .pa-bag b, #pushapp .pa-bag summary { font-family: system-ui, sans-serif; color: #9aa3ad; font-weight: 600; }
 #pushapp .pa-bag summary { cursor: pointer; }
@@ -207,48 +207,47 @@ relation of the model is drawn as itself.</p>
 #pushapp .added { color: #8be04f; font-weight: 600; }
 #pushapp .kept { color: #ffffff; font-weight: 600; }
 #pushapp .pa-pink { color: #ff4f9a; font-weight: 600; }
-#pushapp .pa-rules { display: flex; flex-direction: column; gap: 6px; }
-#pushapp .pa-rule { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); gap: 4px 8px; align-items: center; padding: 5px 6px; border: 1px solid #333a43; border-left: 4px solid #333a43; border-radius: 6px; background: #1d2127; }
+#pushapp .pa-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 10px; margin: 6px 0; }
+#pushapp .pa-rule { padding: 8px 10px; border: 1px solid #333a43; border-left: 4px solid #333a43; border-radius: 8px; background: #1d2127; min-width: 0; overflow: hidden; }
 #pushapp .pa-rule.fired { border-color: #ff4f9a; border-left-color: #ff4f9a; background: #2a2027; }
-#pushapp .pa-rule canvas { display: block; border-radius: 4px; }
-#pushapp .pa-rule .pa-to { color: #9aa3ad; font-size: 1.1rem; }
-#pushapp .pa-rule .pa-words2 { min-width: 0; overflow-wrap: anywhere; }
-#pushapp .pa-rule .pa-name { font-weight: 700; font-size: 0.9rem; }
-#pushapp .pa-rule .pa-name small { display: block; font-weight: 400; color: #9aa3ad; white-space: normal; }
-#pushapp .pa-rule .pa-say { font-size: 0.84rem; }
-#pushapp .pa-rule .pa-short { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.72rem; color: #c9d0d8; overflow-wrap: anywhere; }
-@media (max-width: 700px) {
-  #pushapp .pa-rule { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
-  #pushapp .pa-rule canvas { max-width: 100%; height: auto !important; justify-self: center; }
-  #pushapp .pa-rule .pa-words2 { grid-column: 1 / -1; }
-}
+#pushapp .pa-firedbox .pa-rule { border: 0; background: transparent; padding: 0; }
+#pushapp .pa-name { font-weight: 700; font-size: 0.92rem; }
+#pushapp .pa-name small { display: block; font-weight: 400; color: #9aa3ad; font-size: 0.78rem; }
+#pushapp .pa-pair { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0; }
+#pushapp .pa-pair canvas { display: block; border-radius: 4px; min-width: 0; max-width: calc(50% - 14px); height: auto !important; }
+#pushapp .pa-pair span { color: #9aa3ad; font-size: 1.1rem; }
+#pushapp .pa-say { font-size: 0.86rem; }
+#pushapp .pa-code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.74rem; color: #c9d0d8; margin-top: 4px; overflow-wrap: normal; word-break: normal; }
+#pushapp .pa-code .pa-rel { white-space: nowrap; }
+#pushapp .pa-code div { padding-left: 1.2em; text-indent: -1.2em; }
 #pushapp table.pa-kinds { border-collapse: collapse; font-size: 0.82rem; margin: 6px 0; width: 100%; max-width: 48em; }
-#pushapp table.pa-kinds td, #pushapp table.pa-kinds th { border-bottom: 1px solid #2a3037; padding: 2px 6px; text-align: left; vertical-align: top; }
+#pushapp table.pa-kinds td, #pushapp table.pa-kinds th { border-bottom: 1px solid #2a3037; padding: 2px 6px; text-align: left; vertical-align: top; background: transparent; }
 #pushapp table.pa-kinds th { color: #9aa3ad; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; }
-#pushapp table.pa-kinds td:first-child, #pushapp table.pa-kinds td:nth-child(2) { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
-@media (max-width: 620px) { #pushapp table.pa-kinds td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; } }
+#pushapp table.pa-kinds td:first-child { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
+#pushapp table.pa-kinds td:nth-child(2) { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
 #pushapp details.pa-full { max-width: 48em; font-size: 0.85rem; margin: 6px 0; }
 #pushapp details.pa-full pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.74rem; white-space: pre-wrap; overflow-wrap: anywhere; background: #15191e; padding: 6px 8px; margin: 4px 0; }
-#pushapp .pa-ringdemo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0; max-width: 1180px; }
-@media (min-width: 980px) { #pushapp .pa-ringdemo { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
+#pushapp .pa-ringdemo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 10px 0; }
+@container pushapp (min-width: 900px) { #pushapp .pa-ringdemo { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); } }
 #pushapp .pa-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 10px 0 8px; }
-@media (min-width: 920px) { #pushapp .pa-app { grid-template-columns: minmax(0, 1fr) 390px; } }
+@container pushapp (min-width: 900px) { #pushapp .pa-app { grid-template-columns: minmax(0, 1fr) 360px; } }
 #pushapp .pa-stage { align-self: start; background: #1d2127; border: 1px solid #333a43; border-radius: 10px; padding: 8px; min-width: 0; }
 #pushapp #pa-view { display: block; width: 100%; touch-action: none; background: #111418; border-radius: 6px; cursor: grab; }
+#pushapp .pa-viewnote { font-size: 0.86rem; margin: 0 0 6px; }
 #pushapp .pa-side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 #pushapp .pa-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: #9aa3ad; margin-top: 6px; }
 #pushapp .pa-legend span { display: inline-flex; align-items: center; gap: 5px; }
 #pushapp .pa-look { font-size: 0.9rem; border-left: 3px solid #f2c14e; padding: 2px 10px; }
 #pushapp .pa-look p { margin: 0.3em 0; }
 #pushapp table.pa-read { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-#pushapp table.pa-read td { padding: 2px 4px; border-bottom: 1px solid #2a3037; vertical-align: top; }
+#pushapp table.pa-read td { padding: 2px 4px; border-bottom: 1px solid #2a3037; vertical-align: top; background: transparent; }
 #pushapp table.pa-read td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 #pushapp #pa-chart { display: block; width: 100%; height: 160px; }
 #pushapp .pa-status { font-size: 0.8rem; color: #9aa3ad; min-height: 1.2em; margin-top: 4px; }
 #pushapp .pa-status.warn { color: #e0b46a; }
 #pushapp .pa-beside li { margin: 0.25em 0; }
 #pushapp [hidden] { display: none !important; }
-@media (max-width: 600px) { #pushapp button { font-size: 0.78rem; padding: 7px 2px; } #pushapp .pa-panel { padding: 6px 7px; } }
+@container pushapp (max-width: 600px) { #pushapp button { font-size: 0.78rem; padding: 7px 2px; } #pushapp .pa-panel { padding: 6px 7px; } }
 </style>
 <div id="pushapp">
 
@@ -272,12 +271,12 @@ relation of the model is drawn as itself.</p>
 <li><strong>The ring</strong> (second small picture): a short closed chain of nodes that belongs to the body; its place in the ring is its place inside one step of space. Without a ring (here) every move is a whole step.</li>
 </ul>
 <div class="pa-howto">
+<p><strong>Everything in these pictures is a node or a relation of the bag; nothing else is stored.</strong></p>
 <p><strong>How to read the picture.</strong> The grey numbered dots in the square are the 25 nodes of space; the thin curves between them are the arrows (each arrow also has a step relation naming its direction; those are drawn only when a rule uses one, in blue with the letter of their direction). The four blue-ringed dots E, W, N, S at the right are the direction nodes (the frame), joined in pairs by dashed "opposite" lines. The teal dot <strong>b</strong> is the body; its teal line points to the space node it is at. A <strong>cyan line from b to a direction node</strong> is a push (×2: two equal pushes). Amber rings round a node are tokens; orange petals the mass (×2: weight 2); violet petals the exit marks on the rim; the teal flower on b its sensor.</p>
-<p>The left picture is the bag before the last event, with what the rule matched marked (<span class="pa-pink">pink</span>: taken out; <span class="kept">white</span>: matched and kept); the right one is the bag now, with what the rule put in in <span class="added">green</span>. The rule that fired is marked in the list of rules.</p>
+<p>The left picture is the bag before the last event, with what the rule matched marked (<span class="pa-pink">pink</span>: taken out; <span class="kept">white</span>: matched and kept); the right one is the bag now, with what the rule put in in <span class="added">green</span>. The rule that fired is shown beside the event text and marked in the list of rules below.</p>
 </div>
 
 <div class="pa-demo">
-<div>
 <div class="pa-pics">
 <figure><figcaption>before the last event</figcaption><canvas id="pa-dbefore" aria-label="the demo graph before the last event"></canvas></figure>
 <figure><figcaption>now</figcaption><canvas id="pa-dafter" aria-label="the demo graph now"></canvas></figure>
@@ -287,21 +286,19 @@ relation of the model is drawn as itself.</p>
 <span class="pa-hint">events a second:</span>
 <div class="pa-seg" id="pa-dspeed"><button data-v="1">1</button><button data-v="2">2</button><button data-v="5">5</button></div>
 </div>
-<div class="pa-panel pa-event">
-<div id="pa-dtext"></div>
-<div id="pa-dmatches"></div>
-<div class="pa-bag" id="pa-dbag"></div>
+<div class="pa-eventrow">
+<div class="pa-panel pa-event"><div id="pa-dtext"></div><div id="pa-dmatches"></div></div>
+<div class="pa-panel pa-firedbox"><div class="pa-label">the rule that fired</div><div id="pa-dfired" class="pa-hint">none yet</div></div>
 </div>
+<div class="pa-panel pa-bag" id="pa-dbag"></div>
 </div>
-<div>
-<div class="pa-label">the rules (before → after); the one that fired last is marked</div>
+
+<div class="pa-label">the rules, each as before → after; the one that fired last is marked</div>
 <div class="pa-rules" id="pa-rules"></div>
 <details class="pa-full"><summary>The short names of the relations, and the rules as given to the engine</summary>
 <table class="pa-kinds" id="pa-kinds"><thead><tr><th>short</th><th>relation</th><th>meaning</th></tr></thead><tbody></tbody></table>
 <pre id="pa-fullrules"></pre>
 </details>
-</div>
-</div>
 
 <h3 id="pa-ring-title">The ring: places inside one step</h3>
 <p>A path of 5 nodes and one body with a ring of 4 places and one push east. Each MOVE_IN moves the body's place one on round its ring (the dotted line from b to a ring node is "b is at this place"); at the last place, MOVE_OUT takes the ring's carry step back to the first place and moves the body one node along the path. So one push moves the body one node per four events, in even steps: the ring makes steps regular. With m places, speed = pushes / m nodes per unit of time. There are no tokens here, so only these two rules fit.</p>
@@ -310,14 +307,15 @@ relation of the model is drawn as itself.</p>
 <figure><figcaption>now (pink: taken out, green: put in by the last event)</figcaption><canvas id="pa-rcanvas" aria-label="the ring demo"></canvas></figure>
 <div class="pa-tools"><div class="pa-seg"><button id="pa-rstep">STEP</button><button id="pa-rreset">RESET</button></div></div>
 </div>
-<div class="pa-panel pa-event"><div id="pa-rtext"></div></div>
+<div class="pa-panel pa-event"><div id="pa-rtext"></div><div id="pa-rfired" class="pa-firedbox"></div></div>
 </div>
 
 <h3 id="pa-big-title">The big graph</h3>
-<p>The same rules on grids of 441 to 1,681 nodes, run by the same code as the demo. Pick a scenario and the numbers; nothing moves until you press a step or PLAY. The body is drawn at its node plus its ring places, so it can stand between nodes: the ring gives places finer than the nodes. Tokens are drawn as the shade of each node (brighter: more tokens), never one by one.</p>
+<p>The same rules on grids of 441 to 1,681 nodes, run by the same code as the demo. Pick a scenario and the numbers; nothing moves until you press a step or PLAY. Tokens are counted per node, never drawn one by one.</p>
 <div class="pa-app">
 <div class="pa-stage">
-<canvas id="pa-view" aria-label="the big graph: tokens as shading, the mass, the body, its trail and Newton's path"></canvas>
+<p class="pa-viewnote" id="pa-viewnote"></p>
+<canvas id="pa-view" aria-label="the big graph"></canvas>
 <div class="pa-tools">
 <div class="pa-seg"><button id="pa-zin">zoom in</button><button id="pa-zout">zoom out</button><button id="pa-zall">whole graph</button></div>
 <span class="pa-hint">Drag to move, wheel or pinch to zoom.</span>
@@ -331,8 +329,15 @@ relation of the model is drawn as itself.</p>
 <div class="pa-label" id="pa-numlabel">numbers</div>
 <div class="pa-seg" id="pa-numbers"></div>
 <div class="pa-hint" id="pa-numhint"></div>
-<div class="pa-lamps" style="margin-top:8px"><button class="pa-lamp" id="pa-ring"><i></i>RING</button><button class="pa-lamp" id="pa-eat"><i></i>TOKENS USED UP</button><button class="pa-lamp" id="pa-trail"><i></i>TRAIL</button><button class="pa-lamp" id="pa-newton"><i></i>NEWTON</button></div>
-<div class="pa-hint">RING and TOKENS USED UP change the rules and start the run again; TRAIL and NEWTON only draw.</div>
+<div class="pa-label">view</div>
+<div class="pa-seg" id="pa-viewrow"><button data-v="PICTURE">PICTURE</button><button data-v="PLAIN">PLAIN GRAPH</button></div>
+<div id="pa-plainbox" hidden>
+<div class="pa-label">layout of the space nodes</div>
+<div class="pa-seg" id="pa-layoutrow"><button data-v="GIVEN">GIVEN PLACES</button><button data-v="LINKS">FROM LINKS</button></div>
+<div class="pa-hint" id="pa-layoutnote"></div>
+</div>
+<div class="pa-lamps" style="margin-top:8px"><button class="pa-lamp" id="pa-ring"><i></i>RING</button><button class="pa-lamp" id="pa-eat"><i></i>TOKENS USED UP</button><button class="pa-lamp" id="pa-trail"><i></i>TRAIL</button><button class="pa-lamp" id="pa-newton"><i></i>NEWTON</button><button class="pa-lamp" id="pa-steplinks" hidden><i></i>STEP LINKS</button></div>
+<div class="pa-hint">RING and TOKENS USED UP change the rules and start the run again; the other lamps only draw.</div>
 <div class="pa-label">start</div>
 <div class="pa-row2"><button id="pa-reset">RESET</button><button id="pa-newseed">NEW SEED</button></div>
 <div class="pa-status" id="pa-status"></div>
@@ -1178,7 +1183,7 @@ relation of the model is drawn as itself.</p>
       nodes: { w: [0, 0, "space"] },
       before: [it(R.exit("w")), it(R.tok("w"), "r")], after: [it(R.exit("w"))] },
     { id: "ABSORB", say: "A sensor reads a token on the neighbour along d: the body gains a push along d. The token stays.",
-      short: "{sensor{b},at{b,x},step{x→y,d},{y}} → {…the same…, push{b→d}}",
+      short: "{sensor{b},at{b,x},step{x→y,d},{y}} → {sensor{b},at{b,x},step{x→y,d},{y},push{b→d}}",
       nodes: { x: [-0.8, 0.42, "space"], y: [0.4, 0.42, "space"], b: [-0.8, -0.42, "body"], d: [0.95, -0.42, "dir"] },
       before: [it(R.sensor("b")), it(R.at("b", "x")), it(R.step("x", "y", "d")), it(R.tok("y"))],
       after: [it(R.sensor("b")), it(R.at("b", "x")), it(R.step("x", "y", "d")), it(R.tok("y")), it(R.push("b", "d"), "a")] },
@@ -1216,6 +1221,39 @@ relation of the model is drawn as itself.</p>
     const place = (v) => [w / 2 + rule.nodes[v][0] * unit, h / 2 + rule.nodes[v][1] * unit];
     const nodes = Object.keys(rule.nodes).map((v) => ({ v, text: v, kind: rule.nodes[v][2] }));
     drawBag(ctx, side === "before" ? rule.before : rule.after, place, unit, { nodes, disc: 8, dname: (v) => v, showStep: () => true });
+  }
+
+  // a rule's code, breakable only after a comma or before the arrow: "{a,b} → {c}" as two
+  // lines, each relation unbreakable
+  function codeHtml(s) {
+    const side = (part) => {
+      const inner = part.trim().slice(1, -1);
+      const rels = [];
+      let depth = 0, cur = "";
+      for (const ch of inner) {
+        if (ch === "{") depth++;
+        if (ch === "}") depth--;
+        if (ch === "," && depth === 0) { rels.push(cur); cur = ""; } else cur += ch;
+      }
+      if (cur) rels.push(cur);
+      return "{" + rels.map((r, i) => `<span class="pa-rel">${r}${i < rels.length - 1 ? "," : ""}</span>`).join(" ") + "}";
+    };
+    const [lhs, rhs] = s.split(" → ");
+    return `<div>${side(lhs)}</div><div>→ ${side(rhs)}</div>`;
+  }
+
+  // a card of one rule: its name, before -> after in the plain drawing, a sentence, its code
+  function ruleCard(rule) {
+    const card = document.createElement("div");
+    card.className = "pa-rule";
+    card.dataset.rule = rule.id;
+    card.innerHTML = `<div class="pa-name">${rule.id}${rule.variant ? `<small>variant: ${rule.variant}</small>` : ""}</div>` +
+      `<div class="pa-pair"><canvas></canvas><span>→</span><canvas></canvas></div>` +
+      `<div class="pa-say">${rule.say}</div><div class="pa-code">${codeHtml(rule.short)}</div>`;
+    const [b, a] = card.querySelectorAll("canvas");
+    ruleGlyph(b, rule, "before");
+    ruleGlyph(a, rule, "after");
+    return card;
   }
 
   // ------------------------------------------------------------------ events in words
@@ -1346,33 +1384,32 @@ relation of the model is drawn as itself.</p>
     if (!root || !dataEl || !E) return;
     const DATA = JSON.parse(dataEl.textContent);
     const $ = (id) => document.getElementById(id);
-    const hooks = (window.PushApp.app = { demoResets: 0, builds: 0 });
+    const hooks = (window.PushApp.app = { demoResets: 0, builds: 0, views: 0 });
 
-    // ---------------- the rule list and the table of kinds
+    // ---------------- the rule cards and the table of kinds
     const ruleRows = {};
+    const RULE_OF = {};
     for (const rule of RULES_UI) {
-      const row = document.createElement("div");
-      row.className = "pa-rule";
-      row.dataset.rule = rule.id;
-      const b = document.createElement("canvas"), a = document.createElement("canvas");
-      const to = document.createElement("span");
-      to.className = "pa-to";
-      to.textContent = "→";
-      const words = document.createElement("div");
-      words.className = "pa-words2";
-      words.innerHTML = `<div class="pa-name">${rule.id}${rule.variant ? ` <small>(variant: ${rule.variant})</small>` : ""}</div>` +
-        `<div class="pa-say">${rule.say}</div><div class="pa-short">${rule.short}</div>`;
-      row.append(b, to, a, words);
-      $("pa-rules").append(row);
-      ruleGlyph(b, rule, "before");
-      ruleGlyph(a, rule, "after");
-      ruleRows[rule.id] = row;
+      RULE_OF[rule.id] = rule;
+      const card = ruleCard(rule);
+      $("pa-rules").append(card);
+      ruleRows[rule.id] = card;
     }
     $("pa-kinds").querySelector("tbody").innerHTML = KINDS.map(([s, f, m]) => `<tr><td>${s}</td><td>${f}</td><td>${m}</td></tr>`).join("");
     $("pa-fullrules").textContent = ["EMIT", "HOP", "LEAVE", "ABSORB", "CANCEL", "MOVE_IN", "MOVE_OUT", "MOVE", "ABSORB_EAT"]
       .map((n) => `${n}\n  ${DATA.rules[n]}`).join("\n");
-    function markRule(name) {
+    // the card of the rule that fired: marked in the list, and repeated beside the event text
+    const firedShown = {};
+    function markRule(name, box) {
       for (const [id, row] of Object.entries(ruleRows)) row.classList.toggle("fired", id === name);
+      if (!box) return;
+      const el = $(box);
+      if (!name) { el.innerHTML = box === "pa-dfired" ? "none yet" : ""; firedShown[box] = null; return; }
+      if (firedShown[box] === name) return;
+      firedShown[box] = name;
+      el.innerHTML = "";
+      el.classList.remove("pa-hint");
+      el.append(ruleCard(RULE_OF[name]));
     }
 
     // ---------------- the demo
@@ -1430,7 +1467,7 @@ relation of the model is drawn as itself.</p>
       demo.before = null;
       demo.removed = [];
       demo.added = [];
-      markRule(null);
+      markRule(null, "pa-dfired");
       demoShow();
       hooks.demoResets++;
     }
@@ -1467,7 +1504,7 @@ relation of the model is drawn as itself.</p>
         drawDemo($("pa-dbefore"), marked(demo.before, [[demo.removed, C.removed], [keep, C.kept]]), demo.pre.node);
         drawDemo($("pa-dafter"), marked(now, [[demo.added, C.added]]), w.bodies[0].node);
         $("pa-dtext").innerHTML = eventHtml(demo.ev, w.events, dname, demo.removed, demo.added);
-        markRule(demo.ev.name);
+        markRule(demo.ev.name, "pa-dfired");
       } else {
         drawDemo($("pa-dbefore"), null);
         drawDemo($("pa-dafter"), marked(now, []), w.bodies[0].node);
@@ -1529,6 +1566,7 @@ relation of the model is drawn as itself.</p>
       ring.ev = null;
       ring.removed = [];
       ring.added = [];
+      if (firedShown["pa-rfired"]) markRule(null, "pa-rfired");
       ringShow();
     }
 
@@ -1566,7 +1604,7 @@ relation of the model is drawn as itself.</p>
       const head = `<div class="pa-hint">The body is at node ${b.node}, ring place s${b.phase[0]} of ${rM}: drawn at ${fmt(w.place(b)[0], 3)} along the path. Events so far: ${w.events} (MOVE_IN ${w.fired[E.MOVE_IN]}, MOVE_OUT ${w.fired[E.MOVE_OUT]}).</div>`;
       if (ring.ev) {
         $("pa-rtext").innerHTML = eventHtml(ring.ev, w.events, rname, ring.removed, ring.added) + head;
-        markRule(ring.ev.name);
+        markRule(ring.ev.name, "pa-rfired");
       } else {
         $("pa-rtext").innerHTML = '<div class="pa-hint">Press STEP. Only MOVE_IN fits at first (one match: the one push).</div>' + head;
       }
@@ -1587,7 +1625,7 @@ relation of the model is drawn as itself.</p>
       ORBIT: "W / g / m: mass weight / sensors / ring places (few to many)",
       SELF: "sensors g (ring 16, 32 pushes east: 2 nodes per unit of time)",
     };
-    const ui = { sc: "ORBIT", preset: {}, ring: true, eat: false, trail: true, newton: true, seed: 1, speed: 100000 };
+    const ui = { sc: "ORBIT", preset: {}, ring: true, eat: false, trail: true, newton: true, seed: 1, speed: 100000, view: "PICTURE", layout: "GIVEN", steplinks: false };
     for (const [k, sc] of Object.entries(DATA.scenarios)) ui.preset[k] = sc.default;
     const spaces = new Map(), cums = new Map();
     let w = null, sc = null, pr = null, vr = null, mid = null, refCount = 1;
@@ -1834,9 +1872,16 @@ relation of the model is drawn as itself.</p>
     }
     function fit() {
       resize();
-      const side = w.sp.side;
-      const scale = Math.min((W - 16) / side, (H - 16) / side);
-      view = { scale, ox: W / 2 - ((side - 1) / 2) * scale, oy: H / 2 + ((side - 1) / 2) * scale };
+      let x0, x1, y0, y1;
+      if (ui.view === "PLAIN") {
+        const g = plainGeo();
+        x0 = g.minx - 1; x1 = g.maxx + 0.6; y0 = g.miny - 1; y1 = g.maxy + 1;
+      } else {
+        const side = w.sp.side;
+        x0 = -0.5; x1 = side - 0.5; y0 = -0.5; y1 = side - 0.5;
+      }
+      const scale = Math.min((W - 12) / (x1 - x0), (H - 12) / (y1 - y0));
+      view = { scale, ox: W / 2 - ((x0 + x1) / 2) * scale, oy: H / 2 + ((y0 + y1) / 2) * scale };
     }
     function zoomAt(f, px, py) {
       const scale = Math.max(2, Math.min(400, view.scale * f));
@@ -1873,6 +1918,7 @@ relation of the model is drawn as itself.</p>
 
     function draw() {
       if (!w) return;
+      if (ui.view === "PLAIN") { drawPlain(); return; }
       resize();
       vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       vctx.fillStyle = C.bg;
@@ -1955,7 +2001,389 @@ relation of the model is drawn as itself.</p>
       }
     }
 
+    // ---------------- the plain graph view: the bag itself
+    // Space nodes at their given places or laid out from the links alone; beside them the
+    // frame (E, W, N, S), the body node and its two rings. Everything drawn is a node or a
+    // relation; equal relations are drawn once with their count. The parts that events do not
+    // change (arrows, exit marks, frame, rings, step links) are drawn once per view into a
+    // second canvas; per frame only tokens, mass, body, pushes and ring places (per node).
+    let geo = null, plainStatic = null, plainKey = "";
+    const layouts = new Map();
+
+    function plainGeo() {
+      const sp = w.sp, b = w.bodies[0];
+      const rings = ui.ring && b.m > 1 ? b.m : 0;
+      const key = `${ui.layout}:${sp.kind}${sp.side}:${rings}`;
+      if (geo && geo.key === key) return geo;
+      let X = sp.x, Y = sp.y, ms = 0;
+      if (ui.layout === "LINKS") {
+        const lk = sp.kind + sp.side;
+        if (!layouts.has(lk)) layouts.set(lk, linkLayout(sp));
+        const lay = layouts.get(lk);
+        X = lay.x; Y = lay.y; ms = lay.ms;
+      }
+      let minx = Infinity, maxx = -Infinity, miny = Infinity, maxy = -Infinity;
+      for (let v = 0; v < sp.n; v++) {
+        if (X[v] < minx) minx = X[v]; if (X[v] > maxx) maxx = X[v];
+        if (Y[v] < miny) miny = Y[v]; if (Y[v] > maxy) maxy = Y[v];
+      }
+      const H0 = maxy - miny, rf = Math.max(1.5, Math.min(3, 0.15 * H0));
+      const fx = maxx + rf + 2, fy = miny + 0.78 * H0;
+      const dir = E.GRID_DIRS.map(([dx, dy]) => [fx + rf * dx, fy + rf * dy]);
+      const R = rings ? Math.max(0.9, Math.min(0.13 * H0, (rings * 0.33) / (2 * Math.PI))) : 0;
+      const ringc = [[fx, miny + 0.43 * H0], [fx, miny + 0.14 * H0]];
+      const ringPos = (a, i) => {
+        const t = Math.PI / 2 - (2 * Math.PI * i) / rings;
+        return [ringc[a][0] + R * Math.cos(t), ringc[a][1] + R * Math.sin(t)];
+      };
+      geo = { key, X, Y, ms, dir, rings, R, ringc, ringPos, minx, miny, maxy, maxx: fx + Math.max(rf, R + (rings ? 4 : 0)) + 1.2, gridMaxx: maxx };
+      return geo;
+    }
+
+    const DIRC = ["#6f8fe8", "#4a5fa8", "#7cc47c", "#4f8050"]; // E, W, N, S
+    const bodyAt = (g) => { const v = w.bodies[0].node; return [g.X[v] - 0.38, g.Y[v] + 0.38]; };
+
+    function drawPlainStatic(g) {
+      const key = `${W}x${H}x${dpr}:${view.scale}:${view.ox}:${view.oy}:${g.key}:${ui.steplinks}`;
+      if (plainStatic && key === plainKey) return plainStatic;
+      if (!plainStatic) plainStatic = document.createElement("canvas");
+      plainStatic.width = view$.width;
+      plainStatic.height = view$.height;
+      const c = plainStatic.getContext("2d");
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.fillStyle = C.bg;
+      c.fillRect(0, 0, W, H);
+      const sp = w.sp, u = view.scale, X = g.X, Y = g.Y;
+      const m = u;
+      const seen = (x, y) => x > -m && x < W + m && y > -m && y < H + m;
+      const torusGiven = sp.kind === "TORUS" && ui.layout === "GIVEN";
+      // the step links (lamp): every arrow's step relation joins it to its direction node
+      if (ui.steplinks) {
+        c.lineWidth = 0.6;
+        for (let d = 0; d < 4; d++) {
+          c.strokeStyle = DIRC[d];
+          c.beginPath();
+          const [dx, dy] = [SX(g.dir[d][0]), SY(g.dir[d][1])];
+          for (let v = 0; v < sp.n; v++) {
+            const t = sp.step[v * 4 + d];
+            if (t < 0) continue;
+            let x1 = X[t], y1 = Y[t];
+            if (torusGiven && (Math.abs(x1 - X[v]) > 1.5 || Math.abs(y1 - Y[v]) > 1.5)) { x1 = X[v] + 0.45 * E.GRID_DIRS[d][0]; y1 = Y[v] + 0.45 * E.GRID_DIRS[d][1]; }
+            c.moveTo(SX((X[v] + x1) / 2), SY((Y[v] + y1) / 2));
+            c.lineTo(dx, dy);
+          }
+          c.stroke();
+        }
+      }
+      // arrows: a curve per arrow coloured by the direction its step names (zoomed out: a line a link)
+      const lw = Math.max(1, Math.min(2.2, u * 0.025));
+      for (let d = 0; d < 4; d++) {
+        c.strokeStyle = u < 9 ? "#4a535e" : DIRC[d];
+        c.fillStyle = DIRC[d];
+        c.lineWidth = lw;
+        c.beginPath();
+        const heads = [];
+        for (let v = 0; v < sp.n; v++) {
+          const t = sp.step[v * 4 + d];
+          if (t < 0) continue;
+          if (u < 9 && (d & 1)) continue;
+          let x1 = X[t], y1 = Y[t], stub = false;
+          if (torusGiven && (Math.abs(x1 - X[v]) > 1.5 || Math.abs(y1 - Y[v]) > 1.5)) {
+            x1 = X[v] + 0.45 * E.GRID_DIRS[d][0]; y1 = Y[v] + 0.45 * E.GRID_DIRS[d][1]; stub = true;
+          }
+          const ax = SX(X[v]), ay = SY(Y[v]), bx = SX(x1), by = SY(y1);
+          if (!seen(ax, ay) && !seen(bx, by)) continue;
+          if (u < 9 || stub) { c.moveTo(ax, ay); c.lineTo(bx, by); continue; }
+          const dd = Math.hypot(bx - ax, by - ay) || 1, nx = (by - ay) / dd, ny = -(bx - ax) / dd;
+          const cx = (ax + bx) / 2 + nx * 0.1 * dd, cy = (ay + by) / 2 + ny * 0.1 * dd;
+          c.moveTo(ax, ay);
+          c.quadraticCurveTo(cx, cy, bx, by);
+          if (u >= 18) heads.push([ax, ay, cx, cy, bx, by, dd]);
+        }
+        c.stroke();
+        for (const [ax, ay, cx, cy, bx, by, dd] of heads) {
+          const t = 1 - Math.min(0.45, (u * 0.17) / dd);
+          const px = (1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx;
+          const py = (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by;
+          const tx = 2 * (1 - t) * (cx - ax) + 2 * t * (bx - cx), ty = 2 * (1 - t) * (cy - ay) + 2 * t * (by - cy);
+          const tl = Math.hypot(tx, ty) || 1;
+          head(c, px, py, tx / tl, ty / tl, Math.max(4, Math.min(8, u * 0.1)));
+        }
+      }
+      // exit marks and space nodes
+      const nr = Math.max(1, Math.min(4, u * 0.055));
+      for (let v = 0; v < sp.n; v++) {
+        const x = SX(X[v]), y = SY(Y[v]);
+        if (!seen(x, y)) continue;
+        if (sp.exit[v]) {
+          if (u >= 8) flower(c, x, y, 4, u * 0.2, Math.PI / 4, C.exit, lw);
+          else { c.fillStyle = C.exit; c.fillRect(x - 1.5, y - 1.5, 3, 3); }
+        }
+        c.fillStyle = C.node;
+        c.beginPath();
+        c.arc(x, y, nr, 0, 6.2832);
+        c.fill();
+      }
+      // the frame: opposite relations, direction nodes
+      const fr = Math.max(8, Math.min(16, u * 0.4));
+      c.setLineDash([4, 4]);
+      c.strokeStyle = C.opp;
+      c.lineWidth = 1.2;
+      c.beginPath();
+      for (const [a, b] of [[0, 1], [2, 3]]) { c.moveTo(SX(g.dir[a][0]), SY(g.dir[a][1])); c.lineTo(SX(g.dir[b][0]), SY(g.dir[b][1])); }
+      c.stroke();
+      c.setLineDash([]);
+      // the rings: m nodes each, steps along the axis both ways, the carry steps dashed
+      if (g.rings) {
+        const mm = g.rings, rr = Math.max(1.5, Math.min(5, ((2 * Math.PI * g.R) / mm) * u * 0.25));
+        for (let a = 0; a < 2; a++) {
+          const P = [];
+          for (let i = 0; i < mm; i++) { const [x, y] = g.ringPos(a, i); P.push([SX(x), SY(y)]); }
+          c.lineWidth = 1;
+          c.strokeStyle = DIRC[2 * a];
+          c.beginPath();
+          for (let i = 0; i < mm - 1; i++) { c.moveTo(P[i][0], P[i][1]); c.lineTo(P[i + 1][0], P[i + 1][1]); }
+          c.stroke();
+          c.setLineDash([3, 3]);
+          c.beginPath();
+          c.moveTo(P[mm - 1][0], P[mm - 1][1]);
+          c.lineTo(P[0][0], P[0][1]);
+          c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = "#2b323b";
+          c.strokeStyle = C.body;
+          for (const [x, y] of P) { c.beginPath(); c.arc(x, y, rr, 0, 6.2832); c.fill(); c.stroke(); }
+          const [cx, cy] = g.ringc[a];
+          const fs = Math.max(10, Math.min(13, u * 0.3));
+          const lx = SX(cx + g.R) + 8;
+          text(c, `ring ${a === 0 ? "E–W" : "N–S"}`, lx, SY(cy) - fs * 0.6, C.body, fs, "left", false);
+          text(c, `${mm} nodes`, lx, SY(cy) + fs * 0.6, C.body, fs, "left", false);
+        }
+      }
+      for (let d = 0; d < 4; d++) {
+        const x = SX(g.dir[d][0]), y = SY(g.dir[d][1]);
+        c.fillStyle = "#1e2540";
+        c.strokeStyle = DIRC[d];
+        c.lineWidth = 2;
+        c.beginPath();
+        c.arc(x, y, fr, 0, 6.2832);
+        c.fill();
+        c.stroke();
+        text(c, E.DIR_NAMES[d], x, y + 0.5, "#ffffff", fr * 1.1);
+      }
+      plainKey = key;
+      return plainStatic;
+    }
+
+    function drawPlain() {
+      resize();
+      const g = plainGeo();
+      vctx.setTransform(1, 0, 0, 1, 0, 0);
+      vctx.drawImage(drawPlainStatic(g), 0, 0);
+      vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sp = w.sp, u = view.scale, X = g.X, Y = g.Y, b = w.bodies[0];
+      const seen = (x, y) => x > -u && x < W + u && y > -u && y < H + u;
+      const lw = Math.max(1, Math.min(2.2, u * 0.025));
+      const lab = Math.max(10, Math.min(14, u * 0.22));
+      // tokens: up to 3 rings a node; more: one thick ring, with its count when zoomed in
+      for (let v = 0; v < sp.n; v++) {
+        const n = w.cnt[v];
+        if (!n) continue;
+        const x = SX(X[v]), y = SY(Y[v]);
+        if (!seen(x, y)) continue;
+        vctx.strokeStyle = C.token;
+        if (n <= 3) {
+          vctx.lineWidth = lw;
+          for (let i = 0; i < n; i++) { vctx.beginPath(); vctx.arc(x, y, Math.max(2.5 + i * 2.2, u * (0.1 + i * 0.045)), 0, 6.2832); vctx.stroke(); }
+        } else {
+          const r = Math.max(3.5, u * 0.15);
+          vctx.lineWidth = Math.max(2.2, u * 0.06);
+          vctx.beginPath();
+          vctx.arc(x, y, r, 0, 6.2832);
+          vctx.stroke();
+          if (u >= 34) text(vctx, "×" + int(n), x + r * 0.8, y - r - lab * 0.55, C.token, lab * 0.85, "left");
+        }
+      }
+      if (mid) {
+        const v = sc.mass, x = SX(X[v]), y = SY(Y[v]);
+        flower(vctx, x, y, 2, Math.max(6, u * 0.35), (5 * Math.PI) / 4, C.mass, lw * 1.4);
+        text(vctx, "×" + int(pr.W), x - Math.max(8, u * 0.5), y - Math.max(10, u * 0.55), C.mass, lab, "right");
+      }
+      if (!b.stopped) {
+        const [bx0, by0] = bodyAt(g), bx = SX(bx0), by = SY(by0);
+        const br = Math.max(5, Math.min(12, u * 0.14));
+        // pushes: one link a direction, with the count of equal push relations
+        for (let d = 0; d < 4; d++) {
+          if (!b.pushes[d]) continue;
+          const tx = SX(g.dir[d][0]), ty = SY(g.dir[d][1]);
+          line(vctx, bx, by, tx, ty, C.push, 1.6, Math.max(8, Math.min(16, u * 0.4)) + 2, true);
+          const lx = bx + (tx - bx) * 0.8, ly = by + (ty - by) * 0.8;
+          text(vctx, "×" + int(b.pushes[d]), lx, ly - lab * 0.8, C.push, lab);
+        }
+        // ring places: b is at one node of each ring
+        if (g.rings) {
+          for (let a = 0; a < 2; a++) {
+            const [rx, ry] = g.ringPos(a, b.phase[a]);
+            line(vctx, bx, by, SX(rx), SY(ry), C.body, 1.4, 3, true, [2, 3]);
+          }
+        }
+        const [nx, ny] = [SX(X[b.node]), SY(Y[b.node])];
+        line(vctx, bx, by, nx, ny, C.body, 2, Math.max(3, u * 0.08), true);
+        flower(vctx, bx, by, 9, Math.max(5, u * 0.2), 0, C.body, lw);
+        text(vctx, "×" + int(b.g), bx - br - 3, by - br - lab * 0.4, C.body, lab, "right");
+        vctx.fillStyle = "#123d35";
+        vctx.strokeStyle = C.body;
+        vctx.lineWidth = 1.6;
+        vctx.beginPath();
+        vctx.arc(bx, by, br, 0, 6.2832);
+        vctx.fill();
+        vctx.stroke();
+        text(vctx, "b", bx, by + 0.5, "#ffffff", br * 1.2);
+      }
+      if (mark) {
+        const [rule, a, bb, cc] = mark;
+        const pts = [];
+        if (rule === E.EMIT || rule === E.LEAVE) pts.push([X[a], Y[a]]);
+        else if (rule === E.HOP) pts.push([X[a], Y[a]], [X[bb], Y[bb]]);
+        else if (rule === E.ABSORB || rule === E.MOVE_OUT) pts.push([X[cc], Y[cc]], bodyAt(g));
+        else pts.push(bodyAt(g));
+        if (rule === E.MOVE_IN && g.rings) pts.push(g.ringPos(bb >> 1, cc));
+        vctx.strokeStyle = C.removed;
+        vctx.lineWidth = 2;
+        for (const [x, y] of pts) { vctx.beginPath(); vctx.arc(SX(x), SY(y), Math.max(9, u * 0.5), 0, 6.2832); vctx.stroke(); }
+      }
+    }
+
+    // the layout FROM LINKS (as part 1's plain_graph.js): distances counted along the links
+    // from 50 far-apart nodes, placed by pivot MDS, then evened out by sparse stress; seeded
+    function linkLayout(g) {
+      const t0 = performance.now();
+      const n = g.n, k = Math.min(n, 50), ROUNDS = 40;
+      const rng = new E.Rng(0x51ed27 ^ 1);
+      const piv = new Int32Array(k), D = [];
+      const minD = new Int32Array(n).fill(0x3fffffff), near = new Int32Array(n), queue = new Int32Array(n);
+      const bfs = (src, dist) => {
+        dist.fill(-1); dist[src] = 0; queue[0] = src;
+        let h = 0, t = 1;
+        while (h < t) { const v = queue[h++]; for (let p = g.off[v]; p < g.off[v + 1]; p++) { const q = g.nbr[p]; if (dist[q] < 0) { dist[q] = dist[v] + 1; queue[t++] = q; } } }
+      };
+      piv[0] = rng.next() % n;
+      for (let i = 0; i < k; i++) {
+        const d = new Int32Array(n);
+        bfs(piv[i], d);
+        D.push(d);
+        let best = 0, far = -1;
+        for (let v = 0; v < n; v++) {
+          if (d[v] < minD[v]) { minD[v] = d[v]; near[v] = i; }
+          if (minD[v] > far) { far = minD[v]; best = v; }
+        }
+        if (i + 1 < k) piv[i + 1] = best;
+      }
+      const Cm = new Float64Array(n * k), colMean = new Float64Array(k);
+      let total = 0;
+      for (let v = 0; v < n; v++) {
+        let row = 0;
+        for (let j = 0; j < k; j++) { const q = D[j][v] * D[j][v]; Cm[v * k + j] = q; row += q; colMean[j] += q; }
+        row /= k;
+        for (let j = 0; j < k; j++) Cm[v * k + j] -= row;
+        total += row;
+      }
+      total /= n;
+      for (let j = 0; j < k; j++) colMean[j] /= n;
+      for (let v = 0; v < n; v++) for (let j = 0; j < k; j++) Cm[v * k + j] = -0.5 * (Cm[v * k + j] - colMean[j] + total);
+      const M = new Float64Array(k * k);
+      for (let v = 0; v < n; v++) for (let a = 0; a < k; a++) { const ca = Cm[v * k + a]; if (ca) for (let bb = a; bb < k; bb++) M[a * k + bb] += ca * Cm[v * k + bb]; }
+      for (let a = 0; a < k; a++) for (let bb = 0; bb < a; bb++) M[a * k + bb] = M[bb * k + a];
+      const vecs = [], vals = [];
+      for (let e = 0; e < 2; e++) {
+        let wv = new Float64Array(k);
+        for (let j = 0; j < k; j++) wv[j] = 1 + ((j * 7919 + e * 104729) % 1000) / 1000;
+        let lam = 0;
+        for (let it = 0; it < 300; it++) {
+          for (const uu of vecs) { let dd = 0; for (let j = 0; j < k; j++) dd += uu[j] * wv[j]; for (let j = 0; j < k; j++) wv[j] -= dd * uu[j]; }
+          const z = new Float64Array(k);
+          for (let a = 0; a < k; a++) { let s = 0; for (let bb = 0; bb < k; bb++) s += M[a * k + bb] * wv[bb]; z[a] = s; }
+          let nn = 0;
+          for (let j = 0; j < k; j++) nn += z[j] * z[j];
+          nn = Math.sqrt(nn) || 1;
+          lam = nn;
+          for (let j = 0; j < k; j++) z[j] /= nn;
+          wv = z;
+        }
+        vecs.push(wv);
+        vals.push(lam);
+      }
+      const x = new Float64Array(n), y = new Float64Array(n);
+      const s0 = 1 / Math.pow(vals[0] || 1, 0.25), s1 = 1 / Math.pow(vals[1] || 1, 0.25);
+      for (let v = 0; v < n; v++) {
+        let a = 0, bb = 0;
+        for (let j = 0; j < k; j++) { a += Cm[v * k + j] * vecs[0][j]; bb += Cm[v * k + j] * vecs[1][j]; }
+        x[v] = a * s0; y[v] = bb * s1;
+      }
+      let num = 0, den = 0;
+      for (let j = 0; j < k; j++) for (let v = 0; v < n; v++) { const dd = D[j][v]; if (!dd) continue; const e = Math.hypot(x[v] - x[piv[j]], y[v] - y[piv[j]]); num += e * dd; den += e * e; }
+      const sc1 = den > 0 ? num / den : 1;
+      for (let v = 0; v < n; v++) { x[v] *= sc1; y[v] *= sc1; }
+      const maxD = new Int32Array(k);
+      for (let j = 0; j < k; j++) { let mm = 0; for (let v = 0; v < n; v++) if (D[j][v] > mm) mm = D[j][v]; maxD[j] = mm; }
+      const within = [];
+      for (let j = 0; j < k; j++) {
+        const cc = new Float64Array(maxD[j] + 1);
+        for (let v = 0; v < n; v++) if (near[v] === j) cc[D[j][v]] += 1;
+        for (let dd = 1; dd <= maxD[j]; dd++) cc[dd] += cc[dd - 1];
+        within.push(cc);
+      }
+      for (let round = 0; round < ROUNDS; round++) {
+        for (let v = 0; v < n; v++) {
+          let ax = 0, ay = 0, ws = 0;
+          const xv = x[v], yv = y[v];
+          for (let p = g.off[v]; p < g.off[v + 1]; p++) {
+            const q = g.nbr[p], dx = xv - x[q], dy = yv - y[q], e = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+            ax += x[q] + dx / e; ay += y[q] + dy / e; ws += 1;
+          }
+          for (let j = 0; j < k; j++) {
+            const p = piv[j], dd = D[j][v];
+            if (dd <= 1) continue;
+            const wt = within[j][dd >> 1] / (dd * dd);
+            if (!wt) continue;
+            const dx = xv - x[p], dy = yv - y[p], e = Math.sqrt(dx * dx + dy * dy) || 1e-9;
+            ax += wt * (x[p] + (dd * dx) / e); ay += wt * (y[p] + (dd * dy) / e); ws += wt;
+          }
+          x[v] = ax / ws; y[v] = ay / ws;
+        }
+      }
+      // one link long (median), corner at 0
+      const lens = [];
+      for (let v = 0; v < n; v++) for (let p = g.off[v]; p < g.off[v + 1]; p++) if (g.nbr[p] > v) lens.push(Math.hypot(x[g.nbr[p]] - x[v], y[g.nbr[p]] - y[v]));
+      lens.sort((a, bb) => a - bb);
+      const unit = lens[lens.length >> 1] || 1;
+      let mx = Infinity, my = Infinity;
+      for (let v = 0; v < n; v++) { x[v] /= unit; y[v] /= unit; if (x[v] < mx) mx = x[v]; if (y[v] < my) my = y[v]; }
+      for (let v = 0; v < n; v++) { x[v] -= mx; y[v] -= my; }
+      return { x, y, ms: performance.now() - t0 };
+    }
+
+    function plainLegend() {
+      const sw = (inner) => `<svg width="22" height="16" viewBox="0 0 22 16">${inner}</svg>`;
+      const items = [
+        [sw(`<circle cx="11" cy="8" r="2.5" fill="${C.node}"/>`), "a node"],
+        [sw(`<path d="M2 11 Q11 3 20 11" fill="none" stroke="${DIRC[0]}" stroke-width="1.6"/>`), "an arrow {x,y}; its colour is the direction node its step relation names (E blue, W dark blue, N green, S dark green); lamp STEP LINKS draws those relations as links"],
+        [sw(`<circle cx="11" cy="8" r="3" fill="none" stroke="${C.token}" stroke-width="1.3"/><circle cx="11" cy="8" r="6" fill="none" stroke="${C.token}" stroke-width="2.5"/>`), "tokens: a ring each, up to 3; more: one thick ring (its count ×n when zoomed in)"],
+      ];
+      if (mid) items.push([sw(`<path d="M11 8 C4 6 6 1 11 8 C7 1 13 2 11 8" fill="none" stroke="${C.mass}" stroke-width="1.6"/>`), `the mass {m,m,m}: petals, ×${int(pr.W)} equal relations`]);
+      if (w.sp.kind === "GRID") items.push([sw(`<rect x="8" y="5" width="6" height="6" fill="${C.exit}"/>`), "exit marks on the rim (petals)"]);
+      else items.push(["", "a torus: arrows that wrap round are drawn as short stubs at the edge"]);
+      items.push([sw(`<circle cx="11" cy="8" r="6" fill="#1e2540" stroke="${DIRC[0]}" stroke-width="2"/>`), "the frame: direction nodes E, W, N, S, apart from space; dashed: the opposite relations"]);
+      items.push([sw(`<circle cx="11" cy="8" r="6" fill="#123d35" stroke="${C.body}" stroke-width="1.6"/>`), "the body b, a node of its own: its line to the node it is at, its sensors (petals, ×g)"]);
+      items.push([sw(`<line x1="2" y1="8" x2="16" y2="8" stroke="${C.push}" stroke-width="2"/><path d="M20 8 L14 4.5 L14 11.5 Z" fill="${C.push}"/>`), "pushes: one link a direction with its count"]);
+      if (ui.ring) items.push([sw(`<line x1="2" y1="8" x2="20" y2="8" stroke="${C.body}" stroke-width="1.6" stroke-dasharray="2 3"/>`), "rings: m nodes in a closed chain (dashed: the carry step); dotted: b is at this ring place"]);
+      items.push(["", "<strong>a count ×n stands for n equal relations</strong>, drawn once"]);
+      items.push([sw(`<circle cx="11" cy="8" r="6" fill="none" stroke="${C.removed}" stroke-width="2"/>`), "where the last single event happened"]);
+      $("pa-legend").innerHTML = items.map(([s, t]) => `<span>${s}${t}</span>`).join("");
+    }
+
     function legend() {
+      if (ui.view === "PLAIN") { plainLegend(); return; }
       const sw = (inner) => `<svg width="22" height="16" viewBox="0 0 22 16">${inner}</svg>`;
       const items = [
         [sw(`<rect x="1" y="3" width="6" height="10" fill="${C.field[1]}"/><rect x="8" y="3" width="6" height="10" fill="${C.field[4]}"/><rect x="15" y="3" width="6" height="10" fill="${C.field[7]}"/>`), "tokens on a node: few to many"],
@@ -2064,8 +2492,26 @@ relation of the model is drawn as itself.</p>
       $("pa-newton").classList.toggle("lit", ui.newton);
       for (const b of $("pa-speed").querySelectorAll("button")) b.classList.toggle("on", +b.dataset.v === ui.speed);
       $("pa-look").innerHTML = LOOK[ui.sc];
+      for (const b of $("pa-viewrow").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === ui.view);
+      for (const b of $("pa-layoutrow").querySelectorAll("button")) b.classList.toggle("on", b.dataset.v === ui.layout);
+      const plain = ui.view === "PLAIN";
+      $("pa-plainbox").hidden = !plain;
+      $("pa-steplinks").hidden = !plain;
+      $("pa-steplinks").classList.toggle("lit", ui.steplinks);
+      $("pa-viewnote").innerHTML = plain
+        ? "<strong>PLAIN GRAPH: the bag itself.</strong> Every dot is a node and every line, ring or petal a relation; nothing else is stored. Beside the space: the frame (E, W, N, S), the body b and its two rings, which are nodes too. Equal relations are drawn once with their count ×n."
+        : "<strong>PICTURE</strong>: the tokens as the shade of each node, the body drawn at its node plus its ring places (the ring gives places finer than the nodes). PLAIN GRAPH shows the bag of relations itself.";
+      const lay = layouts.get(w.sp.kind + w.sp.side);
+      $("pa-layoutnote").textContent = ui.layout === "LINKS"
+        ? `The space nodes placed from the links alone (no coordinates)${lay ? `, in ${Math.round(lay.ms)} ms` : ""}; turn and mirror are arbitrary. The frame, body and rings are placed beside it.`
+        : "The places the grid was made with; the rules never read them.";
       legend();
     }
+
+    function setView() { syncControls(); fit(); draw(); hooks.views++; }
+    $("pa-viewrow").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ui.view = b.dataset.v; setView(); } });
+    $("pa-layoutrow").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ui.layout = b.dataset.v; geo = null; plainGeo(); setView(); } });
+    $("pa-steplinks").addEventListener("click", () => { ui.steplinks = !ui.steplinks; syncControls(); draw(); });
 
     $("pa-scenario").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ui.sc = b.dataset.v; build(); } });
     $("pa-numbers").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ui.preset[ui.sc] = +b.dataset.v; build(); } });
@@ -2139,6 +2585,13 @@ relation of the model is drawn as itself.</p>
       return { events: done, ms };
     };
     hooks.runTo = (t) => { const done = runEvents(1e9, t); afterRun(done, null); return done; };
+    hooks.zoomBody = (scale) => {
+      let x, y;
+      if (ui.view === "PLAIN") [x, y] = bodyAt(plainGeo());
+      else [x, y] = w.place(w.bodies[0]);
+      view = { scale, ox: W / 2 - x * scale, oy: H / 2 + y * scale };
+      draw();
+    };
     hooks.rounds = () => Math.abs(tr.angle) / (2 * Math.PI);
 
     demoSpeed(1);
