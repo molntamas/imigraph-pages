@@ -684,6 +684,8 @@ body[data-quantum="1"][data-view="map"] #quantum-read { display: block; }
 .marks .mark-line svg { flex: none; width: 45px; height: 30px; margin-top: 2px; border: 1px solid var(--dim); }
 .marks .mark-line span { min-width: 0; }
 body[data-theme="kuroi"] .marks :is(.trail, .odd, .horizon) { stroke-dasharray: 3 2; }
+/* (WIREWORLD: Kuroi draws a tail a small white square, render.js WIRE_TAIL_SHARE) */
+body[data-theme="kuroi"] .marks .wire-tail { transform: scale(0.5); transform-box: fill-box; transform-origin: center; }
 /* (every "What this is": a small label of a view above its marks, ORGANISMS)*/
 .marks .marks-view { margin: 12px 0 2px; color: var(--dim); }
 .marks .marks-view .px { height: 10px; }
@@ -3557,6 +3559,19 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         </div>
         <p class="keys">Keys: Space start/stop · . one generation · , back · Backspace the start · + − speed · ← → screens (or 1 2 3 4) · ↑ ↓ the world before, the next · A add · M menu · S look · N maps · R F turn/mirror · 0 show all</p>
       </div>
+      <!-- WIREWORLD: a square per conducting cell (render.js, wireCells); the tail's square smaller in
+           Kuroi (.wire-tail, app.css), as the map draws it -->
+      <div id="wire-about" data-rule-only="wireworld" hidden>
+        <p><b>Map</b> under WIREWORLD: electrons run along wires. Each generation a head becomes a tail, a tail wire again, and wire a head when 1 or 2 of its eight neighbours are heads. A tap turns a cell to the next of empty, wire, head and tail; a drag paints a wire in one stroke. Two fingers or the wheel zoom and move; back goes over the generations kept.</p>
+        <div class="marks" id="wire-map-marks">
+          <p><b>What the shapes and colours mean</b></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="9" y="4" width="12" height="12" data-fill="rock"/></svg><span><b>A grey square</b>: wire. An empty cell is the ground.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="9" y="4" width="12" height="12" data-fill="born"/></svg><span><b>A yellow square</b> (Kuroi: a white square): an electron's head.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect class="wire-tail" x="9" y="4" width="12" height="12" data-fill="young"/></svg><span><b>A pink square</b> (Kuroi: a small white square): its tail, behind the head, so the pair shows which way the electron runs.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="field"/><rect x="4.5" y="4.5" width="21" height="11" fill="none" stroke-width="3" stroke-dasharray="4 1" data-stroke="border"/></svg><span><b>A band of bricks</b> round the map (in Kuroi a plain band): walls; without it the world wraps round.</span></p>
+        </div>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · Backspace the start · + − speed · ← → screens (or 1 3 4) · ↑ ↓ the world before, the next · J the next map · E the edge · M menu · S look · N maps · 0 show all</p>
+      </div>
       <!-- Bounce Gas II and Critters -->
       <div id="blocks-about" data-rule-only="bounce critters" hidden>
         <p data-rule-only="bounce" hidden><b>Map</b> under Bounce Gas II: the world cut into blocks of 2 x 2 cells, an alive cell a particle that flies diagonally and bounces; the line at the top counts steps and particles. A finger sets and unsets particles, two fingers or the wheel zoom and move; back goes back exactly.</p>
@@ -3811,6 +3826,21 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · + − speed · ← → screens (or 1 2 3 4) · A add (on the map) · M menu · S look · N maps · 0 fit · drag or two fingers: move the window, on Plain the picture · wheel or two fingers: zoom · tap an arrow: its name</p>
       </div>
+      <!-- under WIREWORLD the third screen is GRAPH, model_wireworld written down from the cells
+           (app-blockgraph.js, drawWireGraph; .wire-* in app.css) -->
+      <div id="graph-wire" data-rule-only="wireworld" hidden>
+        <p><b>Graph</b> <span lang="ja">(グラフ)</span> under WIREWORLD: a window of the world as the rule's graph, written down from the cells; a generation only swings the state arrows.</p>
+        <div class="answers" data-answers="wireworld"><p class="answer"><b class="q">What is a cell in the graph?</b> A ring of eight doors, one per neighbour. Empty cells are no nodes; one arrow across the ring says head, wire or tail.</p><p class="answer"><b class="q">How do cells talk?</b> Along lines between facing doors. A door with no conducting neighbour has a blind line to its cell's stop instead.</p><p class="answer"><b class="q">What does one generation do?</b> Ten steps of the graph. Each cell sends head or quiet, reads the eight messages one a step, counts the heads and swings its state arrow.</p><p class="answer"><b class="q">What is the clock?</b> The rim, open while a cell reads. It opens when the cell sends and closes when the cell, all eight doors heard, decides.</p></div>
+        <div class="marks" id="graph-wire-marks">
+          <p><b>What the shapes and colours mean</b></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><polygon points="15,3 20,5 22,10 20,15 15,17 10,15 8,10 10,5" fill="none" stroke-width="1" data-stroke="star"/><g data-fill="space" data-stroke="star" stroke-width="0.8"><circle cx="15" cy="3" r="1.5"/><circle cx="20" cy="5" r="1.5"/><circle cx="22" cy="10" r="1.5"/><circle cx="20" cy="15" r="1.5"/><circle cx="15" cy="17" r="1.5"/><circle cx="10" cy="15" r="1.5"/><circle cx="8" cy="10" r="1.5"/><circle cx="10" cy="5" r="1.5"/></g></svg><span><b>A ring of eight doors</b> and its rim: a wire, head or tail cell. Empty cells are no nodes.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="15" y1="3" x2="19.5" y2="8.5" stroke-width="2.4" data-stroke="born"/><path d="M22 11L17.4 9.4L20.6 6.6Z" data-fill="born"/><circle cx="15" cy="3" r="1.5" data-fill="space" stroke-width="0.8" data-stroke="star"/></svg><span><b>The thick state arrow</b> from the top door: right and yellow a head, down and grey wire, left and pink a tail.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M7 8.5H23M7 11.5H23" fill="none" stroke-width="1.2" data-stroke="rock"/><g data-fill="space" data-stroke="star" stroke-width="0.8"><circle cx="5" cy="10" r="2"/><circle cx="25" cy="10" r="2"/></g></svg><span><b>A grey line</b>: a door to the facing door of a neighbour, an arrow each way.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="8" y1="4" x2="21" y2="15" stroke-width="1.2" stroke-dasharray="3 3" data-stroke="rock"/><circle cx="7" cy="3.5" r="2" data-fill="space" stroke-width="0.8" data-stroke="star"/></svg><span><b>A dashed grey line</b>: a blind line, from a door with no wire beside it to its cell's stop.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M14 9H18M14 13H18" fill="none" stroke-width="1" data-stroke="rock"/><circle cx="8.5" cy="11" r="2.4" fill="none" stroke-width="1" data-stroke="rock"/><circle cx="23.5" cy="11" r="2.4" fill="none" stroke-width="1" data-stroke="rock"/><g data-fill="space" data-stroke="star" stroke-width="0.8"><circle cx="12" cy="11" r="1.8"/><circle cx="20" cy="11" r="1.8"/></g></svg><span><b>Two nodes below the middle</b>, an arrow each way and a loop each: the cell's stop.</span></p>
+        </div>
+        <p class="keys">Keys: Space start/stop · . one generation · , back · + − speed · ← → screens (or 1 3 4) · ↑ ↓ the world before, the next · J the next map · M menu · S look · N maps · 0 fit · drag or two fingers: move the window · wheel or two fingers: zoom · tap an arrow: its name</p>
+      </div>
       <!-- under Bounce Gas 3D: the rule's graph for a window of the cube-->
       <div id="graph-cube" data-rule-only="bounce3d" hidden>
         <p><b>Graph</b> <span lang="ja">(グラフ)</span>: the rule's graph for a window of the cube, or the whole cube of 8 (WINDOW in the menu); PLAIN lays the whole cube's graph flat.</p>
@@ -3848,7 +3878,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
       </div>
       <div id="rules-of-cells" data-rule-only="life bounce bounce3d critters wireworld">
         <p><b>Graph rules</b> <span lang="ja">(ルール)</span>: the rewriting rules of the graph to the left, each in three pictures on the same nodes; start walks through them.</p>
-        <div class="answers" data-answers="life bounce critters bounce3d" data-lines><p class="answer"><b class="q">What is a cell in the graph?</b> <span data-rule-only="life">A ring of eight nodes, its doors, one per neighbour.</span><span data-rule-only="bounce critters bounce3d" hidden>Three nodes: two corners and a middle.</span></p><p class="answer"><b class="q">How do cells talk?</b> <span data-rule-only="life">Along lines between facing doors.</span><span data-rule-only="bounce bounce3d" hidden>Through their blocks.</span><span data-rule-only="critters" hidden>Through their blocks, of two shapes.</span></p><p class="answer"><b class="q">What does one generation do?</b> <span data-rule-only="life">Ten steps of the graph.</span><span data-rule-only="bounce critters bounce3d" hidden>A step of the map.</span></p><p class="answer"><b class="q">What is the clock?</b> <span data-rule-only="life">The rim, open while a cell reads.</span><span data-rule-only="bounce critters bounce3d" hidden>The cross arrows: each leaves the corner whose block acts next.</span></p><p class="answer"><b>Families of rules:</b> <span data-rule-only="life">SEND, READ, DECIDE.</span><span data-rule-only="bounce" hidden>WHOLE BLOCKS; with walls or the open edge also CUT AT A SIDE, CORNER.</span><span data-rule-only="critters" hidden>EVEN BLOCKS, ODD BLOCKS; with walls or the open edge also THE EDGE.</span><span data-rule-only="bounce3d" hidden>NONE OR ONE, TWO PARTICLES, THREE PARTICLES, FOUR PARTICLES, FIVE TO EIGHT; with walls or the open edge also CUT BY ONE WALL, CUT BY TWO WALLS, CUT BY THREE WALLS.</span></p></div>
+        <div class="answers" data-answers="life bounce critters bounce3d wireworld" data-lines><p class="answer"><b class="q">What is a cell in the graph?</b> <span data-rule-only="life">A ring of eight nodes, its doors, one per neighbour.</span><span data-rule-only="bounce critters bounce3d" hidden>Three nodes: two corners and a middle.</span><span data-rule-only="wireworld" hidden>A ring of eight doors, one per neighbour.</span></p><p class="answer"><b class="q">How do cells talk?</b> <span data-rule-only="life wireworld">Along lines between facing doors.</span><span data-rule-only="bounce bounce3d" hidden>Through their blocks.</span><span data-rule-only="critters" hidden>Through their blocks, of two shapes.</span></p><p class="answer"><b class="q">What does one generation do?</b> <span data-rule-only="life wireworld">Ten steps of the graph.</span><span data-rule-only="bounce critters bounce3d" hidden>A step of the map.</span></p><p class="answer"><b class="q">What is the clock?</b> <span data-rule-only="life wireworld">The rim, open while a cell reads.</span><span data-rule-only="bounce critters bounce3d" hidden>The cross arrows: each leaves the corner whose block acts next.</span></p><p class="answer"><b>Families of rules:</b> <span data-rule-only="life wireworld">SEND, READ, DECIDE.</span><span data-rule-only="bounce" hidden>WHOLE BLOCKS; with walls or the open edge also CUT AT A SIDE, CORNER.</span><span data-rule-only="critters" hidden>EVEN BLOCKS, ODD BLOCKS; with walls or the open edge also THE EDGE.</span><span data-rule-only="bounce3d" hidden>NONE OR ONE, TWO PARTICLES, THREE PARTICLES, FOUR PARTICLES, FIVE TO EIGHT; with walls or the open edge also CUT BY ONE WALL, CUT BY TWO WALLS, CUT BY THREE WALLS.</span></p></div>
         <div class="marks" id="rules-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><line x1="3" y1="10" x2="27" y2="10" stroke-width="1" data-stroke="star"/></svg><span><b>A thin line</b> (CHANGE): an arrow kept.</span></p>
@@ -19384,8 +19414,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       // "change": the lines of the close-up alone)
       case "line": return { marks: "graph-line-marks", view: mode === "causal" || mode === "change" ? mode : own };
       case "wolfram": return null;  // (the mode shows no third screen of cells)
-      // (WIREWORLD: its marks are on its page Graph of the World Explanations, not in the menu)
-      case "wireworld": return null;
+      // (WIREWORLD: one view, GRAPH, also where the view kept is PLAIN, which it does not draw)
+      case "wireworld": return { marks: "graph-wire-marks", view: "graph" };
       default: throw new Error("graphLegend: no world " + world);
     }
   }
@@ -19445,9 +19475,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //     brings the group of time. Else "foot": at the foot of the picture at the left, the small map or
   //     the group of time at the right beside it.
   // The mode WOLFRAM has no third screen of cells: nothing. An unknown world throws.
-  // (WIREWORLD: no block of What this is in the menu, so no INFO: its page Graph of the World Explanations
-  // says it, opened by OPEN THE EXPLANATIONS)
-  const GRAPH_ABOUT = Object.freeze({ life: "organisms-life", bounce: "graph-blocks", critters: "graph-blocks", bounce3d: "graph-cube", line: "graph-line", wireworld: "" });
+  const GRAPH_ABOUT = Object.freeze({ life: "organisms-life", bounce: "graph-blocks", critters: "graph-blocks", bounce3d: "graph-cube", line: "graph-line", wireworld: "graph-wire" });
   const LINE_VIEWS = Object.freeze(["normal", "plain", "causal"]);
   /** @type {Logic["graphControls"]} */
   function graphControls(world, off, split, view = "normal") {
@@ -19458,7 +19486,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (!LINE_VIEWS.includes(view)) throw new Error("graphControls: no view " + view + " of 1D AUTOMATA's GRAPH");
       about = "line-about-" + view;
     }
-    return { worldKeys: world !== "life", about: off || !split || !about ? null : about, views: split ? "top" : "foot" };
+    return { worldKeys: world !== "life", about: off || !split ? null : about, views: split ? "top" : "foot" };
   }
 
   // Where the menu is scrolled so that a part's heading lies at its top, right under its header (the
