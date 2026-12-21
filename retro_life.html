@@ -678,7 +678,8 @@ body[data-gravity="1"][data-view="map"] #gravity-energy { display: block; }
 body[data-quantum="1"][data-view="map"] #quantum-read { display: block; }
 /* the world WAVES (app-waves.js): its cells on the map (#waves, a 2D canvas, bricks of whole pixels on the
    triangle grid, coloured by their height); under the card a line of plain text: the step and where a map
-   with an open edge stops (a tap reads a cell; its numbers in the hint). The camera stands still. */
+   with an open edge stops (a tap reads a cell; its numbers in the hint). The camera stands still unless zoomed
+   (steps 1x to 8x, jumps only; app-waves.js). */
 #waves { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; outline-offset: -4px; }
 #waves-read { position: absolute; left: 12px; top: 118px; display: none; margin: 0; pointer-events: none; max-width: min(420px, calc(100% - 24px)); box-sizing: border-box;
   padding: 3px 10px; background: var(--space); border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.35; white-space: pre-wrap; }
@@ -691,7 +692,16 @@ body[data-waves="1"][data-view="map"] #waves-read { display: block; }
   padding: 3px 10px; background: var(--space); border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.35; white-space: pre-wrap; }
 body[data-tokens="1"] #tokens-read { display: block; }
 /* (a phone: room for three lines always, so that the picture under it never moves when the words grow) */
-body:not([data-split="1"]) #tokens-read { min-height: calc(3 * 1.35em + 10px); width: min(420px, calc(100% - 24px)); }
+body:not([data-split="1"]) #tokens-read { width: min(420px, calc(100% - 24px)); }
+body:not([data-split="1"]) #tokens-words { min-height: calc(3 * 1.35em); }
+/* (first a fixed line, plain: TOKENS is a small world of its own, not a piece of the map; the words under it) */
+#tokens-read p { margin: 0; }
+#tokens-own { font-weight: 400; padding-bottom: 4px; margin-bottom: 4px !important; border-bottom: 1px solid var(--accent); }
+body:not([data-split="1"]) #tokens-own { font-size: 13px; }
+/* INFO on TOKENS (as GRAPH's): in the desktop's column only, under the card, the words under it */
+#tokens-info { position: absolute; display: none; min-height: 44px; padding: 4px 10px; }
+body[data-tokens="1"][data-split="1"] #tokens-info:not([hidden]) { display: block; top: 118px; left: calc(100% - var(--side) + 12px); }
+body[data-tokens="1"][data-split="1"] #tokens-read { top: 172px; }
 body[data-tokens="1"] :is(#organism-pick, #organism-ways, #organism-name, #organism-fate, #graph-legend, #graph-info, #organism-views) { display: none !important; }
 #wolfram-rules-name { font-size: 17px; margin: 0 auto 4px; }
 /* what the shapes and colours of a universe mean ("What this is" in the mode), and of the cube of
@@ -1591,7 +1601,7 @@ body[data-rpg] { overflow: hidden; }
 #alone-close { display: none; }
 body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
 body[data-alone="1"] :is(#bar, #hud, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
-  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #tokens-read, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
+  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #tokens-read, #tokens-info, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
 body[data-alone="1"] #rules[data-shown="1"] { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
 body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
@@ -1685,7 +1695,11 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <!-- TOKENS, the third screen of WAVES (app-wavetokens.js): the token automaton's small world, the chosen
          cell's places, the phase lamps and the table line that fired; the words of the small step, plain text -->
     <canvas id="waves-tokens" aria-label="TOKENS: the wave rule as tokens on a small world of 4 by 4 cells. The chosen cell's places, large: each way a track of rows A, B and C, the middle M and the sent places S; plus is orange and round, minus blue and square, error a block with an exclamation mark. Tap a cell of the small world to choose it."></canvas>
-    <p id="tokens-read" title="The whole step and the small step, what the clock called, and how many small steps changed nothing here" aria-live="off"></p>
+    <!-- (first a fixed line: what TOKENS is not, a piece of the map; then the words of the small step) -->
+    <div id="tokens-read" title="The whole step and the small step, what the clock called, and how many small steps changed nothing here" aria-live="off"><p id="tokens-own">A small world of its own, 4 x 4 cells, not the map: a cell of the map would need thousands of tokens on one way; here a way has room for 6.</p><p id="tokens-words"></p></div>
+    <!-- INFO on TOKENS: the menu at TOKENS' What this is, as GRAPH's INFO; in the desktop's column only
+         (logic.tokensInfo, app-wavetokens.js) -->
+    <button type="button" id="tokens-info" hidden title="Info: the menu's TOKENS tab at What this is" data-px="INFO"></button>
     <!-- stage 2 of the mode WOLFRAM: the two stored placings (a choice of two: a row) -->
     <div id="universe-placings" class="row" role="group" aria-label="How the universe is laid out">
       <button type="button" data-layout="flat" aria-pressed="false" title="The places worked out on a plane: a drag moves it, two fingers zoom and turn it, the wheel zooms at the pointer, [ and ] turn it" data-px="FLAT"></button>
@@ -2970,8 +2984,8 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         </div>
         <div class="book-page">
           <div class="group" data-px="THE MAP"></div>
-          <p><b>The map</b> is the first of the two screens of WAVES; the other is TOKENS. Its colours are the developer's choice for this world alone, the same in every look: orange above zero, blue below, the look's ground at zero, so that still water is empty. On a map with sources, World (HOW IT IS DRAWN) offers <b>BRIGHTNESS</b>: the squares of the height added up over the swings the map states, orange where waves meet in step, the ground where they cancel.</p>
-          <p><b>A tap on a cell</b> reads it: its six numbers by the way they travel, and its height. Start, one step, back, RESTART, slower and faster as in every world; one step is one step of the rule.</p>
+          <p><b>The map</b> is the first of the two screens of WAVES; the other is TOKENS, a small world of its own, not a piece of this map. Its colours are the developer's choice for this world alone, the same in every look: orange above zero, blue below, the look's ground at zero, so that still water is empty. On a map with sources, World (HOW IT IS DRAWN) offers <b>BRIGHTNESS</b>: the squares of the height added up over the swings the map states, orange where waves meet in step, the ground where they cancel.</p>
+          <p><b>A tap on a cell</b> reads it: its six numbers by the way they travel, and its height. The wheel or two fingers <b>zoom</b> by steps, 1x, 2x, 4x and 8x, at once (nothing glides); a drag moves the zoomed map, never out of sight, and the key 0 or a double tap shows it whole. Start, one step, back, RESTART, slower and faster as in every world; one step is one step of the rule.</p>
           <p><b>Not in this world</b>, and why: drawing with a finger and the plus (each map is a set-up measured beforehand), RANDOM and CLEAR (no cells to fill), the sizes and the edge (each map brings its own), the second screen and GRAPH RULES, big maps, the Lexicon and the lessons. Your world of cells waits untouched: a rule of cells in World brings it back.</p>
           <p>The pages after this one: the rule read as code, the same rule as tokens, the six maps measured, the real waves it imitates, and how it differs from an ordinary wave simulation and from Life.</p>
         </div>
@@ -3023,7 +3037,8 @@ the picture: q of every cell, its height</pre>
           <p>In the <b>token automaton</b> a cell is a board of <b>places</b>, each holding nothing, plus, minus or the mark "error". A <b>small step</b> changes small groups of places by a <b>lookup table</b>, before and after: nothing is added or divided. A clock outside the places calls 89 small steps in a fixed order, the phases above and two checks; together they are one <b>whole step</b>, and after it the tokens equal the number rule exactly.</p>
           <p><b>When a number does not fit.</b> A way has room for only so many tokens (6 in the small world of TOKENS). A number that needs more becomes the mark <b>"error"</b>: the automaton never makes a wrong number. The small wave of TOKENS fits for 60 whole steps; in the 61st the mark appears.</p>
           <p><b>Back.</b> The move only swaps, so it undoes itself, and the scatter undoes itself; so the same tables, the clock starting at move, run the world back to its start, place for place.</p>
-          <p>Drawing the map's clean wave as tokens would take far too long, so the map is computed with numbers. The rule's own page "The wave rule as tokens" (on this game's public site) shows a coarser wave computed ahead by the token automaton.</p>
+          <p><b>Why the map is computed with numbers.</b> A number on a way is that many tokens in a row, so a way needs room for the largest number it will hold. A cell has 26 places for each token of room (6 of room: 156 places), and a whole step 8 small steps and 13.5 more for each token of room, halves rounded up (6 of room: 89). The drop of the map starts at 16,384 on a way: one of its cells would need 425,984 places, and a whole step 221,192 small steps. Writing how many tokens a place holds instead would be the number rule again: the automaton never counts.</p>
+          <p>The rule's own page "The wave rule as tokens" (on this game's public site) shows a coarser wave computed ahead by the token automaton.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="waves" data-title="The six maps, measured">
@@ -3094,11 +3109,13 @@ the picture: q of every cell, its height</pre>
           <div class="group" data-px="WAVES"></div>
           <div class="title" data-px="TOKENS"></div>
           <p><b>First, its limits.</b> The clock of the token automaton lies outside its places: one counter and a fixed list of small steps, like a caller at a dance. The small world is 4 by 4 cells with room for numbers up to 6; after that the mark "error" appears, never a wrong number. The map of WAVES is computed with numbers, not tokens.</p>
-          <p><b>What it is.</b> The same wave rule as the map, as a cellular automaton of tokens with no arithmetic (the page "The same rule as tokens" says how). A whole step is 89 small steps; at every whole step the tokens equal the number rule.</p>
+          <p><b>A small world of its own, not a piece of the map.</b> TOKENS is 4 by 4 cells with two starts of its own (a small wave, and a number that does not fit); the map chosen does not change it, and stepping the map does not step it. Only the rule is shared.</p>
+          <p><b>Why not a piece of the map.</b> A way of a cell holds as many tokens as its number, in a row. The drop of the map starts at 16,384 on a way: one of its cells would need 425,984 places and a whole step 221,192 small steps. Here a way has room for 6: a cell has 156 places and a whole step 89 small steps.</p>
+          <p><b>What it is.</b> The same wave rule as the map, as a cellular automaton of tokens with no arithmetic (the page "The same rule as tokens" says how). A whole step is 89 small steps; at every whole step the tokens equal the number rule, which a test holds.</p>
         </div>
         <div class="book-page">
           <div class="group" data-px="THE SCREEN"></div>
-          <p><b>Large</b>, the chosen cell's places: for each way a track of rows A, B and C, then the middle M and the sent places S; a place changed in this small step framed. Above them the eight phase lamps, the one of this small step lit; under them the table line that fired. <b>Smaller</b>, the small world: a tap chooses a cell.</p>
+          <p><b>The chosen cell, drawn large</b>: for each way a track of rows A, B and C, then the middle M and the sent places S; a place changed in this small step framed inside its own square. Above them the eight phase lamps, the one of this small step lit; under them the table line that fired. <b>Smaller</b>, the small world: a tap chooses a cell.</p>
           <p><b>STEP</b> goes to the next small step that changes the chosen cell; <b>WHOLE STEP</b> (in the menu) to the end of the whole step; <b>BACK</b> to the step shown before. <b>DIRECTION</b>: BACKWARD runs the world back by the same tables, the clock starting at move. <b>START</b>: a small wave, or a number that does not fit, to see "error".</p>
         </div>
       </article>
@@ -3783,7 +3800,7 @@ the picture: q of every cell, its height</pre>
         <p class="note world-says" data-rule-only="wolfram" hidden><b>Wolfram universes</b>: runs of a Wolfram model's rules that grow their own space, computed ahead and played back, read only. Your world of cells waits untouched: a rule of cells brings it back.</p>
         <p class="note world-says" data-rule-only="gravity" hidden><b>Gravity</b>: bodies in space pulling each other by Newton's law, a star and a planet, two stars, a planet with its moon or three stars; each a point with a mass, drawn as a patch of cells. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_gravity" target="_blank" rel="noopener noreferrer">Pixel Gravity</a>, planets, stars and galaxies (in a tab of its own).</p>
         <p class="note world-says" data-rule-only="quantum" hidden><b>Quantum</b>: one electron on a line, its wave moved by Schroedinger's equation, drawn as columns of cells: where the wave is high, the electron is likely to be found. Tap a column to look for it there. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_quantum" target="_blank" rel="noopener noreferrer">Pixel Quantum</a>, with its learning page (in a tab of its own).</p>
-        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Its limits: the wave is light-like, not light (one height a place), and not quantum; its rule's sign and its dividing by three were put in by hand. Whole numbers add a rounding noise that never fades, and an open edge sends part of a wave back, so a map with one stops at a stated step. TOKENS, the screen to the right, plays the same rule as tokens on a small world. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
+        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Its limits: the wave is light-like, not light (one height a place), and not quantum; its rule's sign and its dividing by three were put in by hand. Whole numbers add a rounding noise that never fades, and an open edge sends part of a wave back, so a map with one stops at a stated step. TOKENS, the screen to the right, plays the same rule as tokens on a small world of its own, not a piece of the map. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
       </div>
       <!-- 1D AUTOMATA on a phone held upright: the map's sentence, which left the phone's map ("The text
            belongs in the menu or so for the mobile view"), and SHOW ALL / NEWEST, whose button the
@@ -4192,7 +4209,7 @@ the picture: q of every cell, its height</pre>
       </div>
       <!-- the world WAVES (level 5): its map, its marks, its keys -->
       <div id="waves-about" data-rule-only="waves" hidden>
-        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to read it.</p>
+        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to read it; the wheel or two fingers zoom (1x to 8x), a drag moves the zoomed map, 0 or a double tap shows it whole. TOKENS, the screen to the right, is a small world of its own, not a piece of this map; only the rule is shared.</p>
         <div class="marks" id="waves-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line" data-needs="wave"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M1 6H5V14H1ZM5 6H9V14H5Z" data-fill="wavesMinus"/><path d="M21 6H25V14H21ZM25 6H29V14H25Z" data-fill="wavesPlus"/></svg><span><b>The height</b>: blue below zero, orange above; still water is the ground.</span></p>
@@ -4200,7 +4217,7 @@ the picture: q of every cell, its height</pre>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 8H27V12H3Z" data-fill="rock"/></svg><span><b>A mirror</b>: sends every number back, its sign changed.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesPlus"/><path d="M9 4H21V5H9ZM9 15H21V16H9ZM9 5H10V15H9ZM20 5H21V15H20Z" data-fill="star"/></svg><span><b>A tap on a cell</b>: framed; the hint gives its six numbers and height.</span></p>
         </div>
-        <p class="keys">Keys: Space start/stop · . one step · , back · Backspace the start · + − speed · ↑ ↓ the world before, the next · J the next map · M menu · S look · N maps</p>
+        <p class="keys">Keys: Space start/stop · . one step · , back · Backspace the start · + − speed · 0 the whole map · ↑ ↓ the world before, the next · J the next map · M menu · S look · N maps</p>
       </div>
       </div>
     </section>
@@ -4277,15 +4294,15 @@ the picture: q of every cell, its height</pre>
       <div id="organisms-about-says">
       <!-- under WAVES the third screen is TOKENS, the token automaton's small world (app-wavetokens.js) -->
       <div id="tokens-about" data-rule-only="waves" hidden>
-        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: the map's wave rule as a cellular automaton of tokens on places, no arithmetic. Its limits first: the clock lies outside the places, a counter that calls the phases in a fixed order; the small world is 4 by 4 cells with room for numbers up to 6, after which the mark "error" appears, never a wrong number; the map is computed with numbers, not tokens.</p>
-        <p>Large, the framed cell: for each way a track of rows A, B and C, then the middle M and the sent places S. Row A holds what came in, and after the move what goes out. Lookup tables do the rest; at every whole step the tokens equal the map's number rule.</p>
+        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: <b>a small world of its own</b>, 4 by 4 cells with two starts of its own, <b>not a piece of the map</b>; the map chosen does not change it. Only the rule is shared: the map's wave rule as a cellular automaton of tokens on places, no arithmetic. Why not the map: a number on a way is that many tokens in a row, and the map's numbers run to thousands; here a way has room for 6. Its limits: the clock lies outside the places, a counter that calls the phases in a fixed order; a number above 6 becomes the mark "error", never a wrong number; the map is computed with numbers, not tokens.</p>
+        <p>The chosen cell, drawn large: for each way a track of rows A, B and C, then the middle M and the sent places S. Row A holds what came in, and after the move what goes out. Lookup tables do the rest; at every whole step the tokens equal the map's number rule.</p>
         <div class="marks" id="tokens-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V7H11ZM11 13H19V14H11ZM11 7H12V13H11ZM18 7H19V13H18Z" data-fill="link"/></svg><span><b>An empty place</b>: a hollow square.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="10" r="4.5" data-fill="wavesPlus"/><path d="M12.5 9.4H17.5V10.6H12.5ZM14.4 7.5H15.6V12.5H14.4Z" data-fill="space"/></svg><span><b>Plus</b>: a round token with a plus, orange.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesMinus"/><path d="M12.5 9.4H17.5V10.6H12.5Z" data-fill="space"/></svg><span><b>Minus</b>: a square token with a minus, blue.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="star"/><path d="M14.3 7.2H15.7V11H14.3ZM14.3 11.8H15.7V13H14.3Z" data-fill="space"/></svg><span><b>The mark "error"</b>: a full block with "!": a number did not fit.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M9 4H21V6H9ZM9 14H21V16H9ZM9 6H11V14H9ZM19 6H21V14H19Z" data-fill="born"/><circle cx="15" cy="10" r="3.2" data-fill="wavesPlus"/></svg><span><b>A frame</b>: a place changed in this small step.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M9 4H21V6H9ZM9 14H21V16H9ZM9 6H11V14H9ZM19 6H21V14H19Z" data-fill="born"/><circle cx="15" cy="10" r="3.2" data-fill="wavesPlus"/></svg><span><b>A frame</b> inside a place: it changed in this small step.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="9" cy="10" r="4" data-fill="born" stroke-width="1" data-stroke="star"/><circle cx="21" cy="10" r="4" fill="none" stroke-width="1" data-stroke="rock"/></svg><span><b>The phase lamps</b>: copy, flip, cancel, merge, leftover, spread, cancel, move; the one of this small step lit.</span></p>
         </div>
         <p class="keys">Keys: . the next small step that changes the framed cell · , back · Backspace the start · Space start/stop · + − speed · ↑ ↓ the cell before, the next · J the next start · ← the map · M menu</p>
@@ -23096,6 +23113,108 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return column >= 0 && column < columns ? { row, column } : null;
   }
 
+  // ---- the zoom (the developer, 2026-12-21: "is it possible to add zoom in the wave view?")
+  //
+  // Fixed steps 1x, 2x, 4x and 8x that jump at once (no animation, no easing: motion sickness), about the
+  // point under the wheel or the two fingers' middle. The camera is the zoom and the point of the picture
+  // at the room's middle, as shares of the picture (0 to 1 across and down), so that a new size of the
+  // window keeps what is seen. A drag moves the zoomed picture; the picture can never be dragged out of
+  // sight: where it is larger than the room it always covers all of the room (no ground beside the map),
+  // where it is smaller it lies in the room's middle (held more tightly than logic.pictureKept asks). At 1x
+  // the picture is the whole map, as before. The room: { left, top, wide, high }, pixels of the canvas.
+
+  /** @type {Logic["WAVES_ZOOMS"]} */
+  const WAVES_ZOOMS = Object.freeze([1, 2, 4, 8]);
+  /** @type {Logic["WAVES_WHOLE"]} */
+  const WAVES_WHOLE = Object.freeze({ zoom: 1, x: 0.5, y: 0.5 });
+  // The next zoom up (`by` > 0) or down, held to the steps.
+  /** @type {Logic["wavesZoomNext"]} */
+  function wavesZoomNext(zoom, by) {
+    const at = WAVES_ZOOMS.indexOf(zoom);
+    if (at < 0) throw new Error("wavesZoomNext: no zoom " + zoom);
+    return WAVES_ZOOMS[Math.max(0, Math.min(WAVES_ZOOMS.length - 1, at + Math.sign(by)))];
+  }
+  // The share of the picture at the room's middle that one direction allows: the middle where the picture
+  // is not larger than the room, else held so that the picture covers all of the room.
+  /** @param {number} middle @param {number} side @param {number} extent */
+  const keptShare = (middle, side, extent) => {
+    if (extent <= side) return 0.5;
+    const least = side / 2 / extent;
+    return Math.max(least, Math.min(1 - least, middle));
+  };
+  // The camera held in sight (its shares as keptShare allows).
+  /** @param {WavesCamera} camera @param {{ width: number, height: number }} size @param {WavesRoom} room @returns {WavesCamera} */
+  const keptCamera = (camera, size, room) => ({ zoom: camera.zoom, x: keptShare(camera.x, room.wide, size.width), y: keptShare(camera.y, room.high, size.height) });
+  // Where the picture lies at a camera: the width of a brick (`w`, the brick at 1x, times the zoom), the
+  // picture's size and its top left corner in whole pixels of the canvas.
+  /** @type {Logic["wavesPlace"]} */
+  function wavesPlace(camera, w, rows, columns, room) {
+    const brick = w * camera.zoom;
+    const size = wavesSize(brick, rows, columns);
+    const kept = keptCamera(camera, size, room);
+    /** @param {number} start @param {number} side @param {number} extent @param {number} share */
+    const axis = (start, side, extent, share) => (extent <= side ? start + Math.floor((side - extent) / 2) : Math.round(start + side / 2 - share * extent));
+    return { brick, size, left: axis(room.left, room.wide, size.width, kept.x), top: axis(room.top, room.high, size.height, kept.y) };
+  }
+  // A drag of (dx, dy) pixels of the canvas: the picture follows the finger as far as it stays in sight.
+  /** @type {Logic["wavesDragged"]} */
+  function wavesDragged(camera, dx, dy, w, rows, columns, room) {
+    const size = wavesSize(w * camera.zoom, rows, columns);
+    return keptCamera({ zoom: camera.zoom, x: camera.x - dx / size.width, y: camera.y - dy / size.height }, size, room);
+  }
+  // One zoom step up or down about a point of the canvas: the place of the picture under it stays under it
+  // (held in sight after).
+  /** @type {Logic["wavesZoomAbout"]} */
+  function wavesZoomAbout(camera, by, point, w, rows, columns, room) {
+    const zoom = wavesZoomNext(camera.zoom, by);
+    if (zoom === camera.zoom) return camera;
+    const now = wavesPlace(camera, w, rows, columns, room);
+    const u = Math.max(0, Math.min(1, (point.x - now.left) / now.size.width));
+    const v = Math.max(0, Math.min(1, (point.y - now.top) / now.size.height));
+    const size = wavesSize(w * zoom, rows, columns);
+    const left = point.x - u * size.width, top = point.y - v * size.height;
+    return keptCamera({ zoom, x: (room.left + room.wide / 2 - left) / size.width, y: (room.top + room.high / 2 - top) / size.height }, size, room);
+  }
+  // The rows and columns of bricks a picture shows in the room (from r0 up to r1, c0 up to c1, not
+  // including the ends), a brick beyond each side: only those are drawn, so that 8x draws as fast as 1x.
+  /** @type {Logic["wavesSeen"]} */
+  function wavesSeen(place, rows, columns, room) {
+    const high = place.brick * ROW_HEIGHT;
+    return {
+      r0: Math.max(0, Math.floor((room.top - place.top) / high) - 1),
+      r1: Math.min(rows, Math.ceil((room.top + room.high - place.top) / high) + 1),
+      c0: Math.max(0, Math.floor((room.left - place.left) / place.brick) - 1),
+      c1: Math.min(columns, Math.ceil((room.left + room.wide - place.left) / place.brick) + 1),
+    };
+  }
+  // The frame round a tapped cell: on the brick's own edge, inside it (a line `line` pixels wide), so that
+  // it frames that one brick and no neighbour. A stroke's rectangle (its line runs on the rectangle's edge).
+  /** @type {Logic["wavesTapFrame"]} */
+  function wavesTapFrame(x, y, w, h, line) {
+    const width = Math.max(1, Math.min(line, Math.floor(w / 4)));
+    return { x: x + width / 2, y: y + width / 2, w: w - width, h: h - width, line: width };
+  }
+  // The wheel: one zoom step a notch. The steps of the wheel are added up until they make a notch (a
+  // touchpad sends many small ones), and after a step the wheel rests a moment, so that one swipe of a
+  // touchpad is one step, not the way from 1x to 8x. `held`: { sum, at, stepped } (milliseconds); `by`: +1
+  // in (the wheel turned away, deltaY below zero), -1 out, 0 none.
+  const WAVES_NOTCH = 50;
+  const WAVES_WHEEL_REST = 250;
+  /** @type {Logic["wavesWheel"]} */
+  function wavesWheel(held, deltaY, now) {
+    if (now - held.stepped < WAVES_WHEEL_REST) return { held: { sum: 0, at: now, stepped: held.stepped }, by: 0 };
+    const sum = (now - held.at > 400 ? 0 : held.sum) + deltaY;
+    if (Math.abs(sum) < WAVES_NOTCH) return { held: { sum, at: now, stepped: held.stepped }, by: 0 };
+    return { held: { sum: 0, at: now, stepped: now }, by: sum < 0 ? 1 : -1 };
+  }
+  // Two fingers: a step in when they are half as far apart again as when the last step was taken, a step
+  // out at two thirds of it; else none.
+  /** @type {Logic["wavesPinch"]} */
+  const wavesPinch = (spreadFrom, spreadNow) => (!(spreadFrom > 0) ? 0 : spreadNow >= spreadFrom * 1.5 ? 1 : spreadNow <= spreadFrom / 1.5 ? -1 : 0);
+  // A double tap: a second tap within 350 ms of the first, as near as `near` pixels.
+  /** @type {Logic["wavesDoubleTap"]} */
+  const wavesDoubleTap = (last, tap, near) => last !== null && tap.t - last.t <= 350 && Math.hypot(tap.x - last.x, tap.y - last.y) <= near;
+
   // ---- colours (the developer, 2026-12-21: "the main thing is to easily understand what is happening in
   // the simulation"; the wave page's own two colours, in every look)
   //
@@ -23179,7 +23298,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["wavesNot"]} */
   function wavesNot(what) {
     switch (what) {
-      case "add": return "WAVES: nothing is drawn or added in this version: a map is a set-up measured beforehand, and its words hold only for it. A tap on the picture reads a cell's six numbers. The panel of the maps has other set-ups.";
+      case "add": return "WAVES: nothing is drawn or added in this version: a map is a set-up measured beforehand, and its words hold only for it. A tap on the picture reads a cell's six numbers; the wheel or two fingers zoom, and a drag then moves the picture. The panel of the maps has other set-ups.";
       case "cells": return "WAVES has no cells to fill or clear: each map is a set-up of water, mirrors and sources. The panel of the maps has other set-ups.";
       case "edge": return "WAVES: each map brings its own edge (it wraps round, or it is open and the map stops at a stated step).";
       default: throw new Error("wavesNot: no " + what);
@@ -23336,6 +23455,44 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return null;
   }
 
+  // Where every place of the board lies, from the board's corner, at a place size u: the tracks (for each
+  // way 3 x capacity places, rows A, B and C a gap apart), the middle (2 x capacity boxes of three places
+  // one under the other) and the sent places (one under each box). Places are u apart: each a square of
+  // u - 1 pixels, a pixel between two.
+  /** @type {Logic["tokensPlaces"]} */
+  function tokensPlaces(board, u, capacity, ways) {
+    const xOf = (/** @type {number} */ p) => board.label + p * u + (p >= capacity ? board.gap : 0) + (p >= 2 * capacity ? board.gap : 0);
+    /** @type {{ x: number, y: number }[][]} */
+    const tracks = [];
+    for (let w = 0; w < ways; w++) tracks.push(Array.from({ length: 3 * capacity }, (_value, p) => ({ x: xOf(p), y: board.head + w * board.row })));
+    /** @type {{ x: number, y: number }[]} */
+    const middle = [];
+    /** @type {{ x: number, y: number }[]} */
+    const sent = [];
+    for (let box = 0; box < 2 * capacity; box++) {
+      const x = xOf(0) + box * (u + Math.ceil(u / 2));
+      for (let i = 0; i < 3; i++) middle.push({ x, y: board.boxes + i * u });
+      sent.push({ x, y: board.boxes + 3 * u + board.gap });
+    }
+    return { tracks, middle, sent };
+  }
+  // One place at (x, y), u pixels apart: its square (u - 1 pixels) and the box its token is drawn in. A
+  // place changed in this small step is framed inside its own square, a thick outline in the colour of a
+  // mark, the token a little smaller inside it: so that two framed places side by side or one under the
+  // other never run into each other (the developer, 2026-12-21).
+  /** @type {Logic["tokensPlaceBox"]} */
+  function tokensPlaceBox(x, y, u, changed) {
+    const inner = u - 1;
+    if (!changed) return { frame: null, x, y, size: inner };
+    const t = Math.max(1, Math.floor(u / 7));
+    const inset = t + Math.max(1, Math.floor(u / 12));
+    return { frame: { x, y, size: inner, t }, x: x + inset, y: y + inset, size: Math.max(1, inner - 2 * inset) };
+  }
+  // INFO on TOKENS: the menu at TOKENS' What this is, in the desktop's column only (where the screen is
+  // split; a tablet and a phone reach it through the menu), as GRAPH's INFO.
+  /** @type {Logic["tokensInfo"]} */
+  const tokensInfo = (split) => (split ? "tokens-about" : null);
+
   // The middle of a cell of the small world in the picture.
   /** @type {Logic["tokensCellCentre"]} */
   function tokensCellCentre(world, cell, columns) {
@@ -23412,10 +23569,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ". The automaton never makes a wrong number: from here it is marked. RESTART or another start in the menu begin again; BACK goes back.";
 
   // What TOKENS says once, when it is first shown: its limits first.
-  const TOKENS_HINT = "Tokens: the wave rule as a cellular automaton of tokens, no arithmetic, on a small world of 4 by 4 cells. Its clock lies outside the places: a counter calls the phases in a fixed order. A number larger than 6 does not fit and is marked \"error\", never wrong. The map is computed with numbers, not tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it.";
+  const TOKENS_HINT = "Tokens: the wave rule as a cellular automaton of tokens, no arithmetic, on a small world of its own, 4 by 4 cells, not a piece of the map. Its clock lies outside the places: a counter calls the phases in a fixed order. A number larger than 6 does not fit and is marked \"error\", never wrong. The map is computed with numbers, not tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it.";
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
-    wavesBrick, wavesSize, wavesRowTop, wavesCellAt, wavesShare, wavesBrightFull, wavesMix, WAVES_SHOWN, wavesShownOn,
+    wavesBrick, wavesSize, wavesRowTop, wavesCellAt, WAVES_ZOOMS, WAVES_WHOLE, wavesZoomNext, wavesPlace, wavesDragged, wavesZoomAbout,
+    wavesSeen, wavesTapFrame, wavesWheel, wavesPinch, wavesDoubleTap, tokensPlaces, tokensPlaceBox, tokensInfo, wavesShare, wavesBrightFull, wavesMix, WAVES_SHOWN, wavesShownOn,
     wavesLegend, wavesLegendItems, wavesCardWords, wavesReadWords, wavesCellWords, wavesStopWords, WAVES_REPLAY_WORDS, wavesNot,
     TOKENS_STARTS, TOKENS_WAYS, TOKENS_PHASES, tokensPhase, tokensAfter, tokensDirection, tokensKept, tokensBackOf, TOKENS_KEPT_MOST,
     tokensCellAfter, tokensLayout, tokensCellCentre, tokensCellAt, TOKENS_PHASE_WORDS, tokensClockWords, tokensCardWords, tokensCellWords,
@@ -45307,10 +45465,12 @@ window.RetroLife.app.quantum = function (ctx) {
 // Every cell is drawn as a brick of whole pixels, every odd row shifted by half a brick (the triangle grid),
 // its colour the height: warm orange above zero, blue below, the look's ground at zero (still water is
 // empty); mirrors in the rocks' grey. On a map with sources, BRIGHTNESS (World, HOW IT IS DRAWN) draws the
-// squares of the height added up instead, from the ground to the orange. The camera stands still, nothing
-// zooms. A plain-text line under the card says the step and where a map with an open edge stops. A tap
-// reads a cell: its six numbers and its height, in the hint. Nothing is drawn by a finger and nothing is
-// added in this version (the plus says why).
+// squares of the height added up instead, from the ground to the orange. The camera stands still unless
+// zoomed: the wheel and two fingers zoom by steps (1x, 2x, 4x, 8x, jumps only), a drag moves the zoomed
+// picture, never out of sight, the key 0 and a double tap give the whole map back. A plain-text line
+// under the card says the step and where a map with an open edge stops. A tap reads a cell at every zoom:
+// its six numbers and its height, in the hint, its brick framed. Nothing is drawn by a finger and nothing
+// is added in this version (the plus says why).
 //
 // A section of the page (see app.js): window.RetroLife.app.waves(ctx) makes its functions and returns the
 // ones other sections call; `init` binds its events once all sections exist.
@@ -45330,6 +45490,8 @@ window.RetroLife.app.waves = function (ctx) {
   let shown = "wave";
   /** @type {{ row: number, column: number } | null} the cell a tap read last (framed), on this map */
   let tapped = null;
+  /** @type {WavesCamera} the zoom and what lies at the room's middle (logic.wavesPlace) */
+  let camera = logic.WAVES_WHOLE;
   // what the tap said last (for the page check)
   let told = "";
   /** @type {string | null} the screen of the world of cells the world was entered from */
@@ -45368,13 +45530,14 @@ window.RetroLife.app.waves = function (ctx) {
     else if (state.quantum) from = ctx.leaveQuantum() ?? "map";
     else if (!state.waves && state.view === "rules") ctx.leaveRules();  // (the walk of the world's rules stops)
     if (!state.waves) viewBefore = from;
-    if (!state.waves || state.waves.key !== chosen) tapped = null;
+    // (another map, or a map chosen in the panel: the whole map again, no cell framed)
+    if (!state.waves || state.waves.key !== chosen || fromStart) {
+      tapped = null;
+      camera = logic.WAVES_WHOLE;
+    }
     state.waves = { key: chosen };
     lastKey = chosen;
-    if (fromStart) {
-      engine.reset(runOf(chosen));
-      tapped = null;
-    }
+    if (fromStart) engine.reset(runOf(chosen));
     document.body.dataset.waves = "1";
     // (its one screen, the map)
     if (state.view !== "map") ctx.setView("map");
@@ -45500,8 +45663,9 @@ window.RetroLife.app.waves = function (ctx) {
 
   // ---- the picture
 
-  // The size of the canvas, the width of a brick and where the picture lies (pixels of the canvas): in
-  // the room between the card and its line above and the group of time and the bar below.
+  // The size of the canvas, the room of the picture (between the card and its line above and the group of
+  // time and the bar below), the width of a brick at 1x and where the picture lies at the camera (pixels of
+  // the canvas; logic.wavesPlace: at 1x the whole map in the room's middle).
   function frameNow() {
     const ratio = window.devicePixelRatio || 1;
     const box = canvas.getBoundingClientRect();
@@ -45510,15 +45674,54 @@ window.RetroLife.app.waves = function (ctx) {
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     const run = /** @type {WavesRun} */ (runNow());
-    const boxes = ["hud", "waves-read", "time", "bar"].map((id) => $(id).getBoundingClientRect());
-    const room = logic.quantumRoom(box, boxes);
-    const roomTop = Math.round(room.top * ratio);
-    const roomHigh = Math.max(1, Math.round((room.bottom - room.top) * ratio));
+    // (up and down of the worlds too: on a phone they stand above the group of time, at the right)
+    const boxes = ["hud", "waves-read", "time", "world-steps", "bar"].map((id) => $(id).getBoundingClientRect());
+    const free = logic.quantumRoom(box, boxes);
+    const roomTop = Math.round(free.top * ratio);
+    const roomHigh = Math.max(1, Math.min(height - roomTop, Math.round((free.bottom - free.top) * ratio)));
+    /** @type {WavesRoom} */
+    const room = { left: 0, top: roomTop, wide: width, high: roomHigh };
     const w = logic.wavesBrick(Math.floor(width * 0.98), roomHigh, run.rows, run.columns);
-    const size = logic.wavesSize(w, run.rows, run.columns);
-    const left = Math.floor((width - size.width) / 2);
-    const top = roomTop + Math.max(0, Math.floor((roomHigh - size.height) / 2));
-    return { ratio, width, height, w, left, top, size };
+    const place = logic.wavesPlace(camera, w, run.rows, run.columns, room);
+    return { ratio, width, height, w, room, place, rows: run.rows, columns: run.columns };
+  }
+
+  // ---- the zoom: 1x, 2x, 4x, 8x, jumps only (logic.wavesZoomAbout); a drag moves the zoomed picture, never
+  // out of sight (logic.wavesDragged); the key 0 and a double tap give the whole map back. A new map chosen
+  // starts at the whole map; RESTART keeps the zoom.
+
+  /** @param {number} by @param {number} clientX @param {number} clientY a point of the page */
+  function zoomAt(by, clientX, clientY) {
+    if (!wavesOn() || state.view !== "map") return;
+    const f = frameNow();
+    const box = canvas.getBoundingClientRect();
+    const point = { x: (clientX - box.left) * f.ratio, y: (clientY - box.top) * f.ratio };
+    const next = logic.wavesZoomAbout(camera, by, point, f.w, f.rows, f.columns, f.room);
+    if (next === camera) return;
+    camera = next;
+    requestDraw();
+  }
+
+  /** @type {WavesPart["wavesZoom"]} */
+  function wavesZoom(by, clientX, clientY) {
+    const box = canvas.getBoundingClientRect();
+    zoomAt(by, clientX ?? box.left + box.width / 2, clientY ?? box.top + box.height / 2);
+    return camera.zoom;
+  }
+
+  /** @type {WavesPart["wavesShowAll"]} */
+  function wavesShowAll() {
+    if (camera === logic.WAVES_WHOLE) return;
+    camera = logic.WAVES_WHOLE;
+    requestDraw();
+  }
+
+  /** @param {number} dx @param {number} dy pixels of the page */
+  function dragBy(dx, dy) {
+    if (camera.zoom === 1) return;
+    const f = frameNow();
+    camera = logic.wavesDragged(camera, dx * f.ratio, dy * f.ratio, f.w, f.rows, f.columns, f.room);
+    requestDraw();
   }
 
   // the colours of the look as pixels of an image (little-endian: alpha, blue, green, red)
@@ -45540,7 +45743,7 @@ window.RetroLife.app.waves = function (ctx) {
     paints = { key, plus: ramp(theme.wavesPlus, true), minus: ramp(theme.wavesMinus, true), bright: ramp(theme.wavesPlus, false), ground: pixelOf(ground), wall: pixelOf(render.rgbOf(theme.rock)) };
     return paints;
   }
-  /** @type {{ w: number, image: ImageData, pixels: Uint32Array } | null} */
+  /** @type {{ wide: number, high: number, image: ImageData, pixels: Uint32Array } | null} the room's image */
   let picture = null;
 
   /** @type {WavesPart["drawWaves"]} */
@@ -45551,17 +45754,21 @@ window.RetroLife.app.waves = function (ctx) {
     const theme = renderer.theme();
     const paint = paintsOf(theme);
     const f = frameNow();
+    const room = f.room;
+    const at = f.place;
+    const bw = at.brick;
     const c = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.fillStyle = theme.space;
     c.fillRect(0, 0, f.width, f.height);
-    if (!picture || picture.w !== f.w) {
-      const image = c.createImageData(f.size.width, f.size.height);
-      picture = { w: f.w, image, pixels: new Uint32Array(image.data.buffer) };
+    // (an image of the room's size: the bricks seen in it, at every zoom)
+    if (!picture || picture.wide !== room.wide || picture.high !== room.high) {
+      const image = c.createImageData(room.wide, room.high);
+      picture = { wide: room.wide, high: room.high, image, pixels: new Uint32Array(image.data.buffer) };
     }
     const px = picture.pixels;
-    const wide = f.size.width;
-    const half = f.w / 2;
+    const wide = room.wide;
+    const half = bw / 2;
     const what = shownNow();
     // the colour of every cell: its height (or its brightness), a mirror the rocks
     const colours = new Uint32Array(run.n);
@@ -45583,35 +45790,48 @@ window.RetroLife.app.waves = function (ctx) {
         colours[i] = v >= 0 ? paint.plus[k] : paint.minus[k];
       }
     }
-    // the bricks: the first line of pixels of a row painted cell by cell, the row's other lines copied
-    for (let r = 0; r < run.rows; r++) {
-      const y0 = logic.wavesRowTop(r, f.w);
-      const y1 = logic.wavesRowTop(r + 1, f.w);
+    // the bricks seen (logic.wavesSeen: only those, so that 8x draws as fast as 1x): the first line of pixels
+    // of a row painted cell by cell, the row's other lines copied
+    px.fill(paint.ground);
+    const seen = logic.wavesSeen(at, run.rows, run.columns, room);
+    for (let r = seen.r0; r < seen.r1; r++) {
+      const y0 = Math.max(0, at.top + logic.wavesRowTop(r, bw) - room.top);
+      const y1 = Math.min(room.high, at.top + logic.wavesRowTop(r + 1, bw) - room.top);
+      if (y1 <= y0) continue;
       const line = y0 * wide;
-      const shift = (r & 1) * half;
-      px.fill(paint.ground, line, line + wide);
-      for (let col = 0; col < run.columns; col++) {
-        const x = line + shift + col * f.w;
-        px.fill(colours[r * run.columns + col], x, x + f.w);
+      const shift = at.left - room.left + (r & 1) * half;
+      for (let col = seen.c0; col < seen.c1; col++) {
+        const x0 = Math.max(0, shift + col * bw), x1 = Math.min(wide, shift + (col + 1) * bw);
+        if (x1 > x0) px.fill(colours[r * run.columns + col], line + x0, line + x1);
       }
       for (let y = y0 + 1; y < y1; y++) px.copyWithin(y * wide, line, line + wide);
     }
-    c.putImageData(picture.image, f.left, f.top);
+    c.putImageData(picture.image, room.left, room.top);
     // the map's edge: a thin line round it, in the look's colour of lines (an open edge or one that wraps
-    // lies there)
+    // lies there); seen only where the picture ends in the room, and in the band of three lines round it
     const edge = Math.max(1, Math.round(f.ratio));
+    c.save();
+    c.beginPath();
+    c.rect(room.left, room.top - 3 * edge, room.wide, room.high + 6 * edge);
+    c.clip();
     c.strokeStyle = theme.link;
     c.lineWidth = edge;
-    c.strokeRect(f.left - edge / 2 - edge, f.top - edge / 2 - edge, f.size.width + 3 * edge, f.size.height + 3 * edge);
-    // the cell a tap read: a frame round its brick, in the ink
+    c.strokeRect(at.left - edge / 2 - edge, at.top - edge / 2 - edge, at.size.width + 3 * edge, at.size.height + 3 * edge);
+    c.restore();
+    // the cell a tap read: a frame on its brick's own edge, in the ink (logic.wavesTapFrame), inside the room
     if (tapped) {
-      const x = f.left + (tapped.row & 1) * half + tapped.column * f.w;
-      const y = f.top + logic.wavesRowTop(tapped.row, f.w);
-      const h = logic.wavesRowTop(tapped.row + 1, f.w) - logic.wavesRowTop(tapped.row, f.w);
-      const line = Math.max(1, Math.round(f.ratio));
+      const x = at.left + (tapped.row & 1) * half + tapped.column * bw;
+      const y = at.top + logic.wavesRowTop(tapped.row, bw);
+      const h = logic.wavesRowTop(tapped.row + 1, bw) - logic.wavesRowTop(tapped.row, bw);
+      const frame = logic.wavesTapFrame(x, y, bw, h, Math.max(1, Math.round(f.ratio), Math.floor(bw / 12)));
+      c.save();
+      c.beginPath();
+      c.rect(room.left, room.top, room.wide, room.high);
+      c.clip();
       c.strokeStyle = theme.star;
-      c.lineWidth = line;
-      c.strokeRect(x - line / 2 - line, y - line / 2 - line, f.w + 3 * line, h + 3 * line);
+      c.lineWidth = frame.line;
+      c.strokeRect(frame.x, frame.y, frame.w, frame.h);
+      c.restore();
     }
     // the card: the step and the map's end; the line under it
     const words = logic.wavesCardWords(run.t, map.stop, map.side);
@@ -45622,7 +45842,13 @@ window.RetroLife.app.waves = function (ctx) {
     const read = logic.wavesReadWords(run.t, map.stop, what === "bright" ? map.bright : null);
     if ($("waves-read").textContent !== read) $("waves-read").textContent = read;
     document.body.dataset.generation = String(run.t);
-    drawn = { key: map.key, step: run.t, w: f.w, ratio: f.ratio, left: f.left / f.ratio, top: f.top / f.ratio, width: f.size.width / f.ratio, height: f.size.height / f.ratio, shown: what, read, stopped: engine.stopped(run) };
+    // (w the brick now, left and top the picture's corner in pixels of the page from the canvas's corner, the
+    // room in the same; zoom and the bricks drawn: for the page check)
+    drawn = {
+      key: map.key, step: run.t, w: bw, ratio: f.ratio, left: at.left / f.ratio, top: at.top / f.ratio, width: at.size.width / f.ratio, height: at.size.height / f.ratio,
+      room: { left: room.left / f.ratio, top: room.top / f.ratio, wide: room.wide / f.ratio, high: room.high / f.ratio }, zoom: camera.zoom,
+      bricks: (seen.r1 - seen.r0) * (seen.c1 - seen.c0), shown: what, read, stopped: engine.stopped(run),
+    };
     showLegend();
     return performance.now() - begin;
   }
@@ -45660,38 +45886,89 @@ window.RetroLife.app.waves = function (ctx) {
     wavesRead,
     wavesLegendOf,
     wavesView,
+    wavesZoom,
+    wavesShowAll,
     init() {
       showRow();
       $("waves-shown-list").addEventListener("click", (event) => {
         const button = /** @type {HTMLElement} */ (event.target).closest("[data-waves-shown]");
         if (button) setWavesShown(/** @type {string} */ (/** @type {HTMLElement} */ (button).dataset.wavesShown));
       });
-      // A tap reads the cell under it. A finger that moves does nothing (the camera stands still, nothing
-      // is drawn by a finger).
-      /** @type {{ id: number, x: number, y: number, moved: boolean } | null} */
+      // A tap reads the cell under it, at every zoom. The wheel and two fingers zoom by a step (1x, 2x, 4x,
+      // 8x, at once, about the point under them); a drag (one finger, the mouse) moves the zoomed picture,
+      // never out of sight; at 1x it moves nothing and says why (nothing is drawn by a finger). A double tap
+      // on the zoomed picture gives the whole map back, as the key 0 does.
+      /** @type {Map<number, { x: number, y: number }>} */
+      const fingers = new Map();
+      /** @type {{ id: number, x: number, y: number, lastX: number, lastY: number, moved: boolean } | null} */
       let held = null;
+      /** @type {{ spread: number, x: number, y: number } | null} two fingers: their spread at the last step, their middle */
+      let pinch = null;
+      /** @type {{ t: number, x: number, y: number } | null} the last tap (for a double tap) */
+      let lastTap = null;
+      let wheel = { sum: 0, at: -Infinity, stepped: -Infinity };
+      const two = () => {
+        const [a, b] = Array.from(fingers.values());
+        return { spread: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      };
       canvas.addEventListener("pointerdown", (event) => {
         if (!wavesOn()) return;
         canvas.setPointerCapture?.(event.pointerId);
-        held = held ? null : { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        held = fingers.size === 1 ? { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastY: event.clientY, moved: false } : null;
+        pinch = fingers.size === 2 ? two() : null;
       });
       canvas.addEventListener("pointermove", (event) => {
-        if (held && held.id === event.pointerId && Math.hypot(event.clientX - held.x, event.clientY - held.y) >= TAP) held.moved = true;
+        if (!fingers.has(event.pointerId)) return;
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinch && fingers.size === 2) {
+          const now = two();
+          const by = logic.wavesPinch(pinch.spread, now.spread);
+          dragBy(now.x - pinch.x, now.y - pinch.y);  // (the two fingers' middle moves the picture too)
+          if (by) zoomAt(by, now.x, now.y);
+          pinch = { spread: by ? now.spread : pinch.spread, x: now.x, y: now.y };
+          return;
+        }
+        if (!held || held.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - held.x, event.clientY - held.y) >= TAP) held.moved = true;
+        if (held.moved) {
+          dragBy(event.clientX - held.lastX, event.clientY - held.lastY);
+          held.lastX = event.clientX;
+          held.lastY = event.clientY;
+        }
       });
       for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
         canvas.addEventListener(type, (event) => {
-          const tap = type === "pointerup" && held && held.id === event.pointerId && !held.moved;
-          const moved = held && held.id === event.pointerId && held.moved;
-          if (held && held.id === event.pointerId) held = null;
-          if (moved && wavesOn()) return void hint(logic.wavesNot("add"), 5200);  // (a finger draws nothing here)
-          if (!tap || !wavesOn()) return;
+          const mine = held && held.id === event.pointerId ? held : null;
+          fingers.delete(event.pointerId);
+          if (fingers.size < 2) pinch = null;
+          if (mine) held = null;
+          if (!mine || !wavesOn()) return;
+          // (a drag at 1x: nothing is drawn by a finger, and nothing to move)
+          if (mine.moved) return void (camera.zoom === 1 && hint(logic.wavesNot("add"), 5200));
+          if (type !== "pointerup") return;
+          const tap = { t: performance.now(), x: event.clientX, y: event.clientY };
+          if (camera.zoom > 1 && logic.wavesDoubleTap(lastTap, tap, 3 * TAP)) {
+            lastTap = null;
+            return void wavesShowAll();
+          }
+          lastTap = tap;
           const f = frameNow();
           const box = canvas.getBoundingClientRect();
-          const run = /** @type {WavesRun} */ (runNow());
-          const at = logic.wavesCellAt((event.clientX - box.left) * f.ratio - f.left, (event.clientY - box.top) * f.ratio - f.top, f.w, run.rows, run.columns);
+          const x = (event.clientX - box.left) * f.ratio, y = (event.clientY - box.top) * f.ratio;
+          if (y < f.room.top || y >= f.room.top + f.room.high) return;
+          const at = logic.wavesCellAt(x - f.place.left, y - f.place.top, f.place.brick, f.rows, f.columns);
           if (at) wavesRead(at.row, at.column);
         });
       }
+      canvas.addEventListener("wheel", (event) => {
+        if (!wavesOn() || state.view !== "map") return;
+        event.preventDefault();
+        const dy = event.deltaY * (event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? 800 : 1);
+        const turned = logic.wavesWheel(wheel, dy, performance.now());
+        wheel = turned.held;
+        if (turned.by) zoomAt(turned.by, event.clientX, event.clientY);
+      }, { passive: false });
       canvas.addEventListener("contextmenu", (event) => event.preventDefault());
     },
   };
@@ -45701,18 +45978,20 @@ window.RetroLife.app.waves = function (ctx) {
 <script id="script-app-wavetokens">
 // TOKENS, the third screen of the world WAVES (level 5, its key "organism", renamed as WIREWORLD's GRAPH
 // is): the token automaton's small world (wavetokens.js), the cellular automaton that is equivalent to the
-// number rule, run small step by small step. Its limits come first in its words: the clock lies outside the
+// number rule, run small step by small step: a small world of its own, not a piece of the map (a fixed
+// line on the screen says so, #tokens-own). Its limits come first in its words: the clock lies outside the
 // places; the world is 4 x 4 cells with room for numbers up to 6, after which the mark "error" appears,
 // never a wrong number; the map is computed with the number rule (waves.js), not with tokens.
 //
 // One picture (#waves-tokens, a 2D canvas): the phase lamps, the chosen cell's places (a track of rows A,
 // B and C for each of its six ways with its numbers, the middle with the sent places), the line of the
 // table that fired and the small world, where a tap chooses a cell. The words of the small step lie in a
-// line of plain text (#tokens-read): in the desktop's column whole, on a phone in short with the words of a
-// phase in the hint the first time it is shown. Desktop and phone each have their own layout
-// (logic.tokensLayout). STEP shows the next small step that changes the chosen cell, the idle ones
-// counted; start plays STEP at the speed of TOKENS; BACK goes back to a state kept; RESTART the start;
-// nothing moves by itself. The decisions are logic-waves.js's.
+// line of plain text (#tokens-words, under the fixed line in #tokens-read): in the desktop's column
+// whole, on a phone in short with the words of a phase in the hint the first time it is shown. Desktop
+// and phone each have their own layout (logic.tokensLayout). STEP shows the next small step that changes
+// the chosen cell, the idle ones counted; start plays STEP at the speed of TOKENS; BACK goes back to a
+// state kept; RESTART the start; nothing moves by itself. INFO (#tokens-info) in the desktop's column
+// opens the menu at its What this is. The decisions are logic-waves.js's.
 //
 // A section of the page (see app.js): window.RetroLife.app.waveTokens(ctx) makes its functions and returns
 // the ones other sections call; `init` binds its events once all sections exist.
@@ -45760,7 +46039,7 @@ window.RetroLife.app.waveTokens = function (ctx) {
     /** @type {TokensKept[]} */
     history: [],
   };
-  /** @type {{ layout: { u: number, x: number, y: number, width: number, height: number, world: TokensWorldBox } | null, ratio: number, margin: number, top: number, read: string } | null} what was drawn last (for the page check) */
+  /** @type {{ layout: { u: number, x: number, y: number, width: number, height: number, world: TokensWorldBox } | null, device: { u: number, board: TokensLayout["board"] } | null, framed: number, ratio: number, margin: number, top: number, read: string } | null} what was drawn last (for the page check) */
   let drawn = null;
 
   const tokensOn = () => ctx.wavesOn() && state.view === "organism";
@@ -45985,20 +46264,22 @@ window.RetroLife.app.waveTokens = function (ctx) {
   const lettersWide = (/** @type {string} */ text, /** @type {number} */ s) => text.length * 6 * s;
 
   // One place: empty a square outline, plus a round token with a plus cut in it, minus a square token with a
-  // minus cut in it, the mark "error" a square of ink with "!" in it; changed in this small step: a frame
-  // round it in the colour of a mark.
-  /** @param {CanvasRenderingContext2D} c @param {number} x @param {number} y @param {number} size @param {number} value @param {boolean} changed @param {ReturnType<typeof coloursOf>} k */
-  function place(c, x, y, size, value, changed, k) {
-    const inner = size - 1;
-    const line = Math.max(1, Math.floor(size / 10));
-    if (changed) {
-      const t = Math.max(2, Math.floor(size / 7));
+  // minus cut in it, the mark "error" a square of ink with "!" in it; changed in this small step: a thick
+  // frame in the colour of a mark inside the place's own square, the token smaller inside it
+  // (logic.tokensPlaceBox: two framed places never run into each other).
+  /** @param {CanvasRenderingContext2D} c @param {number} px @param {number} py @param {number} size @param {number} value @param {boolean} changed @param {ReturnType<typeof coloursOf>} k */
+  function place(c, px, py, size, value, changed, k) {
+    const box = logic.tokensPlaceBox(px, py, size, changed);
+    if (box.frame) {
+      const f = box.frame;
       c.fillStyle = k.mark;
-      c.fillRect(x - t - line, y - t - line, inner + 2 * (t + line), t);
-      c.fillRect(x - t - line, y + inner + line, inner + 2 * (t + line), t);
-      c.fillRect(x - t - line, y - line, t, inner + 2 * line);
-      c.fillRect(x + inner + line, y - line, t, inner + 2 * line);
+      c.fillRect(f.x, f.y, f.size, f.t);
+      c.fillRect(f.x, f.y + f.size - f.t, f.size, f.t);
+      c.fillRect(f.x, f.y, f.t, f.size);
+      c.fillRect(f.x + f.size - f.t, f.y, f.t, f.size);
     }
+    const x = box.x, y = box.y, inner = box.size;
+    const line = Math.max(1, Math.floor(size / 10));
     if (value === engine.EMPTY) {
       c.fillStyle = k.line;
       c.fillRect(x, y, inner, line);
@@ -46083,7 +46364,10 @@ window.RetroLife.app.waveTokens = function (ctx) {
       ? [clock, tk.last ? logic.TOKENS_PHASE_WORDS[tk.last.name] : "The clock calls the phases in a fixed order: copy, flip, cancel (and a check), merge, leftover, spread, cancel on the ways (and a check), move.",
         logic.tokensCellWords(numbers.row, numbers.column, numbers.total, numbers.q, tk.play.direction, error)].join("\n\n")
       : clock;  // (a phone: the clock alone, in a box of three lines, app.css, so that the picture stands still)
-    if ($("tokens-read").textContent !== read) $("tokens-read").textContent = read;
+    if ($("tokens-words").textContent !== read) $("tokens-words").textContent = read;
+    // INFO in the desktop's column only (logic.tokensInfo)
+    const noInfo = logic.tokensInfo(split) === null;
+    if ($("tokens-info").hidden !== noInfo) $("tokens-info").hidden = noInfo;
     // the room between the card and the line of words above and the group of time and the bar below
     const room = logic.quantumRoom(box, ["hud", "tokens-read", "time", "bar"].map((id) => $(id).getBoundingClientRect()));
     const top = Math.round(room.top * ratio);
@@ -46116,7 +46400,9 @@ window.RetroLife.app.waveTokens = function (ctx) {
       // the board of the chosen cell
       const b = layout.board;
       const bx = ox + b.x, by = oy + b.y;
-      const xOf = (/** @type {number} */ p) => bx + b.label + p * u + (p >= K ? b.gap : 0) + (p >= 2 * K ? b.gap : 0);
+      // (where every place lies: logic.tokensPlaces, which the check of frames that never overlap reads too)
+      const places = logic.tokensPlaces(b, u, K, D);
+      const xOf = (/** @type {number} */ p) => bx + places.tracks[0][p].x;
       letters(c, "A", xOf(0), by, s, k.ink, k.plain);
       letters(c, "B", xOf(K), by, s, k.grey, k.plain);
       letters(c, "C", xOf(2 * K), by, s, k.grey, k.plain);
@@ -46134,7 +46420,7 @@ window.RetroLife.app.waveTokens = function (ctx) {
         c.fillRect(fx + fw - 1, y - 2, 1, u + 3);
         for (let p = 0; p < 3 * K; p++) {
           const at = engine.wayAt(world, w, tk.chosen, p);
-          place(c, xOf(p), y, u, world.way[at], changed.has("way:" + at), k);
+          place(c, bx + places.tracks[w][p].x, by + places.tracks[w][p].y, u, world.way[at], changed.has("way:" + at), k);
         }
         let rowError = false;
         for (let p = 0; p < K; p++) if (world.way[engine.wayAt(world, w, tk.chosen, p)] === engine.ERROR) rowError = true;
@@ -46146,13 +46432,13 @@ window.RetroLife.app.waveTokens = function (ctx) {
       letters(c, "S", bx, by + b.boxes + 3 * u + b.gap, s, k.ink, k.plain);
       for (let box = 0; box < 2 * K; box++) {
         const kk = box >> 1, g = box & 1;
-        const x = xOf(0) + box * (u + Math.ceil(u / 2));
         for (let i = 0; i < 3; i++) {
           const at = engine.midAt(world, tk.chosen, kk, 3 * g + i);
-          place(c, x, by + b.boxes + i * u, u, world.mid[at], changed.has("mid:" + at), k);
+          const where = places.middle[3 * box + i];
+          place(c, bx + where.x, by + where.y, u, world.mid[at], changed.has("mid:" + at), k);
         }
         const at = engine.sentAt(world, tk.chosen, kk, g);
-        place(c, x, by + b.boxes + 3 * u + b.gap, u, world.sent[at], changed.has("sent:" + at), k);
+        place(c, bx + places.sent[box].x, by + places.sent[box].y, u, world.sent[at], changed.has("sent:" + at), k);
       }
       // the line of the table that fired in this cell: the block before -> after, and how many times
       const lx = ox + layout.line.x, ly = oy + layout.line.y;
@@ -46248,6 +46534,8 @@ window.RetroLife.app.waveTokens = function (ctx) {
         u: layout.u / ratio, x: (margin + layout.x) / ratio, y: (top + margin + layout.y) / ratio, width: layout.width / ratio, height: layout.height / ratio,
         world: { x: (margin + layout.world.x) / ratio, y: (top + margin + layout.world.y) / ratio, unit: layout.world.unit / ratio },
       } : null,
+      // (in pixels of the canvas: the place size and the board, for the check of frames that never overlap)
+      device: layout ? { u: layout.u, board: layout.board } : null, framed: changed.size,
       ratio, margin: margin / ratio, top: top / ratio, read,
     };
     return performance.now() - begin;
@@ -46310,6 +46598,11 @@ window.RetroLife.app.waveTokens = function (ctx) {
         if (button) setTokensWay(/** @type {string} */ (/** @type {HTMLElement} */ (button).dataset.tokensWay));
       });
       $("tokens-whole").addEventListener("click", () => tokensWhole());
+      // INFO: the menu at TOKENS' What this is (the desktop's column only)
+      $("tokens-info").addEventListener("click", () => {
+        const about = logic.tokensInfo(document.body.dataset.split === "1");
+        if (about) ctx.openMenuAt(about);
+      });
       // A tap chooses the cell of the small world under it; a finger that moves does nothing.
       /** @type {{ id: number, x: number, y: number, moved: boolean } | null} */
       let held = null;
@@ -52668,7 +52961,7 @@ window.RetroLife.app.buttons = function (ctx) {
       // (the key 0: the whole world; in the mode WOLFRAM, the universe as it opens, the map of cells
       // not touched. Its button SHOW ALL left the menu.) (under 1D AUTOMATA on the map: SHOW ALL of
       // the pyramid, NEWEST at a fixed width)
-      const showAll = () => (ctx.quantumOn() || ctx.wavesOn() ? undefined : ctx.gravityOn() ? ctx.resetGravityZoom() : ctx.universeOn() ? ctx.resetUniverse() : ctx.lineOn() && state.view === "map" ? ctx.lineShowAll() : ctx.fit());
+      const showAll = () => (ctx.quantumOn() ? undefined : ctx.wavesOn() ? ctx.wavesShowAll() : ctx.gravityOn() ? ctx.resetGravityZoom() : ctx.universeOn() ? ctx.resetUniverse() : ctx.lineOn() && state.view === "map" ? ctx.lineShowAll() : ctx.fit());
       $("shade").addEventListener("click", ctx.closeSheets);
       for (const close of document.querySelectorAll(".sheet .close")) close.addEventListener("click", ctx.closeSheets);
 
@@ -53206,7 +53499,7 @@ window.RetroLife.app.probe = function (ctx) {
         quantumTime: ctx.quantumTime, setQuantumRule: ctx.setQuantumRule, chooseQuantum: ctx.chooseQuantum, quantumMeasure: ctx.quantumMeasure,
         // the world WAVES: what it drew last, in and out, its run, what it draws, a tap, back
         wavesView: ctx.wavesView, enterWaves: ctx.enterWaves, leaveWaves: ctx.leaveWaves, wavesOn: ctx.wavesOn, wavesTime: ctx.wavesTime,
-        setWavesShown: ctx.setWavesShown, chooseWaves: ctx.chooseWaves, wavesRead: ctx.wavesRead, wavesBack: ctx.wavesBack, wavesStep: ctx.wavesStep,
+        setWavesShown: ctx.setWavesShown, chooseWaves: ctx.chooseWaves, wavesRead: ctx.wavesRead, wavesBack: ctx.wavesBack, wavesStep: ctx.wavesStep, wavesZoom: ctx.wavesZoom,
         // TOKENS, its third screen: what it shows, its starts, direction, cell, steps and back
         tokensView: ctx.tokensView, tokensOn: ctx.tokensOn, setTokensStart: ctx.setTokensStart, setTokensWay: ctx.setTokensWay,
         chooseTokensCell: ctx.chooseTokensCell, tokensStep: ctx.tokensStep, tokensBack: ctx.tokensBack, tokensWhole: ctx.tokensWhole, tokensReset: ctx.tokensReset,
