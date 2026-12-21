@@ -1201,6 +1201,8 @@ body[data-theme="kuroi"] .book-page .pictures canvas { border-radius: 8px; image
    loads no font), on the second surface with a bar of the accent; a word of code in a fixed width */
 .book-page .formula { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif; font-size: 16px; text-align: center; padding: 6px 10px; background: var(--surface-2); border-left: var(--px) solid var(--accent); overflow-wrap: anywhere; }
 .book-page code { font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.92em; }
+/* a few lines of code (WAVES, the rule read as code): the formula's surface and bar, lines wrapped, never wider than the page */
+.book-page pre.code { margin: 0; padding: 6px 10px; background: var(--surface-2); border-left: var(--px) solid var(--accent); font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 13px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
 .worlds-figure figcaption { color: var(--dim); font-size: 12.5px; text-align: center; }
 .worlds-glider { justify-content: center; }
 .worlds-universe { display: grid; gap: 2px; }
@@ -2954,28 +2956,150 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p><b>Pixel Quantum</b>, the larger game of one electron (its button is in the menu under Quantum), has a grid five times finer, the phase drawn in colour, the momentum, and walls and packets of your own.</p>
         </div>
       </article>
-      <!-- the world WAVES (level 5): what it is, limits first, and its map; every claim of the maps a test in tests/test_waves.py -->
+      <!-- the world WAVES (level 5), for a reader who knows computers and little physics: what it is (its limits
+           first, and the map), the rule read as code, the same rule as tokens, the six maps measured, waves in
+           physics, against a wave simulation and against Life, and TOKENS. Every number of these pages is held by
+           tests/test_waves.py (test_the_numbers_of_the_explanations); every link was opened before it was put in. -->
       <article class="worlds-page" data-world="waves" data-title="What it is" data-screen="map">
         <div class="book-page">
           <div class="group" data-px="WAVES"></div>
           <div class="title" data-px="WHAT IT IS"></div>
-          <p><b>First, what it is not.</b> The wave is light-like, not light: one height a place, where light has a direction too; and it is not quantum. The rule was not found by a search: its sign and its dividing by three were put in by hand, so the wave does not come out of bits by itself. Whole numbers round, and that small noise never fades. An open edge sends back part of a wave, so a map with one stops at a stated step. No glass, no lens.</p>
-          <p><b>What it is.</b> Water on the <b>triangle grid</b>: every cell has six neighbours, drawn as bricks with every other row shifted by half a brick. A cell holds six whole numbers, one for each way. Each step every cell adds what arrived, takes a third of it (its <b>height</b>), and sends to each neighbour that third less what came from there; then everything moves one cell. No other number is used. From that one rule, rings run out round, at 0.71 cells a step in every direction, and waves pass through each other, bend round an edge and meet in stripes as waves on water do.</p>
-          <p><b>A mirror</b> cell sends every number back the way it came, its sign changed. A <b>source</b> is a cell that swings up and down by a table of whole numbers. Where the world wraps round, the rule runs back exactly: BACK undoes every step. With an open edge it cannot (the edge swallows what leaves), so the game keeps a state every 32 steps and plays forward from it: back by <b>replay</b>, exactly too.</p>
+          <p><b>First, what it is not.</b> <b>Not light</b>: one height a place, where light has a direction too; light-like at most. <b>Not quantum.</b> <b>Not found</b>: the rule was put in by hand, its sign and its dividing by three too; the wave does not come out of plain bits by itself. <b>Noisy</b>: whole numbers round, and that small noise never fades. <b>Open edges echo</b>: an open edge sends part of a wave back, so a map with one stops at a stated step. <b>No glass, no lens</b>: the wave has one speed everywhere.</p>
+          <p><b>What it is.</b> A cellular automaton on the <b>triangle grid</b>, every cell with six neighbours, 128 x 148 cells. A cell holds six whole numbers, one for each way a number travels. Each step every cell adds what arrived, takes a third of it (its <b>height</b>) and sends each neighbour that third less what came from it; then every number moves one cell. Nothing else. From that rule rings run out round at 0.71 cells a step in every direction, and waves pass through each other, bend round an edge and meet in stripes, as waves on water do.</p>
+          <p>A <b>mirror</b> cell sends every number back, its sign changed. A <b>source</b> swings up and down by a table of whole numbers. Where the world wraps round, the rule runs back exactly; with an open edge, BACK replays from a state kept every 32 steps, exactly too.</p>
         </div>
         <div class="book-page">
           <div class="group" data-px="THE MAP"></div>
-          <p><b>The map</b> is the first of the two screens of WAVES; the other is TOKENS. Its colours are the developer's choice for this world alone, the same in every look: orange above zero, blue below, the look's ground at zero, so that still water is empty. On a map with sources, World (HOW IT IS DRAWN) offers <b>BRIGHTNESS</b>: the squares of the height added up over the swings the map states: orange where waves meet in step, the ground where they cancel.</p>
-          <p><b>A tap on a cell</b> reads it: its six numbers by the way they travel and its height. Start, one step, back, RESTART, slower and faster as in every world, in steps a second; one step is one step of the rule.</p>
+          <p><b>The map</b> is the first of the two screens of WAVES; the other is TOKENS. Its colours are the developer's choice for this world alone, the same in every look: orange above zero, blue below, the look's ground at zero, so that still water is empty. On a map with sources, World (HOW IT IS DRAWN) offers <b>BRIGHTNESS</b>: the squares of the height added up over the swings the map states, orange where waves meet in step, the ground where they cancel.</p>
+          <p><b>A tap on a cell</b> reads it: its six numbers by the way they travel, and its height. Start, one step, back, RESTART, slower and faster as in every world; one step is one step of the rule.</p>
           <p><b>Not in this world</b>, and why: drawing with a finger and the plus (each map is a set-up measured beforehand), RANDOM and CLEAR (no cells to fill), the sizes and the edge (each map brings its own), the second screen and GRAPH RULES, big maps, the Lexicon and the lessons. Your world of cells waits untouched: a rule of cells in World brings it back.</p>
+          <p>The pages after this one: the rule read as code, the same rule as tokens, the six maps measured, the real waves it imitates, and how it differs from an ordinary wave simulation and from Life.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="waves" data-title="The rule, read as code">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="THE RULE"></div>
+          <p>A cell is six whole numbers, <code>in[d]</code>: what arrived travelling the way <code>d</code> (east, west, south-east, north-west, south-west, north-east). One step of the whole world:</p>
+          <pre class="code">for every cell:
+  T = sum of its six in[d]
+  q = floor((T + 1) / 3)  // nearest third
+  for every way d:
+    back = in[opp(d)]  // from neighbour d
+    out[d] = mirror ? -back : q - back
+every out[d] moves one cell on, way d
+  (an open edge: what leaves is lost)
+every source adds its table's number
+the picture: q of every cell, its height</pre>
+          <p><b>A third, rounded as the code rounds</b>: a total is 3m − 1, 3m or 3m + 1, and the third is m. A third never falls on a half, so no rule for ties is needed.</p>
+          <p><b>One cell, in numbers.</b> In: E 5, W −1, SE 2, NW 0, SW 3, NE −2. They add up to 7; a third of 7, to the nearest, is 2. The cell sends east 2 less what came from the east neighbour (the number travelling west, −1), so 3:</p>
+          <p class="formula">out: E 3, W −3, SE 2, NW 0, SW 4, NE −1</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHY LESS WHAT CAME"></div>
+          <p>A cell that only shared out its total would smear every bump flat, like heat. Taking off what came from each neighbour is what makes it a wave: a crest that came from the west goes on east. Without the rounding the heights alone obey a rule of their own: <b>the next height of a cell is a third of its six neighbours' heights, less its own height a step before</b>. That is the ordinary way to step the wave equation (two pages on).</p>
+          <p><b>Back</b> is the same arithmetic run backwards: every number moves back to the cell it left, then the <b>same</b> scatter. In the cell above, the six that left come back: they add up to 5, a third of 5 is 2 again, and 2 less each gives 5, −1, 2, 0, 3, −2, what had arrived. The scatter undoes itself, rounding and all, so where the world wraps BACK reaches step 0 bit for bit.</p>
+          <p><b>A mirror</b> sends each number back the way it came, its sign changed, like the fixed end of a rope: a crest comes back as a trough. <b>A source</b> adds, after each step, the next number of a table of 12 whole numbers (one swing, worked out once in Python; the browser computes no sine), and going back takes it off first. <b>An open edge</b> loses what leaves, so the rule cannot run back there: the game keeps the state every 32 steps and plays forward from it.</p>
+          <p>Every number stays far below what 32-bit whole numbers hold. The page runs the rule in JavaScript; tests hold every step equal to the same rule in Python, forward and back.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="waves" data-title="The same rule as tokens">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="AS TOKENS"></div>
+          <p>The rule can run with <b>no arithmetic at all</b>. Read a number as tokens: 5 is five plus tokens, −2 two minus tokens. Then every part of a step is a move of tokens:</p>
+          <ul class="worlds-screens">
+            <li><b>copy</b>: each token that arrived puts a copy in the cell's middle (there, together, they are the total);</li>
+            <li><b>flip</b>: the arrived token changes its sign (that is the "less what came");</li>
+            <li><b>cancel</b>: a plus and a minus side by side are both taken away;</li>
+            <li><b>merge</b>: three alike become one (the third);</li>
+            <li><b>leftover</b>: two left become one, one alone is dropped (the rounding);</li>
+            <li><b>spread</b>: each of those puts a copy on every way (the third to all six);</li>
+            <li><b>cancel on the ways</b>, then <b>move</b>: a way's tokens swap with the facing way of the neighbour.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="A CLOCK AND TABLES"></div>
+          <p>In the <b>token automaton</b> a cell is a board of <b>places</b>, each holding nothing, plus, minus or the mark "error". A <b>small step</b> changes small groups of places by a <b>lookup table</b>, before and after: nothing is added or divided. A clock outside the places calls 89 small steps in a fixed order, the phases above and two checks; together they are one <b>whole step</b>, and after it the tokens equal the number rule exactly.</p>
+          <p><b>When a number does not fit.</b> A way has room for only so many tokens (6 in the small world of TOKENS). A number that needs more becomes the mark <b>"error"</b>: the automaton never makes a wrong number. The small wave of TOKENS fits for 60 whole steps; in the 61st the mark appears.</p>
+          <p><b>Back.</b> The move only swaps, so it undoes itself, and the scatter undoes itself; so the same tables, the clock starting at move, run the world back to its start, place for place.</p>
+          <p>Drawing the map's clean wave as tokens would take far too long, so the map is computed with numbers. The rule's own page "The wave rule as tokens" (on this game's public site) shows a coarser wave computed ahead by the token automaton.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="waves" data-title="The six maps, measured">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="THE SIX MAPS"></div>
+          <p>Each map was measured before it was put in, against the <b>textbook</b>: the plain formulas for waves in a smooth, flat medium, with the length the grid gives a wave of 12 steps (8.4 cells).</p>
+          <p><b>A drop</b> (wraps round). A ring runs out at 0.71 cells a step, the same in every direction within 0.5 %, though the grid has only six. The rule's own speed for long waves is 1/√2 = 0.707 cells a step. After about 90 steps the ring reaches the edges and comes in from the other side.</p>
+          <p><b>Two sources</b> 16 cells apart swing in step (open edge). On the row 60 rows below them the first still places lie 14.4 cells either side of the middle (textbook 14.4), the next bright ones 31 cells out (textbook 31.7). It stops at step 192.</p>
+          <p><b>One slit</b>: a flat wave meets a wall of mirrors with one opening 24 cells wide. On the row 116 rows below the wall the first dark places lie 37 cells either side of the middle (textbook 38). It stops at step 360.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="SLITS, MIRROR, BOX"></div>
+          <p><b>Two slits</b> of 3 cells, 16 cells apart. On the row 58 rows below the wall the first dark places lie 13.9 cells either side of the middle (textbook 13.9), the next bright ones 30 cells out (textbook 28.8). It stops at step 264.</p>
+          <p><b>Why they stop.</b> The open edge sends part of a wave back. Each open map was run again in a world far larger, where no echo returns in time: up to its stop its stripes are the same within 4 %.</p>
+          <p><b>A mirror</b> (wraps round). A short train of waves meets a bar of mirror cells at 60 degrees to its way and leaves heading 120 degrees from east, at the same angle to the mirror on the other side, as light leaves a mirror. It travels at 0.69 cells a step: on the grid short waves are a little slower than long ones.</p>
+          <p><b>A box</b>: mirrors all round, and a standing wave of three by two bellies that swings in place once in 99.6 steps; the textbook's formula for a box this size, at the rule's speed, says 99.5. After 2000 steps what is not that wave is under 0.2 % of its height.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="waves" data-title="Waves in physics">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="WAVES IN PHYSICS"></div>
+          <p>For waves long against a cell, this rule behaves like the <b>wave equation</b> in two dimensions with one number a place (a <b>scalar</b> wave): a place's height speeds up by how much the surface around it is curved, at a speed c, here 1/√2 cells a step.</p>
+          <p class="formula">∂²u/∂t² = c² (∂²u/∂x² + ∂²u/∂y²)</p>
+          <p><b>Jean le Rond d'Alembert</b> found it on a line (1747), <b>Leonhard Euler</b> in space. Real waves that obey it, each only under its condition:</p>
+          <ul class="worlds-screens">
+            <li><b>The skin of a drum</b>: an ideal drum head stretched on a frame, while its swings are small (as for a string).</li>
+            <li><b>Sound in a flat layer of air</b>: the pressure, while its changes are small against the air's own; where nothing changes across the layer, the equation is the two-dimensional one.</li>
+            <li><b>Water waves in shallow water</b>: low against the depth and long against it (the depth under a twentieth of the wavelength); then every wave runs at one speed, √(g h), whatever its length.</li>
+            <li><b>Light and radio waves in a plane</b>: where nothing changes along one direction (between two flat metal plates, say), they part into two polarisations, each carried by one number a place that obeys the two-dimensional equation (for one frequency, in the form called the Helmholtz equation). This rule has one of them: the other polarisation, and light in space, are not in it.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHAT IT SHARES"></div>
+          <p><b>Huygens–Fresnel</b>: every place a wave reaches sends a new wave on (<b>Christiaan Huygens</b>, 1678), and those waves interfere (<b>Augustin-Jean Fresnel</b>, 1818). Here that is the step itself: every cell sends to all six neighbours. <b>Diffraction</b>, waves bending round an edge and spreading behind an opening (named by <b>Francesco Maria Grimaldi</b>, published 1665): the one slit. <b>The double-slit experiment</b>, stripes where two waves meet in and out of step (<b>Thomas Young</b>, 1801 and 1803): the two sources and the two slits. <b>Standing waves</b>, which swing in place at fixed rates: the box.</p>
+          <p><b>The closest methods.</b> The <b>transmission-line matrix method</b> (TLM; <b>Raymond Beurle</b> and <b>Peter B. Johns</b>, 1971) moves pulses along links between nodes, where each pulse is partly sent on and partly back: the same scatter and move, in floating point, for radio waves. <b>Lattice gas</b> automata (<b>Hardy</b>, <b>Pomeau</b> and <b>de Pazzis</b>, 1973; <b>Frisch</b>, <b>Hasslacher</b> and <b>Pomeau</b>, 1986, on six ways as here) and the <b>lattice Boltzmann</b> methods that grew from them also take turns: a collision in every cell, then a move along the links. This rule is the lattice Boltzmann wave model of <b>Bastien Chopard</b>, <b>Pascal Luthi</b> and <b>Stéphane Marconi</b> (1998), here in whole numbers.</p>
+          <ul class="worlds-links">
+            <li><a href="https://en.wikipedia.org/wiki/Wave_equation" target="_blank" rel="noopener noreferrer">Wave equation</a> on Wikipedia</li>
+            <li><a href="https://en.wikipedia.org/wiki/Vibrations_of_a_circular_membrane" target="_blank" rel="noopener noreferrer">Vibrations of a circular membrane</a> and <a href="https://en.wikipedia.org/wiki/String_vibration" target="_blank" rel="noopener noreferrer">String vibration</a> (small swings) on Wikipedia</li>
+            <li><a href="https://en.wikipedia.org/wiki/Acoustic_wave_equation" target="_blank" rel="noopener noreferrer">Acoustic wave equation</a> on Wikipedia</li>
+            <li><a href="https://en.wikipedia.org/wiki/Airy_wave_theory" target="_blank" rel="noopener noreferrer">Airy wave theory</a> and <a href="https://en.wikipedia.org/wiki/Shallow_water_equations" target="_blank" rel="noopener noreferrer">Shallow water equations</a> on Wikipedia</li>
+            <li>Haus and Melcher, <a href="https://web.mit.edu/6.013_book/www/chapter13/13.2.html" target="_blank" rel="noopener noreferrer">Electromagnetic Fields and Energy, 13.2: two-dimensional modes between parallel plates</a> (MIT)</li>
+            <li><a href="https://en.wikipedia.org/wiki/Huygens%E2%80%93Fresnel_principle" target="_blank" rel="noopener noreferrer">Huygens–Fresnel principle</a>, <a href="https://en.wikipedia.org/wiki/Diffraction" target="_blank" rel="noopener noreferrer">Diffraction</a>, <a href="https://en.wikipedia.org/wiki/Double-slit_experiment" target="_blank" rel="noopener noreferrer">Double-slit experiment</a>, <a href="https://en.wikipedia.org/wiki/Standing_wave" target="_blank" rel="noopener noreferrer">Standing wave</a> on Wikipedia</li>
+            <li><a href="https://en.wikipedia.org/wiki/Transmission-line_matrix_method" target="_blank" rel="noopener noreferrer">Transmission-line matrix method</a>, <a href="https://en.wikipedia.org/wiki/Lattice_gas_automaton" target="_blank" rel="noopener noreferrer">Lattice gas automaton</a>, <a href="https://en.wikipedia.org/wiki/Lattice_Boltzmann_methods" target="_blank" rel="noopener noreferrer">Lattice Boltzmann methods</a> on Wikipedia</li>
+            <li>Chopard, Luthi and Marconi, <a href="https://arxiv.org/abs/cond-mat/9812220" target="_blank" rel="noopener noreferrer">A lattice Boltzmann model for wave and fracture phenomena</a> (arXiv)</li>
+          </ul>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="waves" data-title="Against a wave simulation, and Life">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="AGAINST A SIMULATION"></div>
+          <p>An <b>ordinary wave simulation</b> keeps a floating-point number a place (two: now and a step before) and steps the wave equation by <b>finite differences</b>: the next height from how curved the heights around it are (for light the same idea is <b>Kane Yee</b>'s method of 1966, FDTD). It can give every place its own speed (glass, a lens, air and water), let waves die away (damping), and take any step small enough to stay stable. Its numbers round too, by a hair and in no fixed way, so it cannot run back exactly.</p>
+          <p><b>This rule</b>: whole numbers only; one speed everywhere, set by the grid, short waves a little slower; no damping and no glass; its rounding is coarse, and a small noise stays. In return every step can be undone bit for bit, and every computer gets the very same numbers. Without the rounding it is one such ordinary step, in whole numbers.</p>
+          <ul class="worlds-links">
+            <li><a href="https://en.wikipedia.org/wiki/Finite-difference_time-domain_method" target="_blank" rel="noopener noreferrer">Finite-difference time-domain method</a> on Wikipedia</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="AGAINST LIFE"></div>
+          <p><b>Conway's Life</b> is the other end. A cell is 0 or 1; the rule was made for its patterns, not for waves; and it cannot run back, since many worlds lead to the same next one. It makes things that move and last (gliders) and can compute anything, but nothing in it runs out as a ring at one speed or meets another in stripes.</p>
+          <p><b>This automaton</b> is the reverse. Its cells hold whole numbers, below zero too; its rule was put in by hand to carry waves; it runs back exactly; and waves pass through each other, up to the rounding, unchanged. It makes no gliders and computes nothing but the wave. Both are cellular automata: one local rule, every cell at once, step by step.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="waves" data-title="Tokens" data-screen="organism">
         <div class="book-page">
           <div class="group" data-px="WAVES"></div>
           <div class="title" data-px="TOKENS"></div>
-          <p><b>First, its limits.</b> The clock of the token automaton lies outside its places: one counter and a fixed list of small steps, like a caller at a dance. The small world is 4 by 4 cells with room for numbers up to 6; its numbers fit only for a number of steps, after which the mark "error" appears, never a wrong number. The map of WAVES is computed with the number rule, not with tokens.</p>
-          <p><b>What it is.</b> The same wave rule as the map, as a cellular automaton of tokens with no arithmetic: every place holds nothing, plus or minus, and lookup tables change small groups of places. Each whole step is 89 small steps; at every whole step the tokens equal the number rule. BACKWARD runs the same tables back, the clock starting at move.</p>
+          <p><b>First, its limits.</b> The clock of the token automaton lies outside its places: one counter and a fixed list of small steps, like a caller at a dance. The small world is 4 by 4 cells with room for numbers up to 6; after that the mark "error" appears, never a wrong number. The map of WAVES is computed with numbers, not tokens.</p>
+          <p><b>What it is.</b> The same wave rule as the map, as a cellular automaton of tokens with no arithmetic (the page "The same rule as tokens" says how). A whole step is 89 small steps; at every whole step the tokens equal the number rule.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="THE SCREEN"></div>
+          <p><b>Large</b>, the chosen cell's places: for each way a track of rows A, B and C, then the middle M and the sent places S; a place changed in this small step framed. Above them the eight phase lamps, the one of this small step lit; under them the table line that fired. <b>Smaller</b>, the small world: a tap chooses a cell.</p>
+          <p><b>STEP</b> goes to the next small step that changes the chosen cell; <b>WHOLE STEP</b> (in the menu) to the end of the whole step; <b>BACK</b> to the step shown before. <b>DIRECTION</b>: BACKWARD runs the world back by the same tables, the clock starting at move. <b>START</b>: a small wave, or a number that does not fit, to see "error".</p>
         </div>
       </article>
       <article class="worlds-page" data-world="life bounce bounce3d critters" data-title="Rules and sizes">
@@ -3659,7 +3783,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         <p class="note world-says" data-rule-only="wolfram" hidden><b>Wolfram universes</b>: runs of a Wolfram model's rules that grow their own space, computed ahead and played back, read only. Your world of cells waits untouched: a rule of cells brings it back.</p>
         <p class="note world-says" data-rule-only="gravity" hidden><b>Gravity</b>: bodies in space pulling each other by Newton's law, a star and a planet, two stars, a planet with its moon or three stars; each a point with a mass, drawn as a patch of cells. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_gravity" target="_blank" rel="noopener noreferrer">Pixel Gravity</a>, planets, stars and galaxies (in a tab of its own).</p>
         <p class="note world-says" data-rule-only="quantum" hidden><b>Quantum</b>: one electron on a line, its wave moved by Schroedinger's equation, drawn as columns of cells: where the wave is high, the electron is likely to be found. Tap a column to look for it there. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_quantum" target="_blank" rel="noopener noreferrer">Pixel Quantum</a>, with its learning page (in a tab of its own).</p>
-        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: the wave is light-like, not light (one height a place), and not quantum; its rule's sign and its dividing by three were put in by hand. Whole numbers add a rounding noise that never fades, and an open edge sends part of a wave back, so a map with one stops at a stated step. TOKENS, the screen to the right, plays the same rule as tokens on a small world. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
+        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Its limits: the wave is light-like, not light (one height a place), and not quantum; its rule's sign and its dividing by three were put in by hand. Whole numbers add a rounding noise that never fades, and an open edge sends part of a wave back, so a map with one stops at a stated step. TOKENS, the screen to the right, plays the same rule as tokens on a small world. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
       </div>
       <!-- 1D AUTOMATA on a phone held upright: the map's sentence, which left the phone's map ("The text
            belongs in the menu or so for the mobile view"), and SHOW ALL / NEWEST, whose button the
@@ -4068,7 +4192,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
       </div>
       <!-- the world WAVES (level 5): its map, its marks, its keys -->
       <div id="waves-about" data-rule-only="waves" hidden>
-        <p><b>Map</b> under WAVES: water on the triangle grid, a cell a brick, every other row shifted by half. A cell holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to read it.</p>
+        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to read it.</p>
         <div class="marks" id="waves-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line" data-needs="wave"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M1 6H5V14H1ZM5 6H9V14H5Z" data-fill="wavesMinus"/><path d="M21 6H25V14H21ZM25 6H29V14H25Z" data-fill="wavesPlus"/></svg><span><b>The height</b>: blue below zero, orange above; still water is the ground.</span></p>
@@ -4153,7 +4277,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
       <div id="organisms-about-says">
       <!-- under WAVES the third screen is TOKENS, the token automaton's small world (app-wavetokens.js) -->
       <div id="tokens-about" data-rule-only="waves" hidden>
-        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: the wave rule as a cellular automaton of tokens on places, no arithmetic. Its limits first: the clock lies outside the places, a counter that calls the phases in a fixed order; the small world is 4 by 4 cells with room for numbers up to 6, after which the mark "error" appears, never a wrong number; the map is computed with numbers, not tokens.</p>
+        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: the map's wave rule as a cellular automaton of tokens on places, no arithmetic. Its limits first: the clock lies outside the places, a counter that calls the phases in a fixed order; the small world is 4 by 4 cells with room for numbers up to 6, after which the mark "error" appears, never a wrong number; the map is computed with numbers, not tokens.</p>
         <p>Large, the framed cell: for each way a track of rows A, B and C, then the middle M and the sent places S. Row A holds what came in, and after the move what goes out. Lookup tables do the rest; at every whole step the tokens equal the map's number rule.</p>
         <div class="marks" id="tokens-marks">
           <p><b>What the shapes and colours mean</b></p>
@@ -20864,7 +20988,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces. A second world is open too: the globe buttons switch to WIREWORLD, electrons running along wires." }),
     3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II, Bounce Gas 3D and 1D automata, and to the Wolfram universes." }),
     4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES, the Wolfram universes' too." }),
-    5: Object.freeze({ name: "PHYSICS", says: "Level 5, PHYSICS: Gravity, Quantum and WAVES are open, the last globes of the worlds: stars and planets pulling each other by Newton's law, one electron on a line moved by Schroedinger's equation, and waves on water made by a rule of whole numbers. Two step rules show how a computer moves the first two, and why one of them fails." }),
+    5: Object.freeze({ name: "PHYSICS", says: "Level 5, PHYSICS: Gravity, Quantum and WAVES are open, the last globes of the worlds: stars and planets pulling each other by Newton's law, one electron on a line moved by Schroedinger's equation, and WAVES, a light-like wave (not light, not quantum) on the triangle grid moved by a rule of whole numbers, also played as tokens with no arithmetic. Two step rules show how a computer moves the first two, and why one of them fails." }),
   });
 
   // A level from a stored value or the address (a number or its digits), or null.
@@ -23251,13 +23375,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   });
 
   // Where the clock stands, in a line: the whole step, the small step shown of how many, its phase, and the
-  // idle small steps passed over to reach it (`last` null: none shown since the start or the switch).
+  // idle small steps passed over to reach it (`last` null: none shown since the start or the switch); at the end of a whole step only that.
   /** @type {Logic["tokensClockWords"]} */
   function tokensClockWords(turn, done, turnLength, last, passed, direction) {
     const step = "Step " + turn;
     if (last === null) return step + ". The clock stands before " + (direction === "forward" ? "copy" : "move") + "; a whole step has " + turnLength + " small steps.";
+    // (the end of a whole step: every small step of it is done, so the idle ones are not counted)
+    if (done === turnLength) return step + ": the whole step " + (direction === "forward" ? "" : "back ") + "done (" + turnLength + " small steps).";
     const idle = passed === 0 ? "none passed over" : passed + " idle small step" + (passed === 1 ? "" : "s") + " passed over";
-    if (done === turnLength) return step + ": the whole step " + (direction === "forward" ? "forward" : "back") + " is done, all " + turnLength + " small steps (" + idle + ").";
     return step + ", small step " + done + " of " + turnLength + ": " + last + " (" + idle + ").";
   }
   // The line of the card: the small step of the turn.
