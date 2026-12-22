@@ -684,24 +684,38 @@ body[data-quantum="1"][data-view="map"] #quantum-read { display: block; }
 #waves-read { position: absolute; left: 12px; top: 118px; display: none; margin: 0; pointer-events: none; max-width: min(420px, calc(100% - 24px)); box-sizing: border-box;
   padding: 3px 10px; background: var(--space); border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.35; white-space: pre-wrap; }
 body[data-waves="1"][data-view="map"] #waves-read { display: block; }
+/* the chosen cell close up in the desktop's column, in the legend's place while a cell is chosen (app-waves.js,
+   logic.wavesColumn): its top and most height set as the legend's (logic.legendRoom); longer, it scrolls inside
+   itself. Nothing in it moves by itself: it is drawn anew with the map. */
+#waves-cell {
+  position: absolute; right: 12px; width: calc(var(--side) - 24px); box-sizing: border-box; display: none; gap: 6px; align-content: start;
+  overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px; background: var(--surface); color: var(--ink);
+  border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 12px; line-height: 1.35;
+}
+body[data-split="1"][data-waves="1"][data-view="map"] #waves-cell:not([hidden]) { display: grid; }
+#waves-cell p { margin: 0; }
+#waves-cell canvas { display: block; width: 100%; }
+#waves-cell-trace { height: 48px; }
+/* (three lines kept for the words under the trace, so that nothing moves when they come) */
+#waves-cell-trace-says { min-height: calc(3 * 1.35em); }
+body[data-theme="kuroi"] #waves-cell { border-radius: 10px; border-width: 1px; box-shadow: none; }
 /* TOKENS, the third screen of WAVES (app-wavetokens.js): the small world of the token automaton (#waves-tokens, a 2D
    canvas of whole pixels); under the card a line of plain text (on a desktop in the column, whole: the clock, the
    phase's words, the chosen cell in numbers). The screen's own controls of ORGANISMS are hidden (data-tokens). */
 #waves-tokens { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; outline-offset: -4px; }
 #tokens-read { position: absolute; left: 12px; top: 118px; display: none; margin: 0; pointer-events: none; max-width: min(420px, calc(100% - 24px)); box-sizing: border-box;
   padding: 3px 10px; background: var(--space); border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 14px; line-height: 1.35; white-space: pre-wrap; }
-body[data-tokens="1"] #tokens-read { display: block; }
+body[data-tokens="1"] #tokens-read:not([hidden]) { display: block; }
 /* (a phone: room for three lines always, so that the picture under it never moves when the words grow) */
 body:not([data-split="1"]) #tokens-read { width: min(420px, calc(100% - 24px)); }
 body:not([data-split="1"]) #tokens-words { min-height: calc(3 * 1.35em); }
-/* (first a fixed line, plain: TOKENS is a small world of its own, not a piece of the map; the words under it) */
 #tokens-read p { margin: 0; }
-#tokens-own { font-weight: 400; padding-bottom: 4px; margin-bottom: 4px !important; border-bottom: 1px solid var(--accent); }
-body:not([data-split="1"]) #tokens-own { font-size: 13px; }
 /* INFO on TOKENS (as GRAPH's): in the desktop's column only, under the card, the words under it */
 #tokens-info { position: absolute; display: none; min-height: 44px; padding: 4px 10px; }
 body[data-tokens="1"][data-split="1"] #tokens-info:not([hidden]) { display: block; top: 118px; left: calc(100% - var(--side) + 12px); }
-body[data-tokens="1"][data-split="1"] #tokens-read { top: 172px; }
+/* (the words in the column: their top and most height set by app-wavetokens.js, logic.tokensWordsRoom, below INFO and
+   above the group of time; longer, they scroll inside the box, never under a control) */
+body[data-tokens="1"][data-split="1"] #tokens-read { top: 172px; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
 body[data-tokens="1"] :is(#organism-pick, #organism-ways, #organism-name, #organism-fate, #graph-legend, #graph-info, #organism-views) { display: none !important; }
 #wolfram-rules-name { font-size: 17px; margin: 0 auto 4px; }
 /* what the shapes and colours of a universe mean ("What this is" in the mode), and of the cube of
@@ -1601,7 +1615,7 @@ body[data-rpg] { overflow: hidden; }
 #alone-close { display: none; }
 body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
 body[data-alone="1"] :is(#bar, #hud, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
-  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #tokens-read, #tokens-info, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
+  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #waves-cell, #tokens-read, #tokens-info, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
 body[data-alone="1"] #rules[data-shown="1"] { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
 body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
@@ -1614,7 +1628,7 @@ body[data-alone="1"] #wolfram-rules { padding-top: 16px; }
 #universe-change {
   position: absolute; z-index: 15; inset: 20px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px;
   padding: 8px 10px 10px; background: var(--surface); color: var(--ink); border: var(--px) solid var(--ink);
-  box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 13px; line-height: 1.4; box-sizing: border-box;
+  box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 12px; line-height: 1.35; box-sizing: border-box;
 }
 #universe-change[hidden] { display: none; }
 body[data-split="1"] #universe-change { right: calc(var(--side) + 20px); }
@@ -1692,11 +1706,25 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
          their height; the step and where an open map stops, plain text -->
     <canvas id="waves" aria-label="WAVES: water on the triangle grid, each cell a brick coloured by its height, orange above zero and blue below. Tap a cell to read its six numbers and its height."></canvas>
     <p id="waves-read" title="The step, and on a map with an open edge the step it stops at; under BRIGHTNESS from which step the squares are added up" aria-live="off"></p>
+    <!-- the chosen cell close up, in the desktop's column in the legend's place while a cell is chosen
+         (app-waves.js, logic.wavesColumn): which cell, the cell large with its six roads (the number arriving
+         and the push leaving on each), its height over time, how to read the arrows and what it would
+         need as tokens (last: the box scrolls inside itself where the column is short, and the
+         pictures come first) -->
+    <div id="waves-cell" hidden aria-label="The chosen cell close up">
+      <p id="waves-cell-where"></p>
+      <canvas id="waves-cell-shape" aria-label="The chosen cell drawn large as a six-sided shape with its six roads: on each road an arrow in with the number arriving and an arrow out with the push leaving; inside, the sum of what arrived and the height, a third of it"></canvas>
+      <canvas id="waves-cell-trace" aria-label="The chosen cell's height over time, one mark a step: up for a height above zero, down below; the axis stands still"></canvas>
+      <p id="waves-cell-trace-says"></p>
+      <p id="waves-cell-how"></p>
+      <p id="waves-cell-tokens"></p>
+    </div>
     <!-- TOKENS, the third screen of WAVES (app-wavetokens.js): the token automaton's small world, the chosen
          cell's places, the phase lamps and the table line that fired; the words of the small step, plain text -->
     <canvas id="waves-tokens" aria-label="TOKENS: the wave rule as tokens on a small world of 4 by 4 cells. The chosen cell's places, large: each way a track of rows A, B and C, the middle M and the sent places S; plus is orange and round, minus blue and square, error a block with an exclamation mark. Tap a cell of the small world to choose it."></canvas>
-    <!-- (first a fixed line: what TOKENS is not, a piece of the map; then the words of the small step) -->
-    <div id="tokens-read" title="The whole step and the small step, what the clock called, and how many small steps changed nothing here" aria-live="off"><p id="tokens-own">A small world of its own, 4 x 4 cells, not the map: a cell of the map would need thousands of tokens on one way; here a way has room for 6.</p><p id="tokens-words"></p></div>
+    <!-- (the words of the small step; on a desktop in the column under INFO, kept to the room above the group of time
+         and scrolled inside itself where longer: app-wavetokens.js, logic.tokensWordsRoom) -->
+    <div id="tokens-read" title="The whole step and the small step, what the clock called, and how many small steps changed nothing here" aria-live="off"><p id="tokens-words"></p></div>
     <!-- INFO on TOKENS: the menu at TOKENS' What this is, as GRAPH's INFO; in the desktop's column only
          (logic.tokensInfo, app-wavetokens.js) -->
     <button type="button" id="tokens-info" hidden title="Info: the menu's TOKENS tab at What this is" data-px="INFO"></button>
@@ -2990,6 +3018,249 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p>The pages after this one: the rule read as code, the same rule as tokens, the six maps measured, the real waves it imitates, and how it differs from an ordinary wave simulation and from Life.</p>
         </div>
       </article>
+      <article class="worlds-page" data-world="waves" data-title="Pixels, cells and numbers">
+        <div class="book-page">
+          <div class="group" data-px="WAVES"></div>
+          <div class="title" data-px="PIXELS AND CELLS"></div>
+          <p><b>A cell is what the rule computes.</b> The map has 128 x 148 cells. Each is drawn as a <b>brick</b>: a small rectangle of screen pixels, all one colour, every other row shifted by half a brick. A <b>pixel</b> is only a dot of your screen, a part of a brick; by itself it means nothing. Zoom in (the wheel or two fingers, up to 8x) and the bricks grow until you see them one by one. A tap chooses one cell: the whole brick.</p>
+          <figure class="worlds-figure">
+            <svg class="wide" viewBox="0 0 240 118" role="img" aria-label="On the left one brick drawn as a grid of pixels, all one colour: one cell. On the right a cell of the map A drop, row 74, column 84 at step 30, as a brick with its six neighbours around it; from each neighbour an arrow to it with the number arriving on that road, and its height in the middle" data-figure="waves-cell">
+              <rect width="240" height="118" data-fill="space"/>
+              <rect x="14" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="30" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="34" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="38" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="42" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="46" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="50" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="14" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="18" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="22" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="26" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="30" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="34" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="38" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="42" y="54" width="3.3" height="3.3" data-fill="wavesPlus:90"/>
+              <rect x="147" y="41.5" width="38" height="32.9" data-fill="wavesPlus:90" stroke-width="0.8" data-stroke="link"/>
+              <rect x="185" y="41.5" width="38" height="32.9" data-fill="wavesPlus:100" stroke-width="0.8" data-stroke="link"/>
+              <rect x="109" y="41.5" width="38" height="32.9" data-fill="wavesPlus:7" stroke-width="0.8" data-stroke="link"/>
+              <rect x="166" y="74.5" width="38" height="32.9" data-fill="wavesPlus:100" stroke-width="0.8" data-stroke="link"/>
+              <rect x="128" y="8.6" width="38" height="32.9" data-fill="wavesPlus:58" stroke-width="0.8" data-stroke="link"/>
+              <rect x="128" y="74.5" width="38" height="32.9" data-fill="wavesPlus:58" stroke-width="0.8" data-stroke="link"/>
+              <rect x="166" y="8.6" width="38" height="32.9" data-fill="wavesPlus:100" stroke-width="0.8" data-stroke="link"/>
+              <path d="M197 58L183 58" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M179 58L183 55.6L183 60.4Z" data-fill="star"/>
+              <rect x="196.7" y="54.9" width="26.5" height="7.4" data-fill="space"/>
+              <path d="M135 58L149 58" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M153 58L149 60.4L149 55.6Z" data-fill="star"/>
+              <rect x="108.7" y="54.9" width="26.5" height="7.4" data-fill="space"/>
+              <path d="M181.5 84.8L174.5 72.7" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M172.5 69.3L176.6 71.5L172.4 73.9Z" data-fill="star"/>
+              <rect x="178.7" y="93" width="18.7" height="7.4" data-fill="space"/>
+              <path d="M150.5 31.2L157.5 43.3" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M159.5 46.7L155.4 44.5L159.6 42.1Z" data-fill="star"/>
+              <rect x="130.7" y="16.8" width="26.5" height="7.4" data-fill="space"/>
+              <path d="M150.5 84.8L157.5 72.7" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M159.5 69.3L159.6 73.9L155.4 71.5Z" data-fill="star"/>
+              <rect x="130.7" y="93" width="26.5" height="7.4" data-fill="space"/>
+              <path d="M181.5 31.2L174.5 43.3" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <path d="M172.5 46.7L172.4 42.1L176.6 44.5Z" data-fill="star"/>
+              <rect x="178.7" y="16.8" width="18.7" height="7.4" data-fill="space"/>
+              <rect x="152.7" y="54.9" width="26.5" height="7.4" data-fill="space"/>
+              <g font-size="7" font-family="sans-serif" data-fill="star"><text x="210" y="60.5" text-anchor="middle">−1,051</text><text x="122" y="60.5" text-anchor="middle">+2,285</text><text x="188" y="98.6" text-anchor="middle">+158</text><text x="144" y="22.4" text-anchor="middle">+1,865</text><text x="144" y="98.6" text-anchor="middle">+1,865</text><text x="188" y="22.4" text-anchor="middle">+158</text><text x="166" y="60.5" text-anchor="middle">+1,760</text><text x="30" y="22" text-anchor="middle">PIXELS</text><text x="30" y="68" text-anchor="middle">one brick:</text><text x="30" y="77" text-anchor="middle">one cell,</text><text x="30" y="86" text-anchor="middle">one colour</text><text x="166" y="10" text-anchor="middle">its six roads, the numbers arriving</text><text x="166" y="112" text-anchor="middle">in the middle: its height</text></g>
+            </svg>
+          </figure>
+          <p><b>Six roads.</b> A cell has six neighbours: think of a crossing of six roads. At every step a push of water arrives along each road. Those six pushes are the cell's <b>six numbers</b>, named by the way they travel: the number travelling east came from the neighbour to the west.</p>
+          <p><b>The height</b> is a third of the six added up, rounded. It is what the colour shows: orange above zero, blue below, the ground at zero, still water. The stronger the colour, the higher or the deeper; on the map A drop the colour is full at 2,048.</p>
+          <figure class="worlds-figure">
+            <svg class="wide" viewBox="0 0 240 48" role="img" aria-label="Nine bricks in a row: blue ones on the left, strongest at −2,048 or less; the ground in the middle at 0, still water; orange ones on the right, strongest at +2,048 or more" data-figure="waves-scale">
+              <rect width="240" height="48" data-fill="space"/>
+              <rect x="14" y="16" width="20" height="17.3" data-fill="wavesMinus:100" stroke-width="0.8" data-stroke="link"/>
+              <rect x="38" y="16" width="20" height="17.3" data-fill="wavesMinus:62" stroke-width="0.8" data-stroke="link"/>
+              <rect x="62" y="16" width="20" height="17.3" data-fill="wavesMinus:38" stroke-width="0.8" data-stroke="link"/>
+              <rect x="86" y="16" width="20" height="17.3" data-fill="wavesMinus:14" stroke-width="0.8" data-stroke="link"/>
+              <rect x="110" y="16" width="20" height="17.3" data-fill="space" stroke-width="0.8" data-stroke="link"/>
+              <rect x="134" y="16" width="20" height="17.3" data-fill="wavesPlus:14" stroke-width="0.8" data-stroke="link"/>
+              <rect x="158" y="16" width="20" height="17.3" data-fill="wavesPlus:38" stroke-width="0.8" data-stroke="link"/>
+              <rect x="182" y="16" width="20" height="17.3" data-fill="wavesPlus:62" stroke-width="0.8" data-stroke="link"/>
+              <rect x="206" y="16" width="20" height="17.3" data-fill="wavesPlus:100" stroke-width="0.8" data-stroke="link"/>
+              <g font-size="7" font-family="sans-serif" data-fill="star"><text x="24" y="10" text-anchor="middle">below zero</text><text x="120" y="10" text-anchor="middle">still water</text><text x="216" y="10" text-anchor="middle">above zero</text><text x="24" y="43" text-anchor="middle">−2,048 or less</text><text x="120" y="43" text-anchor="middle">0</text><text x="216" y="43" text-anchor="middle">+2,048 or more</text></g>
+            </svg>
+          </figure>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="ONE STEP, A CORK"></div>
+          <p><b>One step, in three lines</b>, with the real numbers of A drop's cell in row 74, column 84, at step 30, while the ring passes:</p>
+          <ul class="worlds-screens">
+            <li><b>add</b> what arrived: 2,285 − 1,051 + 1,865 + 158 + 158 + 1,865 = 5,280 (east, west, south-east, north-west, south-west, north-east);</li>
+            <li><b>a third, rounded,</b> is the height: 1,760;</li>
+            <li><b>send</b> on each road the height less what came in on it: east 2,811 (1,760 less the −1,051 that came from the east), west −525, south-east 1,602, north-west −105, south-west −105, north-east 1,602. Then every push moves one cell on.</li>
+          </ul>
+          <p><b>A cork.</b> While a ring passes, a cell does not travel: it bobs, like a cork. This one, 20 cells east of the drop's middle, lies level until the ring arrives, rises to 4,667 at step 26 (orange), sinks to −2,368 at step 36 (blue), then slowly comes back toward level. The water stays where it is; the pattern of bobbing is what travels outward.</p>
+          <figure class="worlds-figure">
+            <svg class="wide" viewBox="0 0 240 96" role="img" aria-label="The height of the cell row 74, column 84 of A drop over its first 60 steps, one mark a step: level at first, up to +4,667 at step 26, down to −2,368 at step 36, then slowly back toward level; under it its brick's colour step by step" data-figure="waves-cork">
+              <rect width="240" height="96" data-fill="space"/>
+              <path d="M10 38H230" fill="none" stroke-width="0.6" data-stroke="link"/>
+              <rect x="10" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="13.6" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="17.2" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="20.8" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="24.4" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="28" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="31.6" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="35.2" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="38.9" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="42.5" y="74" width="3.6" height="8" data-fill="space"/>
+              <rect x="46.1" y="74" width="3.6" height="8" data-fill="wavesPlus:0"/>
+              <rect x="49.7" y="74" width="3.6" height="8" data-fill="wavesPlus:1"/>
+              <rect x="53.3" y="37.9" width="2.7" height="0.1" data-fill="wavesPlus"/>
+              <rect x="53.3" y="74" width="3.6" height="8" data-fill="wavesPlus:2"/>
+              <rect x="56.9" y="37.9" width="2.7" height="0.1" data-fill="wavesPlus"/>
+              <rect x="56.9" y="74" width="3.6" height="8" data-fill="wavesPlus:4"/>
+              <rect x="60.5" y="37.8" width="2.7" height="0.2" data-fill="wavesPlus"/>
+              <rect x="60.5" y="74" width="3.6" height="8" data-fill="wavesPlus:7"/>
+              <rect x="64.1" y="37.5" width="2.7" height="0.5" data-fill="wavesPlus"/>
+              <rect x="64.1" y="74" width="3.6" height="8" data-fill="wavesPlus:11"/>
+              <rect x="67.7" y="37" width="2.7" height="1" data-fill="wavesPlus"/>
+              <rect x="67.7" y="74" width="3.6" height="8" data-fill="wavesPlus:18"/>
+              <rect x="71.3" y="36.3" width="2.7" height="1.7" data-fill="wavesPlus"/>
+              <rect x="71.3" y="74" width="3.6" height="8" data-fill="wavesPlus:27"/>
+              <rect x="74.9" y="35" width="2.7" height="3" data-fill="wavesPlus"/>
+              <rect x="74.9" y="74" width="3.6" height="8" data-fill="wavesPlus:39"/>
+              <rect x="78.5" y="33.1" width="2.7" height="4.9" data-fill="wavesPlus"/>
+              <rect x="78.5" y="74" width="3.6" height="8" data-fill="wavesPlus:55"/>
+              <rect x="82.1" y="30.5" width="2.7" height="7.5" data-fill="wavesPlus"/>
+              <rect x="82.1" y="74" width="3.6" height="8" data-fill="wavesPlus:74"/>
+              <rect x="85.7" y="27.2" width="2.7" height="10.8" data-fill="wavesPlus"/>
+              <rect x="85.7" y="74" width="3.6" height="8" data-fill="wavesPlus:96"/>
+              <rect x="89.3" y="23.4" width="2.7" height="14.6" data-fill="wavesPlus"/>
+              <rect x="89.3" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="93" y="19.4" width="2.7" height="18.6" data-fill="wavesPlus"/>
+              <rect x="93" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="96.6" y="15.6" width="2.7" height="22.4" data-fill="wavesPlus"/>
+              <rect x="96.6" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="100.2" y="13" width="2.7" height="25" data-fill="wavesPlus"/>
+              <rect x="100.2" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="103.8" y="12" width="2.7" height="26" data-fill="wavesPlus"/>
+              <rect x="103.8" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="107.4" y="13.1" width="2.7" height="24.9" data-fill="wavesPlus"/>
+              <rect x="107.4" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="111" y="16.5" width="2.7" height="21.5" data-fill="wavesPlus"/>
+              <rect x="111" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="114.6" y="21.7" width="2.7" height="16.3" data-fill="wavesPlus"/>
+              <rect x="114.6" y="74" width="3.6" height="8" data-fill="wavesPlus:100"/>
+              <rect x="118.2" y="28.2" width="2.7" height="9.8" data-fill="wavesPlus"/>
+              <rect x="118.2" y="74" width="3.6" height="8" data-fill="wavesPlus:90"/>
+              <rect x="121.8" y="35" width="2.7" height="3" data-fill="wavesPlus"/>
+              <rect x="121.8" y="74" width="3.6" height="8" data-fill="wavesPlus:39"/>
+              <rect x="125.4" y="38" width="2.7" height="3.2" data-fill="wavesMinus"/>
+              <rect x="125.4" y="74" width="3.6" height="8" data-fill="wavesMinus:41"/>
+              <rect x="129" y="38" width="2.7" height="8.1" data-fill="wavesMinus"/>
+              <rect x="129" y="74" width="3.6" height="8" data-fill="wavesMinus:79"/>
+              <rect x="132.6" y="38" width="2.7" height="11.4" data-fill="wavesMinus"/>
+              <rect x="132.6" y="74" width="3.6" height="8" data-fill="wavesMinus:100"/>
+              <rect x="136.2" y="38" width="2.7" height="13" data-fill="wavesMinus"/>
+              <rect x="136.2" y="74" width="3.6" height="8" data-fill="wavesMinus:100"/>
+              <rect x="139.8" y="38" width="2.7" height="13.2" data-fill="wavesMinus"/>
+              <rect x="139.8" y="74" width="3.6" height="8" data-fill="wavesMinus:100"/>
+              <rect x="143.4" y="38" width="2.7" height="12.4" data-fill="wavesMinus"/>
+              <rect x="143.4" y="74" width="3.6" height="8" data-fill="wavesMinus:100"/>
+              <rect x="147" y="38" width="2.7" height="11.1" data-fill="wavesMinus"/>
+              <rect x="147" y="74" width="3.6" height="8" data-fill="wavesMinus:98"/>
+              <rect x="150.7" y="38" width="2.7" height="9.6" data-fill="wavesMinus"/>
+              <rect x="150.7" y="74" width="3.6" height="8" data-fill="wavesMinus:89"/>
+              <rect x="154.3" y="38" width="2.7" height="8.2" data-fill="wavesMinus"/>
+              <rect x="154.3" y="74" width="3.6" height="8" data-fill="wavesMinus:79"/>
+              <rect x="157.9" y="38" width="2.7" height="7" data-fill="wavesMinus"/>
+              <rect x="157.9" y="74" width="3.6" height="8" data-fill="wavesMinus:71"/>
+              <rect x="161.5" y="38" width="2.7" height="5.9" data-fill="wavesMinus"/>
+              <rect x="161.5" y="74" width="3.6" height="8" data-fill="wavesMinus:63"/>
+              <rect x="165.1" y="38" width="2.7" height="5.1" data-fill="wavesMinus"/>
+              <rect x="165.1" y="74" width="3.6" height="8" data-fill="wavesMinus:57"/>
+              <rect x="168.7" y="38" width="2.7" height="4.5" data-fill="wavesMinus"/>
+              <rect x="168.7" y="74" width="3.6" height="8" data-fill="wavesMinus:52"/>
+              <rect x="172.3" y="38" width="2.7" height="4" data-fill="wavesMinus"/>
+              <rect x="172.3" y="74" width="3.6" height="8" data-fill="wavesMinus:48"/>
+              <rect x="175.9" y="38" width="2.7" height="3.6" data-fill="wavesMinus"/>
+              <rect x="175.9" y="74" width="3.6" height="8" data-fill="wavesMinus:44"/>
+              <rect x="179.5" y="38" width="2.7" height="3.3" data-fill="wavesMinus"/>
+              <rect x="179.5" y="74" width="3.6" height="8" data-fill="wavesMinus:42"/>
+              <rect x="183.1" y="38" width="2.7" height="3" data-fill="wavesMinus"/>
+              <rect x="183.1" y="74" width="3.6" height="8" data-fill="wavesMinus:39"/>
+              <rect x="186.7" y="38" width="2.7" height="2.7" data-fill="wavesMinus"/>
+              <rect x="186.7" y="74" width="3.6" height="8" data-fill="wavesMinus:37"/>
+              <rect x="190.3" y="38" width="2.7" height="2.5" data-fill="wavesMinus"/>
+              <rect x="190.3" y="74" width="3.6" height="8" data-fill="wavesMinus:35"/>
+              <rect x="193.9" y="38" width="2.7" height="2.4" data-fill="wavesMinus"/>
+              <rect x="193.9" y="74" width="3.6" height="8" data-fill="wavesMinus:33"/>
+              <rect x="197.5" y="38" width="2.7" height="2.2" data-fill="wavesMinus"/>
+              <rect x="197.5" y="74" width="3.6" height="8" data-fill="wavesMinus:32"/>
+              <rect x="201.1" y="38" width="2.7" height="2.1" data-fill="wavesMinus"/>
+              <rect x="201.1" y="74" width="3.6" height="8" data-fill="wavesMinus:30"/>
+              <rect x="204.8" y="38" width="2.7" height="1.9" data-fill="wavesMinus"/>
+              <rect x="204.8" y="74" width="3.6" height="8" data-fill="wavesMinus:29"/>
+              <rect x="208.4" y="38" width="2.7" height="1.8" data-fill="wavesMinus"/>
+              <rect x="208.4" y="74" width="3.6" height="8" data-fill="wavesMinus:28"/>
+              <rect x="212" y="38" width="2.7" height="1.7" data-fill="wavesMinus"/>
+              <rect x="212" y="74" width="3.6" height="8" data-fill="wavesMinus:26"/>
+              <rect x="215.6" y="38" width="2.7" height="1.6" data-fill="wavesMinus"/>
+              <rect x="215.6" y="74" width="3.6" height="8" data-fill="wavesMinus:25"/>
+              <rect x="219.2" y="38" width="2.7" height="1.5" data-fill="wavesMinus"/>
+              <rect x="219.2" y="74" width="3.6" height="8" data-fill="wavesMinus:25"/>
+              <rect x="222.8" y="38" width="2.7" height="1.5" data-fill="wavesMinus"/>
+              <rect x="222.8" y="74" width="3.6" height="8" data-fill="wavesMinus:24"/>
+              <rect x="226.4" y="38" width="2.7" height="1.4" data-fill="wavesMinus"/>
+              <rect x="226.4" y="74" width="3.6" height="8" data-fill="wavesMinus:23"/>
+              <rect x="10" y="74" width="220" height="8" fill="none" stroke-width="0.6" data-stroke="link"/>
+              <g font-size="7" font-family="sans-serif" data-fill="star"><text x="10" y="92">step 0</text><text x="230" y="92" text-anchor="end">step 60</text><text x="107.8" y="16">+4,667 at step 26</text><text x="143.8" y="54.2">−2,368 at step 36</text><text x="230" y="70" text-anchor="end">its brick, step by step</text></g>
+            </svg>
+          </figure>
+          <p><b>Why the numbers are large.</b> The units are made up. A drop's bump starts at 16,384 on a way; a ring's height falls as it spreads (4,667 here, 20 cells out). The rule rounds each third by at most 1 a step, which is tiny against numbers this large.</p>
+          <p><b>As tokens</b>, a way needs room for its largest number (the page "The same rule as tokens"): with room for 6, as on TOKENS, a cell has 156 places and a whole step 89 small steps; for this cell's largest number in its first 60 steps, 5,955, 154,830 places and 80,401 small steps; for the drop's start, 16,384, 425,984 places and 221,192 small steps.</p>
+          <p><b>How to look.</b> Zoom in to see the bricks. Tap a cell: on a desktop the column beside the map shows it close up (its six roads, the number arriving and the push leaving on each, the sum and the height) and its height over time; on a phone the hint gives its numbers. A tap beside the map or RESTART lets it go.</p>
+        </div>
+      </article>
       <article class="worlds-page" data-world="waves" data-title="The rule, read as code">
         <div class="book-page">
           <div class="group" data-px="WAVES"></div>
@@ -4209,13 +4480,13 @@ the picture: q of every cell, its height</pre>
       </div>
       <!-- the world WAVES (level 5): its map, its marks, its keys -->
       <div id="waves-about" data-rule-only="waves" hidden>
-        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to read it; the wheel or two fingers zoom (1x to 8x), a drag moves the zoomed map, 0 or a double tap shows it whole. TOKENS, the screen to the right, is a small world of its own, not a piece of this map; only the rule is shared.</p>
+        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to choose it: on a desktop the column then shows it close up (its six roads, what arrives and what leaves) and its height over time; on a phone the hint reads it. The wheel or two fingers zoom (1x to 8x), a drag moves the zoomed map, 0 or a double tap shows it whole. TOKENS, the screen to the right, is a small world of its own, not a piece of this map; only the rule is shared.</p>
         <div class="marks" id="waves-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line" data-needs="wave"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M1 6H5V14H1ZM5 6H9V14H5Z" data-fill="wavesMinus"/><path d="M21 6H25V14H21ZM25 6H29V14H25Z" data-fill="wavesPlus"/></svg><span><b>The height</b>: blue below zero, orange above; still water is the ground.</span></p>
           <p class="mark-line" data-needs="bright"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H15V14H11ZM19 6H23V14H19Z" data-fill="wavesPlus"/></svg><span><b>BRIGHTNESS</b>: the squares of the height added up: orange where waves add, the ground where they cancel.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 8H27V12H3Z" data-fill="rock"/></svg><span><b>A mirror</b>: sends every number back, its sign changed.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesPlus"/><path d="M9 4H21V5H9ZM9 15H21V16H9ZM9 5H10V15H9ZM20 5H21V15H20Z" data-fill="star"/></svg><span><b>A tap on a cell</b>: framed; the hint gives its six numbers and height.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesPlus"/><path d="M9 4H21V5H9ZM9 15H21V16H9ZM9 5H10V15H9ZM20 5H21V15H20Z" data-fill="star"/></svg><span><b>A tap on a cell</b>: framed; on a desktop its close-up and its height over time take this place (a tap beside the map or RESTART lets it go); on a phone the hint gives its numbers.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · Backspace the start · + − speed · 0 the whole map · ↑ ↓ the world before, the next · J the next map · M menu · S look · N maps</p>
       </div>
@@ -13084,7 +13355,9 @@ the picture: q of every cell, its height</pre>
   }
 
   // What a tap reads: the cell's six numbers by direction of travel, their total, its height q (0 in a
-  // mirror) and whether it is a mirror.
+  // mirror), whether it is a mirror, and what the next step's scatter sends on each way (by direction of
+  // travel: q less the number that came in from that way; a mirror sends it back, its sign changed), the
+  // close-up's arrows going out.
   /** @type {WavesApi["cell"]} */
   function cell(run, row, column) {
     const i = row * run.columns + column;
@@ -13096,7 +13369,9 @@ the picture: q of every cell, its height</pre>
       total += run.f[d * run.n + i];
     }
     const mirror = run.kind[i] === FIXED;
-    return { arrived, total, q: mirror ? 0 : third(total), mirror };
+    const q = mirror ? 0 : third(total);
+    const sent = OPP.map((from) => (mirror ? -arrived[from] : q - arrived[from]));
+    return { arrived, total, q, mirror, sent };
   }
 
   // A number of the whole state for comparing with Python step by step: the numbers weighted by their
@@ -23279,13 +23554,128 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (bright) words.push("brightness: the squares added up from step " + whole(bright[0] + 1));
     return words.join("  ·  ");
   }
-  // What a tap reads: the cell's six numbers by the direction they travel in, and its height.
+  // What a tap reads: the cell's six numbers by the direction they travel in, and its height; then what
+  // the cell would need as tokens (logic.wavesTokensWords, `room` the room of a way on TOKENS).
   /** @type {Logic["wavesCellWords"]} */
-  function wavesCellWords(row, column, cell, names) {
+  function wavesCellWords(row, column, cell, names, room) {
     const where = "Row " + row + ", column " + column;
     const numbers = cell.arrived.map((value, d) => names[d] + " " + signed(value)).join(", ");
-    if (cell.mirror) return where + ": a mirror. It sends every number back the way it came, its sign changed. Arriving now: " + numbers + ".";
-    return where + ": the numbers arriving, by the way they travel: " + numbers + ". Height " + signed(cell.q) + ", a third of their total " + signed(cell.total) + ", rounded.";
+    const tokens = " " + wavesTokensWords(wavesCellLargest(cell), room);
+    if (cell.mirror) return where + ": a mirror. It sends every number back the way it came, its sign changed. Arriving now: " + numbers + "." + tokens;
+    return where + ": the numbers arriving, by the way they travel: " + numbers + ". Height " + signed(cell.q) + ", a third of their total " + signed(cell.total) + ", rounded." + tokens;
+  }
+
+  // ---- the chosen cell, close up (the developer, 2026-12-21: "I want users, and myself looking back at this, to
+  // easily grasp what the algorithm and the visualization is about")
+  //
+  // On a split desktop the cell a tap chose takes the legend's place in the column: drawn large as a six-sided
+  // shape with its six roads, on each road the number arriving (an arrow in) and the push leaving (an arrow
+  // out), the sum and the height inside; under it what it would need as tokens and its height over time.
+
+  // What the column of the map shows under the line of the card: "cell" (the close-up of the chosen cell),
+  // "legend" (the marks of What this is) or null (no column: a phone, a tablet, a low window).
+  /** @type {Logic["wavesColumn"]} */
+  const wavesColumn = (split, low, chosen) => (!wavesLegend(split, low) ? null : chosen ? "cell" : "legend");
+
+  // The largest number in size arriving at the cell or leaving it: the room a way of the token automaton
+  // would need for this cell now.
+  /** @type {Logic["wavesCellLargest"]} */
+  const wavesCellLargest = (cell) => Math.max(0, ...cell.arrived.map(Math.abs), ...cell.sent.map(Math.abs));
+
+  // What the token automaton would need with room for `room` tokens on a way, a cell of `ways` ways: places a
+  // cell (three rows a way, the middle ways x room, the sent 2 room: (4 ways + 2) room) and small steps a
+  // whole step (8 + 3 ways room / 2 + 9 room / 2, halves rounded up; research/waves-from-automata, "The wave
+  // rule as tokens"). retro_game.wave_tokens.token_cost is the same formula, held equal by
+  // tests/test_js_wave_cost.py.
+  /** @type {Logic["wavesAsTokens"]} */
+  const wavesAsTokens = (room, ways = 6) => ({ places: (4 * ways + 2) * room, steps: 8 + Math.ceil((3 * ways * room) / 2) + Math.ceil((9 * room) / 2) });
+  // The line under the close-up (and the end of a phone's hint): what this cell would need as tokens now.
+  /** @type {Logic["wavesTokensWords"]} */
+  function wavesTokensWords(largest, room) {
+    const cost = wavesAsTokens(largest);
+    return "As tokens: this cell would need about " + whole(cost.places) + " places and one step about " + whole(cost.steps) + " small steps; TOKENS has room for " + room + " on a way.";
+  }
+  // The line over the close-up: which cell, at which step, and how to read the arrows.
+  /** @type {Logic["wavesCloseUpWords"]} */
+  function wavesCloseUpWords(row, column, step, mirror) {
+    return {
+      where: "Row " + row + ", column " + column + ", step " + whole(step) + ".",
+      how: mirror
+        ? "A mirror: on each road the number arriving (in) goes back out, its sign changed."
+        : "On each road the number arriving (in) and the push leaving (out): the height less what came in on that road.",
+    };
+  }
+
+  // The close-up's shape, in pixels of its canvas, for a canvas `wide` pixels wide and letters of `most`
+  // pixels a pixel at most (5 x 7 pixels a letter, 6 apart): the largest letter size `s` with which it fits.
+  // The six-sided shape has its edges facing the six roads (apothem `a`); each road two lanes `lane` either
+  // side of its middle (out on the right of the way out, in on the left), an arrow `arrow` long beyond the
+  // edge, a number of up to `chars` letters after it. Null where even letters of 1 pixel do not fit.
+  const CLOSE_CHARS = 7;  // (a sign and five digits with their comma: up to ±99,999)
+  /** @type {Logic["wavesCloseUp"]} */
+  function wavesCloseUp(wide, most) {
+    for (let s = Math.max(1, Math.floor(most)); s >= 1; s--) {
+      const a = 26 * s, lane = 8 * s, arrow = 14 * s, gap = 2 * s, label = 6 * s * CLOSE_CHARS;
+      const half = a + arrow + 2 * gap + label;
+      if (2 * half + 2 * s > wide) continue;
+      const high = 2 * Math.ceil(ROW_HEIGHT * (a + arrow) + lane / 2 + 4 * s + gap);
+      return { s, a, lane, arrow, gap, width: wide, height: high, x: Math.floor(wide / 2), y: Math.floor(high / 2) };
+    }
+    return null;
+  }
+  // The six ways out of the close-up, by direction of travel (east, west, south-east, north-west, south-west,
+  // north-east), as steps on the screen (y down): east to the right, south-east down and to the right.
+  /** @type {Logic["WAVES_WAYS_OUT"]} */
+  const WAVES_WAYS_OUT = Object.freeze([[1, 0], [-1, 0], [0.5, ROW_HEIGHT], [-0.5, -ROW_HEIGHT], [-0.5, ROW_HEIGHT], [0.5, -ROW_HEIGHT]].map(([x, y]) => Object.freeze({ x, y })));
+  // The two lanes of the road of way `d` (the way a push leaves by): the lane out (on the right of the way
+  // out) from the edge to the far end, and the lane in (on its left) from the far end to the edge; where
+  // their numbers stand (beyond the far end) and how they are aligned (left on the roads to the right).
+  /** @type {Logic["wavesCloseUpRoad"]} */
+  function wavesCloseUpRoad(shape, d) {
+    const u = WAVES_WAYS_OUT[d];
+    const right = { x: -u.y, y: u.x };
+    const far = shape.a + shape.arrow;
+    /** @param {number} side @param {number} from @param {number} to */
+    const lane = (side, from, to) => ({
+      x0: shape.x + u.x * from + right.x * side * shape.lane, y0: shape.y + u.y * from + right.y * side * shape.lane,
+      x1: shape.x + u.x * to + right.x * side * shape.lane, y1: shape.y + u.y * to + right.y * side * shape.lane,
+    });
+    const out = lane(1, shape.a, far), into = lane(-1, far, shape.a);
+    const align = u.x > 0 ? "left" : "right";
+    /** @param {{ x0: number, y0: number }} start */
+    const at = (start) => ({ x: start.x0 + u.x * shape.gap + (align === "left" ? shape.gap : -shape.gap), y: start.y0 + u.y * shape.gap });
+    return { out, into, outAt: at({ x0: out.x1, y0: out.y1 }), intoAt: at(into), align };
+  }
+
+  // ---- the chosen cell's height over time (the developer gets motion sick: the axis never slides)
+  //
+  // One mark a step, up for a height above zero, down below. On a map with an open edge the axis is fixed from
+  // step 0 to the map's stop; on a map that wraps it is a window of WAVES_TRACE_WINDOW steps that, when full,
+  // starts its next window at once (a jump, never a scroll). The marks' scale is fixed for an axis too: the
+  // longest mark is the cell's largest height in size on the whole axis (worked out when the cell is chosen
+  // or a window starts), so that no mark grows or shrinks while it plays.
+
+  /** @type {Logic["WAVES_TRACE_WINDOW"]} */
+  const WAVES_TRACE_WINDOW = 200;
+  // The steps the axis shows at step `step`: from `from` up to `to` (the last step it has room for).
+  /** @type {Logic["wavesTraceAxis"]} */
+  function wavesTraceAxis(step, stop, window = WAVES_TRACE_WINDOW) {
+    if (stop !== null) return { from: 0, to: stop };
+    const from = Math.floor(step / window) * window;
+    return { from, to: from + window - 1 };
+  }
+  // A mark's length in pixels for a height (`full` the longest mark's height, `half` the pixels from the zero
+  // line to the edge): up above zero, down below, at most `half`.
+  /** @type {Logic["wavesTraceMark"]} */
+  const wavesTraceMark = (value, full, half) => (full > 0 ? Math.max(-half, Math.min(half, Math.round((value / full) * half))) : 0);
+  // The line under the trace: the steps of the axis and the height of the longest mark.
+  /** @type {Logic["wavesTraceWords"]} */
+  function wavesTraceWords(axis, stop, longest) {
+    const span = "steps " + whole(axis.from) + " to " + whole(axis.to);
+    const scale = longest > 0 ? "; the longest mark is a height of " + whole(longest) : "; the height stays 0";
+    return stop !== null
+      ? "Its height over time, one mark a step, " + span + " (the map's stop)" + scale + "."
+      : "Its height over time, one mark a step, " + span + scale + ". When full, the next " + whole(axis.to - axis.from + 1) + " steps start at once.";
   }
   // What the play says when a map with an open edge has reached its stop.
   /** @type {Logic["wavesStopWords"]} */
@@ -23488,6 +23878,20 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const inset = t + Math.max(1, Math.floor(u / 12));
     return { frame: { x, y, size: inner, t }, x: x + inset, y: y + inset, size: Math.max(1, inner - 2 * inset) };
   }
+  // The words of TOKENS in the desktop's column (the developer, 2026-12-21: the buttons lay over a box grown too
+  // tall): below what is at the column's top (the card, INFO: their bottoms `above`) and above what is at its
+  // foot (the group of time, up and down: their tops `below`), `foot` the column's bottom; all in pixels of the
+  // window. The box keeps to that room and scrolls inside itself where its words are longer; shorter than
+  // TOKENS_WORDS_LEAST (two lines) it is not shown.
+  const TOKENS_WORDS_GAP = 10;
+  /** @type {Logic["TOKENS_WORDS_LEAST"]} */
+  const TOKENS_WORDS_LEAST = 48;
+  /** @type {Logic["tokensWordsRoom"]} */
+  function tokensWordsRoom(above, below, foot) {
+    const top = Math.max(0, ...above) + TOKENS_WORDS_GAP;
+    const bottom = Math.min(foot, ...below.filter((y) => y > top)) - TOKENS_WORDS_GAP;
+    return bottom - top >= TOKENS_WORDS_LEAST ? { top: Math.round(top), height: Math.floor(bottom - top) } : null;
+  }
   // INFO on TOKENS: the menu at TOKENS' What this is, in the desktop's column only (where the screen is
   // split; a tablet and a phone reach it through the menu), as GRAPH's INFO.
   /** @type {Logic["tokensInfo"]} */
@@ -23568,16 +23972,19 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const tokensErrorWords = (capacity) => "The mark \"error\": a number did not fit, the small world has room for numbers up to " + capacity +
     ". The automaton never makes a wrong number: from here it is marked. RESTART or another start in the menu begin again; BACK goes back.";
 
-  // What TOKENS says once, when it is first shown: its limits first.
-  const TOKENS_HINT = "Tokens: the wave rule as a cellular automaton of tokens, no arithmetic, on a small world of its own, 4 by 4 cells, not a piece of the map. Its clock lies outside the places: a counter calls the phases in a fixed order. A number larger than 6 does not fit and is marked \"error\", never wrong. The map is computed with numbers, not tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it.";
+  // What TOKENS says once a load, when it is first shown: first that it is a small world of its own, not a
+  // piece of the map (the developer, 2026-12-21: no fixed line on the screen for it), then its limits.
+  const TOKENS_HINT = "A small world of its own, 4 x 4 cells, not the map: a cell of the map would need thousands of tokens on one way; here a way has room for 6. Tokens: the wave rule as a cellular automaton of tokens, no arithmetic. Its clock lies outside the places: a counter calls the phases in a fixed order. A number larger than 6 does not fit and is marked \"error\", never wrong. The map is computed with numbers, not tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it.";
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     wavesBrick, wavesSize, wavesRowTop, wavesCellAt, WAVES_ZOOMS, WAVES_WHOLE, wavesZoomNext, wavesPlace, wavesDragged, wavesZoomAbout,
     wavesSeen, wavesTapFrame, wavesWheel, wavesPinch, wavesDoubleTap, tokensPlaces, tokensPlaceBox, tokensInfo, wavesShare, wavesBrightFull, wavesMix, WAVES_SHOWN, wavesShownOn,
     wavesLegend, wavesLegendItems, wavesCardWords, wavesReadWords, wavesCellWords, wavesStopWords, WAVES_REPLAY_WORDS, wavesNot,
+    wavesColumn, wavesCellLargest, wavesAsTokens, wavesTokensWords, wavesCloseUpWords, wavesCloseUp, WAVES_WAYS_OUT, wavesCloseUpRoad,
+    WAVES_TRACE_WINDOW, wavesTraceAxis, wavesTraceMark, wavesTraceWords,
     TOKENS_STARTS, TOKENS_WAYS, TOKENS_PHASES, tokensPhase, tokensAfter, tokensDirection, tokensKept, tokensBackOf, TOKENS_KEPT_MOST,
     tokensCellAfter, tokensLayout, tokensCellCentre, tokensCellAt, TOKENS_PHASE_WORDS, tokensClockWords, tokensCardWords, tokensCellWords,
-    tokensErrorWords, TOKENS_HINT, tokensWaysWords,
+    tokensErrorWords, TOKENS_HINT, tokensWaysWords, TOKENS_WORDS_LEAST, tokensWordsRoom,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -45468,9 +45875,12 @@ window.RetroLife.app.quantum = function (ctx) {
 // squares of the height added up instead, from the ground to the orange. The camera stands still unless
 // zoomed: the wheel and two fingers zoom by steps (1x, 2x, 4x, 8x, jumps only), a drag moves the zoomed
 // picture, never out of sight, the key 0 and a double tap give the whole map back. A plain-text line
-// under the card says the step and where a map with an open edge stops. A tap reads a cell at every zoom:
-// its six numbers and its height, in the hint, its brick framed. Nothing is drawn by a finger and nothing
-// is added in this version (the plus says why).
+// under the card says the step and where a map with an open edge stops. A tap chooses a cell at every zoom,
+// its brick framed: on a desktop with its column it is shown close up there, in the legend's place (its six
+// roads with what arrives and what leaves, the sum, the height, what it would need as tokens) with its height
+// over time under it (the trace, its axis fixed); elsewhere the hint reads it. RESTART, another map or a tap
+// beside the map lets it go. Nothing is drawn by a finger and nothing is added in this version (the plus says
+// why).
 //
 // A section of the page (see app.js): window.RetroLife.app.waves(ctx) makes its functions and returns the
 // ones other sections call; `init` binds its events once all sections exist.
@@ -45498,6 +45908,22 @@ window.RetroLife.app.waves = function (ctx) {
   let viewBefore = null;
   /** @type {object | null} what was drawn last (for the page check) */
   let drawn = null;
+  // the chosen cell's close-up in the desktop's column (logic.wavesColumn) and its height over time
+  const cellBox = /** @type {HTMLElement} */ ($("waves-cell"));
+  const cellShape = /** @type {HTMLCanvasElement} */ ($("waves-cell-shape"));
+  const cellTrace = /** @type {HTMLCanvasElement} */ ($("waves-cell-trace"));
+  /** @type {{ key: string, row: number, column: number, from: number, to: number, heights: number[], longest: number } | null}
+   * the chosen cell's heights over the trace's whole axis (logic.wavesTraceAxis), worked out at once */
+  let trace = null;
+  // how long the last trace took to work out, from the tap to the whole trace and the work in it (for the page
+  // check), and what the close-up showed last
+  let traceMs = 0;
+  let traceWork = 0;
+  /** @type {object | null} */
+  let closeUp = null;
+  // a run of each map to work the trace out in, never shown
+  /** @type {Map<string, WavesRun>} */
+  const scratches = new Map();
 
   const wavesOn = () => Boolean(state.waves) && !state.learn && !state.big;
   const mapOf = (/** @type {string} */ key) => /** @type {WavesMapData} */ (data.wavesMaps.find((entry) => entry.key === key));
@@ -45532,7 +45958,7 @@ window.RetroLife.app.waves = function (ctx) {
     if (!state.waves) viewBefore = from;
     // (another map, or a map chosen in the panel: the whole map again, no cell framed)
     if (!state.waves || state.waves.key !== chosen || fromStart) {
-      tapped = null;
+      choose(null);
       camera = logic.WAVES_WHOLE;
     }
     state.waves = { key: chosen };
@@ -45568,6 +45994,7 @@ window.RetroLife.app.waves = function (ctx) {
     ctx.showPlaying();
     ctx.showTime();
     showLegend();  // (its legend leaves the column)
+    cellBox.hidden = true;  // (and the close-up)
     requestDraw();
     return back;
   }
@@ -45604,6 +46031,7 @@ window.RetroLife.app.waves = function (ctx) {
     const run = runNow();
     if (!run) return;
     engine.reset(run);
+    choose(null);  // (RESTART lets the chosen cell go: the legend comes back)
     requestDraw();
   }
 
@@ -45616,11 +46044,17 @@ window.RetroLife.app.waves = function (ctx) {
   // ---- the legend in the desktop's column (logic.wavesLegend): the marks of "What this is" of what is
   // drawn now, copied there by showGraphLegend (app-organism.js), which lays it out
 
+  // what the column shows under the line of the card: the chosen cell close up, the legend, or none
+  // (logic.wavesColumn)
+  const columnNow = () => {
+    const low = Boolean(window.matchMedia && window.matchMedia(logic.LOW_QUERY).matches);
+    return logic.wavesColumn(document.body.dataset.split === "1", low, Boolean(tapped));
+  };
+
   /** @type {WavesPart["wavesLegendOf"]} */
   function wavesLegendOf() {
     if (!wavesOn() || state.view !== "map") return null;
-    const low = Boolean(window.matchMedia && window.matchMedia(logic.LOW_QUERY).matches);
-    if (!logic.wavesLegend(document.body.dataset.split === "1", low)) return null;
+    if (columnNow() !== "legend") return null;
     return { on: [shownNow()] };
   }
   // laid out anew when what it shows changed (in or out of the world, the wave or the brightness, the
@@ -45850,23 +46284,292 @@ window.RetroLife.app.waves = function (ctx) {
       bricks: (seen.r1 - seen.r0) * (seen.c1 - seen.c0), shown: what, read, stopped: engine.stopped(run),
     };
     showLegend();
+    showCell(run, theme);
     return performance.now() - begin;
   }
 
   /** @type {WavesPart["wavesView"]} */
-  const wavesView = () => (drawn ? { ...drawn, chosen: shown, told, tapped } : null);
+  const wavesView = () => (drawn ? { ...drawn, chosen: shown, told, tapped, column: columnNow(), closeUp, traceMs, traceWork } : null);
 
-  // A tap on the cell (row, column): its six numbers and its height, in the hint; its brick framed.
+  // A tap on the cell (row, column): it is chosen, its brick framed; on a split desktop its close-up and its
+  // height over time take the legend's place in the column, elsewhere the hint gives its six numbers, its
+  // height and what it would need as tokens.
   /** @type {WavesPart["wavesRead"]} */
   function wavesRead(row, column) {
     const run = runNow();
     if (!run || !wavesOn()) return null;
     const cell = engine.cell(run, row, column);
-    tapped = { row, column };
-    told = logic.wavesCellWords(row, column, cell, engine.NAMES);
-    hint(told, 9000);
+    choose({ row, column });
+    told = logic.wavesCellWords(row, column, cell, engine.NAMES, data.wavesSmall.capacity);
+    if (columnNow() !== "cell") hint(told, 9000);
     requestDraw();
     return cell;
+  }
+
+  // The cell chosen (or none): its trace is worked out anew at the next picture.
+  /** @param {{ row: number, column: number } | null} cell */
+  function choose(cell) {
+    tapped = cell;
+    trace = null;
+    if (!cell) closeUp = null;
+  }
+
+  // ---- the chosen cell's height over time: its heights over the whole axis (logic.wavesTraceAxis), worked out
+  // where the cell is chosen or a window starts, in a run of the map that is never shown: from step 0 with an
+  // open edge; where the world wraps back from the step now to the window's first step (the rule run back,
+  // exactly) and on from the step now to its last. The work takes at most TRACE_BUDGET milliseconds a picture,
+  // so that a play never stutters; the trace shows when it is whole, at once (its room stays empty while it is
+  // worked out). BACK and the play only draw more or fewer of its marks.
+
+  const TRACE_BUDGET = 8;
+  /** @type {{ key: string, row: number, column: number, from: number, to: number, begin: number, spent: number, back: boolean, start: Int32Array, t0: number, before: number[], after: number[] } | null}
+   * the trace being worked out: `before` the heights from the step now back (where the world wraps), `after`
+   * those from it on (with an open edge from step 0) */
+  let job = null;
+
+  /** @param {WavesRun} run @returns {NonNullable<typeof trace> | null} the trace, or null while it is worked out */
+  function traceOf(run) {
+    const cell = /** @type {{ row: number, column: number }} */ (tapped);
+    const axis = logic.wavesTraceAxis(run.t, run.map.stop);
+    const same = (/** @type {{ key: string, row: number, column: number, from: number } | null} */ it) =>
+      it !== null && it.key === run.map.key && it.row === cell.row && it.column === cell.column && it.from === axis.from;
+    if (same(trace)) return trace;
+    let scratch = scratches.get(run.map.key);
+    if (!scratch) {
+      scratch = engine.create(run.map);
+      scratches.set(run.map.key, scratch);
+    }
+    const s = scratch;
+    const heightNow = () => engine.cell(s, cell.row, cell.column).q;
+    /** @param {Int32Array} f @param {number} t */
+    const put = (f, t) => {
+      s.f.set(f);
+      s.t = t;
+      s.uAt = -1;
+    };
+    if (!same(job)) {
+      job = { key: run.map.key, row: cell.row, column: cell.column, from: axis.from, to: axis.to, begin: performance.now(), spent: 0, back: run.wrap, start: run.f.slice(), t0: run.t, before: [], after: [] };
+      if (run.wrap) put(job.start, job.t0);
+      else {
+        engine.reset(s);
+        job.after.push(heightNow());
+      }
+    }
+    const work = /** @type {NonNullable<typeof job>} */ (job);
+    const started = performance.now();
+    const end = started + TRACE_BUDGET;
+    for (let k = 1; ; k++) {
+      if (work.back) {
+        if (s.t > work.from && engine.back(s)) work.before.push(heightNow());
+        else {
+          work.back = false;
+          put(work.start, work.t0);
+          work.after.push(heightNow());
+        }
+      } else if (s.t < work.to && engine.step(s)) work.after.push(heightNow());
+      else break;
+      if (k % 8 === 0 && performance.now() > end) {
+        work.spent += performance.now() - started;
+        requestDraw();  // (more of it in the next picture)
+        return null;
+      }
+    }
+    const heights = work.before.reverse().concat(work.after);
+    trace = { key: work.key, row: work.row, column: work.column, from: work.from, to: work.to, heights, longest: Math.max(0, ...heights.map(Math.abs)) };
+    traceMs = performance.now() - work.begin;
+    traceWork = work.spent + performance.now() - started;
+    job = null;
+    return trace;
+  }
+
+  // ---- the close-up, in the desktop's column in the legend's place while a cell is chosen
+
+  /** @param {Theme} theme */
+  const coloursOf = (theme) => ({
+    ground: theme.space, ink: theme.star, line: theme.link, grey: theme.rock, plain: Boolean(theme.plain),
+    // (the two colours of WAVES for the signs, in every look but Kuroi, which tells them by shape alone: + and −)
+    plus: theme.plain ? theme.star : theme.wavesPlus, minus: theme.plain ? theme.star : theme.wavesMinus,
+  });
+  // a number with its sign (pixel letters have a plain minus)
+  const signedOf = (/** @type {number} */ value) => (value > 0 ? "+" : value < 0 ? "-" : "") + Math.abs(value).toLocaleString("en-US");
+
+  // Words in pixel letters (5 x 7 pixels of `s`, 6 apart), in Kuroi in the device's letters of the same height.
+  /** @param {CanvasRenderingContext2D} c @param {string} text @param {number} x @param {number} y top @param {number} s @param {string} colour @param {boolean} plain */
+  function letters(c, text, x, y, s, colour, plain) {
+    c.fillStyle = colour;
+    if (plain) {
+      c.font = "bold " + 8 * s + "px system-ui, sans-serif";
+      c.textBaseline = "top";
+      c.fillText(text.toUpperCase(), x, y - s);
+      return;
+    }
+    let at = x;
+    for (const ch of text.toUpperCase()) {
+      const glyph = window.RetroLife.pixel.GLYPHS[ch];
+      if (glyph) {
+        const rows = glyph.split("/");
+        for (let r = 0; r < rows.length; r++) for (let k = 0; k < rows[r].length; k++) if (rows[r][k] === "#") c.fillRect(at + k * s, y + r * s, s, s);
+      }
+      at += 6 * s;
+    }
+  }
+  const lettersWide = (/** @type {string} */ text, /** @type {number} */ s) => text.length * 6 * s - s;
+
+  // An arrow from (x0, y0) to (x1, y1): its line in the ink, its head the colour of its number's sign.
+  /** @param {CanvasRenderingContext2D} c @param {WavesLane} lane @param {number} s @param {string} ink @param {string} head */
+  function arrow(c, lane, s, ink, head) {
+    const dx = lane.x1 - lane.x0, dy = lane.y1 - lane.y0;
+    const length = Math.hypot(dx, dy) || 1;
+    const ux = dx / length, uy = dy / length;
+    const tip = 4 * s, wide = 2.5 * s;
+    c.strokeStyle = ink;
+    c.lineWidth = Math.max(1, Math.round(0.75 * s));
+    c.beginPath();
+    c.moveTo(lane.x0, lane.y0);
+    c.lineTo(lane.x1 - ux * tip, lane.y1 - uy * tip);
+    c.stroke();
+    c.fillStyle = head;
+    c.beginPath();
+    c.moveTo(lane.x1, lane.y1);
+    c.lineTo(lane.x1 - ux * tip - uy * wide, lane.y1 - uy * tip + ux * wide);
+    c.lineTo(lane.x1 - ux * tip + uy * wide, lane.y1 - uy * tip - ux * wide);
+    c.closePath();
+    c.fill();
+    if (head === ink) return;
+    c.lineWidth = 1;
+    c.stroke();
+  }
+
+  // The close-up and the trace under it, in the legend's place (logic.legendRoom, as the legend), or hidden.
+  /** @param {WavesRun} run @param {Theme} theme */
+  function showCell(run, theme) {
+    const on = wavesOn() && state.view === "map" && tapped !== null && columnNow() === "cell";
+    if (!on) {
+      if (!cellBox.hidden) cellBox.hidden = true;
+      return;
+    }
+    const cell = /** @type {{ row: number, column: number }} */ (tapped);
+    const stage = $("stage").getBoundingClientRect();
+    const seen = (/** @type {string} */ id) => $(id).getClientRects().length > 0;
+    const above = ["hud", "waves-read"].filter(seen).map((id) => $(id).getBoundingClientRect().bottom);
+    const below = ["time", "world-steps"].filter(seen).map((id) => $(id).getBoundingClientRect().top);
+    const room = logic.legendRoom(above, below, stage.bottom - 2);
+    if (!room) {
+      if (!cellBox.hidden) cellBox.hidden = true;
+      return;
+    }
+    if (cellBox.hidden) cellBox.hidden = false;
+    const top = room.top - stage.top + "px", height = room.height + "px";
+    if (cellBox.style.top !== top) cellBox.style.top = top;
+    if (cellBox.style.maxHeight !== height) cellBox.style.maxHeight = height;
+    const read = engine.cell(run, cell.row, cell.column);
+    const words = {
+      ...logic.wavesCloseUpWords(cell.row, cell.column, run.t, read.mirror),
+      tokens: logic.wavesTokensWords(logic.wavesCellLargest(read), data.wavesSmall.capacity),
+    };
+    const k = coloursOf(theme);
+    const ratio = window.devicePixelRatio || 1;
+    // the cell large: six-sided, its edges facing the six roads; on each road the number arriving (in) and the
+    // push leaving (out), the sum and the height inside; a ring inside its edge in the colour of its brick
+    const wide = Math.max(1, Math.round(cellShape.clientWidth * ratio));
+    const shape = logic.wavesCloseUp(wide, Math.max(1, Math.round(2 * ratio)));
+    if (shape) {
+      if (cellShape.width !== wide) cellShape.width = wide;
+      if (cellShape.height !== shape.height) cellShape.height = shape.height;
+      const cssHigh = shape.height / ratio + "px";
+      if (cellShape.style.height !== cssHigh) cellShape.style.height = cssHigh;
+      const c = /** @type {CanvasRenderingContext2D} */ (cellShape.getContext("2d"));
+      const s = shape.s;
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.fillStyle = k.ground;
+      c.fillRect(0, 0, shape.width, shape.height);
+      const corner = 2 * shape.a / Math.sqrt(3);
+      /** @param {number} r */
+      const hexagon = (r) => {
+        c.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i - Math.PI / 2;
+          c.lineTo(shape.x + r * Math.cos(angle), shape.y + r * Math.sin(angle));
+        }
+        c.closePath();
+      };
+      // (the ring of the brick's colour: the map's colour of its height, a mirror the rocks' grey; none in Kuroi)
+      if (!k.plain) {
+        const v = read.q;
+        const mix = logic.wavesMix(render.rgbOf(theme.space), render.rgbOf(v >= 0 ? theme.wavesPlus : theme.wavesMinus), logic.wavesShare(v, run.map.shade));
+        c.strokeStyle = read.mirror ? theme.rock : "rgb(" + mix.join(",") + ")";
+        c.lineWidth = 3 * s;
+        hexagon(corner - 2.5 * s);
+        c.stroke();
+      }
+      c.strokeStyle = k.ink;
+      c.lineWidth = Math.max(1, s);
+      hexagon(corner);
+      c.stroke();
+      // inside: the sum and the height (a mirror: the word)
+      const lines = read.mirror ? [["MIRROR", k.ink]] : [["SUM", k.grey], [signedOf(read.total), k.ink], ["HEIGHT", k.grey], [signedOf(read.q), k.ink]];
+      const lineHigh = 8 * s;
+      let y = Math.round(shape.y - (lines.length * lineHigh - s) / 2);
+      for (const [text, colour] of lines) {
+        letters(c, text, Math.round(shape.x - lettersWide(text, s) / 2), y, s, colour, k.plain);
+        y += lineHigh;
+      }
+      // the six roads: in on the left of the way out, out on its right
+      const signColour = (/** @type {number} */ value) => (value > 0 ? k.plus : value < 0 ? k.minus : k.ink);
+      for (let d = 0; d < engine.WAYS; d++) {
+        const road = logic.wavesCloseUpRoad(shape, d);
+        const into = read.arrived[engine.OPP[d]], out = read.sent[d];
+        arrow(c, road.into, s, k.ink, signColour(into));
+        arrow(c, road.out, s, k.ink, signColour(out));
+        for (const [value, at] of /** @type {[number, { x: number, y: number }][]} */ ([[into, road.intoAt], [out, road.outAt]])) {
+          const text = signedOf(value);
+          const x = road.align === "left" ? at.x : at.x - lettersWide(text, s);
+          letters(c, text, Math.round(x), Math.round(at.y - 3.5 * s), s, k.ink, k.plain);
+        }
+      }
+    }
+    // its height over time under it: one mark a step, up above zero, down below; the axis fixed. While it is
+    // worked out its room stays empty and its words unseen (their room kept: nothing moves when it comes).
+    const line = traceOf(run);
+    const traceWide = Math.max(1, Math.round(cellTrace.clientWidth * ratio));
+    const traceHigh = Math.round(48 * ratio);
+    if (cellTrace.width !== traceWide) cellTrace.width = traceWide;
+    if (cellTrace.height !== traceHigh) cellTrace.height = traceHigh;
+    const c = /** @type {CanvasRenderingContext2D} */ (cellTrace.getContext("2d"));
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = k.ground;
+    c.fillRect(0, 0, traceWide, traceHigh);
+    let says = "", marks = 0;
+    if (line) {
+      const span = line.to - line.from + 1;
+      const pad = Math.round(4 * ratio);
+      const plotWide = traceWide - 2 * pad;
+      const zero = Math.floor(traceHigh / 2);
+      const half = zero - pad;
+      const markWide = Math.max(1, Math.floor(plotWide / span) - (plotWide / span >= 3 ? 1 : 0));
+      const xOf = (/** @type {number} */ step) => pad + Math.floor(((step - line.from) * plotWide) / span);
+      c.fillStyle = k.line;
+      c.fillRect(pad, zero, plotWide, Math.max(1, Math.round(ratio)));
+      marks = Math.min(run.t, line.to) - line.from + 1;
+      for (let i = 0; i < marks; i++) {
+        const mark = logic.wavesTraceMark(line.heights[i], line.longest, half);
+        if (mark === 0) continue;
+        c.fillStyle = mark > 0 ? k.plus : k.minus;
+        c.fillRect(xOf(line.from + i), mark > 0 ? zero - mark : zero + 1, markWide, Math.abs(mark));
+      }
+      // (now: a small mark in the ink under the axis)
+      c.fillStyle = k.ink;
+      const nowX = xOf(run.t) + Math.floor(markWide / 2);
+      c.fillRect(nowX - Math.round(ratio), traceHigh - pad, 2 * Math.round(ratio) + 1, pad);
+      says = logic.wavesTraceWords({ from: line.from, to: line.to }, run.map.stop, line.longest);
+    }
+    const saysBox = $("waves-cell-trace-says");
+    const unseen = line ? "" : "hidden";
+    if (saysBox.style.visibility !== unseen) saysBox.style.visibility = unseen;
+    for (const [id, text] of /** @type {[string, string][]} */ ([["waves-cell-where", words.where], ["waves-cell-how", words.how], ["waves-cell-tokens", words.tokens], ["waves-cell-trace-says", says || saysBox.textContent || ""]])) {
+      if ($(id).textContent !== text) $(id).textContent = text;
+    }
+    closeUp = { ...cell, step: run.t, arrived: read.arrived, sent: read.sent, total: read.total, q: read.q, mirror: read.mirror, ...words, says, from: line ? line.from : null, to: line ? line.to : null, marks, letter: shape ? shape.s : 0 };
   }
 
   return {
@@ -45958,7 +46661,12 @@ window.RetroLife.app.waves = function (ctx) {
           const x = (event.clientX - box.left) * f.ratio, y = (event.clientY - box.top) * f.ratio;
           if (y < f.room.top || y >= f.room.top + f.room.high) return;
           const at = logic.wavesCellAt(x - f.place.left, y - f.place.top, f.place.brick, f.rows, f.columns);
+          // (a tap beside the map lets the chosen cell go: the legend comes back)
           if (at) wavesRead(at.row, at.column);
+          else if (tapped) {
+            choose(null);
+            requestDraw();
+          }
         });
       }
       canvas.addEventListener("wheel", (event) => {
@@ -45978,15 +46686,15 @@ window.RetroLife.app.waves = function (ctx) {
 <script id="script-app-wavetokens">
 // TOKENS, the third screen of the world WAVES (level 5, its key "organism", renamed as WIREWORLD's GRAPH
 // is): the token automaton's small world (wavetokens.js), the cellular automaton that is equivalent to the
-// number rule, run small step by small step: a small world of its own, not a piece of the map (a fixed
-// line on the screen says so, #tokens-own). Its limits come first in its words: the clock lies outside the
+// number rule, run small step by small step: a small world of its own, not a piece of the map (the hint says so
+// once a load when TOKENS is first shown, and its What this is first). Its limits come first in its words: the clock lies outside the
 // places; the world is 4 x 4 cells with room for numbers up to 6, after which the mark "error" appears,
 // never a wrong number; the map is computed with the number rule (waves.js), not with tokens.
 //
 // One picture (#waves-tokens, a 2D canvas): the phase lamps, the chosen cell's places (a track of rows A,
 // B and C for each of its six ways with its numbers, the middle with the sent places), the line of the
 // table that fired and the small world, where a tap chooses a cell. The words of the small step lie in a
-// line of plain text (#tokens-words, under the fixed line in #tokens-read): in the desktop's column
+// line of plain text (#tokens-words in #tokens-read, kept to its room in the column): in the desktop's column
 // whole, on a phone in short with the words of a phase in the hint the first time it is shown. Desktop
 // and phone each have their own layout (logic.tokensLayout). STEP shows the next small step that changes
 // the chosen cell, the idle ones counted; start plays STEP at the speed of TOKENS; BACK goes back to a
@@ -46234,6 +46942,31 @@ window.RetroLife.app.waveTokens = function (ctx) {
     return { row, column, came, after, total: cell.total, q: cell.q };
   }
 
+  // The words box in the desktop's column: below the card and INFO, above the group of time and up and down
+  // (logic.tokensWordsRoom), scrolled inside itself where its words are longer, never under a control; on a
+  // phone where app.css lays it out (the clock alone, in a box of three lines).
+  /** @param {boolean} split */
+  function placeWords(split) {
+    const box = $("tokens-read");
+    let top = "", height = "", off = false;
+    if (split) {
+      const stage = $("stage").getBoundingClientRect();
+      const seen = (/** @type {string} */ id) => $(id).getClientRects().length > 0;
+      const above = ["hud", "tokens-info"].filter(seen).map((id) => $(id).getBoundingClientRect().bottom);
+      const below = ["time", "world-steps"].filter(seen).map((id) => $(id).getBoundingClientRect().top);
+      const room = logic.tokensWordsRoom(above, below, stage.bottom - 2);
+      if (room) {
+        top = room.top - stage.top + "px";
+        height = room.height + "px";
+      } else {
+        off = true;
+      }
+    }
+    if (box.style.top !== top) box.style.top = top;
+    if (box.style.maxHeight !== height) box.style.maxHeight = height;
+    if (box.hidden !== off) box.hidden = off;
+  }
+
   /** @param {Theme} theme */
   const coloursOf = (theme) => ({
     ground: theme.space, ink: theme.star, line: theme.link, grey: theme.rock, mark: theme.born,
@@ -46368,6 +47101,7 @@ window.RetroLife.app.waveTokens = function (ctx) {
     // INFO in the desktop's column only (logic.tokensInfo)
     const noInfo = logic.tokensInfo(split) === null;
     if ($("tokens-info").hidden !== noInfo) $("tokens-info").hidden = noInfo;
+    placeWords(split);
     // the room between the card and the line of words above and the group of time and the bar below
     const room = logic.quantumRoom(box, ["hud", "tokens-read", "time", "bar"].map((id) => $(id).getBoundingClientRect()));
     const top = Math.round(room.top * ratio);
@@ -50956,11 +51690,8 @@ window.RetroLife.app.screens = function (ctx) {
       if (state.stamp && key !== "map") ctx.leaveStamping();
       $("hint").classList.remove("on");  // (the hint of the screen before would speak of a picture not shown)
     } else if (ctx.wavesOn() && key === "organism") {
-      // TOKENS, the third screen of WAVES, said once, its limits first
-      if (!hinted.has("tokens")) {
-        hinted.add("tokens");
-        hint(logic.TOKENS_HINT, 9000);
-      }
+      // TOKENS, the third screen of WAVES, said once a load: a small world of its own, then its limits
+      explain(logic.TOKENS_HINT, 9000, "tokens");
     } else if (ctx.cubeOn()) {
       // Bounce Gas 3D: its three screens in space (app-cube.js), each said once
       if (!hinted.has("cube-" + key)) {
@@ -52852,7 +53583,11 @@ window.RetroLife.app.sheets = function (ctx) {
             // (the roles of 1D AUTOMATA's GRAPH, one table a look, logic.lineGraphPaint: the link, what a
             // tapped node reads, the bands' two tints and Kuroi's outline of a band)
             : name.startsWith("line") && name in LINE_ROLES ? LINE_ROLES[name](logic.lineGraphPaint(theme))
-              : /** @type {string} */ (theme[/** @type {keyof Theme} */ (name)]));
+              // ("wavesPlus:<n>", "wavesMinus:<n>": a height of WAVES as its map draws it, n % of the way from
+              // the ground to its colour; the pictures of its World Explanations, tests/write_waves_figures.py)
+              : name.startsWith("waves") && name.includes(":") ? "rgb(" + logic.wavesMix(render.rgbOf(theme.space),
+                render.rgbOf(name.startsWith("wavesPlus") ? theme.wavesPlus : theme.wavesMinus), Number(name.split(":")[1]) / 100).join(",") + ")"
+                : /** @type {string} */ (theme[/** @type {keyof Theme} */ (name)]));
     for (const element of document.querySelectorAll("[data-fill]")) element.style.fill = paint(/** @type {string} */ (element.dataset.fill));
     for (const element of document.querySelectorAll("[data-stroke]")) element.style.stroke = paint(/** @type {string} */ (element.dataset.stroke));
     for (const element of document.querySelectorAll("[data-border]")) {
