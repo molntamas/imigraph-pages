@@ -699,6 +699,52 @@ body[data-split="1"][data-waves="1"][data-view="map"] #waves-cell:not([hidden]) 
 /* (three lines kept for the words under the trace, so that nothing moves when they come) */
 #waves-cell-trace-says { min-height: calc(3 * 1.35em); }
 body[data-theme="kuroi"] #waves-cell { border-radius: 10px; border-width: 1px; box-shadow: none; }
+/* where the map has no column (a phone, a tablet, a low window) the close-up is a view that CELL opens over the map and
+   its X closes: between the line of the step and the buttons under the map (its top and height as in the column), so
+   that the group of time stays free; in a low window over the map, beside the column */
+#waves-cell-close { display: none; }
+body:not([data-split="1"])[data-waves="1"][data-view="map"] #waves-cell[data-open="1"]:not([hidden]) { display: grid; left: 10px; right: 10px; width: auto; max-width: 460px; margin: 0 auto; z-index: 3; font-size: 13px; }
+#waves-cell[data-open="1"] #waves-cell-where { min-height: 40px; padding-right: 54px; display: flex; align-items: center; font-weight: 700; }
+#waves-cell[data-open="1"] #waves-cell-close { display: inline-flex; position: absolute; top: 6px; right: 8px; width: 44px; min-height: 40px; padding: 0; z-index: 1; }
+#waves-cell-close > .px { height: 18px; }
+/* the buttons beside the pictures of WAVES: HOW IT WORKS (map and TOKENS) and CELL (a cell chosen, no column). On a
+   phone at the left above the group of time, beside up and down of the worlds; on TOKENS at the bottom right, or beside
+   the card. (The desktop's places: with the column, below.) */
+#waves-tools { position: absolute; left: 10px; bottom: 78px; z-index: 2; display: none; gap: 8px; }
+body:is([data-waves="1"][data-view="map"], [data-tokens="1"]):not([data-mode]) #waves-tools { display: flex; }
+#waves-tools button { min-height: 44px; padding: 4px 10px; gap: 8px; }
+#waves-tools .icon > .px { height: 18px; }
+#waves-tools .short { display: none; }
+body[data-tokens="1"] #waves-tools { left: auto; right: 10px; bottom: 20px; }
+body[data-tokens="1"]:not([data-split="1"]) #waves-tools .long { display: none; }
+body[data-tokens="1"]:not([data-split="1"]) #waves-tools .short { display: inline-flex; }
+body[data-tokens="1"] #waves-cell-open { display: none; }
+/* (a phone held upright: beside its card at the top, since a narrow one has no room right of the group of time) */
+@media (max-width: 699px) {
+  body[data-tokens="1"]:not([data-split="1"]) #waves-tools { bottom: auto; top: 14px; }
+  /* (the card leaves 70 pixels at its right) */
+  body[data-tokens="1"]:not([data-split="1"]) #waves-how-open { width: 58px; padding: 4px 0; }
+}
+@media (min-width: 700px) and (min-height: 560px) { #waves-tools { left: 12px; bottom: 100px; } }
+/* HOW IT WORKS (app-wavehow.js): a sheet; its picture and the words of a part keep their room, so that nothing moves from
+   part to part; on a phone as high as a sheet may be from the start */
+#waves-how-idea, #waves-how-says { margin: 10px 0 0; font-size: 14px; line-height: 1.45; }
+#waves-how > p:last-of-type { font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+#waves-how-cell { min-height: calc(2 * 1.35em); margin: 4px 0 6px; line-height: 1.35; }
+#waves-how-shape { display: block; width: 100%; }
+#waves-how-parts { display: flex; margin: 10px 0 0; }
+#waves-how-parts button { flex: 1 1 0; min-width: 0; padding: 4px 0; min-height: 40px; }
+/* (the part before, its name, the next: one line, so that the picture and the words are seen together on a phone) */
+#waves-how-turn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 0; }
+#waves-how-turn button { width: 64px; min-height: 44px; padding: 0; }
+#waves-how-turn button > .px { height: 18px; }
+#waves-how-title { color: var(--accent); text-align: center; }
+#waves-how-title .px { height: 16px; max-width: 100%; }
+#waves-how-says { min-height: calc(5 * 1.45em); margin-top: 6px; }
+/* the numbered parts of a step in What this is and in the World Explanations */
+ol.steps, .worlds-steps { margin: 6px 0 8px; padding-left: 24px; display: grid; gap: 4px; line-height: 1.45; }
+ol.steps { font-size: 13.5px; }
+.worlds-steps { font-size: 14px; }
 /* TOKENS, the third screen of WAVES (app-wavetokens.js): the small world of the token automaton (#waves-tokens, a 2D
    canvas of whole pixels); under the card a line of plain text (on a desktop in the column, whole: the clock, the
    phase's words, the chosen cell in numbers). The screen's own controls of ORGANISMS are hidden (data-tokens). */
@@ -713,6 +759,7 @@ body:not([data-split="1"]) #tokens-words { min-height: calc(3 * 1.35em); }
 /* INFO on TOKENS (as GRAPH's): in the desktop's column only, under the card, the words under it */
 #tokens-info { position: absolute; display: none; min-height: 44px; padding: 4px 10px; }
 body[data-tokens="1"][data-split="1"] #tokens-info:not([hidden]) { display: block; top: 118px; left: calc(100% - var(--side) + 12px); }
+body[data-tokens="1"][data-split="1"] #waves-tools { left: calc(100% - var(--side) + 92px); right: auto; top: 118px; bottom: auto; }  /* (beside INFO) */
 /* (the words in the column: their top and most height set by app-wavetokens.js, logic.tokensWordsRoom, below INFO and
    above the group of time; longer, they scroll inside the box, never under a control) */
 body[data-tokens="1"][data-split="1"] #tokens-read { top: 172px; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
@@ -1084,6 +1131,7 @@ textarea {
 @media (max-width: 560px) {
   #bar { gap: 6px; padding: 8px 8px 11px; }
   .sheet { top: auto; left: 0; width: 100%; max-height: 84dvh; border-left: 0; border-top: var(--px) solid var(--ink); }
+  #waves-how { height: 84dvh; }
   #hud { top: 8px; left: 8px; }
   /* below the card at the top, not over it */
   #stamp-bar { top: 82px; left: 8px; right: 8px; flex-wrap: nowrap; justify-content: space-between; }
@@ -1326,6 +1374,7 @@ body[data-split="1"][data-view] #time { left: auto; right: 12px; bottom: 14px; g
 body[data-split="1"][data-restart="1"][data-view] #time .time-name { display: none; }
 body[data-split="1"][data-view] :is(#world-steps, #ring-forms) { right: 12px; bottom: 104px; grid-auto-flow: column; }  /* (side by side: a low window keeps room for the hint) */
 body[data-split="1"][data-view] #universe-placings { right: 152px; bottom: 104px; }
+body[data-split="1"][data-view="map"] #waves-tools { left: calc(100% - var(--side) + 12px); bottom: 104px; }
 /* (FLAT / IN SPACE / CAUSAL beside up and down in a column of 420 pixels: smaller letters, as in the compact split) */
 body[data-split="1"][data-view] #universe-placings button { padding: 4px 8px; }
 body[data-split="1"][data-view] #universe-placings .px { height: 11px; }
@@ -1376,6 +1425,12 @@ body[data-theme="kuroi"][data-split="1"][data-view] #universe-causal-layouts .pl
   body[data-split="1"][data-view] :is(#world-steps, #ring-forms) button { width: 40px; min-height: 40px; }
   body[data-split="1"][data-view] #world-steps button { width: 56px; }
   body[data-split="1"][data-view] #world-steps [data-icon] > .px { height: 18px; }
+  /* (WAVES: its two buttons left of up and down in a column of about 300 pixels, HOW? and the picture of CELL alone) */
+  body[data-split="1"][data-view="map"] #waves-tools { left: calc(100% - var(--side) + 8px); bottom: 66px; gap: 5px; }
+  body[data-split="1"] #waves-tools button { min-height: 40px; padding: 3px 8px; }
+  body[data-split="1"] #waves-tools .long, body[data-split="1"] #waves-tools .icon + span { display: none; }
+  body[data-split="1"] #waves-tools .short { display: inline-flex; }
+  body[data-split="1"][data-waves="1"][data-view="map"] #waves-cell[data-open="1"] { left: 8px; right: auto; width: min(460px, calc(100% - var(--side) - 16px)); }
   /* (FLAT / IN SPACE / CAUSAL beside up and down in a column of about 300 pixels: small letters, the
      hint above them keeps its room) */
   body[data-split="1"][data-view] #universe-placings { left: auto; right: 130px; bottom: 66px; }
@@ -1615,7 +1670,7 @@ body[data-rpg] { overflow: hidden; }
 #alone-close { display: none; }
 body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
 body[data-alone="1"] :is(#bar, #hud, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
-  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #waves-cell, #tokens-read, #tokens-info, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
+  #universe-name, #universe-placings, #universe-causal-layouts, #gravity-energy, #quantum-read, #waves-read, #waves-cell, #waves-tools, #tokens-read, #tokens-info, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
 body[data-alone="1"] #rules[data-shown="1"] { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
 body[data-alone="1"] :is(#rules-graph, #rules-cube) { grid-area: 1 / 1; }
@@ -1711,13 +1766,23 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
          and the push leaving on each), its height over time, how to read the arrows and what it would
          need as tokens (last: the box scrolls inside itself where the column is short, and the
          pictures come first) -->
+    <!-- (where the map has no column, a phone, a tablet and a low window, CELL opens it as a view over the map, with
+         its X: data-open, app-waves.js openWavesCell) -->
     <div id="waves-cell" hidden aria-label="The chosen cell close up">
+      <button type="button" id="waves-cell-close" aria-label="Close the close-up" title="Close" data-icon="close"></button>
       <p id="waves-cell-where"></p>
       <canvas id="waves-cell-shape" aria-label="The chosen cell drawn large as a six-sided shape with its six roads: on each road an arrow in with the number arriving and an arrow out with the push leaving; inside, the sum of what arrived and the height, a third of it"></canvas>
       <canvas id="waves-cell-trace" aria-label="The chosen cell's height over time, one mark a step: up for a height above zero, down below; the axis stands still"></canvas>
       <p id="waves-cell-trace-says"></p>
       <p id="waves-cell-how"></p>
       <p id="waves-cell-tokens"></p>
+    </div>
+    <!-- the buttons of WAVES beside its pictures: HOW IT WORKS on the map and on TOKENS (one step of the rule at one
+         cell, part by part: #waves-how), and CELL, there while a cell is chosen where the map has no column (its close-up
+         as a view: #waves-cell); HOW? is the short name where the room is narrow (app.css) -->
+    <div id="waves-tools" role="group" aria-label="More about this world">
+      <button type="button" id="waves-how-open" class="open-waves-how" title="How it works: one step of the rule at one cell, part by part, in numbers or as tokens"><span class="long" data-px="HOW IT WORKS"></span><span class="short" data-px="HOW?"></span></button>
+      <button type="button" id="waves-cell-open" hidden title="The chosen cell close up: its six roads, what arrives and what leaves, and its height over time"><span class="icon" data-icon="cell"></span><span data-px="CELL"></span></button>
     </div>
     <!-- TOKENS, the third screen of WAVES (app-wavetokens.js): the token automaton's small world, the chosen
          cell's places, the phase lamps and the table line that fired; the words of the small step, plain text -->
@@ -2087,7 +2152,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <p class="note" data-rule-only="wireworld" hidden>The circuits of Wireworld, built and measured in the research behind it (research/wireworld of this project), each line a test under walls and wrapping round. A map opens with walls. The maps of the other worlds come back with their world (World, in the menu).</p>
     <p class="note" data-rule-only="gravity" hidden>The maps of Gravity: bodies in space, each a point with a mass, at the speeds that make the orbit Kepler drew. Each opens at step 0 and plays. Under SEMI-IMPLICIT (World, STEP RULE) the orbit stays; under EULER it widens and, for two stars on ovals, the two part; a moon leaves its planet, a third star its pair. Each line says what the map does, every claim measured.</p>
     <p class="note" data-rule-only="quantum" hidden>The maps of Quantum: one electron on a line between hard walls 40 nm apart, its wave a packet or standing waves. Each opens at step 0 and plays. Under CRANK-NICOLSON (World, STEP RULE) the total chance stays 100 %; under EULER it grows until the wave breaks up. Each line says what the map does, every claim measured.</p>
-    <p class="note" data-rule-only="waves" hidden>The maps of WAVES: 128 x 148 cells moved by the wave rule. Each opens at step 0 and plays; one with an open edge stops at a stated step. Every claim of a line is measured.</p>
+    <p class="note" data-rule-only="waves" hidden>The maps of WAVES: 128 x 148 cells moved by the wave rule. Each opens at step 0 and plays; one with an open edge stops at a stated step.</p>
     <div id="map-list" class="rows"></div>
     <div id="big-maps">
       <h3 data-px="BIG MAPS"></h3>
@@ -2099,6 +2164,34 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         <input type="file" id="big-file-input" accept=".rle,.mc,.txt,.gz" hidden>
       </div>
     </div>
+  </aside>
+
+  <!-- HOW IT WORKS of WAVES (app-wavehow.js): one step of the rule at one cell, part by part, in numbers or as tokens -->
+  <aside id="waves-how" class="sheet" hidden role="dialog" aria-label="How it works: one step of the wave rule at one cell">
+    <header><h2><span data-px="HOW IT WORKS"></span></h2><button type="button" class="close" aria-label="Close" data-icon="close"></button></header>
+    <p id="waves-how-idea">Each cell holds six numbers, one for each neighbour. This is what every cell does in one step:</p>
+    <div id="waves-how-sides" class="row" role="group" aria-label="In numbers or as tokens">
+      <button type="button" data-how-side="numbers" aria-pressed="true" title="The step with arithmetic, as the map plays it" data-px="IN NUMBERS"></button>
+      <button type="button" data-how-side="tokens" aria-pressed="false" title="The same step with tokens and no arithmetic, as TOKENS plays it" data-px="AS TOKENS"></button>
+    </div>
+    <p id="waves-how-cell" class="note"></p>
+    <canvas id="waves-how-shape" aria-label="The cell drawn large as a six-sided shape with its six roads, with what this part of the step does; the words under it say the same"></canvas>
+    <div id="waves-how-parts" class="row" role="group" aria-label="The parts of one step">
+      <button type="button" data-how-part="0" aria-pressed="true" data-px="1"></button>
+      <button type="button" data-how-part="1" aria-pressed="false" data-px="2"></button>
+      <button type="button" data-how-part="2" aria-pressed="false" data-px="3"></button>
+      <button type="button" data-how-part="3" aria-pressed="false" data-px="4"></button>
+      <button type="button" data-how-part="4" aria-pressed="false" data-px="5"></button>
+    </div>
+    <div id="waves-how-turn">
+      <button type="button" id="waves-how-prev" aria-label="The part before" title="The part before (the key ←)" data-icon="left"></button>
+      <div id="waves-how-title" aria-live="polite"></div>
+      <button type="button" id="waves-how-next" aria-label="The next part" title="The next part (the key →)" data-icon="right"></button>
+    </div>
+    <p id="waves-how-says" aria-live="polite"></p>
+    <h3 data-px="WHY THIS MAKES A WAVE"></h3>
+    <p>Each step pulls the height of a cell toward the average height of its six neighbours. But the cell also keeps the swing it already has. So it does not stop at the average: it shoots past it, is pulled back, and swings again. Its swinging pulls the neighbours along, one after the other. That is a wave running over the map.</p>
+    <div class="chips"><button type="button" class="open-worlds" data-world="waves" data-worlds-page="map" title="The World Explanations of WAVES: the rule in full, as steps, as code and as tokens" data-px="ALL THE DETAILS"></button></div>
   </aside>
 
   <aside id="worlds" hidden role="dialog" aria-label="The World Explanations">
@@ -3005,20 +3098,27 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
            first, and the map), the rule read as code, the same rule as tokens, the six maps measured, waves in
            physics, against a wave simulation and against Life, and TOKENS. Every number of these pages is held by
            tests/test_waves.py (test_the_numbers_of_the_explanations); every link was opened before it was put in. -->
-      <article class="worlds-page" data-world="waves" data-title="What it is" data-screen="map">
+      <article class="worlds-page" data-world="waves" data-title="How it works" data-screen="map">
         <div class="book-page">
           <div class="group" data-px="WAVES"></div>
-          <div class="title" data-px="WHAT IT IS"></div>
-          <p><b>First, what it is not.</b> <b>Not light</b>: one height a place, where light has a direction too; light-like at most. <b>Not quantum.</b> <b>Not found</b>: the rule was put in by hand, its sign and its dividing by three too; the wave does not come out of plain bits by itself. <b>Noisy</b>: whole numbers round, and that small noise never fades. <b>Open edges echo</b>: an open edge sends part of a wave back, so a map with one stops at a stated step. <b>No glass, no lens</b>: the wave has one speed everywhere.</p>
-          <p><b>What it is.</b> A cellular automaton on the <b>triangle grid</b>, every cell with six neighbours, 128 x 148 cells. A cell holds six whole numbers, one for each way a number travels. Each step every cell adds what arrived, takes a third of it (its <b>height</b>) and sends each neighbour that third less what came from it; then every number moves one cell. Nothing else. From that rule rings run out round at 0.71 cells a step in every direction, and waves pass through each other, bend round an edge and meet in stripes, as waves on water do.</p>
-          <p>A <b>mirror</b> cell sends every number back, its sign changed. A <b>source</b> swings up and down by a table of whole numbers. Where the world wraps round, the rule runs back exactly; with an open edge, BACK replays from a state kept every 32 steps, exactly too.</p>
+          <div class="title" data-px="HOW IT WORKS"></div>
+          <p>The map is water seen from above: a grid of 128 x 148 cells, each with <b>six neighbours</b> (the triangle grid). A cell holds nothing but <b>six whole numbers</b>, one on the road to each neighbour. In every step each cell does the same:</p>
+          <ol class="worlds-steps">
+            <li><b>Arrive.</b> Six numbers come in, one from each neighbour.</li>
+            <li><b>Add.</b> The cell adds them up.</li>
+            <li><b>A third.</b> It takes a third of the sum, rounded to a whole number. This is its <b>height</b>, the colour you see: orange above zero, blue below, empty at zero.</li>
+            <li><b>Send.</b> On each road it sends out its height, less the number that came in on that road.</li>
+            <li><b>Move.</b> Every number moves on to the neighbour on its road, all at the same time.</li>
+          </ol>
+          <p>That is the whole rule. <b>An example</b>: 5, −1, 2, 0, 3 and −2 come in. The sum is 7, a third of it is 2. On the road where the 5 came in, 2 less 5 goes out: −3. On the road where the −1 came in, 2 less −1 goes out: 3.</p>
+          <div class="chips"><button type="button" class="open-waves-how" title="One step of the rule at one cell, part by part, in numbers or as tokens" data-px="SEE IT STEP BY STEP"></button></div>
         </div>
         <div class="book-page">
-          <div class="group" data-px="THE MAP"></div>
-          <p><b>The map</b> is the first of the two screens of WAVES; the other is TOKENS, a small world of its own, not a piece of this map. Its colours are the developer's choice for this world alone, the same in every look: orange above zero, blue below, the look's ground at zero, so that still water is empty. On a map with sources, World (HOW IT IS DRAWN) offers <b>BRIGHTNESS</b>: the squares of the height added up over the swings the map states, orange where waves meet in step, the ground where they cancel.</p>
-          <p><b>A tap on a cell</b> reads it: its six numbers by the way they travel, and its height. The wheel or two fingers <b>zoom</b> by steps, 1x, 2x, 4x and 8x, at once (nothing glides); a drag moves the zoomed map, never out of sight, and the key 0 or a double tap shows it whole. Start, one step, back, RESTART, slower and faster as in every world; one step is one step of the rule.</p>
-          <p><b>Not in this world</b>, and why: drawing with a finger and the plus (each map is a set-up measured beforehand), RANDOM and CLEAR (no cells to fill), the sizes and the edge (each map brings its own), the second screen and GRAPH RULES, big maps, the Lexicon and the lessons. Your world of cells waits untouched: a rule of cells in World brings it back.</p>
-          <p>The pages after this one: the rule read as code, the same rule as tokens, the six maps measured, the real waves it imitates, and how it differs from an ordinary wave simulation and from Life.</p>
+          <div class="group" data-px="WHY IT IS A WAVE"></div>
+          <p>Put the five parts together and only heights are left: <b>from one step to the next a height changes as much as it did the step before, and twice the way to the average of its six neighbours</b> (apart from the rounding). So a cell that lies above its neighbours is pulled down, but it does not stop at their average: it keeps its swing, shoots past, and is pulled back up. Its swinging pulls the neighbours along, and the swing runs on over the map at 0.71 cells a step, the same in every direction.</p>
+          <p>The rest of a map: a <b>mirror</b> cell sends every number back, its sign changed. A <b>source</b> adds a number that swings up and down. The world <b>wraps round</b> (what leaves at the right comes in at the left), or it has an <b>open edge</b>, where what leaves is gone.</p>
+          <p><b>Tap a cell</b> to see its six numbers. <b>BRIGHTNESS</b> (World, HOW IT IS DRAWN, on a map with sources) adds up the squares of the height: orange where waves meet in step, empty where they cancel. The other screen, <b>TOKENS</b>, plays the same rule with tokens and no arithmetic, on a small world of its own, not a piece of this map.</p>
+          <p><b>What it is not.</b> <b>Not light</b>: one height a place, where light has a direction too. <b>Not quantum.</b> <b>Noisy</b>: the rounding leaves a small noise that never fades. <b>Open edges echo</b>: they send a part of a wave back, so a map with one stops at a stated step. <b>No glass, no lens</b>: the wave has one speed everywhere.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="waves" data-title="Pixels, cells and numbers">
@@ -3285,7 +3385,7 @@ the picture: q of every cell, its height</pre>
         </div>
         <div class="book-page">
           <div class="group" data-px="WHY LESS WHAT CAME"></div>
-          <p>A cell that only shared out its total would smear every bump flat, like heat. Taking off what came from each neighbour is what makes it a wave: a crest that came from the west goes on east. Without the rounding the heights alone obey a rule of their own: <b>the next height of a cell is a third of its six neighbours' heights, less its own height a step before</b>. That is the ordinary way to step the wave equation (two pages on).</p>
+          <p>A cell that only shared out its total would smear every bump flat, like heat. Taking off what came from each neighbour keeps the memory of the step before, and that memory is the swing of the wave. Without the rounding the heights alone obey a rule of their own: <b>the next height of a cell is a third of its six neighbours' heights, less its own height a step before</b>. Said with the average of the neighbours: the change from now to next is the change from before to now, and twice the way from the cell's height to that average. That is the ordinary way to step the wave equation (two pages on).</p>
           <p><b>Back</b> is the same arithmetic run backwards: every number moves back to the cell it left, then the <b>same</b> scatter. In the cell above, the six that left come back: they add up to 5, a third of 5 is 2 again, and 2 less each gives 5, −1, 2, 0, 3, −2, what had arrived. The scatter undoes itself, rounding and all, so where the world wraps BACK reaches step 0 bit for bit.</p>
           <p><b>A mirror</b> sends each number back the way it came, its sign changed, like the fixed end of a rope: a crest comes back as a trough. <b>A source</b> adds, after each step, the next number of a table of 12 whole numbers (one swing, worked out once in Python; the browser computes no sine), and going back takes it off first. <b>An open edge</b> loses what leaves, so the rule cannot run back there: the game keeps the state every 32 steps and plays forward from it.</p>
           <p>Every number stays far below what 32-bit whole numbers hold. The page runs the rule in JavaScript; tests hold every step equal to the same rule in Python, forward and back.</p>
@@ -3382,15 +3482,16 @@ the picture: q of every cell, its height</pre>
         <div class="book-page">
           <div class="group" data-px="WAVES"></div>
           <div class="title" data-px="TOKENS"></div>
-          <p><b>First, its limits.</b> The clock of the token automaton lies outside its places: one counter and a fixed list of small steps, like a caller at a dance. The small world is 4 by 4 cells with room for numbers up to 6; after that the mark "error" appears, never a wrong number. The map of WAVES is computed with numbers, not tokens.</p>
-          <p><b>A small world of its own, not a piece of the map.</b> TOKENS is 4 by 4 cells with two starts of its own (a small wave, and a number that does not fit); the map chosen does not change it, and stepping the map does not step it. Only the rule is shared.</p>
-          <p><b>Why not a piece of the map.</b> A way of a cell holds as many tokens as its number, in a row. The drop of the map starts at 16,384 on a way: one of its cells would need 425,984 places and a whole step 221,192 small steps. Here a way has room for 6: a cell has 156 places and a whole step 89 small steps.</p>
-          <p><b>What it is.</b> The same wave rule as the map, as a cellular automaton of tokens with no arithmetic (the page "The same rule as tokens" says how). A whole step is 89 small steps; at every whole step the tokens equal the number rule, which a test holds.</p>
+          <p><b>What you see.</b> The same wave rule as the map, played by tokens with no arithmetic. A number is so many tokens: 3 is three round plus tokens, −2 is two square minus tokens. A cell adds, takes a third and sends by copying tokens, letting a plus and a minus take each other away, and making one token of every three.</p>
+          <p><b>One whole step</b> of a cell, phase by phase: <b>copy</b> what came in into the middle; <b>flip</b> the signs on the ways; <b>cancel</b> plus against minus in the middle (what is left is the sum); <b>merge</b> three into one (a third); <b>leftover</b>: two become one, one alone is dropped (the rounding); <b>spread</b> the merged tokens to all six ways; <b>cancel</b> on the ways (the height less what came in); <b>move</b> to the neighbours. The page "The same rule as tokens" has it in full. After each whole step the tokens equal the number rule exactly.</p>
+          <div class="chips"><button type="button" class="open-waves-how" title="One step of the rule at one cell, part by part, in numbers or as tokens" data-px="SEE IT STEP BY STEP"></button></div>
+          <p><b>A small world of its own, not a piece of the map.</b> TOKENS is 4 by 4 cells with room for numbers up to 6 and two starts of its own; the map chosen does not change it. The map itself would be far too large: its drop starts at 16,384 on a way, so one cell would need 425,984 places and a whole step 221,192 small steps. Here a cell has 156 places. A whole step is 89 small steps.</p>
         </div>
         <div class="book-page">
           <div class="group" data-px="THE SCREEN"></div>
           <p><b>The chosen cell, drawn large</b>: for each way a track of rows A, B and C, then the middle M and the sent places S; a place changed in this small step framed inside its own square. Above them the eight phase lamps, the one of this small step lit; under them the table line that fired. <b>Smaller</b>, the small world: a tap chooses a cell.</p>
           <p><b>STEP</b> goes to the next small step that changes the chosen cell; <b>WHOLE STEP</b> (in the menu) to the end of the whole step; <b>BACK</b> to the step shown before. <b>DIRECTION</b>: BACKWARD runs the world back by the same tables, the clock starting at move. <b>START</b>: a small wave, or a number that does not fit, to see "error".</p>
+          <p><b>Its limits.</b> A number above 6 does not fit: the mark "error" appears, never a wrong number. The clock of the token automaton lies outside its places: a counter that calls the small steps in a fixed order. The map of WAVES is computed with numbers, not tokens.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="life bounce bounce3d critters" data-title="Rules and sizes">
@@ -4093,7 +4194,7 @@ the picture: q of every cell, its height</pre>
         <p class="note world-says" data-rule-only="wolfram" hidden><b>Wolfram universes</b>: runs of a Wolfram model's rules that grow their own space, computed ahead and played back, read only. Your world of cells waits untouched: a rule of cells brings it back.</p>
         <p class="note world-says" data-rule-only="gravity" hidden><b>Gravity</b>: bodies in space pulling each other by Newton's law, a star and a planet, two stars, a planet with its moon or three stars; each a point with a mass, drawn as a patch of cells. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_gravity" target="_blank" rel="noopener noreferrer">Pixel Gravity</a>, planets, stars and galaxies (in a tab of its own).</p>
         <p class="note world-says" data-rule-only="quantum" hidden><b>Quantum</b>: one electron on a line, its wave moved by Schroedinger's equation, drawn as columns of cells: where the wave is high, the electron is likely to be found. Tap a column to look for it there. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_quantum" target="_blank" rel="noopener noreferrer">Pixel Quantum</a>, with its learning page (in a tab of its own).</p>
-        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Its limits: the wave is light-like, not light (one height a place), and not quantum; its rule's sign and its dividing by three were put in by hand. Whole numbers add a rounding noise that never fades, and an open edge sends part of a wave back, so a map with one stops at a stated step. TOKENS, the screen to the right, plays the same rule as tokens on a small world of its own, not a piece of the map. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
+        <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Every step each cell adds the six numbers that came in from its neighbours, takes a third of the sum (its height, the colour) and sends each neighbour that height less what came from it. WHAT THIS IS, further down, goes through it step by step. TOKENS, the screen to the right, plays the same rule as tokens on a small world of its own, not a piece of the map. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
       </div>
       <!-- 1D AUTOMATA on a phone held upright: the map's sentence, which left the phone's map ("The text
            belongs in the menu or so for the mobile view"), and SHOW ALL / NEWEST, whose button the
@@ -4348,6 +4449,17 @@ the picture: q of every cell, its height</pre>
       </div>
     </section>
 
+    <!-- (WAVES: its rule part by part, #waves-how, and the page of the World Explanations with all of it) -->
+    <section id="map-how">
+      <h3 data-px="HOW IT WORKS"></h3>
+      <div id="map-how-says" class="menu-group">
+        <div class="chips">
+          <button type="button" id="waves-how-map" class="open-waves-how" title="How it works: one step of the rule at one cell, part by part, in numbers or as tokens" data-px="SEE IT STEP BY STEP"></button>
+          <button type="button" id="waves-details-map" class="open-worlds" data-world="waves" data-worlds-page="shown" title="The World Explanations of WAVES at this screen: the whole rule, as steps, as code and as tokens" data-px="ALL THE DETAILS"></button>
+        </div>
+      </div>
+    </section>
+
     <!-- "What this is" of every screen, below Look and above the very bottom (Pattern text, the
          message, RPG; it was the last part of the menu), short: per world a short description, the
          block "What the shapes and colours mean" (.marks: a line per mark.mark-line, each with a
@@ -4502,13 +4614,23 @@ the picture: q of every cell, its height</pre>
       </div>
       <!-- the world WAVES (level 5): its map, its marks, its keys -->
       <div id="waves-about" data-rule-only="waves" hidden>
-        <p><b>Map</b> under WAVES: a wave rule of whole numbers on the triangle grid, light-like but not light, and not quantum. A cell is a brick, every other row shifted by half; it holds six whole numbers, one a way; the rule adds them, takes a third (the height) and sends it on. Tap a cell to choose it: on a desktop the column then shows it close up (its six roads, what arrives and what leaves) and its height over time; on a phone the hint reads it. The wheel or two fingers zoom (1x to 8x), a drag moves the zoomed map, 0 or a double tap shows it whole. TOKENS, the screen to the right, is a small world of its own, not a piece of this map; only the rule is shared.</p>
+        <p><b>Map</b> under WAVES: water seen from above, made of cells. Each cell has six neighbours and holds six whole numbers, one on the road to each of them. <b>One step</b>, the same in every cell:</p>
+        <ol class="steps">
+          <li>Six numbers <b>arrive</b>, one from each neighbour.</li>
+          <li>The cell <b>adds</b> them up.</li>
+          <li><b>A third</b> of the sum, rounded, is its height: the colour you see.</li>
+          <li>On each road it <b>sends</b> out its height, less the number that came in on that road.</li>
+          <li>All numbers <b>move</b> on to the next cell.</li>
+        </ol>
+        <p><b>Why a wave:</b> a step pulls each cell toward the average of its neighbours, but the cell keeps the swing it has. So it shoots past the average, is pulled back, and swings; its swinging pulls the neighbours along, and the wave runs on.</p>
+        <p><b>To look closer:</b> tap a cell. On a desktop the column shows it close up; on a phone the button CELL does. HOW IT WORKS, beside the map, goes through one step of it. The wheel or two fingers zoom (1x to 8x), a drag moves the zoomed map, 0 or a double tap shows it whole.</p>
+        <p>TOKENS, the screen to the right, is a small world of its own, not a piece of this map; only the rule is shared. The wave is not light and not quantum; the rounding leaves a little noise, and an open edge sends part of a wave back.</p>
         <div class="marks" id="waves-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line" data-needs="wave"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M1 6H5V14H1ZM5 6H9V14H5Z" data-fill="wavesMinus"/><path d="M21 6H25V14H21ZM25 6H29V14H25Z" data-fill="wavesPlus"/></svg><span><b>The height</b>: blue below zero, orange above; still water is the ground.</span></p>
           <p class="mark-line" data-needs="bright"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H15V14H11ZM19 6H23V14H19Z" data-fill="wavesPlus"/></svg><span><b>BRIGHTNESS</b>: the squares of the height added up: orange where waves add, the ground where they cancel.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 8H27V12H3Z" data-fill="rock"/></svg><span><b>A mirror</b>: sends every number back, its sign changed.</span></p>
-          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesPlus"/><path d="M9 4H21V5H9ZM9 15H21V16H9ZM9 5H10V15H9ZM20 5H21V15H20Z" data-fill="star"/></svg><span><b>A tap on a cell</b>: framed; on a desktop its close-up and its height over time take this place (a tap beside the map or RESTART lets it go); on a phone the hint gives its numbers.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V14H11Z" data-fill="wavesPlus"/><path d="M9 4H21V5H9ZM9 15H21V16H9ZM9 5H10V15H9ZM20 5H21V15H20Z" data-fill="star"/></svg><span><b>A tap on a cell</b>: framed; on a desktop its close-up and its height over time take this place (a tap beside the map or RESTART lets it go); on a phone the hint gives its numbers and the button CELL opens the close-up.</span></p>
         </div>
         <p class="keys">Keys: Space start/stop · . one step · , back · Backspace the start · + − speed · 0 the whole map · ↑ ↓ the world before, the next · J the next map · M menu · S look · N maps</p>
       </div>
@@ -4582,13 +4704,35 @@ the picture: q of every cell, its height</pre>
       </div>
     </section>
 
+    <!-- (WAVES: its rule part by part, #waves-how, and the page of the World Explanations with all of it) -->
+    <section id="organisms-how">
+      <h3 data-px="HOW IT WORKS"></h3>
+      <div id="organisms-how-says" class="menu-group">
+        <div class="chips">
+          <button type="button" id="waves-how-tokens" class="open-waves-how" title="How it works: one step of the rule at one cell, part by part, in numbers or as tokens" data-px="SEE IT STEP BY STEP"></button>
+          <button type="button" id="waves-details-tokens" class="open-worlds" data-world="waves" data-worlds-page="shown" title="The World Explanations of WAVES at this screen: the whole rule, as steps, as code and as tokens" data-px="ALL THE DETAILS"></button>
+        </div>
+      </div>
+    </section>
+
     <section id="organisms-about" class="about">
       <h3 data-px="WHAT THIS IS"></h3>
       <div id="organisms-about-says">
       <!-- under WAVES the third screen is TOKENS, the token automaton's small world (app-wavetokens.js) -->
       <div id="tokens-about" data-rule-only="waves" hidden>
-        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: <b>a small world of its own</b>, 4 by 4 cells with two starts of its own, <b>not a piece of the map</b>; the map chosen does not change it. Only the rule is shared: the map's wave rule as a cellular automaton of tokens on places, no arithmetic. Why not the map: a number on a way is that many tokens in a row, and the map's numbers run to thousands; here a way has room for 6. Its limits: the clock lies outside the places, a counter that calls the phases in a fixed order; a number above 6 becomes the mark "error", never a wrong number; the map is computed with numbers, not tokens.</p>
-        <p>The chosen cell, drawn large: for each way a track of rows A, B and C, then the middle M and the sent places S. Row A holds what came in, and after the move what goes out. Lookup tables do the rest; at every whole step the tokens equal the map's number rule.</p>
+        <p><b>Tokens</b> <span lang="ja">(トークン)</span> under WAVES: <b>a small world of its own</b>, 4 by 4 cells, <b>not a piece of the map</b>, that plays the map's wave rule with <b>no arithmetic</b>. A number is so many tokens: 3 is three plus tokens, −2 is two minus tokens. <b>One whole step</b> of a cell:</p>
+        <ol class="steps">
+          <li><b>Copy</b>: every token that came in puts a copy into the middle M.</li>
+          <li><b>Flip</b>: the tokens that came in change their sign.</li>
+          <li><b>Cancel</b>: in the middle a plus and a minus take each other away. What is left is the sum.</li>
+          <li><b>Merge</b>: every three in the middle become one sent token S: a third.</li>
+          <li><b>Leftover</b>: two left become one more, one alone is dropped: the rounding.</li>
+          <li><b>Spread</b>: each sent token puts a copy on all six ways.</li>
+          <li><b>Cancel</b> on the ways: what is left is the height less what came in.</li>
+          <li><b>Move</b>: the tokens go to the neighbours.</li>
+        </ol>
+        <p><b>What you see:</b> the chosen cell, drawn large: for each way a track of rows A, B and C, then the middle M and the sent places S. Row A holds what came in, and after the move what goes out. STEP does the next small change of this cell; the lamp lit says which of the parts it belongs to. The small world lies beside it: tap a cell to choose it.</p>
+        <p>A number of the map would need thousands of tokens; here a way has room for 6. A number above 6 becomes the mark "error", never a wrong number.</p>
         <div class="marks" id="tokens-marks">
           <p><b>What the shapes and colours mean</b></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M11 6H19V7H11ZM11 13H19V14H11ZM11 7H12V13H11ZM18 7H19V13H18Z" data-fill="link"/></svg><span><b>An empty place</b>: a hollow square.</span></p>
@@ -13385,15 +13529,57 @@ the picture: q of every cell, its height</pre>
     const i = row * run.columns + column;
     /** @type {number[]} */
     const arrived = [];
-    let total = 0;
-    for (let d = 0; d < WAYS; d++) {
-      arrived.push(run.f[d * run.n + i]);
-      total += run.f[d * run.n + i];
-    }
-    const mirror = run.kind[i] === FIXED;
+    for (let d = 0; d < WAYS; d++) arrived.push(run.f[d * run.n + i]);
+    return cellOf(arrived, run.kind[i] === FIXED);
+  }
+  // The same from six numbers alone (by the way they travel): a cell that stands on no map (HOW IT WORKS).
+  /** @type {WavesApi["cellOf"]} */
+  function cellOf(arrived, mirror) {
+    const total = arrived.reduce((sum, value) => sum + value, 0);
     const q = mirror ? 0 : third(total);
     const sent = OPP.map((from) => (mirror ? -arrived[from] : q - arrived[from]));
-    return { arrived, total, q, mirror, sent };
+    return { arrived: [...arrived], total, q, mirror, sent };
+  }
+
+  // One step of one cell with tokens in place of numbers, phase by phase (HOW IT WORKS, its side AS TOKENS):
+  // `arrived` the six numbers by the way they travel, each read as so many plus or minus tokens. The tokens of
+  // a road (0 to 5, the ways out: the road east holds what came in travelling west), of the cell's middle and
+  // the sent ones, after each phase of TOKENS_STAGES. What is left on the roads at the end is what the scatter
+  // sends (retro_game.waves.token_stages, held equal by tests/test_js_waves.py).
+  const TOKENS_STAGES = Object.freeze(["came in", "copy", "flip", "cancel", "merge", "leftover", "spread", "cancel again", "move"]);
+  /** @type {WavesApi["tokenStages"]} */
+  function tokenStages(arrived) {
+    let roads = OPP.map((from) => ({ plus: Math.max(arrived[from], 0), minus: Math.max(-arrived[from], 0) }));
+    let middle = { plus: 0, minus: 0 };
+    let sent = { plus: 0, minus: 0 };
+    /** @param {WavesPile} pile */
+    const cancelled = (pile) => {
+      const pairs = Math.min(pile.plus, pile.minus);
+      return { plus: pile.plus - pairs, minus: pile.minus - pairs };
+    };
+    /** @type {WavesTokenStage[]} */
+    const stages = [];
+    const keep = () => stages.push({ name: TOKENS_STAGES[stages.length], roads, middle, sent });
+    keep();
+    middle = { plus: roads.reduce((sum, pile) => sum + pile.plus, 0), minus: roads.reduce((sum, pile) => sum + pile.minus, 0) };
+    keep();  // (copy: every token puts a copy of itself into the middle)
+    roads = roads.map((pile) => ({ plus: pile.minus, minus: pile.plus }));
+    keep();  // (flip: every token of a road changes its sign)
+    middle = cancelled(middle);
+    keep();  // (cancel: a plus and a minus take each other away)
+    sent = { plus: Math.floor(middle.plus / 3), minus: Math.floor(middle.minus / 3) };
+    middle = { plus: middle.plus % 3, minus: middle.minus % 3 };
+    keep();  // (merge: three alike become one sent token)
+    sent = { plus: sent.plus + (middle.plus === 2 ? 1 : 0), minus: sent.minus + (middle.minus === 2 ? 1 : 0) };
+    middle = { plus: 0, minus: 0 };
+    keep();  // (leftover: two become one sent token, one alone is dropped: the rounding)
+    roads = roads.map((pile) => ({ plus: pile.plus + sent.plus, minus: pile.minus + sent.minus }));
+    sent = { plus: 0, minus: 0 };
+    keep();  // (spread: every sent token puts a copy on every road)
+    roads = roads.map(cancelled);
+    keep();  // (cancel again, on every road)
+    keep();  // (move: the same tokens, on their way to the neighbours)
+    return stages;
   }
 
   // A number of the whole state for comparing with Python step by step: the numbers weighted by their
@@ -13417,7 +13603,8 @@ the picture: q of every cell, its height</pre>
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   root.RetroLife.waves = {
     WAYS, NAMES, OPP, WAVE, FIXED, TABLE_ONE, LARGEST_SAFE, ROW_HEIGHT, KEEP_EVERY,
-    roundHalfEven, third, create, reset, step, back, stopped, canGoBack, height, cell, checksum, largest,
+    roundHalfEven, third, create, reset, step, back, stopped, canGoBack, height, cell, cellOf, checksum, largest,
+    TOKENS_STAGES, tokenStages,
   };
 })(typeof window !== "undefined" ? window : globalThis);
 
@@ -21898,6 +22085,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
         { id: "alone-lamp" },
       ] },
     ] },
+    // (WAVES: how its rule works, right above What this is: one step of it part by part, #waves-how, and the page of the
+    // World Explanations with all of it)
+    { id: "map-how", tab: "world", place: "about", screens: ["map"], groups: [
+      { id: "map-how-says", title: "", controls: [{ id: "waves-how-map", worlds: ["waves"] }, { id: "waves-details-map", worlds: ["waves"] }] },
+    ] },
     // "What this is" of the screen shown: its words alone, a group without controls (the World
     // Explanations has its one button in its part above)
     { id: "map-about", tab: "world", place: "about", screens: ["map"], big: true, groups: [
@@ -21905,6 +22097,11 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ] },
     { id: "surfaces-about", tab: "surfaces", place: "about", screens: ["donut"], groups: [
       { id: "surfaces-about-says", title: "", controls: [] },
+    ] },
+    // (WAVES: how its rule works, right above What this is: one step of it part by part, #waves-how, and the page of the
+    // World Explanations with all of it)
+    { id: "organisms-how", tab: "organisms", place: "about", screens: ["organism"], groups: [
+      { id: "organisms-how-says", title: "", controls: [{ id: "waves-how-tokens", worlds: ["waves"] }, { id: "waves-details-tokens", worlds: ["waves"] }] },
     ] },
     { id: "organisms-about", tab: "organisms", place: "about", screens: ["organism"], groups: [
       { id: "organisms-about-says", title: "", controls: [] },
@@ -23814,6 +24011,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["wavesColumn"]} */
   const wavesColumn = (split, low, chosen) => (!wavesLegend(split, low) ? null : chosen ? "cell" : "legend");
 
+  // Whether the close-up of the chosen cell is on the screen: always in the column; where the map has none, once CELL
+  // opened it as a view of its own (`open`).
+  /** @type {Logic["wavesCellShown"]} */
+  const wavesCellShown = (column, chosen, open) => chosen && (column === "cell" || (column === null && open));
+  // Whether CELL, the button that opens that view, is there: a cell is chosen, no column, the view closed.
+  /** @type {Logic["wavesCellButton"]} */
+  const wavesCellButton = (column, chosen, open) => chosen && column === null && !open;
+
   // The largest number in size arriving at the cell or leaving it: the room a way of the token automaton
   // would need for this cell now.
   /** @type {Logic["wavesCellLargest"]} */
@@ -24210,18 +24415,190 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ". The automaton never makes a wrong number: from here it is marked. RESTART or another start in the menu begin again; BACK goes back.";
 
   // What TOKENS says once a load, when it is first shown: first that it is a small world of its own, not a
-  // piece of the map (the developer, 2026-12-21: no fixed line on the screen for it), then its limits.
-  const TOKENS_HINT = "A small world of its own, 4 x 4 cells, not the map: a cell of the map would need thousands of tokens on one way; here a way has room for 6. Tokens: the wave rule as a cellular automaton of tokens, no arithmetic. Its clock lies outside the places: a counter calls the phases in a fixed order. A number larger than 6 does not fit and is marked \"error\", never wrong. The map is computed with numbers, not tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it.";
+  // piece of the map (the developer, 2026-12-21: no fixed line on the screen for it), then what is seen and what to press.
+  const TOKENS_HINT = "A small world of its own, 4 x 4 cells, not the map: a cell of the map would need thousands of tokens on one way; here a way has room for 6. Tokens: the wave rule with no arithmetic, a number is so many plus or minus tokens. STEP shows the next small step that changes the framed cell; tap a cell to choose it. HOW IT WORKS goes through one whole step slowly.";
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     wavesBrick, wavesSize, wavesRowTop, wavesCellAt, WAVES_ZOOMS, WAVES_WHOLE, wavesZoomNext, wavesPlace, wavesDragged, wavesZoomAbout,
     wavesSeen, wavesTapFrame, wavesWheel, wavesPinch, wavesDoubleTap, tokensPlaces, tokensPlaceBox, tokensInfo, wavesShare, wavesBrightFull, wavesMix, WAVES_SHOWN, wavesShownOn,
     wavesLegend, wavesLegendItems, wavesCardWords, wavesReadWords, wavesCellWords, wavesStopWords, WAVES_REPLAY_WORDS, wavesNot,
-    wavesColumn, wavesCellLargest, wavesAsTokens, wavesTokensWords, wavesCloseUpWords, wavesCloseUp, WAVES_WAYS_OUT, wavesCloseUpRoad,
+    wavesColumn, wavesCellShown, wavesCellButton, wavesCellLargest, wavesAsTokens, wavesTokensWords, wavesCloseUpWords, wavesCloseUp, WAVES_WAYS_OUT, wavesCloseUpRoad,
     WAVES_TRACE_WINDOW, wavesTraceAxis, wavesTraceMark, wavesTraceWords,
     TOKENS_STARTS, TOKENS_WAYS, TOKENS_PHASES, tokensPhase, tokensAfter, tokensDirection, tokensKept, tokensBackOf, TOKENS_KEPT_MOST,
     tokensCellAfter, tokensLayout, tokensCellCentre, tokensCellAt, TOKENS_PHASE_WORDS, tokensClockWords, tokensCardWords, tokensCellWords,
     tokensErrorWords, TOKENS_HINT, tokensWaysWords, TOKENS_WORDS_LEAST, tokensWordsRoom,
+  }));
+})(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
+
+</script>
+<script id="script-logic-wavehow">
+// Decisions of the page that need no page: HOW IT WORKS of the world WAVES (level 5, PHYSICS): one step of the
+// wave rule at one cell, shown part by part, in numbers or as tokens: which parts there are, which cell is
+// taken, what each part draws and says, where the piles of tokens lie.
+//
+// One of the files logic-<area>.js that together make `RetroLife.logic` (which ones, in which order:
+// SCRIPTS in page.py); each adds its decisions to it and reaches another area's as `logic.name`.
+// They take what they need as plain values and give a plain value back, so that tests run them in
+// Node in milliseconds (Vitest: rpg/src/logic-*.test.ts, `npm run test` in rpg/).
+//
+// No `document`, no `window`, no canvas, no storage in this file, and no rule: what a cell does with its
+// numbers and its tokens is waves.js (`cell`, `cellOf`, `tokenStages`).
+(function (root) {
+  "use strict";
+  root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
+  const logic = (root.RetroLife.logic = root.RetroLife.logic || /** @type {Logic} */ ({}));
+
+  /** @param {number} value */
+  const signed = (value) => (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toLocaleString("en-US");
+  // the roads clockwise from the right, as the picture is read: east, south-east, south-west, west, north-west,
+  // north-east (by the ways out)
+  const ROUND = Object.freeze([0, 2, 4, 1, 3, 5]);
+
+  // ---- the two sides of the view and the parts of a step
+
+  /** @type {Logic["WAVES_HOW_SIDES"]} */
+  const WAVES_HOW_SIDES = Object.freeze(["numbers", "tokens"]);
+  const PARTS = Object.freeze({
+    numbers: Object.freeze(["ARRIVE", "ADD", "A THIRD", "SEND", "MOVE"]),
+    mirror: Object.freeze(["ARRIVE", "TURN BACK", "MOVE"]),
+    tokens: Object.freeze(["CAME IN", "COPY", "FLIP", "CANCEL", "MERGE", "LEFTOVER", "SPREAD", "CANCEL AGAIN", "MOVE"]),
+  });
+  // The parts of a step on a side of the view, in their order (a mirror has fewer).
+  /** @type {Logic["wavesHowParts"]} */
+  const wavesHowParts = (side, mirror) => (side === "tokens" ? PARTS.tokens : mirror ? PARTS.mirror : PARTS.numbers);
+
+  // ---- which cell is shown
+  //
+  // The cell chosen on the screen the view was opened from: on the map (`map`) in numbers, on TOKENS (`small`)
+  // in both; else, where none is chosen, or its six numbers are all 0 (nothing would happen in the picture), or
+  // a map's cell is to be shown as tokens (thousands of them), a small example, the worked cell of "The rule, read
+  // as code" (tests/test_waves.py).
+  /** @type {Logic["WAVES_HOW_EXAMPLE"]} */
+  const WAVES_HOW_EXAMPLE = Object.freeze([5, -1, 2, 0, 3, -2]);
+  /** @type {Logic["wavesHowCell"]} */
+  function wavesHowCell(side, chosen, screen) {
+    const example = (/** @type {string} */ why) => ({ arrived: WAVES_HOW_EXAMPLE, mirror: false, from: /** @type {const} */ ("example"), words: why });
+    if (!chosen) {
+      return example(screen === "map"
+        ? "An example with small numbers. To see a cell of the map here, tap it on the map first."
+        : "An example with small numbers. (The framed cell of TOKENS is shown here only while it runs FORWARD and holds no “error”.)");
+    }
+    if (chosen.arrived.every((value) => value === 0)) return example("The cell you chose is still water, its six numbers are all 0. So here is an example with small numbers.");
+    if (side === "tokens" && chosen.from === "map") return example("The numbers of the map are too large to draw as tokens. So here is an example with small numbers.");
+    const where = chosen.from === "map"
+      ? "The cell you chose: row " + chosen.row + ", column " + chosen.column + ", at step " + chosen.step.toLocaleString("en-US") + "."
+      : "The framed cell of TOKENS: row " + chosen.row + ", cell " + chosen.column + " of the row, at the start of this whole step.";
+    return { arrived: chosen.arrived, mirror: chosen.mirror, from: chosen.from, words: where };
+  }
+
+  // ---- in numbers
+
+  // What the picture of a part shows: the numbers arriving, the sum, the height, the numbers leaving.
+  /** @type {Logic["wavesHowShown"]} */
+  function wavesHowShown(part) {
+    return {
+      into: part !== "MOVE",
+      total: part === "ADD" || part === "A THIRD",
+      height: part === "A THIRD" || part === "SEND",
+      out: part === "SEND" || part === "TURN BACK" || part === "MOVE",
+    };
+  }
+  // What a part says of this cell (`cell`: waves.cell or waves.cellOf; `opp` waves.OPP).
+  /** @type {Logic["wavesHowNumberWords"]} */
+  function wavesHowNumberWords(part, cell, opp) {
+    const inOn = ROUND.map((way) => cell.arrived[opp[way]]);
+    const right = cell.arrived[opp[0]];
+    switch (part) {
+      case "ARRIVE": return "Six numbers arrive at the cell, one from each of its six neighbours.";
+      case "ADD": {
+        const sum = inOn.map((value, k) => (k === 0 ? signed(value) : (value < 0 ? "− " : "+ ") + Math.abs(value).toLocaleString("en-US"))).join(" ");
+        return "The cell adds them up, clockwise from the right: " + sum + " = " + signed(cell.total) + ".";
+      }
+      case "A THIRD": return "It takes a third of the sum" + (cell.total % 3 === 0 ? "" : ", rounded to a whole number") + ": " + signed(cell.q) + ". This is the height of the cell, the number the map shows as its colour.";
+      case "SEND": return "On each road it sends out its height, less the number that came in on that road. On the road to the right: " + signed(cell.q) + " less " + signed(right) + " is " + signed(cell.sent[0]) + ".";
+      case "TURN BACK": return "This cell is a mirror. It adds nothing: every number goes back on the road it came by, its sign changed. On the road to the right: " + signed(right) + " becomes " + signed(cell.sent[0]) + ".";
+      case "MOVE": return "Every number moves on to the neighbour on its road. All cells of the map do this at the same time: that is one step. In the next step this cell gets six new numbers from its neighbours.";
+      default: throw new Error("wavesHowNumberWords: no part " + part);
+    }
+  }
+
+  // ---- as tokens
+
+  /** @param {WavesPile} pile */
+  const count = (pile) => pile.plus + pile.minus;
+  /** @param {WavesPile} pile */
+  const value = (pile) => pile.plus - pile.minus;
+  /** @param {number} n */
+  const tokens = (n) => (n === 1 ? "1 token" : n + " tokens");
+  // What a part says (`stages`: waves.tokenStages of the cell).
+  /** @type {Logic["wavesHowTokenWords"]} */
+  function wavesHowTokenWords(part, stages) {
+    const at = PARTS.tokens.indexOf(part);
+    if (at < 0) throw new Error("wavesHowTokenWords: no part " + part);
+    const now = stages[at];
+    const lies = (/** @type {number} */ n) => (n === 1 ? " lies" : " lie");
+    switch (part) {
+      case "CAME IN": return "The same step without arithmetic. A number is so many tokens: +3 is three round plus tokens, −2 is two square minus tokens. Here are the six numbers that came in, each on its road.";
+      case "COPY": return "Every token puts a copy of itself into the middle of the cell. " + tokens(count(now.middle)) + lies(count(now.middle)) + " there now.";
+      case "FLIP": return "Every token on a road changes its sign: plus becomes minus, minus becomes plus. This is the “less the number that came in” of the rule.";
+      case "CANCEL": return "In the middle a plus and a minus take each other away, pair by pair. What is left is the sum: " + signed(value(now.middle)) + ".";
+      case "MERGE": return "Every three tokens in the middle become one, drawn with a frame: a third. That makes " + count(now.sent) + ", and " + tokens(count(now.middle)) + (count(now.middle) === 1 ? " is" : " are") + " left over.";
+      case "LEFTOVER": {
+        const left = count(stages[at - 1].middle);
+        const does = left === 2 ? "Two left over become one more framed token." : left === 1 ? "One left over is dropped." : "Nothing is left over this time.";
+        return does + " This is the rounding. The framed tokens are now the height: " + signed(value(now.sent)) + ".";
+      }
+      case "SPREAD": return "Every framed token puts a copy of itself on each of the six roads. The middle is empty again.";
+      case "CANCEL AGAIN": return "On each road a plus and a minus take each other away. What is left is the height less the number that came in. On the road to the right: " + signed(value(now.roads[0])) + ".";
+      default: return "The tokens of every road move on to the neighbour on that road. All cells do this at the same time: that is one whole step, and it gives the same numbers as the rule with arithmetic.";
+    }
+  }
+
+  // Where the piles lie, in pixels of a canvas `wide` pixels wide: the cell in the middle (six-sided, from its
+  // middle to an edge `a`), a box for each road (by the ways out) with its label over its tokens, the tokens of the
+  // middle and under them the framed ones. A token takes `u` pixels, the most (at most `most`) with which every part of
+  // the step fits, so that no token changes its size from part to part; `s` a pixel of the letters.
+  const ROW_HEIGHT = Math.sqrt(3) / 2;
+  /** @type {Logic["wavesHowPiles"]} */
+  function wavesHowPiles(wide, stages, most, s) {
+    const a = Math.floor(wide * 0.18);
+    const corner = a / ROW_HEIGHT;
+    const road = 14 * s;  // (room for the arrow between the cell and a pile)
+    const gap = 2 * s;
+    const label = 7 * s + 3 * s;
+    const x = Math.floor(wide / 2);
+    const roadMost = Math.max(1, ...stages.flatMap((stage) => stage.roads.map(count)));
+    // the piles to the upper and the lower right (and left) start beside the end of their road, their near edge just
+    // clear of the slanted edge of the cell; those to the right and left between them
+    const slant = Math.ceil(0.5 * (a + road) + gap);
+    const clear = Math.floor(ROW_HEIGHT * a - 0.2 * road);
+    for (let u = Math.max(4, Math.floor(most)); u >= 4; u--) {
+      const perRoad = Math.max(1, Math.min(6, Math.floor((wide / 2 - a - road) / u)));
+      const perMiddle = Math.max(1, Math.floor((1.6 * a) / u));
+      const boxHigh = label + Math.ceil(roadMost / perRoad) * u;
+      const rowsOf = (/** @type {WavesTokenStage} */ stage) => Math.ceil(count(stage.middle) / perMiddle) + Math.ceil(count(stage.sent) / perMiddle);
+      const middleHigh = (Math.max(1, ...stages.map(rowsOf)) + 0.5) * u;
+      if (u > 4 && (boxHigh / 2 > clear || middleHigh > 1.36 * a)) continue;
+      const boxWide = perRoad * u;
+      const y = Math.max(boxHigh + clear + 2 * gap, Math.ceil(corner + gap));  // (the same room above the cell and below it)
+      const beside = Math.floor(y - boxHigh / 2);
+      const above = y - clear - boxHigh, below = y + clear;
+      const roads = [
+        { x: x + a + road, y: beside }, { x: x - a - road - boxWide, y: beside },
+        { x: x + slant, y: below }, { x: x - slant - boxWide, y: above },
+        { x: x - slant - boxWide, y: below }, { x: x + slant, y: above },
+      ];
+      return { u, s, a, corner, road, label, perRoad, perMiddle, boxWide, boxHigh, width: wide, height: 2 * y, x, y, roads };
+    }
+    throw new Error("wavesHowPiles: no size");
+  }
+
+  // The arrows to the part before and to the next: held at the first part and at the last.
+  /** @type {Logic["wavesHowStep"]} */
+  const wavesHowStep = (at, by, n) => Math.min(n - 1, Math.max(0, at + by));
+
+  Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
+    WAVES_HOW_SIDES, wavesHowParts, WAVES_HOW_EXAMPLE, wavesHowCell, wavesHowShown, wavesHowNumberWords, wavesHowTokenWords, wavesHowPiles, wavesHowStep,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -26541,6 +26918,12 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (key === "ArrowRight") return ["turn-worlds", 1];
       return key === "Escape" ? ["close-sheets"] : null;
     }
+    if (s.wavesHow) {
+      // HOW IT WORKS of WAVES is open: the arrows go from part to part of the step, Esc closes it
+      if (key === "ArrowLeft") return ["waves-how", -1];
+      if (key === "ArrowRight") return ["waves-how", 1];
+      return key === "Escape" ? ["close-sheets"] : null;
+    }
     if (s.book) {
       // the book is open: the arrows turn its pages, Esc closes it
       if (key === "ArrowLeft") return ["turn-page", -1];
@@ -26812,6 +27195,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     minus: [".........", ".........", ".........", ".#######.", ".#######.", ".#######.", ".........", ".........", "........."],
     // the plus on the map of the mode WOLFRAM: the next universe, two arrows that change places
     change: ["......#..", "......##.", "#########", "......##.", "..#...#..", ".##......", "#########", ".##......", "..#......"],
+    // (a cell of the triangle grid, six-sided: the close-up of a cell of WAVES)
+    cell: ["....#....", "..##.##..", ".#.....#.", ".#.....#.", ".#..#..#.", ".#.....#.", ".#.....#.", "..##.##..", "....#...."],
     lens: ["..###....", ".#...#...", "#.....#..", "#.....#..", "#.....#..", ".#...#...", "..####...", "......##.", ".......##"],
   };
 
@@ -26827,6 +27212,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const SMOOTH_GLOBE = "M3 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M11 4c-3.5 4.5-3.5 11.5 0 16c3.5-4.5 3.5-11.5 0-16M3 12h16";
   /** @type {PixelApi["SMOOTH"]} */
   const SMOOTH = {
+    cell: "M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9zM12 11.5v1",
     change: "M3 7.5h16M15 3.5l4 4-4 4M21 16.5H5M9 12.5l-4 4 4 4",
     worldUp: [38, SMOOTH_GLOBE + "M30 20V5M25.5 9.5L30 5l4.5 4.5"],
     worldDown: [38, SMOOTH_GLOBE + "M30 4v15M25.5 14.5L30 19l4.5-4.5"],
@@ -46130,7 +46516,8 @@ window.RetroLife.app.quantum = function (ctx) {
 // under the card says the step and where a map with an open edge stops. A tap chooses a cell at every zoom,
 // its brick framed: on a desktop with its column it is shown close up there, in the legend's place (its six
 // roads with what arrives and what leaves, the sum, the height, what it would need as tokens) with its height
-// over time under it (the trace, its axis fixed); elsewhere the hint reads it. RESTART, another map or a tap
+// over time under it (the trace, its axis fixed); elsewhere the hint reads it and the button CELL opens the same as a
+// view over the map. RESTART, another map or a tap
 // beside the map lets it go. Nothing is drawn by a finger and nothing is added in this version (the plus says
 // why).
 //
@@ -46173,6 +46560,8 @@ window.RetroLife.app.waves = function (ctx) {
   let traceWork = 0;
   /** @type {object | null} */
   let closeUp = null;
+  // whether the close-up is open as a view of its own (where the map has no column)
+  let cellOpen = false;
   // a run of each map to work the trace out in, never shown
   /** @type {Map<string, WavesRun>} */
   const scratches = new Map();
@@ -46247,6 +46636,7 @@ window.RetroLife.app.waves = function (ctx) {
     ctx.showTime();
     showLegend();  // (its legend leaves the column)
     cellBox.hidden = true;  // (and the close-up)
+    cellOpen = false;
     requestDraw();
     return back;
   }
@@ -46361,7 +46751,7 @@ window.RetroLife.app.waves = function (ctx) {
     if (canvas.height !== height) canvas.height = height;
     const run = /** @type {WavesRun} */ (runNow());
     // (up and down of the worlds too: on a phone they stand above the group of time, at the right)
-    const boxes = ["hud", "waves-read", "time", "world-steps", "bar"].map((id) => $(id).getBoundingClientRect());
+    const boxes = ["hud", "waves-read", "time", "world-steps", "waves-tools", "bar"].map((id) => $(id).getBoundingClientRect());
     const free = logic.quantumRoom(box, boxes);
     const roomTop = Math.round(free.top * ratio);
     const roomHigh = Math.max(1, Math.min(height - roomTop, Math.round((free.bottom - free.top) * ratio)));
@@ -46541,7 +46931,7 @@ window.RetroLife.app.waves = function (ctx) {
   }
 
   /** @type {WavesPart["wavesView"]} */
-  const wavesView = () => (drawn ? { ...drawn, chosen: shown, told, tapped, column: columnNow(), closeUp, traceMs, traceWork } : null);
+  const wavesView = () => (drawn ? { ...drawn, chosen: shown, told, tapped, column: columnNow(), open: wavesCellOpen(), closeUp, traceMs, traceWork } : null);
 
   // A tap on the cell (row, column): it is chosen, its brick framed; on a split desktop its close-up and its
   // height over time take the legend's place in the column, elsewhere the hint gives its six numbers, its
@@ -46553,7 +46943,7 @@ window.RetroLife.app.waves = function (ctx) {
     const cell = engine.cell(run, row, column);
     choose({ row, column });
     told = logic.wavesCellWords(row, column, cell, engine.NAMES, data.wavesSmall.capacity);
-    if (columnNow() !== "cell") hint(told, 9000);
+    if (!logic.wavesCellShown(columnNow(), true, cellOpen)) hint(told, 9000);
     requestDraw();
     return cell;
   }
@@ -46563,7 +46953,35 @@ window.RetroLife.app.waves = function (ctx) {
   function choose(cell) {
     tapped = cell;
     trace = null;
-    if (!cell) closeUp = null;
+    if (!cell) {
+      closeUp = null;
+      cellOpen = false;
+    }
+    showTools();
+  }
+
+  // The close-up as a view of its own, where the map has no column: the button CELL opens it, its X and Esc close it.
+  /** @type {WavesPart["openWavesCell"]} */
+  function openWavesCell(open) {
+    if (open && !tapped) return;
+    cellOpen = open;
+    $("hint").classList.remove("on");  // (the hint of the tap says the same numbers, and would lie on the view)
+    requestDraw();
+  }
+  /** @type {WavesPart["wavesCellOpen"]} */
+  const wavesCellOpen = () => cellOpen && wavesOn() && state.view === "map" && !cellBox.hidden && cellBox.dataset.open === "1";
+  // CELL is there while a cell is chosen and its close-up is not on the screen.
+  function showTools() {
+    const off = !logic.wavesCellButton(columnNow(), Boolean(tapped), cellOpen);
+    if ($("waves-cell-open").hidden !== off) $("waves-cell-open").hidden = off;
+  }
+  // The chosen cell as it stands now, for HOW IT WORKS; null where none is chosen.
+  /** @type {WavesPart["wavesChosen"]} */
+  function wavesChosen() {
+    const run = runNow();
+    if (!run || !wavesOn() || !tapped) return null;
+    const read = engine.cell(run, tapped.row, tapped.column);
+    return { from: "map", row: tapped.row, column: tapped.column, step: run.t, arrived: read.arrived, mirror: read.mirror, shade: run.map.shade };
   }
 
   // ---- the chosen cell's height over time: its heights over the whole axis (logic.wavesTraceAxis), worked out
@@ -46692,10 +47110,87 @@ window.RetroLife.app.waves = function (ctx) {
     c.stroke();
   }
 
-  // The close-up and the trace under it, in the legend's place (logic.legendRoom, as the legend), or hidden.
+  // A cell large on the canvas `target`, as wide as it is laid out: six-sided, its edges facing the six roads; on each
+  // road the number arriving (in) and the push leaving (out), the sum and the height inside, of which only the
+  // `parts` asked for are drawn (the close-up all, HOW IT WORKS those of the part of the step it shows, each at its
+  // place); a ring inside its edge in the colour of its brick (`shade` the map's). Null where it does not fit.
+  const ALL_PARTS = Object.freeze({ into: true, total: true, height: true, out: true });
+  /** @type {WavesPart["drawWavesShape"]} */
+  function drawShape(target, read, theme, shade, parts) {
+    const k = coloursOf(theme);
+    const ratio = window.devicePixelRatio || 1;
+    const wide = Math.max(1, Math.round(target.clientWidth * ratio));
+    const shape = logic.wavesCloseUp(wide, Math.max(1, Math.round(2 * ratio)));
+    if (!shape) return null;
+    if (target.width !== wide) target.width = wide;
+    if (target.height !== shape.height) target.height = shape.height;
+    const cssHigh = shape.height / ratio + "px";
+    if (target.style.height !== cssHigh) target.style.height = cssHigh;
+    const c = /** @type {CanvasRenderingContext2D} */ (target.getContext("2d"));
+    const s = shape.s;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = k.ground;
+    c.fillRect(0, 0, shape.width, shape.height);
+    const corner = 2 * shape.a / Math.sqrt(3);
+    /** @param {number} r */
+    const hexagon = (r) => {
+      c.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 2;
+        c.lineTo(shape.x + r * Math.cos(angle), shape.y + r * Math.sin(angle));
+      }
+      c.closePath();
+    };
+    // (the ring of the brick's colour: the map's colour of its height, a mirror the rocks' grey; none in Kuroi)
+    if (!k.plain && (parts.height || read.mirror)) {
+      const v = read.q;
+      const mix = logic.wavesMix(render.rgbOf(theme.space), render.rgbOf(v >= 0 ? theme.wavesPlus : theme.wavesMinus), logic.wavesShare(v, shade));
+      c.strokeStyle = read.mirror ? theme.rock : "rgb(" + mix.join(",") + ")";
+      c.lineWidth = 3 * s;
+      hexagon(corner - 2.5 * s);
+      c.stroke();
+    }
+    c.strokeStyle = k.ink;
+    c.lineWidth = Math.max(1, s);
+    hexagon(corner);
+    c.stroke();
+    // inside: the sum and the height (a mirror: the word)
+    const lines = read.mirror ? [["MIRROR", k.ink]] : [
+      ...(parts.total ? [["SUM", k.grey], [signedOf(read.total), k.ink]] : []),
+      ...(parts.height ? [["HEIGHT", k.grey], [signedOf(read.q), k.ink]] : []),
+    ];
+    const lineHigh = 8 * s;
+    let y = Math.round(shape.y - (lines.length * lineHigh - s) / 2);
+    for (const [text, colour] of lines) {
+      letters(c, text, Math.round(shape.x - lettersWide(text, s) / 2), y, s, colour, k.plain);
+      y += lineHigh;
+    }
+    // the six roads: in on the left of the way out, out on its right
+    const signColour = (/** @type {number} */ value) => (value > 0 ? k.plus : value < 0 ? k.minus : k.ink);
+    for (let d = 0; d < engine.WAYS; d++) {
+      const road = logic.wavesCloseUpRoad(shape, d);
+      const into = read.arrived[engine.OPP[d]], out = read.sent[d];
+      if (parts.into) arrow(c, road.into, s, k.ink, signColour(into));
+      if (parts.out) arrow(c, road.out, s, k.ink, signColour(out));
+      for (const [value, at, there] of /** @type {[number, { x: number, y: number }, boolean][]} */ ([[into, road.intoAt, parts.into], [out, road.outAt, parts.out]])) {
+        if (!there) continue;
+        const text = signedOf(value);
+        const x = road.align === "left" ? at.x : at.x - lettersWide(text, s);
+        letters(c, text, Math.round(x), Math.round(at.y - 3.5 * s), s, k.ink, k.plain);
+      }
+    }
+    return shape;
+  }
+
+  // The close-up and the trace under it, in the legend's place (logic.legendRoom, as the legend), or hidden. Where the
+  // map has no column (a phone, a tablet, a low window) it is a view that CELL opens over the map and its X closes
+  // (cellOpen), between the line of the step and the buttons under the map, so that the play goes on beside it; in a
+  // low window over the whole map (the column keeps the group of time).
   /** @param {WavesRun} run @param {Theme} theme */
   function showCell(run, theme) {
-    const on = wavesOn() && state.view === "map" && tapped !== null && columnNow() === "cell";
+    const column = columnNow();
+    const on = wavesOn() && state.view === "map" && tapped !== null && logic.wavesCellShown(column, true, cellOpen);
+    showTools();
     if (!on) {
       if (!cellBox.hidden) cellBox.hidden = true;
       return;
@@ -46704,8 +47199,11 @@ window.RetroLife.app.waves = function (ctx) {
     const stage = $("stage").getBoundingClientRect();
     const seen = (/** @type {string} */ id) => $(id).getClientRects().length > 0;
     const above = ["hud", "waves-read"].filter(seen).map((id) => $(id).getBoundingClientRect().bottom);
-    const below = ["time", "world-steps"].filter(seen).map((id) => $(id).getBoundingClientRect().top);
-    const room = logic.legendRoom(above, below, stage.bottom - 2);
+    const below = ["time", "world-steps", "waves-tools"].filter(seen).map((id) => $(id).getBoundingClientRect().top);
+    const beside = column === null && document.body.dataset.split === "1";  // (a low window: over the map, not in the column)
+    const room = beside ? logic.legendRoom([stage.top], [], stage.bottom) : logic.legendRoom(above, below, stage.bottom - 2);
+    const opened = column === null ? "1" : "0";
+    if (cellBox.dataset.open !== opened) cellBox.dataset.open = opened;
     if (!room) {
       if (!cellBox.hidden) cellBox.hidden = true;
       return;
@@ -46721,65 +47219,7 @@ window.RetroLife.app.waves = function (ctx) {
     };
     const k = coloursOf(theme);
     const ratio = window.devicePixelRatio || 1;
-    // the cell large: six-sided, its edges facing the six roads; on each road the number arriving (in) and the
-    // push leaving (out), the sum and the height inside; a ring inside its edge in the colour of its brick
-    const wide = Math.max(1, Math.round(cellShape.clientWidth * ratio));
-    const shape = logic.wavesCloseUp(wide, Math.max(1, Math.round(2 * ratio)));
-    if (shape) {
-      if (cellShape.width !== wide) cellShape.width = wide;
-      if (cellShape.height !== shape.height) cellShape.height = shape.height;
-      const cssHigh = shape.height / ratio + "px";
-      if (cellShape.style.height !== cssHigh) cellShape.style.height = cssHigh;
-      const c = /** @type {CanvasRenderingContext2D} */ (cellShape.getContext("2d"));
-      const s = shape.s;
-      c.setTransform(1, 0, 0, 1, 0, 0);
-      c.fillStyle = k.ground;
-      c.fillRect(0, 0, shape.width, shape.height);
-      const corner = 2 * shape.a / Math.sqrt(3);
-      /** @param {number} r */
-      const hexagon = (r) => {
-        c.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const angle = (Math.PI / 3) * i - Math.PI / 2;
-          c.lineTo(shape.x + r * Math.cos(angle), shape.y + r * Math.sin(angle));
-        }
-        c.closePath();
-      };
-      // (the ring of the brick's colour: the map's colour of its height, a mirror the rocks' grey; none in Kuroi)
-      if (!k.plain) {
-        const v = read.q;
-        const mix = logic.wavesMix(render.rgbOf(theme.space), render.rgbOf(v >= 0 ? theme.wavesPlus : theme.wavesMinus), logic.wavesShare(v, run.map.shade));
-        c.strokeStyle = read.mirror ? theme.rock : "rgb(" + mix.join(",") + ")";
-        c.lineWidth = 3 * s;
-        hexagon(corner - 2.5 * s);
-        c.stroke();
-      }
-      c.strokeStyle = k.ink;
-      c.lineWidth = Math.max(1, s);
-      hexagon(corner);
-      c.stroke();
-      // inside: the sum and the height (a mirror: the word)
-      const lines = read.mirror ? [["MIRROR", k.ink]] : [["SUM", k.grey], [signedOf(read.total), k.ink], ["HEIGHT", k.grey], [signedOf(read.q), k.ink]];
-      const lineHigh = 8 * s;
-      let y = Math.round(shape.y - (lines.length * lineHigh - s) / 2);
-      for (const [text, colour] of lines) {
-        letters(c, text, Math.round(shape.x - lettersWide(text, s) / 2), y, s, colour, k.plain);
-        y += lineHigh;
-      }
-      // the six roads: in on the left of the way out, out on its right
-      const signColour = (/** @type {number} */ value) => (value > 0 ? k.plus : value < 0 ? k.minus : k.ink);
-      for (let d = 0; d < engine.WAYS; d++) {
-        const road = logic.wavesCloseUpRoad(shape, d);
-        const into = read.arrived[engine.OPP[d]], out = read.sent[d];
-        arrow(c, road.into, s, k.ink, signColour(into));
-        arrow(c, road.out, s, k.ink, signColour(out));
-        for (const [value, at] of /** @type {[number, { x: number, y: number }][]} */ ([[into, road.intoAt], [out, road.outAt]])) {
-          const text = signedOf(value);
-          const x = road.align === "left" ? at.x : at.x - lettersWide(text, s);
-          letters(c, text, Math.round(x), Math.round(at.y - 3.5 * s), s, k.ink, k.plain);
-        }
-      }
-    }
+    const shape = drawShape(cellShape, read, theme, run.map.shade, ALL_PARTS);
     // its height over time under it: one mark a step, up above zero, down below; the axis fixed. While it is
     // worked out its room stays empty and its words unseen (their room kept: nothing moves when it comes).
     const line = traceOf(run);
@@ -46843,8 +47283,14 @@ window.RetroLife.app.waves = function (ctx) {
     wavesView,
     wavesZoom,
     wavesShowAll,
+    openWavesCell,
+    wavesCellOpen,
+    wavesChosen,
+    drawWavesShape: drawShape,
     init() {
       showRow();
+      $("waves-cell-open").addEventListener("click", () => openWavesCell(true));
+      $("waves-cell-close").addEventListener("click", () => openWavesCell(false));
       $("waves-shown-list").addEventListener("click", (event) => {
         const button = /** @type {HTMLElement} */ (event.target).closest("[data-waves-shown]");
         if (button) setWavesShown(/** @type {string} */ (/** @type {HTMLElement} */ (button).dataset.wavesShown));
@@ -46939,7 +47385,7 @@ window.RetroLife.app.waves = function (ctx) {
 // TOKENS, the third screen of the world WAVES (level 5, its key "organism", renamed as WIREWORLD's GRAPH
 // is): the token automaton's small world (wavetokens.js), the cellular automaton that is equivalent to the
 // number rule, run small step by small step: a small world of its own, not a piece of the map (the hint says so
-// once a load when TOKENS is first shown, and its What this is first). Its limits come first in its words: the clock lies outside the
+// once a load when TOKENS is first shown, and its What this is first). Its limits: the clock lies outside the
 // places; the world is 4 x 4 cells with room for numbers up to 6, after which the mark "error" appears,
 // never a wrong number; the map is computed with the number rule (waves.js), not with tokens.
 //
@@ -47204,7 +47650,7 @@ window.RetroLife.app.waveTokens = function (ctx) {
     if (split) {
       const stage = $("stage").getBoundingClientRect();
       const seen = (/** @type {string} */ id) => $(id).getClientRects().length > 0;
-      const above = ["hud", "tokens-info"].filter(seen).map((id) => $(id).getBoundingClientRect().bottom);
+      const above = ["hud", "tokens-info", "waves-tools"].filter(seen).map((id) => $(id).getBoundingClientRect().bottom);
       const below = ["time", "world-steps"].filter(seen).map((id) => $(id).getBoundingClientRect().top);
       const room = logic.tokensWordsRoom(above, below, stage.bottom - 2);
       if (room) {
@@ -47558,8 +48004,24 @@ window.RetroLife.app.waveTokens = function (ctx) {
     return logic.tokensCellAt(x, y, layout.world, SMALL.rows, SMALL.columns);
   }
 
+  // The framed cell, its six numbers those it had when this whole step began (tk.f, as cellNumbers); null where the play
+  // runs backward or a place holds the mark "error" (nothing is read as a number then).
+  /** @type {WaveTokensPart["tokensChosen"]} */
+  function tokensChosen() {
+    if (!tokensOn() || tk.play.direction !== "forward" || engine.hasError(tk.world)) return null;
+    const arrived = Array.from({ length: D }, (_value, d) => tk.f[d * N + tk.chosen]);
+    return { from: "tokens", row: Math.floor(tk.chosen / SMALL.columns), column: tk.chosen % SMALL.columns, step: tk.play.turn, arrived, mirror: false, shade: K };
+  }
+  /** @type {WaveTokensPart["tokensPen"]} */
+  const tokensPen = {
+    coloursOf, letters, lettersWide,
+    token: (c, x, y, size, plus, framed, theme) => place(c, x, y, size, plus ? engine.PLUS : engine.MINUS, framed, coloursOf(theme)),
+  };
+
   return {
     tokensOn,
+    tokensChosen,
+    tokensPen,
     tokensStep,
     tokensStopWords,
     tokensBack,
@@ -47617,6 +48079,200 @@ window.RetroLife.app.waveTokens = function (ctx) {
         });
       }
       canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+    },
+  };
+};
+
+</script>
+<script id="script-app-wavehow">
+// HOW IT WORKS of the world WAVES (level 5, PHYSICS): one step of the wave rule at one cell, shown part by part, in
+// numbers (IN NUMBERS: the cell large, as its close-up) or as tokens (AS TOKENS: piles of plus and minus tokens on its
+// six roads and in its middle). A sheet as the menu (#waves-how), opened by its button on the map and on TOKENS and from
+// What this is. The cell is the one chosen on the screen it was opened from, as it stood then, or an example with
+// small numbers (logic.wavesHowCell, which says which). Nothing moves by itself: the two arrows, a number of the row or
+// an arrow key shows another part, at once, every pile and number of it at a fixed place.
+//
+// The decisions are logic-wavehow.js's, the rule waves.js's (cellOf, tokenStages); the cell is drawn by app-waves.js
+// (drawWavesShape), letters and tokens by app-wavetokens.js (tokensPen), so that they look as on those screens.
+//
+// A section of the page (see app.js): window.RetroLife.app.waveHow(ctx) makes its functions and returns
+// the ones other sections call; `init` binds its events once all sections exist.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.waveHow = function (ctx) {
+  const { $, data, logic, renderer, setPixels } = ctx;
+  const engine = window.RetroLife.waves;
+  const pixel = window.RetroLife.pixel;
+  const NAMES = Object.freeze(["E", "W", "SE", "NW", "SW", "NE"]);  // (the six roads, by the way out, as on TOKENS)
+  const canvas = /** @type {HTMLCanvasElement} */ ($("waves-how-shape"));
+
+  /** @type {{ side: "numbers" | "tokens", at: { numbers: number, tokens: number }, chosen: WavesChosen | null, screen: "map" | "tokens" }}
+   * the side shown, the part of each, the cell the screen had chosen when the view was opened, that screen */
+  const how = { side: "numbers", at: { numbers: 0, tokens: 0 }, chosen: null, screen: "map" };
+  /** @type {object | null} what is shown (for the page check) */
+  let seen = null;
+
+  const signedOf = (/** @type {number} */ value) => (value > 0 ? "+" : value < 0 ? "-" : "") + Math.abs(value);
+
+  // One part of the step as tokens: the cell, its six piles, its middle and the framed tokens.
+  /** @param {WavesTokenStage[]} stages @param {number} at */
+  function drawPiles(stages, at) {
+    const theme = renderer.theme();
+    const pen = ctx.tokensPen;
+    const k = pen.coloursOf(theme);
+    const ratio = window.devicePixelRatio || 1;
+    const wide = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    const s = Math.max(1, Math.round(1.6 * ratio));
+    const p = logic.wavesHowPiles(wide, stages, 22 * ratio, s);
+    if (canvas.width !== wide) canvas.width = wide;
+    if (canvas.height !== p.height) canvas.height = p.height;
+    const high = p.height / ratio + "px";
+    if (canvas.style.height !== high) canvas.style.height = high;
+    const c = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
+    const stage = stages[at];
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = k.ground;
+    c.fillRect(0, 0, p.width, p.height);
+    c.strokeStyle = k.ink;
+    c.lineWidth = Math.max(1, s);
+    c.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 2;
+      c.lineTo(p.x + p.corner * Math.cos(angle), p.y + p.corner * Math.sin(angle));
+    }
+    c.closePath();
+    c.stroke();
+    // so many tokens, plus before minus, `perRow` a row, from the row `row` on (from the bottom where `up`); each row
+    // about the middle `middle`, or from the left edge `left`; the rows they took
+    /** @param {WavesPile} pile @param {number} perRow @param {(inRow: number) => number} left @param {number} y @param {boolean} framed */
+    const pile = (pile, perRow, left, y, framed) => {
+      const n = pile.plus + pile.minus;
+      for (let i = 0; i < n; i++) {
+        const row = Math.floor(i / perRow);
+        const inRow = Math.min(perRow, n - row * perRow);
+        pen.token(c, Math.round(left(inRow)) + (i % perRow) * p.u, y + row * p.u, p.u, i < pile.plus, framed, theme);
+      }
+      return Math.ceil(n / perRow);
+    };
+    stage.roads.forEach((road, way) => {
+      const u = logic.WAVES_WAYS_OUT[way];
+      const box = p.roads[way];
+      const right = u.x > 0;  // (a pile on the right starts at its left edge, one on the left ends at its right edge)
+      const label = NAMES[way] + " " + (road.plus - road.minus === 0 ? "0" : signedOf(road.plus - road.minus));
+      pen.letters(c, label, right ? box.x : box.x + p.boxWide - pen.lettersWide(label, p.s) + p.s, box.y, p.s, k.ink, k.plain);
+      pile(road, p.perRoad, (inRow) => (right ? box.x : box.x + p.boxWide - inRow * p.u), box.y + p.label, false);
+      // an arrow between the pile and the cell while the tokens travel: in at the start, out at the end
+      const into = at === 0, out = at === stages.length - 1;
+      if (!into && !out) return;
+      const near = p.a + 2 * p.s, far = p.a + p.road - 3 * p.s, tip = 4 * p.s, side = 3 * p.s;
+      const [from, to] = into ? [far, near] : [near, far];
+      const sign = Math.sign(to - from);
+      c.strokeStyle = k.ink;
+      c.lineWidth = Math.max(1, p.s);
+      c.beginPath();
+      c.moveTo(p.x + u.x * from, p.y + u.y * from);
+      c.lineTo(p.x + u.x * (to - sign * tip), p.y + u.y * (to - sign * tip));
+      c.stroke();
+      c.fillStyle = k.ink;
+      c.beginPath();
+      c.moveTo(p.x + u.x * to, p.y + u.y * to);
+      c.lineTo(p.x + u.x * (to - sign * tip) - u.y * side, p.y + u.y * (to - sign * tip) + u.x * side);
+      c.lineTo(p.x + u.x * (to - sign * tip) + u.y * side, p.y + u.y * (to - sign * tip) - u.x * side);
+      c.closePath();
+      c.fill();
+    });
+    const centred = (/** @type {number} */ inRow) => p.x - (inRow * p.u) / 2;
+    const rows = Math.ceil((stage.middle.plus + stage.middle.minus) / p.perMiddle) + Math.ceil((stage.sent.plus + stage.sent.minus) / p.perMiddle);
+    const both = stage.middle.plus + stage.middle.minus > 0 && stage.sent.plus + stage.sent.minus > 0;
+    const top = Math.round(p.y - ((rows + (both ? 0.5 : 0)) * p.u) / 2);
+    const taken = pile(stage.middle, p.perMiddle, centred, top, false);
+    pile(stage.sent, p.perMiddle, centred, top + taken * p.u + (both ? Math.round(p.u / 2) : 0), true);
+  }
+
+  // The view as `how` says: which cell, the picture, the row of the parts, the words.
+  function show() {
+    const side = how.side;
+    const cell = logic.wavesHowCell(side, how.chosen, how.screen);
+    const parts = logic.wavesHowParts(side, cell.mirror);
+    const at = Math.min(how.at[side], parts.length - 1);
+    how.at[side] = at;
+    const read = engine.cellOf(cell.arrived, cell.mirror);
+    const stages = engine.tokenStages(cell.arrived);
+    for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("waves-how-sides").querySelectorAll("[data-how-side]"))) {
+      button.setAttribute("aria-pressed", String(button.dataset.howSide === side));
+    }
+    $("waves-how-cell").textContent = cell.words;
+    // (the row of the parts made anew only where their number changed: a button keeps the keys)
+    const row = $("waves-how-parts");
+    if (row.children.length !== parts.length) {
+      row.replaceChildren(...parts.map((_name, k) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.howPart = String(k);
+        button.innerHTML = pixel.text(String(k + 1));
+        return button;
+      }));
+    }
+    [...row.children].forEach((button, k) => {
+      button.setAttribute("aria-pressed", String(k === at));
+      button.setAttribute("title", "Part " + (k + 1) + " of the step: " + parts[k]);
+    });
+    setPixels("waves-how-title", at + 1 + " " + parts[at]);
+    const says = side === "tokens" ? logic.wavesHowTokenWords(parts[at], stages) : logic.wavesHowNumberWords(parts[at], read, engine.OPP);
+    $("waves-how-says").textContent = says;
+    $("waves-how-prev").disabled = at === 0;
+    $("waves-how-next").disabled = at === parts.length - 1;
+    if (side === "tokens") drawPiles(stages, at);
+    else ctx.drawWavesShape(canvas, read, renderer.theme(), cell.from !== "example" && how.chosen ? how.chosen.shade : read.q * 2, logic.wavesHowShown(parts[at]));
+    seen = { side, part: at, name: parts[at], parts: parts.length, from: cell.from, arrived: [...cell.arrived], total: read.total, q: read.q, sent: read.sent, mirror: cell.mirror, says, words: cell.words };
+  }
+
+  /** @type {WaveHowPart["openWavesHow"]} */
+  function openWavesHow(side) {
+    const tokens = ctx.tokensOn();
+    how.screen = tokens ? "tokens" : "map";
+    how.chosen = tokens ? ctx.tokensChosen() : ctx.wavesChosen();
+    how.side = side ?? (tokens ? "tokens" : "numbers");
+    how.at = { numbers: 0, tokens: 0 };
+    ctx.openSheet("waves-how");
+    if (!$("waves-how").hidden) show();
+  }
+  /** @type {WaveHowPart["stepWavesHow"]} */
+  function stepWavesHow(by) {
+    const parts = logic.wavesHowParts(how.side, Boolean(seen && /** @type {{ mirror: boolean }} */ (seen).mirror));
+    how.at[how.side] = logic.wavesHowStep(how.at[how.side], by, parts.length);
+    show();
+  }
+  /** @type {WaveHowPart["wavesHowView"]} */
+  const wavesHowView = () => ($("waves-how").hidden ? null : seen);
+
+  return {
+    openWavesHow,
+    stepWavesHow,
+    wavesHowView,
+    init() {
+      if (!data.wavesMaps.length) return;
+      for (const button of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("button.open-waves-how"))) {
+        button.addEventListener("click", () => openWavesHow());
+      }
+      $("waves-how-sides").addEventListener("click", (event) => {
+        const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (event.target).closest("[data-how-side]"));
+        if (!button) return;
+        how.side = button.dataset.howSide === "tokens" ? "tokens" : "numbers";
+        show();
+      });
+      $("waves-how-parts").addEventListener("click", (event) => {
+        const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (event.target).closest("[data-how-part]"));
+        if (!button) return;
+        how.at[how.side] = Number(button.dataset.howPart);
+        show();
+      });
+      $("waves-how-prev").addEventListener("click", () => stepWavesHow(-1));
+      $("waves-how-next").addEventListener("click", () => stepWavesHow(1));
+      window.addEventListener("resize", () => {
+        if (!$("waves-how").hidden) show();
+      });
     },
   };
 };
@@ -53695,6 +54351,7 @@ window.RetroLife.app.sheets = function (ctx) {
     $("settings").hidden = true;
     $("formations").hidden = true;
     $("maps").hidden = true;
+    $("waves-how").hidden = true;  // (HOW IT WORKS of WAVES)
     $("book").hidden = true;
     $("worlds").hidden = true;  // (the World Explanations)
     $("explanation").hidden = true;
@@ -54390,7 +55047,8 @@ window.RetroLife.app.buttons = function (ctx) {
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
           inText, world: ctx.wavesOn() ? "waves" : ctx.quantumOn() ? "quantum" : ctx.gravityOn() ? "gravity" : ctx.universeOn() ? "wolfram" : state.world.rule, fullscreen: ctx.canFullscreen(),
-          closeUp: (ctx.lineChangeOpen() && ctx.lineCausalOn()) || (ctx.universeChangeOpen() && state.view === "map"),
+          closeUp: (ctx.lineChangeOpen() && ctx.lineCausalOn()) || (ctx.universeChangeOpen() && state.view === "map") || ctx.wavesCellOpen(),
+          wavesHow: !$("waves-how").hidden,
         });
         if (!does) return;
         const what = does[0];
@@ -54445,7 +55103,8 @@ window.RetroLife.app.buttons = function (ctx) {
             // Shift+F: the browser's full screen, in and out
             "toggle-fullscreen": () => ctx.toggleFullscreen(),
             // CAUSAL's close-up of a change (1D AUTOMATA), a change opened (WOLFRAM): Esc closes it first
-            "close-change": () => (ctx.universeChangeOpen() ? ctx.closeUniverseChange() : ctx.closeLineChange()),
+            "close-change": () => (ctx.wavesCellOpen() ? ctx.openWavesCell(false) : ctx.universeChangeOpen() ? ctx.closeUniverseChange() : ctx.closeLineChange()),  // (and the close-up of a cell of WAVES)
+            "waves-how": () => ctx.stepWavesHow(argument),
           };
           acts[what]();
         }
@@ -54759,7 +55418,7 @@ window.RetroLife.app.probe = function (ctx) {
         quantumView: ctx.quantumView, enterQuantum: ctx.enterQuantum, leaveQuantum: ctx.leaveQuantum, quantumOn: ctx.quantumOn,
         quantumTime: ctx.quantumTime, setQuantumRule: ctx.setQuantumRule, chooseQuantum: ctx.chooseQuantum, quantumMeasure: ctx.quantumMeasure,
         // the world WAVES: what it drew last, in and out, its run, what it draws, a tap, back
-        wavesView: ctx.wavesView, enterWaves: ctx.enterWaves, leaveWaves: ctx.leaveWaves, wavesOn: ctx.wavesOn, wavesTime: ctx.wavesTime,
+        wavesView: ctx.wavesView, wavesHowView: ctx.wavesHowView, enterWaves: ctx.enterWaves, leaveWaves: ctx.leaveWaves, wavesOn: ctx.wavesOn, wavesTime: ctx.wavesTime,
         setWavesShown: ctx.setWavesShown, chooseWaves: ctx.chooseWaves, wavesRead: ctx.wavesRead, wavesBack: ctx.wavesBack, wavesStep: ctx.wavesStep, wavesZoom: ctx.wavesZoom,
         // TOKENS, its third screen: what it shows, its starts, direction, cell, steps and back
         tokensView: ctx.tokensView, tokensOn: ctx.tokensOn, setTokensStart: ctx.setTokensStart, setTokensWay: ctx.setTokensWay,
@@ -55181,7 +55840,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineCausal", "lineSurface", "ruleKey", "universe", "gravity", "quantum", "waves", "waveTokens", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineGraph", "lineCausal", "lineSurface", "ruleKey", "universe", "gravity", "quantum", "waves", "waveTokens", "waveHow", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
     "screens", "wires", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
