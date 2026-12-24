@@ -129,7 +129,9 @@ thead th { background: var(--panel); }
     with the first. We change both.</li>
     <li><b>A slope in whole numbers is a pattern of cells.</b> One run in a pattern can be 3.1 % off, depending
     on where the pattern lies; on a gentler slope 4.6 %, in two layers 5.3 %, and for a packet half as wide 9.7 %.
-    With the lightest links the packet also falls short on average, by 0.8 to 3.0 %, and we do not know why. A pattern goes up in stairs
+    With the lightest links the packet also falls short on average, because of the pattern's stairs: by 0.8 %, and 3.0 % in two layers,
+    where one number stays at the packet's place on average, watched for 300 steps. <b>That is not one number, and in the 1,000 steps we watched it did not go away.</b> It comes and goes with the time
+    we watch, and with more numbers that stay it was up to 1.73 %, in two layers 4.34 % (<a href="#pattern">more below</a>). A pattern goes up in stairs
     and is flat between them: a packet that lies on one stair alone falls far too little. A long, gentle slope needs
     cells with many ways.</li>
     <li><b>A flat world, one height a cell, no spin.</b></li>
@@ -276,7 +278,7 @@ thead th { background: var(--panel); }
   the relation gives for one long wave at the packet's middle. A real packet holds many waves. Points that follow the relation with the
   packet's own waves give the runs to 0.12 %.</p>
   <p>In the pattern of the world with the fewest ways the packet with a mass falls 3 % less than in the smooth slope. Light beside it does not. The
-  reason is not known (<a href="#pattern">more below</a>).</p>
+  reason is the pattern's stairs (<a href="#pattern">more below</a>).</p>
 </section>
 
 <section id="light" aria-labelledby="light-title">
@@ -387,8 +389,20 @@ thead th { background: var(--panel); }
   lies. So a little more or a little less of the slope lies where the packet pushes hardest. One can add this up over
   the cells with <b>nothing run</b>, and the sum gives every single run nearly: the last column says how far it is off. A wider packet
   feels less of it, a narrow one more.</p>
-  <p>With links that count 1 something is left over: at every place of the tile the packet falls about 0.8 % less than the sum
-  says. <b>We do not know why.</b> On gentler slopes it is 1.4 to 1.6 %, and in the two layers above 3.0 %. With links that count 2 or 4 it is gone.</p>
+  <p>With links that count 1 something is left over: at every place of the tile the packet falls less than the sum says. Watched for 300 steps, the runs
+  miss the sum by 0.81 % on average, and by 3.03 % in the two layers above. <b>It is the stairs</b> of the next part: a slope with the stairs alone falls
+  just as short, and the pattern's fine grain alone hardly at all. In the runs the wave gathers a little on the stairs with more glass. The sum knows only the smooth packet of the
+  start and cannot see that. <b>That the gathering is what takes away some of the fall is our reading; it was not measured.</b></p>
+  <p>A calculation with nothing of the rule run (the textbook's equation for a slow wave on a line, given the stairs and nothing else of the pattern) gives
+  0.77 % where the runs give 0.81 %, and in the two layers 3.02 % where they give 3.03 %.</p>
+  <p><b>The miss is not one number.</b> It comes and goes with the time we watch, and it does not go away: over 300, 500, 700 and 1,000 steps it is
+  0.81, 0.05, 0.35 and 0.77 %, in the two layers 3.03, 2.09, 1.05 and 3.17 %. (At 1,000 steps the packet has moved more than a stair, so that reading is less sure.) Part of it is a swing after the start, and a part stays.
+  To see that part we also let go a packet whose wave lay gathered on the stairs from the first step (worked out beforehand). Over 300 steps it falls 0.33 % short, in the two
+  layers 1.29 %. That is about two fifths of the numbers above. Over every time from 100 to 700 steps it stays between 0.28 and 0.38 %, in the two layers
+  between 1.19 and 1.59 %. These runs are in a strip of the world, one tile high; where we ran the whole world too, it gave the same.</p>
+  <p>It also hangs on how many numbers stay where the packet starts. We ran the same slope with more glass in the whole world, so that on average 1.125 to 5 numbers stay there in place of
+  one, and measured from 0.09 % too much to 1.73 % too little, in the two layers
+  from 1.02 to 4.34 % too little. On gentler slopes it is 1.4 to 1.6 %. With links that count 2 or 4, where the stairs are low and narrow, next to nothing is left.</p>
   <h3>Stairs</h3>
   <p>A tile of 16 cells can only say sixteenths. So the pattern's slope is really a <b>staircase</b>:</p>
   <figure>
@@ -528,11 +542,12 @@ thead th { background: var(--panel); }
     told for comparison; it was not measured here.</li>
     <li><b>Not tried:</b> a packet that makes its own slope; two packets, so also two masses in one world; light beside a packet with clocks and
     rods; three dimensions; walls together with a slope.</li>
-    <li><b>Open:</b> why a packet falls short in a pattern whose links count only 1; why heavy packets fell short in the
+    <li><b>Open:</b> how exactly a wave that has gathered on the stairs falls less (our reading has no formula), and what is still missing where the packet starts between
+    two whole numbers of glass (about 0.5 % of the fall in the two layers); why heavy packets fell short in the
     earlier probe's fine pattern; whether any order of the token moves gives the same
     causal graph.</li>
   </ul>
-  <p class="note">Every measured number on this page was read from the tables of the measuring script when the page was
+  <p class="note">Every measured number on this page was read from the tables of the measuring scripts when the page was
   written. The dip, its pictures and the table on whole numbers were run with the rule itself, in whole
   numbers; the other tables and charts show runs without rounding. The other pages: <a href="waves_in_whole_numbers.html">Waves in whole numbers</a> (play
   the wave rule), <a href="waves_as_one_particle.html">Waves read as one particle</a> (without a mass),
