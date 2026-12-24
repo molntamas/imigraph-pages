@@ -11617,6 +11617,7 @@ the picture: q of every cell, its height</pre>
     }
     /** @type {PlainKept} */
     const kept = { arrows: rewrite().arrowsOf(graph), nextNode: graph.nextNode, gone: [], made: [], adopted: false };
+    /** @type {number[]} */
     const counts = new Array(plain.rules.length).fill(0);
     const events = plan.events.slice();
     for (const event of events) {
@@ -11727,8 +11728,9 @@ the picture: q of every cell, its height</pre>
         if (at) found.push(at);
       }
     }
-    if (!found.length) return new Array(plain.dims).fill(0);
+    if (!found.length) return Array.from({ length: plain.dims }, () => 0);
     const origin = found[0];
+    /** @type {number[]} */
     const sum = new Array(plain.dims).fill(0);
     for (const at of found) {
       for (let d = 0; d < plain.dims; d++) sum[d] += origin[d] + (plain.period ? nearest(at[d] - origin[d], plain.period[d]) : at[d] - origin[d]);
@@ -20629,6 +20631,104 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
   root.RetroLife.learn = { judge, cellsOf, FULL };
 })(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script id="script-logic-prefs">
+// Decisions of the page that need no page: what the browser kept of the settings, read when the page opens.
+//
+// One of the files logic-<area>.js that together make `RetroLife.logic` (which ones, in which order:
+// SCRIPTS in page.py); each adds its decisions to it and reaches another area's as `logic.name`.
+// They take what they need as plain values and give a plain value back, so that tests run them in
+// Node in milliseconds (Vitest: rpg/src/logic-prefs.test.ts).
+//
+// What was kept may be of an older page, of a newer one, or damaged: nothing of it is believed. Every
+// setting comes out with a value the page knows, its default where the one kept is none. app-basics.js
+// (`savePrefs`) writes what is read here.
+(function (root) {
+  "use strict";
+  root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
+  const logic = (root.RetroLife.logic = root.RetroLife.logic || /** @type {Logic} */ ({}));
+
+  // A kept value as an object with keys, or null (also for a list).
+  /** @type {Logic["keptObject"]} */
+  const keptObject = (value) =>
+    value !== null && typeof value === "object" && !Array.isArray(value) ? /** @type {Record<string, unknown>} */ (value) : null;
+
+  // The lamps of a world as they were kept: a lamp kept as on or off is that, any other stays as it is.
+  /** @type {Logic["keptLamps"]} */
+  function keptLamps(kept, lamps) {
+    const read = keptObject(kept);
+    const out = { ...lamps };
+    for (const lamp of /** @type {(keyof typeof lamps)[]} */ (Object.keys(lamps))) {
+      const on = read?.[lamp];
+      if (typeof on === "boolean") out[lamp] = on;
+    }
+    return out;
+  }
+
+  // One of the values there are, else the default.
+  /** @param {unknown} kept @param {readonly string[]} known @param {string} other */
+  const oneOf = (kept, known, other) => (typeof kept === "string" && known.includes(kept) ? kept : other);
+  /** @param {unknown} kept */
+  const textOf = (kept) => (typeof kept === "string" ? kept : null);
+
+  /** @type {Logic["prefsAtStart"]} */
+  function prefsAtStart(stored, known) {
+    const kept = keptObject(stored) ?? {};
+    const rule = oneOf(kept.rule, known.rules, "life");
+    const universe = textOf(kept.universe);
+    const learned = Array.isArray(kept.learned) ? known.lessons.filter((key) => /** @type {unknown[]} */ (kept.learned).includes(key)) : [];
+    return {
+      level: logic.levelOf(kept.level),
+      theme: oneOf(kept.theme, known.themes, "yoru"),
+      // (an old storage's one speed goes to the world it kept open: a universe, else its rule; the others
+      // start at their defaults, logic.SPEED_DEFAULTS)
+      speeds: logic.speedsAtStart(kept.speeds, kept.speed, logic.speedWorld(rule, universe !== null)),
+      signals: kept.signals !== false,
+      // (stored as `turning` since the switch is off by default: an old `spin`, which was on for
+      // everyone who never touched it, is not read)
+      spin: kept.turning === true,
+      placing: oneOf(kept.placing, ["tidy", "forces"], "tidy"),
+      // (an old storage without them starts with READ ONLY off and SURFACES on; the picture alone is
+      // never kept: a page always opens with its controls)
+      readOnly: kept.readOnly === true,
+      surfaces: kept.surfaces !== false,
+      rulesPaint: logic.rulesPaintAtStart(kept.rulesPaint),
+      ringDrawing: logic.ringDrawingAtStart(kept.ringDrawing),
+      ringView: logic.ringViewAtStart(kept.ringView),
+      // (the surface of 1D AUTOMATA: a surface of a row or of the game, else the tube)
+      lineSurface: oneOf(kept.lineSurface, known.surfaces, "tube"),
+      lineCausal: kept.lineCausal === true,
+      lineSlices: kept.lineSlices === true,
+      lineCausalClose: oneOf(kept.lineCausalClose, logic.LINE_CAUSAL_CLOSE, "cells"),
+      lineCausalLayout: oneOf(kept.lineCausalLayout, logic.LINE_CAUSAL_LAYOUTS, "cell"),
+      lesson: typeof kept.lesson === "number" && Number.isInteger(kept.lesson) ? kept.lesson : 0,
+      learned,
+      explained: kept.explained === true,
+      // (someone who solved a lesson before this was saved has opened the tutorial)
+      tutored: kept.tutored === true || learned.length > 0,
+      // (an old storage's `forecast` is the view NUMBERS; a view the level does not have: app-organism.js setMode)
+      mode: textOf(kept.mode) || (kept.forecast === true ? "numbers" : "normal"),
+      edge: oneOf(kept.edge, known.edges, "wraps"),
+      rule,
+      // the maps of the worlds that were open; one that is gone opens the first (enterUniverse, enterGravity ...)
+      universe,
+      gravity: textOf(kept.gravity),
+      quantum: textOf(kept.quantum),
+      waves: textOf(kept.waves),
+      // what a world keeps for itself is read by its part (takeUniversePrefs ..., lineRestore)
+      universeWays: kept.universeWays,
+      gravityWays: kept.gravityWays,
+      quantumWays: kept.quantumWays,
+      wavesWays: kept.wavesWays,
+      line: kept.line,
+    };
+  }
+
+  Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
+    keptObject, keptLamps, prefsAtStart,
+  }));
+})(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
 </script>
 <script id="script-logic-sight">
@@ -34459,8 +34559,9 @@ void main() { outColour = vec4(uColour, 1.0); }`;
     let counter = 0;
     if (worker) {
       worker.onmessage = (event) => {
-        /** @type {{ id: number, value: unknown, error?: string }} */
-        const { id, value, error } = event.data;
+        /** @type {unknown} */
+        const sent = event.data;
+        const { id, value, error } = /** @type {{ id: number, value: unknown, error?: string }} */ (sent);
         const one = waiting.get(id);
         waiting.delete(id);
         if (!one) return;
@@ -35116,8 +35217,9 @@ void main() { outColour = vec4(uColour, 1.0); }`;
     let counter = 0;
     if (worker) {
       worker.onmessage = (event) => {
-        /** @type {{ id: number, value: unknown, error?: string }} */
-        const { id, value, error } = event.data;
+        /** @type {unknown} */
+        const sent = event.data;
+        const { id, value, error } = /** @type {{ id: number, value: unknown, error?: string }} */ (sent);
         const one = waiting.get(id);
         waiting.delete(id);
         if (!one) return;
@@ -41209,8 +41311,11 @@ window.RetroLife.app.lineRun = function (ctx) {
     const r = run();
     if (shape === "rings") {
       // (TWO RINGS: its rules, each one a door takes, and the door; else nothing is restored)
-      const { rules, open } = /** @type {{ rules: unknown, open: unknown }} */ (two || {});
-      if (!Array.isArray(rules) || rules.length !== 2 || !rules.every((one) => data.ringsRules.includes(one)) || typeof open !== "boolean") return;
+      const { rules: both, open } = /** @type {{ rules: unknown, open: unknown }} */ (two || {});
+      /** @type {unknown[]} */
+      const given = Array.isArray(both) ? both : [];
+      const rules = given.flatMap((one) => (typeof one === "number" && data.ringsRules.includes(one) ? [one] : []));
+      if (given.length !== 2 || rules.length !== 2 || typeof open !== "boolean") return;
       openRings({ rules, open });
       keepNow();
       ctx.lineOpensAnew();
@@ -45659,16 +45764,15 @@ window.RetroLife.app.universe = function (ctx) {
   const universePrefs = () => ({ lamps: { ...lamps }, placings: Object.fromEntries(chosenPlacing), causal: causalOn, causalLayout });
   /** @type {UniversePart["takeUniversePrefs"]} */
   function takeUniversePrefs(saved) {
-    if (!saved || typeof saved !== "object") return;
-    for (const lamp of LAMPS) {
-      if (typeof saved.lamps?.[lamp] === "boolean") lamps[lamp] = saved.lamps[lamp];
-      $("universe-" + lamp + "-lamp").setAttribute("aria-pressed", String(lamps[lamp]));
-    }
-    for (const [key, placing] of Object.entries(saved.placings || {})) {
+    const kept = logic.keptObject(saved);
+    if (!kept) return;
+    Object.assign(lamps, logic.keptLamps(kept.lamps, lamps));
+    for (const lamp of LAMPS) $("universe-" + lamp + "-lamp").setAttribute("aria-pressed", String(lamps[lamp]));
+    for (const [key, placing] of Object.entries(logic.keptObject(kept.placings) ?? {})) {
       if ((placing === "flat" || placing === "space") && data.universes.some((entry) => entry.key === key)) chosenPlacing.set(key, placing);
     }
-    if (typeof saved.causal === "boolean") causalOn = saved.causal;
-    causalLayout = logic.universeCausalLayout(saved.causalLayout);
+    if (typeof kept.causal === "boolean") causalOn = kept.causal;
+    causalLayout = logic.universeCausalLayout(kept.causalLayout);
     showPlacing();
   }
 
@@ -46079,13 +46183,10 @@ window.RetroLife.app.gravity = function (ctx) {
 
   /** @type {GravityPart["takeGravityPrefs"]} */
   function takeGravityPrefs(saved) {
-    if (!saved || typeof saved !== "object") return;
-    rule = logic.gravityRuleAtStart(saved.rule);
-    if (saved.lamps && typeof saved.lamps === "object") {
-      for (const lamp of /** @type {("trail" | "orbit" | "arrows")[]} */ (["trail", "orbit", "arrows"])) {
-        if (typeof saved.lamps[lamp] === "boolean") lamps[lamp] = saved.lamps[lamp];
-      }
-    }
+    const kept = logic.keptObject(saved);
+    if (!kept) return;
+    rule = logic.gravityRuleAtStart(kept.rule);
+    Object.assign(lamps, logic.keptLamps(kept.lamps, lamps));
     showRow();
     showLamps(null);
   }
@@ -46559,11 +46660,10 @@ window.RetroLife.app.quantum = function (ctx) {
 
   /** @type {QuantumPart["takeQuantumPrefs"]} */
   function takeQuantumPrefs(saved) {
-    if (!saved || typeof saved !== "object") return;
-    rule = logic.quantumRuleAtStart(saved.rule);
-    if (saved.lamps && typeof saved.lamps === "object") {
-      for (const lamp of LAMPS) if (typeof saved.lamps[lamp] === "boolean") lamps[lamp] = saved.lamps[lamp];
-    }
+    const kept = logic.keptObject(saved);
+    if (!kept) return;
+    rule = logic.quantumRuleAtStart(kept.rule);
+    Object.assign(lamps, logic.keptLamps(kept.lamps, lamps));
     showRow();
     showLamps();
   }
@@ -46985,8 +47085,9 @@ window.RetroLife.app.waves = function (ctx) {
 
   /** @type {WavesPart["takeWavesPrefs"]} */
   function takeWavesPrefs(saved) {
-    if (!saved || typeof saved !== "object") return;
-    if (typeof saved.shown === "string" && logic.WAVES_SHOWN.includes(saved.shown)) shown = saved.shown;
+    const kept = logic.keptObject(saved);
+    if (!kept) return;
+    if (typeof kept.shown === "string" && logic.WAVES_SHOWN.includes(kept.shown)) shown = kept.shown;
     showRow();
   }
 
@@ -53693,8 +53794,9 @@ window.RetroLife.app.screens = function (ctx) {
       // the button of the card of a screen that is not available (logic.offAction): the surface,
       // the edge or the screen that has it, as the menu or right would set it
       $("screen-off-go").addEventListener("click", () => {
-        /** @type {ReturnType<Logic["offAction"]>} */
-        const action = JSON.parse($("screen-off-go").dataset.act || "null");
+        /** @type {unknown} */
+        const written = JSON.parse($("screen-off-go").dataset.act || "null");
+        const action = /** @type {ReturnType<Logic["offAction"]>} */ (written);
         if (!action) return;
         if (action.act === "form") chooseForm(action.form);
         else if (action.act === "edge") {
@@ -55947,7 +56049,9 @@ window.RetroLife.app.probe = function (ctx) {
   const { forms, life, shapes, random, graph, render, donut, pixel, wireworld } = window.RetroLife;
   const creature = window.RetroLife.organism;
   const cellGraph = window.RetroLife.cellGraph;
-  const data = /** @type {GameData} */ (JSON.parse(/** @type {string} */ (/** @type {HTMLElement} */ (document.getElementById("game-data")).textContent)));
+  /** @type {unknown} */
+  const written = JSON.parse(/** @type {string} */ (/** @type {HTMLElement} */ (document.getElementById("game-data")).textContent));
+  const data = /** @type {GameData} */ (written);
   // The element of an id; one that is not in index.html is a mistake and says so at once (the page
   // used to go on with null and fail where the element was first used).
   /** @type {(id: string) => El} */
@@ -56112,52 +56216,45 @@ window.RetroLife.app.probe = function (ctx) {
 
   ctx.setIcon();
   ctx.buildLists();
-  const prefs = ctx.readStored(PREFS) || {};
+  // the settings the browser kept, each with a value the page knows (logic.prefsAtStart)
+  const prefs = ctx.logic.prefsAtStart(ctx.readStored(PREFS), {
+    themes: Object.keys(render.THEMES), rules: life.RULES, edges: forms.EDGES, surfaces: ["tube", ...forms.FORMS],
+    lessons: data.learn.lessons.map((lesson) => lesson.key),
+  });
   // the level: a link's (retro_life.html?level=2), else the one kept, else level 2, DONUT
   // (the query of the address: ?level=5&world=gravity; nothing else of it is read)
   const search = location.search;
   state.level = ctx.logic.levelAtStart(search, prefs.level);
-  ctx.setTheme(prefs.theme || "yoru");
-  // the speeds kept per world; an old storage's one speed goes to the world it kept open (a universe, else its rule), the
-  // others start at their defaults (logic.SPEED_DEFAULTS). Each world takes its own when shown (showRule, app-world.js
-  // takeWorldSpeed).
-  state.speeds = ctx.logic.speedsAtStart(prefs.speeds, prefs.speed,
-    ctx.logic.speedWorld(life.RULES.includes(prefs.rule) ? prefs.rule : "life", typeof prefs.universe === "string"));
+  ctx.setTheme(prefs.theme);
+  // (each world takes its own speed when shown: showRule, app-world.js takeWorldSpeed)
+  state.speeds = prefs.speeds;
   ctx.takeWorldSpeed();
   ctx.showTime();
-  ctx.setSignals(prefs.signals !== false);
-  // (stored as `turning` since the switch is off by default: an old `spin`, which was on
-  // for everyone who never touched it, is not read)
-  ctx.setSpin(prefs.turning === true);
+  ctx.setSignals(prefs.signals);
+  ctx.setSpin(prefs.spin);
   ctx.setPlacing(prefs.placing);
-  // (an old storage without them starts with READ ONLY off and SURFACES on; the picture alone is
-  // never kept: a page always opens with its controls)
-  ctx.setReadOnly(prefs.readOnly === true);
-  state.surfaces = prefs.surfaces !== false;
-  state.rulesPaint = ctx.logic.rulesPaintAtStart(prefs.rulesPaint);
-  ctx.setRingDrawing(ctx.logic.ringDrawingAtStart(prefs.ringDrawing));  // (FINE by default)
-  ctx.setRingView(ctx.logic.ringViewAtStart(prefs.ringView));  // (GRAPH by default)
-  // (the surface of 1D AUTOMATA: a surface of a row or of the game, else the tube)
-  state.lineSurface = typeof prefs.lineSurface === "string" && (prefs.lineSurface === "tube" || forms.FORMS.includes(prefs.lineSurface)) ? prefs.lineSurface : "tube";
-  state.lineCausal = prefs.lineCausal === true;  // (CAUSAL and its SLICES)
-  state.lineSlices = prefs.lineSlices === true;
-  // (CAUSAL's two switches: a value the row knows, else the first)
-  ctx.setLineCausalClose(ctx.logic.LINE_CAUSAL_CLOSE.includes(prefs.lineCausalClose) ? prefs.lineCausalClose : "cells");
-  ctx.setLineCausalLayout(ctx.logic.LINE_CAUSAL_LAYOUTS.includes(prefs.lineCausalLayout) ? prefs.lineCausalLayout : "cell");
-  state.lessonAt = Number.isInteger(prefs.lesson) ? prefs.lesson : 0;
-  state.learned = new Set(Array.isArray(prefs.learned) ? prefs.learned.filter((/** @type {string} */ key) => data.learn.lessons.some((/** @type {Lesson} */ lesson) => lesson.key === key)) : []);
-  // (someone who solved a lesson before these were saved has opened the tutorial)
-  state.explained = prefs.explained === true;
-  state.tutored = prefs.tutored === true || state.learned.size > 0;
-  ctx.setMode(prefs.mode || (prefs.forecast === true ? "numbers" : "normal"));
+  ctx.setReadOnly(prefs.readOnly);
+  state.surfaces = prefs.surfaces;
+  state.rulesPaint = prefs.rulesPaint;
+  ctx.setRingDrawing(prefs.ringDrawing);
+  ctx.setRingView(prefs.ringView);
+  state.lineSurface = prefs.lineSurface;
+  state.lineCausal = prefs.lineCausal;  // (CAUSAL and its SLICES, its two switches)
+  state.lineSlices = prefs.lineSlices;
+  ctx.setLineCausalClose(prefs.lineCausalClose);
+  ctx.setLineCausalLayout(prefs.lineCausalLayout);
+  state.lessonAt = prefs.lesson;
+  state.learned = new Set(prefs.learned);
+  state.explained = prefs.explained;
+  state.tutored = prefs.tutored;
+  ctx.setMode(prefs.mode);
   renderer.resize();
   ring.resize();
   picture.resize();
   ctx.showStamping();
   ctx.showPlaying();
   ctx.setView("map");
-  // (an edge this page does not know: the same)
-  state.edge = forms.EDGES.includes(prefs.edge) ? prefs.edge : "wraps";
+  state.edge = prefs.edge;
   // the rule saved (none: Conway's Life, so someone new starts as ever, with the calm map); under
   // Bounce Gas II it opens with the first map of that rule, with the edge saved (the rule plays
   // with walls too) (and under Bounce Gas 3D with the first map of that rule, a cube, which wraps
@@ -56166,7 +56263,7 @@ window.RetroLife.app.probe = function (ctx) {
   // logic.worldAtStart, linkedWorld; with ?level=5&world=gravity the world Gravity)
   const asked = ctx.logic.worldAtStart(search);
   const linkedWorld = ctx.logic.linkedWorld(asked, state.level);
-  state.rule = life.RULES.includes(prefs.rule) && ctx.logic.levelWorlds(state.level).includes(prefs.rule) ? prefs.rule : "life";
+  state.rule = ctx.logic.levelWorlds(state.level).includes(prefs.rule) ? prefs.rule : "life";
   if (linkedWorld && life.RULES.includes(linkedWorld)) state.rule = linkedWorld;
   ctx.loadMap(ctx.logic.ruleStart(state.rule, data), true);
   // (1D AUTOMATA: its rule, shape, width and edge as they were kept)
@@ -56181,25 +56278,25 @@ window.RetroLife.app.probe = function (ctx) {
   ctx.takeWavesPrefs(prefs.wavesWays);
   // a page left in the mode WOLFRAM opens in it, with the universe last shown, at step 0 and playing;
   // the world of cells of the rule saved waits beside it (only at a level that has it: level 4)
-  const universe = typeof prefs.universe === "string" && ctx.logic.levelWorlds(state.level).includes("wolfram") && (linkedWorld === null || linkedWorld === "wolfram");
-  if (universe) ctx.enterUniverse(prefs.universe, true);
+  const universe = prefs.universe !== null && ctx.logic.levelWorlds(state.level).includes("wolfram") && (linkedWorld === null || linkedWorld === "wolfram");
+  if (universe) ctx.enterUniverse(prefs.universe ?? undefined, true);
   else if (linkedWorld === "wolfram") ctx.enterUniverse(undefined, true);
   // (the world Gravity likewise, at level 5: the map last shown, at step 0)
-  const gravity = ctx.logic.levelWorlds(state.level).includes("gravity") && (linkedWorld === "gravity" || (linkedWorld === null && !universe && typeof prefs.gravity === "string"));
-  if (gravity) ctx.enterGravity(typeof prefs.gravity === "string" ? prefs.gravity : undefined, true);
+  const gravity = ctx.logic.levelWorlds(state.level).includes("gravity") && (linkedWorld === "gravity" || (linkedWorld === null && !universe && prefs.gravity !== null));
+  if (gravity) ctx.enterGravity(prefs.gravity ?? undefined, true);
   // (and the world Quantum: the map last shown, at step 0)
-  const quantum = ctx.logic.levelWorlds(state.level).includes("quantum") && (linkedWorld === "quantum" || (linkedWorld === null && !universe && !gravity && typeof prefs.quantum === "string"));
-  if (quantum) ctx.enterQuantum(typeof prefs.quantum === "string" ? prefs.quantum : undefined, true);
+  const quantum = ctx.logic.levelWorlds(state.level).includes("quantum") && (linkedWorld === "quantum" || (linkedWorld === null && !universe && !gravity && prefs.quantum !== null));
+  if (quantum) ctx.enterQuantum(prefs.quantum ?? undefined, true);
   // (and the world WAVES: the map last shown, at step 0)
-  const waves = ctx.logic.levelWorlds(state.level).includes("waves") && (linkedWorld === "waves" || (linkedWorld === null && !universe && !gravity && !quantum && typeof prefs.waves === "string"));
-  if (waves) ctx.enterWaves(typeof prefs.waves === "string" ? prefs.waves : undefined, true);
+  const waves = ctx.logic.levelWorlds(state.level).includes("waves") && (linkedWorld === "waves" || (linkedWorld === null && !universe && !gravity && !quantum && prefs.waves !== null));
+  if (waves) ctx.enterWaves(prefs.waves ?? undefined, true);
   // (a world a link asks for that the level does not have: said, and the world kept opens)
   if (asked && !linkedWorld) ctx.explain(ctx.logic.linkedWorldOff(asked, state.level), 8800);
   // the page opens running, as every world entered the first time (logic.runOnSwitch), where
   // anything can run
   ctx.worldEntered(null);
   ctx.showLevel();
-  if (state.level !== ctx.logic.levelOf(prefs.level)) ctx.savePrefs();  // (a level of a link is kept too)
+  if (state.level !== prefs.level) ctx.savePrefs();  // (a level of a link is kept too)
   // a link straight into the tutorial: retro_life.html#learn (where one stopped; the first
   // lesson for someone new) or #learn-5 (the fifth lesson)
   const linked = ctx.linkedLesson();
