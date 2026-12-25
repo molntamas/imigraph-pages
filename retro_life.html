@@ -6282,7 +6282,7 @@ to C:   0  1  0</pre>
           <div class="answers" data-answers="wolfram"><p class="answer"><b class="q">What is a relation?</b> A list of 1 to 4 nodes, drawn as lines from each to the next. The relations are the whole universe; there are no cells.</p><p class="answer"><b class="q">What does a rule do?</b> It finds its left side among the relations, takes them away and puts its right side in; a name only on the right is a new node.</p><p class="answer"><b class="q">What grows?</b> Space, where rules make new nodes: in every universe here but the kink's, whose ring keeps its size.</p><p class="answer"><b class="q">What is the order of changes?</b> The standard order: a step makes every change that fits and shares no relation with an earlier one. The page plays the stored run.</p></div>
         </div>
       </article>
-      <!-- WIREWORLD (the sixth world, from level 2): the long texts of its screens are here; the menu has
+      <!-- WIREWORLD (the sixth world, from level 3): the long texts of its screens are here; the menu has
            its one note (World) and no block of What this is of its own (the menu's word cap) -->
       <article class="worlds-page" data-world="wireworld" data-title="What it is, and who made it">
         <div class="book-page">
@@ -6639,7 +6639,7 @@ to C:   0  1  0</pre>
         <!-- the rule-->
         <div id="rule-list" class="row" role="group" aria-label="The rule">
           <button type="button" data-rule="life" aria-pressed="true" title="Conway's Game of Life: a cell is born with 3 alive neighbours and stays alive with 2 or 3" data-px="CONWAY'S LIFE"></button>
-          <!-- the sixth world, WIREWORLD: second in the row, from level 2 (logic.WORLD_ORDER; the developer's decision of 2026-12-19) -->
+          <!-- the sixth world, WIREWORLD: second in the row, from level 3 (logic.WORLD_ORDER, levelWorlds) -->
           <button type="button" data-rule="wireworld" aria-pressed="false" title="Wireworld: electrons run along wires; a head becomes a tail, a tail wire, and wire a head when 1 or 2 heads touch it" data-px="WIREWORLD"></button>
           <!-- the fourth rule, Critters; second in the row (logic.WORLD_ORDER) -->
           <button type="button" data-rule="critters" aria-pressed="false" title="Critters: blocks of 2 x 2 cells and two tables that take turns; four particles together fly as a glider, none is born and none dies" data-px="CRITTERS"></button>
@@ -6912,7 +6912,7 @@ to C:   0  1  0</pre>
         <div id="level-list" class="row" role="group" aria-label="The level">
           <button type="button" data-level="1" aria-pressed="true" title="Conway's Game of Life on its map, and nothing else" data-px="1 LIFE"></button>
           <button type="button" data-level="2" aria-pressed="false" title="Conway's Life on the surfaces in 3D too: the donut and the others" data-px="2 DONUT"></button>
-          <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: Critters, Bounce Gas II, Bounce Gas 3D, 1D automata and the Wolfram universes" data-px="3 WORLDS"></button>
+          <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: WIREWORLD, Critters, Bounce Gas II, Bounce Gas 3D, 1D automata and the Wolfram universes" data-px="3 WORLDS"></button>
           <button type="button" data-level="4" aria-pressed="false" title="The graphs too: GRAPH, PLAIN GRAPH, GRAPH RULES and the RPG" data-px="4 GRAPHS"></button>
           <button type="button" data-level="5" aria-pressed="false" title="Everything of level 4, Gravity (bodies in space pulling each other by Newton's law), Quantum (one electron on a line), WAVES (waves on water from a rule of whole numbers) and 'T HOOFT (a sheet of cogwheels that turn each other)" data-px="5 PHYSICS"></button>
         </div>
@@ -24967,7 +24967,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // the engine (life.RULES) is another thing and stays.
   /** @type {Logic["WORLD_ORDER"]} */
   // (Gravity, Quantum, WAVES and 'T HOOFT last: the worlds of level 5, PHYSICS) (WIREWORLD second, right after Conway's
-  // Life: the developer's decision of 2026-12-19, "it should be unlocked from the LEVEL 2")
+  // Life, and open from level 3, WORLDS, as every other world: the developer's decisions of 2026-12-19 and 2026-12-25)
   const WORLD_ORDER = Object.freeze(["life", "wireworld", "critters", "bounce", "bounce3d", "line", "wolfram", "gravity", "quantum", "waves", "hooft"]);
   // the worlds of level 5 alone, PHYSICS: each beside the world of cells, on its map
   /** @type {Logic["LEVEL_FIVE"]} */
@@ -24977,9 +24977,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   //
   // 1 LIFE: Conway's Life on its map and nothing else (left and right, the buttons of the world greyed
   // out, no RPG). 2 DONUT: the surfaces too (right goes from the map to the surfaces, every surface can
-  // be chosen; no graph view), ORGANISMS with NORMAL and NUMBERS, and a second world, WIREWORLD, on its
-  // map (the globes and the row of the rule from here on). 3 WORLDS: every world,
-  // WOLFRAM too, still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES (WOLFRAM's too), the
+  // be chosen; no graph view) and ORGANISMS with NORMAL and NUMBERS, still Conway's Life alone. 3 WORLDS:
+  // every world, WIREWORLD and WOLFRAM too (the globes and the row of the rule from here on), still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES (WOLFRAM's too), the
   // RPG. 5 PHYSICS: everything of level 4 and the worlds Gravity (bodies pulling each other), Quantum
   // (one electron on a line), WAVES (the wave rule in whole numbers on the triangle grid) and 'T HOOFT (a
   // sheet of cogwheels that turn each other), which no level before it shows. Level 2 is the start of someone new; the level is kept by the browser and a
@@ -24991,8 +24990,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["LEVEL_WORDS"]} */
   const LEVEL_WORDS = Object.freeze({
     1: Object.freeze({ name: "LIFE", says: "Level 1, LIFE: Conway's Game of Life on its map, and nothing else. Draw, start, watch what lives." }),
-    2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces. A second world is open too: the globe buttons switch to WIREWORLD, electrons running along wires." }),
-    3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: Critters, Bounce Gas II, Bounce Gas 3D and 1D automata, and to the Wolfram universes." }),
+    2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces." }),
+    3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: WIREWORLD, electrons running along wires, Critters, Bounce Gas II, Bounce Gas 3D and 1D automata, and to the Wolfram universes." }),
     4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES, the Wolfram universes' too." }),
     5: Object.freeze({ name: "PHYSICS", says: "Level 5, PHYSICS: Gravity, Quantum, WAVES and 'T HOOFT are open, the last globes of the worlds: stars and planets pulling each other by Newton's law, one electron on a line moved by Schroedinger's equation, WAVES, a light-like wave (not light, not quantum) on the triangle grid moved by a rule of whole numbers, also played as tokens with no arithmetic, and 'T HOOFT, a sheet of cogwheels that can always be turned back. Two step rules show how a computer moves the first two, and why one of them fails." }),
   });
@@ -25059,8 +25058,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["levelWorlds"]} */
   function levelWorlds(level) {
     switch (levelKnown(level)) {
-      case 1: return ["life"];
-      case 2: return ["life", "wireworld"];
+      case 1: case 2: return ["life"];
       case 3: case 4: return WORLD_ORDER.filter((world) => !LEVEL_FIVE.includes(world));
       default: return [...WORLD_ORDER];
     }
@@ -25079,7 +25077,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       levelKnown(level);
       return world === "waves" ? ["map", "organism"] : world === "hooft" ? ["map", "organism", "rules"] : ["map"];
     }
-    // (WIREWORLD: its map from level 2, GRAPH and GRAPH RULES at level 4 as the other worlds'; no
+    // (WIREWORLD: its map from level 3, GRAPH and GRAPH RULES at level 4 as the other worlds'; no
     // surfaces, logic.WIRE_SCREENS)
     if (world === "wireworld") return levelKnown(level) < 4 ? ["map"] : [...logic.WIRE_SCREENS];
     switch (levelKnown(level)) {
@@ -25263,9 +25261,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ] },
     // on every screen, not on a big map
     { id: "world-part", tab: "world", place: "world", groups: [
-      // (the row of the rule from level 2, DONUT, which has WIREWORLD beside Conway's Life: "You cannot
-      // switch worlds" before)
-      { id: "world-rule", title: "", controls: [{ id: "rule-list", level: 2 }] },
+      // (the row of the rule from level 3, WORLDS: "You cannot switch worlds" before)
+      { id: "world-rule", title: "", controls: [{ id: "rule-list", level: 3 }] },
       // (on a phone held upright, where the map has no room for them: the map's sentence, and SHOW ALL
       // of the pyramid or NEWEST at a fixed width, a one-time action; at the top of World, which is the
       // map's own part)
@@ -58782,7 +58779,7 @@ window.RetroLife.app.screens = function (ctx) {
     // a world the level does not have is not taken (its button is hidden, showLevel)
     if (!state.learn && !logic.levelWorlds(state.level).includes(rule)) {
       // (the Wolfram universes too)
-      // (the level that opens it: WIREWORLD at level 2, Gravity at 5, the others at 3)
+      // (the level that opens it: Gravity, Quantum, WAVES and 'T HOOFT at level 5, the others at 3)
       const opens = logic.LEVELS.find((level) => logic.levelWorlds(level).includes(rule)) ?? 3;
       hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", does not have this world: it opens at level " + opens + ", " + logic.LEVEL_WORDS[opens].name + " (the menu, SETTINGS, LEVEL).", 6400);
       return false;
@@ -58998,7 +58995,7 @@ window.RetroLife.app.screens = function (ctx) {
     // Bounce Gas 3D, WOLFRAM); one alone, and up and down are greyed out (showLevel)
     const worlds = logic.levelWorlds(state.level);
     if (worlds.length < 2) {
-      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", is Conway's Life only: other worlds open at level 2, DONUT (the menu, SETTINGS, LEVEL).", 6400);
+      hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", is Conway's Life only: other worlds open at level 3, WORLDS (the menu, SETTINGS, LEVEL).", 6400);
       return;
     }
     // (on a big map too: it leads back to the game, into the world before or the next one)
