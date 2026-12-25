@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wave rule on strings of beads</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #fcfcfb;
+  --border: #dcdad3;
+  --text: #0b0b0b;
+  --text-2: #52514e;
+  --muted: #6f6e69;
+  --accent: #2a78d6;
+  --accent-ink: #ffffff;
+  --reader: #eb6834;
+  --link: #cfcdc5;
+  --ball-dead: #a9a79f;
+  --grid: #e7e5df;
+  --ok: #1d7a46;
+  --ok-bg: #e9f5ee;
+  --fail: #d03b3b;
+  --fail-bg: #fdeeee;
+  /* the picture of one cell: the colours of the Wolfram project's pictures and of SetReplace
+     for "just created" and "about to be deleted" (research/hypergraph-drawing, 3.2) */
+  --cell-blue: #263a80;
+  --cell-node: #a8b5e3;
+  --cell-node-rim: #192654;
+  --cell-shape: #4664cf;
+  --cell-made: #d4250d;
+  --cell-removed: #6b6b6b;
+  /* the distances from the chosen cell, near to far */
+  --halo-near: #2a78d6;
+  --halo-far: #dce8f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1a1a19;
+    --border: #383835;
+    --text: #f0efec;
+    --text-2: #c3c2b7;
+    --muted: #9c9b93;
+    --accent: #3987e5;
+    --accent-ink: #ffffff;
+    --reader: #e8743f;
+    --link: #3d3d3a;
+    --ball-dead: #6a6a63;
+    --grid: #2b2b29;
+    --ok: #5cc98b;
+    --ok-bg: #16281e;
+    --fail: #e66767;
+    --fail-bg: #3a1f1f;
+    --cell-blue: #9fb2f2;
+    --cell-node: #5a6cb6;
+    --cell-node-rim: #d5ddf8;
+    --cell-shape: #7c94e8;
+    --cell-made: #ff6a4d;
+    --cell-removed: #a5a49c;
+    --halo-near: #3f8ff0;
+    --halo-far: #1f2b39;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1a1a19;
+  --border: #383835;
+  --text: #f0efec;
+  --text-2: #c3c2b7;
+  --muted: #9c9b93;
+  --accent: #3987e5;
+  --accent-ink: #ffffff;
+  --reader: #e8743f;
+  --link: #3d3d3a;
+  --ball-dead: #6a6a63;
+  --grid: #2b2b29;
+  --ok: #5cc98b;
+  --ok-bg: #16281e;
+  --fail: #e66767;
+  --fail-bg: #3a1f1f;
+  --cell-blue: #9fb2f2;
+  --cell-node: #5a6cb6;
+  --cell-node-rim: #d5ddf8;
+  --cell-shape: #7c94e8;
+  --cell-made: #ff6a4d;
+  --cell-removed: #a5a49c;
+  --halo-near: #3f8ff0;
+  --halo-far: #1f2b39;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header, .controls, .status, .panes, .check-line, .below { max-width: 1280px; margin-left: auto; margin-right: auto; }
+h1 { font-size: 1.5rem; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 1.05rem; margin: 0 0 2px; }
+.lede { margin: 0 0 8px; max-width: 78ch; color: var(--text-2); }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+h2 .small { font-weight: 400; margin-left: 6px; }
+p { margin: 0 0 8px; }
+code { font: 0.85rem ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
+#error {
+  background: var(--fail-bg);
+  border: 1px solid var(--fail);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+#error[hidden] { display: none; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  align-items: flex-end;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.group { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+label { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; color: var(--text-2); }
+label.inline { flex-direction: row; align-items: center; gap: 8px; }
+label.check { gap: 6px; }
+select, button, input[type="range"] { font: inherit; }
+select, button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled, select:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); min-width: 84px; font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#speed { width: 130px; }
+#speed-text { min-width: 24ch; }
+
+.status { margin-top: 12px; margin-bottom: 8px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 1.5em; }
+
+.panes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.pane > p.small:first-of-type { min-height: 2.6em; }
+.frame { width: 100%; max-width: 600px; margin: 0 auto; }
+canvas { display: block; width: 100%; touch-action: none; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+#life { cursor: crosshair; }
+#graph { cursor: pointer; }
+#space { cursor: grab; }
+#space.turning { cursor: grabbing; }
+.speed { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.speed button { min-height: 32px; }
+.tabs { display: flex; gap: 6px; margin: 6px 0 8px; }
+.tabs button { min-height: 32px; }
+.tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+#life-info, #graph-info { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 8px 0 0; color: var(--text-2); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.swatch.node-alive { background: var(--text); }
+.swatch.node-dead { background: var(--surface); border: 1.5px solid var(--muted); }
+.swatch.message-alive { width: 9px; height: 9px; background: var(--accent); }
+.swatch.message-dead { width: 6px; height: 6px; background: var(--muted); }
+.swatch.reader { width: 16px; height: 4px; border-radius: 2px; background: var(--reader); }
+.swatch.count { width: auto; height: auto; border-radius: 0; font-weight: 700; color: var(--text); }
+.swatch.link { width: 16px; height: 2px; border-radius: 1px; background: var(--muted); }
+.swatch.reader-ring { background: transparent; border: 2px solid var(--reader); }
+.swatch.picked { background: transparent; border: 2px solid var(--accent); }
+#reading-table .swatch { margin-right: 6px; vertical-align: middle; }
+#reading-table td:first-child { white-space: nowrap; }
+#reading-table td:nth-child(2) { min-width: 24ch; }
+
+.check-line {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+}
+.check-line.ok { border-color: var(--ok); background: var(--ok-bg); }
+.check-line.fail { border-color: var(--fail); background: var(--fail-bg); font-weight: 600; }
+
+.below { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+details p, details ol { max-width: 78ch; }
+details ol li { margin: 4px 0; }
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+th, td { text-align: left; vertical-align: top; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--border); }
+th { color: var(--text-2); font-weight: 600; }
+td code { overflow-wrap: anywhere; }
+#rules-table td:first-child { white-space: nowrap; }
+#rules-table td:nth-child(2) { min-width: 26ch; }
+
+@media (max-width: 820px) {
+  body { padding: 16px; }
+  .panes { grid-template-columns: 1fr; }
+  .pane > p.small:first-of-type { min-height: 0; }
+  #rules-table td:first-child, #reading-table td:first-child { white-space: normal; }
+  #reading-table td:nth-child(2) { min-width: 16ch; }
+}
+
+/* the switch between the flat game and the game in three dimensions */
+.modes { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.modes button { min-height: 36px; font-weight: 600; }
+.modes button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* the 3D part */
+#life-3d, #graph-3d { cursor: grab; }
+#life-3d.turning, #graph-3d.turning { cursor: grabbing; }
+#layer-canvas-3d { cursor: crosshair; }
+.layer-edit { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.layer-edit label.inline { flex-wrap: wrap; }
+#layer-3d { width: 160px; }
+.layer-frame { max-width: 300px; margin: 0; }
+.links-choice { margin-top: 8px; flex-wrap: wrap; }
+#life-info-3d, #graph-info-3d { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+#reading-table-3d .swatch { margin-right: 6px; vertical-align: middle; }
+#reading-table-3d td:first-child, #rules-table-3d td:first-child { white-space: nowrap; }
+#reading-table-3d td:nth-child(2) { min-width: 24ch; }
+#rules-table-3d td:nth-child(2) { min-width: 26ch; }
+#differs-table-3d td:first-child { min-width: 18ch; }
+#game-list-3d { max-width: 78ch; }
+#game-list-3d li { margin: 4px 0; }
+@media (max-width: 820px) {
+  #reading-table-3d td:first-child, #rules-table-3d td:first-child { white-space: normal; }
+  #reading-table-3d td:nth-child(2) { min-width: 16ch; }
+}
+
+/* the 3D part: a long pattern name may not widen the page on a phone */
+#mode-3d select { max-width: 100%; }
+
+/* ---- one picture as large as the window ("Full window") ----
+   Only the picture is shown, in the middle of the window; a round X in the top right
+   corner goes back. The X shows when the pointer moves or the screen is touched and
+   hides again after a while, with the pointer, as on a video player (class "idle"). */
+.pane-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; }
+.pane-bar button { min-height: 32px; }
+.close-max { display: none; }
+.pane.maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pane.maximized > :not(.frame):not(#grid-view):not(#space-view):not(.close-max):not(.max-play),
+.pane.maximized > #grid-view > :not(.frame),
+.pane.maximized > #space-view > :not(.frame) { display: none; }
+.pane.maximized .frame { max-width: none; margin: 0; }
+.pane.maximized .close-max {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 51;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  opacity: 0.92;
+  transition: opacity 0.3s;
+}
+.pane.maximized .close-max:hover { opacity: 1; }
+.pane.maximized.idle .close-max { opacity: 0; pointer-events: none; }
+.pane.maximized.idle .close-max:focus-visible { opacity: 1; pointer-events: auto; }
+/* Back, Start, Stop and Forward at the bottom middle, shown and hidden together with the
+   X; a button that would do nothing now is disabled (app.js, showPlaying, showBack). On a
+   narrow screen Back and Forward show only their arrows. */
+.max-play { display: none; }
+.pane.maximized .max-play {
+  display: flex;
+  gap: 12px;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 51;
+  opacity: 0.92;
+  transition: opacity 0.3s;
+}
+.pane.maximized .max-play button {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+}
+.pane.maximized .max-play :is(.max-start, .max-stop) { min-width: 104px; }
+.pane.maximized .max-play button:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 520px) {
+  .pane.maximized .max-play { gap: 8px; }
+  .pane.maximized .max-play button { padding: 0 14px; }
+  .pane.maximized .max-play .word { display: none; }
+}
+.pane.maximized .max-play:hover { opacity: 1; }
+.pane.maximized.idle .max-play { opacity: 0; pointer-events: none; }
+.pane.maximized.idle .max-play:focus-within { opacity: 1; pointer-events: auto; }
+.pane.maximized.idle, .pane.maximized.idle canvas { cursor: none !important; }
+body.has-maximized { overflow: hidden; }
+#pattern-note { margin: 2px 0 0; flex-basis: 100%; }
+/* the flat part: a long pattern name may not widen the page on a phone */
+#mode-2d .controls .group, #mode-2d .controls label { min-width: 0; max-width: 100%; }
+#mode-2d select { max-width: 100%; }
+
+/* ---- the picture of one cell (cell.js draws it, these are its colours) ---- */
+.cell-hint { margin: 8px 0 0; }
+.cell-hint a { margin-left: 4px; white-space: nowrap; }
+.distance-choice { margin-top: 6px; flex-wrap: wrap; }
+#distance-info { margin: 2px 0 0; }
+#cell-note { margin: 4px 0 8px; max-width: none; }
+.cell-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.cell-pane { padding: 8px; }
+.cell-pane .frame { max-width: 560px; }
+.cell-side { min-width: 0; }
+.cell-side .table-scroll { max-height: 600px; overflow-y: auto; }
+#cell-empty { padding-top: 8px; }
+#cell-table td:first-child, #cell-table th:first-child { padding-left: 8px; white-space: nowrap; }
+#cell-table tbody tr.lit td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+#cell-table tbody tr.made td:first-child { box-shadow: inset 3px 0 var(--cell-made); }
+#cell-table tbody tr.removed td:first-child { box-shadow: inset 3px 0 var(--cell-removed); }
+#cell-table tbody tr.fixed td { color: var(--muted); }
+.stepper { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
+.stepper button { min-height: 32px; min-width: 40px; }
+#cell-step { font-variant-numeric: tabular-nums; }
+.cell-switches { display: grid; gap: 4px; margin: 6px 0; }
+.switch { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 0.85rem; }
+.switch .switch-name { color: var(--text-2); font-weight: 600; }
+.switch label.inline { gap: 4px; color: var(--text); }
+.cell-legend .swatch { border-radius: 0; }
+.swatch.cell-made { width: 18px; height: 3px; background: var(--cell-made); }
+.swatch.cell-removed { width: 18px; height: 0; border-top: 2px dotted var(--cell-removed); }
+.swatch.cell-plain { width: 18px; height: 2px; background: var(--cell-blue); }
+.swatch.cell-fixed { width: 18px; height: 2px; background: var(--cell-blue); opacity: 0.3; }
+.swatch.cell-loop { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--cell-blue); font-size: 10px; font-weight: 700; line-height: 13px; text-align: center; color: var(--cell-blue); }
+.swatch.cell-ring { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--cell-blue); background: radial-gradient(circle, var(--cell-node) 0 3px, transparent 3.5px); }
+.swatch.cell-shape { width: 16px; height: 14px; background: var(--cell-shape); opacity: 0.25; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+svg.cell-picture { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--surface); border-radius: 6px; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.cell-picture .rel { color: var(--cell-blue); }
+.cell-picture .rel.plain { opacity: 0.85; }
+.cell-picture .rel.fixed { opacity: 0.25; }
+.cell-picture .rel.removed { color: var(--cell-removed); }
+.cell-picture .rel.made, .cell-picture .rel.made.removed { color: var(--cell-made); }
+.cell-picture .line, .cell-picture .ring, .cell-picture .stalk { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.cell-picture .head { fill: currentColor; stroke: none; }
+.cell-picture .loop { fill: var(--surface); stroke: currentColor; stroke-width: 1.2; }
+.cell-picture text { fill: currentColor; text-anchor: middle; dominant-baseline: central; font-family: system-ui, sans-serif; font-weight: 700; pointer-events: none; }
+.cell-picture .made :is(.line, .ring, .stalk, .loop) { stroke-width: 2.2; }
+.cell-picture .removed :is(.line, .ring, .stalk, .loop) { stroke-width: 1.5; stroke-dasharray: 1.5 3; }
+.cell-picture .made.removed :is(.line, .ring, .stalk, .loop) { stroke-width: 2.2; stroke-dasharray: 5 3; }
+.cell-picture .hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; }
+.cell-picture .node .hit { fill: transparent; stroke: none; pointer-events: all; }
+.cell-picture .hull { fill: var(--cell-shape); fill-opacity: 0.07; stroke: none; pointer-events: none; }
+.cell-picture.project .hull { fill-opacity: 0.13; }
+.cell-picture .disk { fill: var(--cell-node); stroke: var(--cell-node-rim); stroke-width: 1; }
+.cell-picture .node:not(.chosen) { cursor: pointer; outline: none; }
+.cell-picture .node:not(.chosen):is(:hover, :focus-visible) .disk { stroke: var(--accent); stroke-width: 3; }
+.cell-picture .label { fill: var(--text-2); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.cell-picture.lit .rel:not(.on), .cell-picture.lit .hull:not(.on) { opacity: 0.12; }
+.cell-picture .rel.on { color: var(--accent); opacity: 1; }
+.cell-picture .rel.on :is(.line, .ring, .stalk, .loop) { stroke-width: 2.6; }
+.cell-picture.empty .disk { fill: var(--surface); stroke: var(--ball-dead); stroke-width: 1.5; }
+.cell-picture.empty .spokes { fill: none; stroke: var(--grid); stroke-width: 1.5; }
+.pane.maximized svg.cell-picture { border-radius: 0; }
+.cell-left { min-width: 0; }
+@media (max-width: 820px) {
+  .cell-layout { grid-template-columns: 1fr; }
+  .cell-side .table-scroll { max-height: 60vh; }
+  #cell-table td:first-child { white-space: normal; min-width: 12ch; }
+  #cell-box { padding: 8px 8px; }
+  .cell-pane { padding: 4px; }
+}
+
+</style>
+<style>
+/* The page of the wave rule as graph rules: what it adds to app.css (inlined before this file).
+   Calm: nothing moves by itself, a choice is a row of joined buttons, a one-time action a plain
+   block, states are colours and shapes, never transparency. */
+:root {
+  --plus: #c77700;
+  --minus: #1c79b8;
+  --hand: #2f5d6b;
+  --hand-ink: #ffffff;
+  --quiet: #b3b1a8;
+  --chain: #77756d;
+  --fresh: #d4250d;
+  --gone: #52514e;
+  --warn: #a3421a;
+  --block: #e5e2d8;
+  --block-off: #efede7;
+  --ink-off: #8f8d85;
+  --f-gather: #257de0;
+  --f-cancel: #f47230;
+  --f-deal: #00a583;
+  --f-stop: #d99200;
+  --f-take-back: #e0679a;
+  --f-fill-up: #009a1c;
+  --f-settle: #8f78f0;
+  --f-gain: #8a9a1f;
+  --f-lose: #b07d56;
+  --f-move: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plus: #f0b35a;
+    --minus: #57b7d6;
+    --hand: #8fc3d1;
+    --hand-ink: #121211;
+    --quiet: #57564f;
+    --chain: #96948a;
+    --fresh: #ff6a4d;
+    --gone: #c3c2b7;
+    --warn: #e8845a;
+    --block: #33322e;
+    --block-off: #222220;
+    --ink-off: #7d7b73;
+    --f-gather: #5a9fee;
+    --f-cancel: #f58a52;
+    --f-deal: #22c4a2;
+    --f-stop: #f2b233;
+    --f-take-back: #ee7fac;
+    --f-fill-up: #45b558;
+    --f-settle: #a08cf5;
+    --f-gain: #b5c53a;
+    --f-lose: #cf9f7a;
+    --f-move: #f36a6b;
+  }
+}
+:root[data-theme="dark"] {
+  --plus: #f0b35a;
+  --minus: #57b7d6;
+  --hand: #8fc3d1;
+  --hand-ink: #121211;
+  --quiet: #57564f;
+  --chain: #96948a;
+  --fresh: #ff6a4d;
+  --gone: #c3c2b7;
+  --warn: #e8845a;
+  --block: #33322e;
+  --block-off: #222220;
+  --ink-off: #7d7b73;
+  --f-gather: #5a9fee;
+  --f-cancel: #f58a52;
+  --f-deal: #22c4a2;
+  --f-stop: #f2b233;
+  --f-take-back: #ee7fac;
+  --f-fill-up: #45b558;
+  --f-settle: #a08cf5;
+  --f-gain: #b5c53a;
+  --f-lose: #cf9f7a;
+  --f-move: #f36a6b;
+}
+.lab, .stepper-bar { max-width: 1280px; margin-left: auto; margin-right: auto; }
+.limits { background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--warn); padding: 12px 16px; margin: 10px 0 16px; }
+.limits h2 { color: var(--warn); margin-bottom: 6px; }
+.limits ul { margin: 0; padding-left: 20px; }
+.limits li { margin-bottom: 5px; max-width: 92ch; }
+.ink-fresh { color: var(--fresh); font-weight: 600; }
+.ink-gone { color: var(--gone); font-weight: 600; }
+
+/* a choice: a row of joined buttons */
+.controls { display: block; }
+.row { display: flex; flex-wrap: wrap; margin: 0 0 10px; }
+.row button { flex: 1 1 auto; min-height: 40px; margin: 0 -1px -1px 0; border-radius: 0; }
+.row button[aria-pressed="true"] { background: var(--hand); color: var(--hand-ink); border-color: var(--hand); font-weight: 600; }
+#net-text { margin: 0; max-width: 92ch; min-height: 3em; }
+
+/* a one-time action: a plain block; the bar stays in sight while the pictures are looked at */
+.stepper-bar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; }
+.stepper-line { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.blocks { display: flex; gap: 6px; }
+.block { border: 0; border-radius: 0; background: var(--block); min-width: 88px; min-height: 40px; }
+button.block:disabled { opacity: 1; background: var(--block-off); color: var(--ink-off); }
+.status-text { margin: 0; flex: 1 1 300px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.side { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.side.right { order: -1; }
+.pane > p.small:first-of-type { min-height: 0; }
+.scroll { overflow-x: auto; }
+.slide-hint { margin: 6px 0; color: var(--warn); font-weight: 600; }
+.units { max-width: 1280px; margin: 0 auto 12px; }
+.limits > p { margin: 0 0 8px; max-width: 92ch; }
+.below ul:not(.legend) { max-width: 78ch; }
+.scroll svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+#graph, #numbers { max-height: 640px; }
+.sentences { margin-top: 10px; font-variant-numeric: tabular-nums; }
+.hands { list-style: none; margin: 10px 0; padding: 0; font-variant-numeric: tabular-nums; }
+.key { width: 18px; height: 18px; flex: none; }
+.key.pair { width: 40px; height: 33px; }
+
+/* the drawing */
+svg text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-family: system-ui, sans-serif; }
+svg text.inside { fill: var(--hand-ink); font-weight: 700; pointer-events: none; }
+svg text.value, svg text.strong { font-weight: 700; }
+#graph text.value { paint-order: stroke; stroke: var(--surface); stroke-width: 0.08px; stroke-linejoin: round; pointer-events: none; }
+svg text.soft { fill: var(--text-2); }
+.line { fill: none; stroke: currentColor; stroke-width: 0.035; }
+.head { fill: currentColor; stroke: none; }
+.a-quiet, .a-loop, .a-stays { color: var(--quiet); }
+.a-link { color: var(--chain); }
+.a-chain, .a-pile { color: var(--chain); }
+.a-holds { color: var(--hand); }
+.a-holds .line { stroke-width: 0.09; }
+.fresh, .made { color: var(--fresh); }
+.fresh .line, .made .line { stroke-width: 0.075; }
+.gone { color: var(--gone); }
+.gone .line { stroke-width: 0.075; stroke-dasharray: 0.09 0.09; }
+.ring { fill: none; stroke: var(--chain); stroke-width: 0.035; }
+.m-hand, .m-mirror, .m-port, .m-glove { fill: var(--hand); }
+.m-glove { fill: var(--surface); stroke: var(--hand); stroke-width: 0.07; }
+.m-pile { fill: var(--text); }
+.m-plus { fill: var(--plus); }
+.m-minus { fill: var(--minus); }
+.m-plus-end { fill: var(--surface); stroke: var(--plus); stroke-width: 0.045; }
+.m-minus-end { fill: var(--surface); stroke: var(--minus); stroke-width: 0.045; }
+.m-small { fill: var(--chain); }
+.m-schedule { fill: var(--quiet); }
+.m-link { fill: var(--chain); }
+.m-stay { fill: var(--surface); stroke: var(--chain); stroke-width: 0.06; }
+.m-any { fill: var(--surface); stroke: var(--chain); stroke-width: 0.04; stroke-dasharray: 0.06 0.05; }
+.number-link { fill: none; stroke: var(--quiet); stroke-width: 0.06; }
+.number-cell { fill: var(--surface); stroke: var(--hand); stroke-width: 0.08; }
+.comes, .goes { color: var(--hand); }
+.comes .line, .goes .line { stroke-width: 0.07; }
+
+/* the comparison */
+.handed { table-layout: fixed; min-width: 290px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.handed th, .handed td { padding: 5px 10px; }
+.handed th.now { color: var(--text); box-shadow: inset 0 -3px 0 var(--hand); }
+.handed th:first-child { width: 3.6em; }
+.handed .sent, .handed .held { display: inline-block; min-width: 1.4em; text-align: right; }
+.handed .held { text-align: left; }
+.handed .sign { display: inline-block; width: 1.6em; text-align: center; }
+.handed .open { color: var(--muted); }
+.handed .same { background: var(--ok-bg); }
+.handed .differs { background: var(--fail-bg); color: var(--fail); font-weight: 700; }
+.handed .just { font-weight: 700; box-shadow: inset 0 0 0 2px var(--ok); }
+.agree .check-line { margin: 8px 0; }
+#whole-run { margin: 8px 0 0; }
+
+/* the rules */
+.family { margin: 18px 0 0; }
+.family h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1.05rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 12px; }
+.rule { border: 1px solid var(--border); background: var(--bg); padding: 8px 10px; min-width: 0; }
+.rule h4 { margin: 0 0 4px; font-size: 0.95rem; }
+.rule p { font-size: 0.85rem; margin: 6px 0 0; }
+#rules .rule.now { outline: 3px solid var(--hand); outline-offset: -1px; }
+.rule-pictures { display: flex; align-items: center; gap: 4px; }
+.rule-side { flex: 1 1 0; min-width: 0; height: 190px; }
+.rule-pictures.wide { flex-direction: column; }
+.rule-pictures.wide .rule-side { width: 100%; flex: none; }
+.rule-pictures.wide .becomes { transform: rotate(90deg); }
+.becomes { color: var(--text-2); font-size: 1.2rem; }
+/* the rules used last: side by side in one row that keeps one height for a net (waves.js, reserve);
+   the pictures take the room their text leaves, so that no card has a hole */
+.used-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(100%, 290px), 1fr); gap: 12px; overflow-x: auto; }
+.used-row .rule { container-type: inline-size; display: flex; flex-direction: column; }
+.used-row .rule-pictures { flex: 1 0 260px; min-height: 260px; align-items: stretch; }
+.used-row .rule-side { height: auto; min-height: 0; }
+.used-row .becomes { align-self: center; }
+.used-row .rule-pictures.wide .rule-side { flex: 1 1 0; }
+@container (min-width: 520px) {
+  .used-row .rule-pictures.wide { flex-direction: row; }
+  .used-row .rule-pictures.wide .rule-side { width: auto; }
+  .used-row .rule-pictures.wide .becomes { transform: none; }
+}
+/* what a button changes is measured here, out of sight */
+.measure { position: absolute; height: 0; overflow: hidden; visibility: hidden; }
+.slide-hint.unsaid { visibility: hidden; }
+.notation p:not(.muted) code { display: block; font-size: 0.75rem; color: var(--text-2); overflow-wrap: anywhere; }
+
+/* the causal graph */
+#causal { margin: 8px 0; max-width: none; font-size: 12px; }
+#causal text[class="soft"] { text-anchor: start; }
+.cause { fill: none; stroke: var(--quiet); stroke-width: 1; }
+.f-gather, .f-mirror { fill: var(--f-gather); }
+.f-cancel { fill: var(--f-cancel); }
+.f-deal { fill: var(--f-deal); }
+.f-stop { fill: var(--f-stop); }
+.f-take-back { fill: var(--f-take-back); }
+.f-fill-up { fill: var(--f-fill-up); }
+.f-settle { fill: var(--f-settle); }
+.f-gain { fill: var(--f-gain); }
+.f-lose { fill: var(--f-lose); }
+.f-move { fill: var(--f-move); }
+svg text.letter { fill: #121211; font-size: 10px; font-weight: 700; pointer-events: none; }
+#causal g.now > :first-child { stroke: var(--text); stroke-width: 2.5; }
+
+/* a laptop: the number rule left, the graph right */
+@media (min-width: 1000px) {
+  .lab { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .side.right { order: 0; }
+}
+/* a monitor: wider, the pictures larger */
+@media (min-width: 1700px) {
+  header, .controls, .lab, .stepper-bar, .units, .below { max-width: 1640px; }
+  #graph, #numbers { max-height: 760px; }
+}
+/* a phone: three blocks side by side, a wide net scrolls inside its frame */
+@media (max-width: 700px) {
+  .stepper-line { gap: 6px; }
+  .blocks { width: 100%; }
+  .block { flex: 1 1 0; min-width: 0; padding: 4px; }
+  svg.wide { min-width: 600px; }
+  .rule-side { height: 170px; }
+}
+
+/* The page of the wave rule on strings of beads: what it adds to app.css and waves.css (inlined before this
+   file). States are colours and shapes, never transparency; nothing moves by itself. */
+.lab-beads { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 1280px; margin: 0 auto; }
+#graph { max-height: none; }
+.string { fill: none; stroke: var(--quiet); stroke-width: 2; }
+.bead { fill: var(--plus); }
+.bead.waits { fill: var(--surface); stroke: var(--plus); stroke-width: 2.5; }
+.mark { stroke: var(--minus); stroke-width: 4; }
+.gate { fill: none; stroke: var(--hand); stroke-width: 3; }
+.cell { fill: var(--surface); stroke: var(--hand); stroke-width: 3; }
+.cell.changed { stroke: var(--fresh); stroke-width: 5; }
+.place { fill: var(--bg); stroke: var(--hand); stroke-width: 2; }
+.place.held { fill: var(--plus); stroke: var(--plus); }
+.used { fill: none; stroke: var(--fresh); stroke-width: 3; }
+.name { font-weight: 700; }
+.figures, #table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.figures th, .figures td, #table th, #table td { text-align: right; padding: 5px 12px; border-bottom: 1px solid var(--border); }
+.figures th:first-child, #table th:first-child, #table td:first-child { text-align: left; }
+#table .same td:nth-child(5) { background: var(--ok-bg); }
+#table .differs td { background: var(--fail-bg); color: var(--fail); font-weight: 700; }
+#table .now { box-shadow: inset 0 0 0 2px var(--ok); }
+#table tbody { height: 2.2em; }
+#says { min-height: 3.6em; }
+#says p { margin: 6px 0 0; }
+.found li { margin-bottom: 8px; max-width: 78ch; }
+.below > .pane > p, .below details > p { max-width: 78ch; }
+.rule h3 { margin: 0 0 4px; }
+.rule .picture svg { display: block; width: 100%; height: auto; }
+#cards { margin: 12px 0; }
+#cards .rule.now { outline: 3px solid var(--fresh); outline-offset: -1px; }
+#cards .rule p { font-size: 0.95rem; }
+.key-bead { width: 40px; height: 20px; flex: none; }
+.notation h4 { margin: 12px 0 0; }
+.arrow-down { fill: var(--text-2); }
+@media (max-width: 700px) { #table th, #table td { padding: 5px 4px; } }
+#table td { white-space: nowrap; }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>The wave rule on strings of beads</h1>
+  <section class="limits" id="limits" aria-label="The limits">
+    <h2>The limits, first</h2>
+    <ul>
+      <li><b>No wave is drawn here.</b> Two cells and a few turns show how the rules work. On sheets of up to a few dozen
+      cells the graph was held to the wave rule by running it. That is no proof for every size.</li>
+      <li><b>The rules were designed, not found.</b> We knew the wave rule and looked for the smallest graph that does the
+      same. It says nothing about whether nature works so.</li>
+      <li><b>Still put in by us</b>: the “less what came in”, the dividing (as the number of places a cell has), and a sea
+      deep enough for the wave. If the sea is too shallow, the graph stops. It never sends a wrong number.</li>
+      <li><b>Every order of the changes gives the same numbers, but not the same causal graph</b>, the picture of which
+      change needed which. The model before this one had that; this one does not.</li>
+      <li><b>The number of ways of a cell is in the rules</b>, and it must be even.</li>
+      <li><b>A source inside the world cannot be played</b> with these rules, only one at an open edge.</li>
+      <li>Not light, not quantum, not gravity.</li>
+    </ul>
+  </section>
+  <p class="lede">On our wave pages a wave runs over a grid by a rule with whole numbers. A cell adds up what comes in by its
+  ways, takes a share of the total, and sends out by every way <b>the share less what came in by it</b>. A graph can do
+  this without any arithmetic. Our first graph for it needed <b>54</b> rewriting rules.
+  This one needs <b>five</b>, or <b>three</b> if what is left over from the dividing may stay in the
+  cell.</p>
+  <p class="lede">Nothing moves until you press a button.</p>
+</header>
+
+<section class="controls" aria-label="The run">
+  <div class="row" id="run-row" role="group" aria-label="Which world"></div>
+  <p id="run-text" class="lede"></p>
+</section>
+
+<div class="stepper-bar" role="group" aria-label="Step">
+  <div class="stepper-line">
+    <div class="blocks">
+      <button class="block" id="to-start" type="button">start</button>
+      <button class="block" id="back-turn" type="button">◀ turn</button>
+      <button class="block" id="back-step" type="button">◀ step</button>
+    </div>
+    <div class="blocks">
+      <button class="block" id="on-step" type="button">step ▶</button>
+      <button class="block" id="on-turn" type="button">turn ▶</button>
+    </div>
+    <p id="status" class="status-text" role="status"></p>
+  </div>
+</div>
+
+<main class="lab-beads">
+  <section class="pane" aria-label="The graph">
+    <h2>The graph</h2>
+    <ul class="legend small" id="legend" aria-label="What the marks are"></ul>
+    <div class="scroll" id="frame"><svg id="graph" role="img" aria-label="Two cells and the strings between them"></svg></div>
+    <div id="says"></div>
+  </section>
+  <section class="pane" aria-label="Do they agree">
+    <h2>Do they agree?</h2>
+    <p id="check" class="check-line" role="status"></p>
+    <p class="muted small">Every turn a cell has finished: how many beads came in by its ways, its share, and what the number
+    rule, an ordinary program, says. The wave is the share without the sea.</p>
+    <div class="scroll" id="table-room"><table id="table">
+      <thead><tr><th>cell</th><th>turn</th><th>came in</th><th>share</th><th>the rule says</th><th>wave</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+
+<section class="below">
+  <section class="pane" aria-label="The rules">
+    <h2>The rules</h2>
+    <p>A string runs through a cell from left to right. On the left is the end that arrives, on the right the string that
+    begins there. The beads between the cell and the <b>gate</b> are what it is about to send.</p>
+    <div class="cards" id="cards">
+      <div class="rule" data-family="take"><h3>take</h3><div class="picture" data-picture="take"></div>
+        <p>One bead has arrived, one was to go out at the same door, a place is free: both go into the place as one.
+        That is “less what came in”.</p></div>
+      <div class="rule" data-family="share"><h3>share</h3><div class="picture" data-picture="share"></div>
+        <p>All places are held and one more bead has arrived: the places are free again, and one bead goes out by
+        <b>every</b> door. (Where the bead had arrived it is one more and one less: nothing changes.)</p></div>
+      <div class="rule" data-family="next"><h3>next</h3><div class="picture" data-picture="next"></div>
+        <p>A mark has come up at every door: all is taken. The marks go, the gates open, and a new mark and a new
+        gate stand behind what was sent. One bead stays before the gate for the next turn, one turns into the mark, and
+        one more joins the pieces.</p></div>
+    </div>
+    <p>That is all. With six ways a cell has two places, so three arrived beads make one for every door. That
+    is the wave rule's “a third of the total”. If the places may stay as they are at the end of a turn, these are the
+    three rules. To round as our wave pages do, every turn must begin with one place held. Then “next” comes in
+    three forms, for no, one or two places held at the end, and there are five.</p>
+  </section>
+
+  <details open>
+    <summary>Four thoughts that made it small</summary>
+    <ul class="found">
+      <li><b>A sea.</b> The wave rule has numbers below zero, and the first graph needed two kinds of token that cancel each
+      other. But if the same number is added everywhere, the rule does the same as before. So the wave lies on a sea, a
+      hollow is less sea, and every number is a plain count.</li>
+      <li><b>A number is the length of a string.</b> The first graph had to hand every number from cell to cell. Here
+      one cell puts beads on one end of a string and the next takes them off at the other. Nothing is carried, and there
+      is no clock. A mark on the string ends a turn.</li>
+      <li><b>No order among the ways.</b> The first graph had a hand that went round the ways one by one. Here any bead may
+      be taken at any time. The end is the same.</li>
+      <li><b>An underside.</b> A mirror that changes the sign needed rules of its own. Now the sheet has a second side with
+      the same wave upside down, and the mirror is a string from one side to the other.</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>How it was found</summary>
+    <p>No program searched for these rules. We asked what the 54 rules of the first graph pay for: signs, an order
+    among the ways, carrying numbers about, mirrors. Then we looked for a graph in which each of these is not needed.</p>
+    <ul class="found">
+      <li><b>The start</b> was to see a number as a length, and “less what came in” as two beads that leave at the same door.
+      That gave three rules on paper.</li>
+      <li><b>Trying every order in one cell</b> showed that cells can get stuck, and that one bead lying ready at each door
+      is enough to prevent it.</li>
+      <li><b>Trying whole small sheets</b> showed that a cell that is ahead takes what its neighbour has not finished. That
+      brought the gate.</li>
+      <li><b>Comparing the noise</b> showed that rounding as before is worth two more rules.</li>
+    </ul>
+    <p>It is one path to one small model. We do not know whether a smaller one exists.</p>
+  </details>
+
+  <details open>
+    <summary>Side by side with the model before</summary>
+    <div class="scroll"><table class="figures">
+      <thead><tr><th>model</th><th>rules</th><th>relations all rules look for</th><th>a single rule</th><th>most nodes in a
+      relation</th></tr></thead>
+      <tbody>
+<tr><th scope="row">before: a hand in every cell</th><td>54</td><td>1,007</td><td>6 to 38</td><td>2</td></tr>
+<tr><th scope="row">strings of beads, rounded as on our wave pages</th><td>5</td><td>91</td><td>4 to 26</td><td>5</td></tr>
+<tr><th scope="row">strings of beads, what is left stays</th><td>3</td><td>37</td><td>4 to 24</td><td>5</td></tr>
+      </tbody>
+    </table></div>
+    <p>The comparison is not quite even. The model before is made of plain arrows only. Here a door is a relation of
+    five nodes. And the model before can do more: a mass, glass, and cells with other numbers of ways, all with the same rules.
+    A smaller one of its kind, for the plain wave only, was not built.</p>
+    <p>The same small sheet of eight cells, played by both for three turns:</p>
+    <div class="scroll"><table class="figures">
+      <thead><tr><th>played</th><th>sea</th><th>changes a cell and turn</th><th>steps a turn</th><th>nodes</th><th>relations</th></tr></thead>
+      <tbody>
+<tr><th scope="row">strings of beads, a drop of 1</th><td>2</td><td>13.5</td><td>10.3</td><td>302</td><td>262</td></tr>
+<tr><th scope="row">a hand in every cell, a drop of 1</th><td>none</td><td>23.9</td><td>28.7</td><td>646</td><td>1,054</td></tr>
+<tr><th scope="row">strings of beads, a drop of 3</th><td>3</td><td>21.2</td><td>17.3</td><td>362</td><td>322</td></tr>
+<tr><th scope="row">a hand in every cell, a drop of 3</th><td>none</td><td>33.5</td><td>52.7</td><td>658</td><td>1,066</td></tr>
+<tr><th scope="row">strings of beads, a drop of 9</th><td>8</td><td>55.8</td><td>45.7</td><td>638</td><td>598</td></tr>
+<tr><th scope="row">a hand in every cell, a drop of 9</th><td>none</td><td>61.5</td><td>129.3</td><td>694</td><td>1,102</td></tr>
+      </tbody>
+    </table></div>
+    <p>A bead that arrives costs one change. A deep sea costs that everywhere, also where no wave is. So for a high wave on
+    a large quiet sheet the model before would be the cheaper one.</p>
+  </details>
+
+  <details open>
+    <summary>Does the order of the changes matter?</summary>
+    <ul class="found">
+      <li><b>Not for the numbers.</b> For one cell with four, six and eight ways every order of “take” and “share” was tried,
+      from 659 starts with small numbers. Each one ended with all beads taken and the right number at every
+      door. There is also a short argument on paper for any numbers.</li>
+      <li><b>The bead that lies ready before the gate is needed.</b> Without it only 129 of
+      323 starts with six ways came out right in every order; in the others some order got stuck.</li>
+      <li><b>For the causal graph it does matter.</b> Two cells were played in 20 orders drawn by chance. All had the
+      right numbers, and the causal graphs were of 20 different kinds. The beads at the doors compete for
+      the few places, and somebody goes first.</li>
+      <li><b>The gate was not in the first draft.</b> Then a cell that was ahead could take beads that its neighbour had not
+      finished with. Two cells alone never
+      showed it. On small sheets the world came to rest.</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>What it means to let the rest stay</summary>
+    <p>With three rules nothing is ever rounded away: what is left stays in the places and counts in the next turn.
+    Then the beads under way plus twice the beads in the places are always the same number, and the same rule leads back
+    to the start. The price is noise. After a thousand steps on a sheet of 128 × 112 cells, measured as the
+    distance from the wave without any rounding, it had 1.4 to 2.2 times the noise of
+    today's rounding:</p>
+    <div class="scroll"><table class="figures">
+      <thead><tr><th>start</th><th>the wave itself</th><th>noise, rounded as today</th><th>noise, the rest stays</th></tr></thead>
+      <tbody>
+<tr><th scope="row">a drop, height 255</th><td>14</td><td>12.03</td><td>16.73</td></tr>
+<tr><th scope="row">a drop, height 16,383</th><td>917</td><td>12.12</td><td>16.73</td></tr>
+<tr><th scope="row">a plane wave, height 255</th><td>259</td><td>12.63</td><td>18.96</td></tr>
+<tr><th scope="row">a plane wave, height 16,383</th><td>16,603</td><td>13.28</td><td>29.14</td></tr>
+      </tbody>
+    </table></div>
+    <p>This was run with numbers, not with the graph.</p>
+  </details>
+
+  <details>
+    <summary>The five rules in full</summary>
+    <p>In the notation of the Wolfram model. A pair {a,b} is an arrow: a bead if it points the way the string runs, a mark if
+    it points back. {x,c,y,e,s} is a door of the cell c: one string ends at x, another begins at y, its beads up to the
+    gate end at e, and it goes on at s. {c} is a free place, {c,c} one that holds a bead.</p>
+    <div class="notation">
+<h4>take</h4><p>A bead has arrived at a door, a bead was to go out there, and a place is free: the two go into it together. So a door sends as much less as came in by it.</p><p><code>{{c},{w,x},{x,c,y,e,s},{y,z}} -&gt; {{c,c},{w,c,z,e,s}}</code></p>
+<h4>share</h4><p>Every place is held and one more bead has arrived: the places are freed, and one bead is put behind every door, to go out.</p><p><code>{{c,c},{c,c},{w,x0},{x0,c,y0,e0,s0},{x1,c,y1,e1,s1},{x2,c,y2,e2,s2},{x3,c,y3,e3,s3},{x4,c,y4,e4,s4},{x5,c,y5,e5,s5}} -&gt; {{c},{c},{w,c,y0,e0,s0},{x1,c,n1,e1,s1},{n1,y1},{x2,c,n2,e2,s2},{n2,y2},{x3,c,n3,e3,s3},{n3,y3},{x4,c,n4,e4,s4},{n4,y4},{x5,c,n5,e5,s5},{n5,y5}}</code></p>
+<h4>next, 0 held</h4><p>At every door a mark has come up: all that arrived is taken. The marks go, the gates open, and what lay before them goes out on the strings. Behind it come a new mark and a new gate, one bead behind the door. 0 of the places held a bead; the new turn begins with 1 held.</p><p><code>{{c},{c},{x0,m0},{x0,c,y0,e0,s0},{y0,z0},{z0,q0},{x1,m1},{x1,c,y1,e1,s1},{y1,z1},{z1,q1},{x2,m2},{x2,c,y2,e2,s2},{y2,z2},{z2,q2},{x3,m3},{x3,c,y3,e3,s3},{y3,z3},{z3,q3},{x4,m4},{x4,c,y4,e4,s4},{y4,z4},{z4,q4},{x5,m5},{x5,c,y5,e5,s5},{y5,z5},{z5,q5}} -&gt; {{c},{c,c},{m0,c,y0,z0,x0},{y0,z0},{q0,x0},{e0,s0},{m1,c,y1,z1,x1},{y1,z1},{q1,x1},{e1,s1},{m2,c,y2,z2,x2},{y2,z2},{q2,x2},{e2,s2},{m3,c,y3,z3,x3},{y3,z3},{q3,x3},{e3,s3},{m4,c,y4,z4,x4},{y4,z4},{q4,x4},{e4,s4},{m5,c,y5,z5,x5},{y5,z5},{q5,x5},{e5,s5}}</code></p>
+<h4>next, 1 held</h4><p>At every door a mark has come up: all that arrived is taken. The marks go, the gates open, and what lay before them goes out on the strings. Behind it come a new mark and a new gate, one bead behind the door. 1 of the places held a bead; the new turn begins with 1 held.</p><p><code>{{c},{c,c},{x0,m0},{x0,c,y0,e0,s0},{y0,z0},{z0,q0},{x1,m1},{x1,c,y1,e1,s1},{y1,z1},{z1,q1},{x2,m2},{x2,c,y2,e2,s2},{y2,z2},{z2,q2},{x3,m3},{x3,c,y3,e3,s3},{y3,z3},{z3,q3},{x4,m4},{x4,c,y4,e4,s4},{y4,z4},{z4,q4},{x5,m5},{x5,c,y5,e5,s5},{y5,z5},{z5,q5}} -&gt; {{c},{c,c},{m0,c,y0,z0,x0},{y0,z0},{q0,x0},{e0,s0},{m1,c,y1,z1,x1},{y1,z1},{q1,x1},{e1,s1},{m2,c,y2,z2,x2},{y2,z2},{q2,x2},{e2,s2},{m3,c,y3,z3,x3},{y3,z3},{q3,x3},{e3,s3},{m4,c,y4,z4,x4},{y4,z4},{q4,x4},{e4,s4},{m5,c,y5,z5,x5},{y5,z5},{q5,x5},{e5,s5}}</code></p>
+<h4>next, 2 held</h4><p>At every door a mark has come up: all that arrived is taken. The marks go, the gates open, and what lay before them goes out on the strings. Behind it come a new mark and a new gate, one bead behind the door. 2 of the places held a bead; the new turn begins with 1 held.</p><p><code>{{c,c},{c,c},{x0,m0},{x0,c,y0,e0,s0},{y0,z0},{z0,q0},{x1,m1},{x1,c,y1,e1,s1},{y1,z1},{z1,q1},{x2,m2},{x2,c,y2,e2,s2},{y2,z2},{z2,q2},{x3,m3},{x3,c,y3,e3,s3},{y3,z3},{z3,q3},{x4,m4},{x4,c,y4,e4,s4},{y4,z4},{z4,q4},{x5,m5},{x5,c,y5,e5,s5},{y5,z5},{z5,q5}} -&gt; {{c},{c,c},{m0,c,y0,z0,x0},{y0,z0},{q0,x0},{e0,s0},{m1,c,y1,z1,x1},{y1,z1},{q1,x1},{e1,s1},{m2,c,y2,z2,x2},{y2,z2},{q2,x2},{e2,s2},{m3,c,y3,z3,x3},{y3,z3},{q3,x3},{e3,s3},{m4,c,y4,z4,x4},{y4,z4},{q4,x4},{e4,s4},{m5,c,y5,z5,x5},{y5,z5},{q5,x5},{e5,s5}}</code></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How the numbers on this page are held</summary>
+    <p>The runs above were played by the engine when this page was written, and the page only looks them up. All
+    18 turns that cells finished in them were compared with the number rule. The number rule in turn is held to
+    the program behind our wave pages: a drop, numbers by chance, a slit, both kinds of mirror, an open edge and a wave that
+    comes in over it. The graph played the small ones of these too, in an order drawn by chance. The numbers in the text
+    come from the rules themselves and from tables that a script measured.</p>
+  </details>
+
+  <details>
+    <summary>Sources</summary>
+    <p>We did not find this graph, nor the sea or the kept rest used for this wave rule, in what we searched. The search was
+    short. Two published ideas are near:</p>
+    <ul>
+      <li>Boghosian, Yepez, Alexander and Margolus, <a href="https://arxiv.org/abs/comp-gas/9602001">Integer Lattice
+      Gases</a>: a gas on a grid with any whole number of particles in each direction.</li>
+      <li>Bond and Levine, <a href="https://arxiv.org/abs/1309.3445">Abelian Networks I</a>: networks of small machines whose
+      result does not depend on the order in which they work.</li>
+    </ul>
+    <p>The kind of graph rules: the <a href="https://www.wolframphysics.org/">Wolfram Physics Project</a>. This page is not
+    from any of them. It was made by a coding agent for a hobby project.</p>
+  </details>
+</section>
+
+<script id="beads-data" type="application/json">{"runs":[{"key":"four","title":"Four ways","text":"Two cells, A and B, joined by four links. The sea is 3 deep: where nothing happens, 3 beads arrive by every way and 3 go out. At the start two more than that are on their way to A by its first way. With four ways a cell has one place.","names":["A","B"],"ways":4,"places":1,"sea":3,"lanes":[[1,0],[1,1],[1,2],[1,3],[0,0],[0,1],[0,2],[0,3]],"start":{"strings":["o#|ooooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo"],"held":[0,0]},"steps":[{"strings":["#|oooo","o#|ooo","o#|ooo","o#|ooo","#|oo","o#|ooo","o#|ooo","o#|ooo"],"held":[1,1],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["#|ooo","oo#|ooo","oo#|ooo","oo#|ooo","#|o","oo#|ooo","oo#|ooo","oo#|ooo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|ooo","o#|oo","oo#|ooo","oo#|ooo","#|o","o#|oo","oo#|ooo","oo#|ooo"],"held":[1,1],"share":[1,1],"changes":[[0,0,1],[0,1,1]]},{"strings":["#|oo","oo#|oo","ooo#|ooo","ooo#|ooo","#|","oo#|oo","ooo#|ooo","ooo#|ooo"],"held":[0,0],"share":[2,2],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|oo","oo#|oo","oo#|oo","ooo#|ooo","#|","oo#|oo","oo#|oo","ooo#|ooo"],"held":[1,1],"share":[2,2],"changes":[[0,0,2],[0,1,2]]},{"strings":["o#|o","oo#|oo","ooo#|oo","oooo#|ooo","#|","ooo#|o","ooo#|oo","oooo#|ooo"],"held":[0,0],"share":[3,3],"changes":[[1,0,0],[1,1,1]]},{"strings":["o#|o","o#|oo","ooo#|oo","oooo#|oo","#|","ooo#|","ooo#|oo","ooo#|ooo"],"held":[1,1],"share":[3,3],"changes":[[0,0,3],[0,1,1]]},{"strings":["oo#|","oo#|oo","ooo#|oo","ooooo#|oo","#|","oooo#|","oooo#|o","oooo#|ooo"],"held":[0,0],"share":[4,4],"changes":[[1,0,0],[1,1,2]]},{"strings":["oo#|","oo#|o","oo#|oo","ooooo#|oo","#|","ooo#|","oooo#|","oooo#|ooo"],"held":[1,1],"share":[4,4],"changes":[[0,0,1],[0,1,2]]},{"strings":["ooo#|","ooo#|","ooo#|oo","ooooo#|oo","o#|","ooo#|","ooooo#|","ooooo#|oo"],"held":[0,0],"share":[5,5],"changes":[[1,0,1],[1,1,3]]},{"strings":["ooo#|","ooo#|","ooo#|o","oooo#|oo","o#|","ooo#|","oooo#|","ooooo#|o"],"held":[1,1],"share":[5,5],"changes":[[0,0,2],[0,1,3]]},{"strings":["oooo#|","oooo#|","oooo#|","oooo#|oo","oo#|","oooo#|","oooo#|","oooooo#|"],"held":[0,0],"share":[6,6],"changes":[[1,0,2],[1,1,3]]},{"strings":["o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|o","oo#","oooo#","oooo#","ooooo#"],"held":[1,0],"share":[6,0],"changes":[[0,0,3],[2,1,null]]},{"strings":["o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|","ooo#","ooooo#","ooooo#","ooooo#"],"held":[0,0],"share":[7,0],"changes":[[1,0,3]]},{"strings":["o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|oo","o#|oooo","o#|oooo","o#|oooo"],"held":[0,0],"share":[0,0],"changes":[[2,0,null]]},{"strings":["#|oo","o#|ooo","o#|ooo","o#|ooo","#|o","o#|oooo","o#|oooo","o#|oooo"],"held":[1,1],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["#|o","oo#|ooo","oo#|ooo","oo#|ooo","#|","oo#|oooo","oo#|oooo","oo#|oooo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|o","o#|oo","oo#|ooo","oo#|ooo","#|","o#|ooo","oo#|oooo","oo#|oooo"],"held":[1,1],"share":[1,1],"changes":[[0,0,1],[0,1,1]]},{"strings":["o#|o","o#|o","ooo#|ooo","ooo#|ooo","o#|","o#|oo","ooo#|oooo","ooo#|oooo"],"held":[0,0],"share":[2,2],"changes":[[1,0,1],[1,1,1]]},{"strings":["o#|o","#|","ooo#|ooo","ooo#|ooo","o#|","#|o","ooo#|oooo","ooo#|oooo"],"held":[1,1],"share":[2,2],"changes":[[0,0,1],[0,1,1]]},{"strings":["oo#|","#|","oooo#|ooo","oooo#|ooo","o#|","o#|","oooo#|oooo","oooo#|oooo"],"held":[0,0],"share":[3,3],"changes":[[1,0,0],[1,1,1]]},{"strings":["oo#|","#|","ooo#|oo","oooo#|ooo","o#|","o#|","ooo#|ooo","oooo#|oooo"],"held":[1,1],"share":[3,3],"changes":[[0,0,2],[0,1,2]]},{"strings":["ooo#|","o#|","ooo#|o","ooooo#|ooo","oo#|","oo#|","ooo#|oo","ooooo#|oooo"],"held":[0,0],"share":[4,4],"changes":[[1,0,2],[1,1,2]]},{"strings":["ooo#|","o#|","oo#|","ooooo#|ooo","oo#|","oo#|","oo#|o","ooooo#|oooo"],"held":[1,1],"share":[4,4],"changes":[[0,0,2],[0,1,2]]},{"strings":["oooo#|","oo#|","oo#|","oooooo#|oo","ooo#|","ooo#|","ooo#|","ooooo#|oooo"],"held":[0,0],"share":[5,5],"changes":[[1,0,3],[1,1,2]]},{"strings":["oooo#|","oo#|","oo#|","ooooo#|o","ooo#|","ooo#|","ooo#|","oooo#|ooo"],"held":[1,1],"share":[5,5],"changes":[[0,0,3],[0,1,3]]},{"strings":["ooooo#|","ooo#|","ooo#|","ooooo#|","oooo#|","oooo#|","oooo#|","oooo#|oo"],"held":[0,0],"share":[6,6],"changes":[[1,0,3],[1,1,3]]},{"strings":["ooooo#","ooo#","ooo#","oooo#","o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|o"],"held":[0,1],"share":[0,6],"changes":[[2,0,null],[0,1,3]]},{"strings":["oooooo#","oooo#","oooo#","oooo#","o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|"],"held":[0,0],"share":[0,7],"changes":[[1,1,3]]},{"strings":["o#|ooooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo"],"held":[0,0],"share":[0,0],"changes":[[2,1,null]]},{"strings":["#|oooo","o#|ooo","o#|ooo","o#|ooo","#|oo","o#|ooo","o#|ooo","o#|ooo"],"held":[1,1],"share":[0,0],"changes":[[0,1,0],[0,0,0]]},{"strings":["#|ooo","oo#|ooo","oo#|ooo","oo#|ooo","#|o","oo#|ooo","oo#|ooo","oo#|ooo"],"held":[0,0],"share":[1,1],"changes":[[1,1,0],[1,0,0]]},{"strings":["#|ooo","o#|oo","oo#|ooo","oo#|ooo","#|o","o#|oo","oo#|ooo","oo#|ooo"],"held":[1,1],"share":[1,1],"changes":[[0,1,1],[0,0,1]]},{"strings":["o#|oo","o#|oo","ooo#|ooo","ooo#|ooo","#|o","oo#|o","ooo#|ooo","ooo#|ooo"],"held":[0,0],"share":[2,2],"changes":[[1,1,1],[1,0,0]]},{"strings":["o#|oo","#|oo","ooo#|oo","ooo#|ooo","#|o","oo#|","oo#|ooo","ooo#|ooo"],"held":[1,1],"share":[2,2],"changes":[[0,1,1],[0,0,2]]},{"strings":["o#|oo","o#|oo","oooo#|o","oooo#|ooo","o#|","ooo#|","oo#|ooo","oooo#|ooo"],"held":[0,0],"share":[3,3],"changes":[[1,1,0],[1,0,2]]},{"strings":["o#|oo","o#|oo","ooo#|","oooo#|ooo","o#|","ooo#|","o#|oo","oooo#|ooo"],"held":[1,1],"share":[3,3],"changes":[[0,1,2],[0,0,2]]},{"strings":["oo#|oo","oo#|o","ooo#|","ooooo#|ooo","oo#|","ooo#|","oo#|o","ooooo#|ooo"],"held":[0,0],"share":[4,4],"changes":[[1,1,2],[1,0,1]]},{"strings":["oo#|oo","oo#|","oo#|","ooooo#|ooo","oo#|","oo#|","oo#|","ooooo#|ooo"],"held":[1,1],"share":[4,4],"changes":[[0,1,2],[0,0,1]]},{"strings":["ooo#|o","ooo#|","ooo#|","ooooo#|ooo","oo#|","ooo#|","ooo#|","oooooo#|oo"],"held":[0,0],"share":[5,5],"changes":[[1,1,3],[1,0,0]]},{"strings":["ooo#|","ooo#|","ooo#|","oooo#|ooo","o#|","ooo#|","ooo#|","oooooo#|o"],"held":[1,1],"share":[5,5],"changes":[[0,1,3],[0,0,0]]},{"strings":["oooo#|","oooo#|","oooo#|","oooo#|oo","oo#|","oooo#|","oooo#|","oooooo#|"],"held":[0,0],"share":[6,6],"changes":[[1,1,3],[1,0,3]]},{"strings":["o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|o","oo#","oooo#","oooo#","ooooo#"],"held":[1,0],"share":[6,0],"changes":[[2,1,null],[0,0,3]]},{"strings":["o#|ooo|","o#|ooo|","o#|ooo|","o#|ooo|","ooo#","ooooo#","ooooo#","ooooo#"],"held":[0,0],"share":[7,0],"changes":[[1,0,3]]},{"strings":["o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|oo","o#|oooo","o#|oooo","o#|oooo"],"held":[0,0],"share":[0,0],"changes":[[2,0,null]]}],"ends":[15,30,45],"turns":[{"step":13,"cell":1,"turn":1,"came":[3,3,3,3],"share":6,"ruleCame":[3,3,3,3],"ruleShare":6},{"step":15,"cell":0,"turn":1,"came":[5,3,3,3],"share":7,"ruleCame":[5,3,3,3],"ruleShare":7},{"step":28,"cell":0,"turn":2,"came":[3,3,3,3],"share":6,"ruleCame":[3,3,3,3],"ruleShare":6},{"step":30,"cell":1,"turn":2,"came":[2,4,4,4],"share":7,"ruleCame":[2,4,4,4],"ruleShare":7},{"step":43,"cell":1,"turn":3,"came":[3,3,3,3],"share":6,"ruleCame":[3,3,3,3],"ruleShare":6},{"step":45,"cell":0,"turn":3,"came":[5,3,3,3],"share":7,"ruleCame":[5,3,3,3],"ruleShare":7}],"rules":["take","share","next, 0 held","next, 1 held"]},{"key":"six","title":"Six ways","text":"The same with six ways and two places a cell, as on the triangle grid of our wave pages. Now there are three rules \u201cnext\u201d, one for each number of beads that can be left in the places: together they round the share to the nearest whole number.","names":["A","B"],"ways":6,"places":2,"sea":2,"lanes":[[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],"start":{"strings":["o#|oooo","o#|oo","o#|oo","o#|ooo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo"],"held":[1,1]},"steps":[{"strings":["#|ooo","o#|oo","o#|oo","o#|ooo","o#|oo","o#|oo","#|o","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo"],"held":[2,2],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["#|oo","oo#|oo","oo#|oo","oo#|ooo","oo#|oo","oo#|oo","#|","oo#|oo","oo#|oo","oo#|oo","oo#|oo","oo#|oo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|oo","o#|o","o#|o","oo#|ooo","oo#|oo","oo#|oo","#|","o#|o","o#|o","oo#|oo","oo#|oo","oo#|oo"],"held":[2,2],"share":[1,1],"changes":[[0,0,1],[0,0,2],[0,1,1],[0,1,2]]},{"strings":["o#|o","o#|o","oo#|o","ooo#|ooo","ooo#|oo","ooo#|oo","#|","oo#|","oo#|o","ooo#|oo","ooo#|oo","ooo#|oo"],"held":[0,0],"share":[2,2],"changes":[[1,0,0],[1,1,1]]},{"strings":["o#|o","o#|o","oo#|o","oo#|oo","oo#|o","ooo#|oo","#|","oo#|","oo#|o","oo#|o","oo#|o","ooo#|oo"],"held":[2,2],"share":[2,2],"changes":[[0,0,3],[0,0,4],[0,1,3],[0,1,4]]},{"strings":["oo#|","oo#|o","oo#|o","ooo#|oo","ooo#|o","oooo#|oo","#|","ooo#|","ooo#|","ooo#|o","ooo#|o","oooo#|oo"],"held":[0,0],"share":[3,3],"changes":[[1,0,0],[1,1,2]]},{"strings":["oo#|","oo#|","oo#|o","oo#|oo","ooo#|o","ooo#|o","#|","oo#|","ooo#|","ooo#|","ooo#|o","ooo#|o"],"held":[2,2],"share":[3,3],"changes":[[0,0,5],[0,0,1],[0,1,5],[0,1,3]]},{"strings":["ooo#|","ooo#|","ooo#|","ooo#|oo","ooo#|o","oooo#|o","o#|","ooo#|","ooo#|","oooo#|","oooo#|","oooo#|o"],"held":[0,0],"share":[4,4],"changes":[[1,0,2],[1,1,4]]},{"strings":["ooo#|","ooo#|","ooo#|","ooo#|o","ooo#|","ooo#|o","o#|","ooo#|","ooo#|","ooo#|","ooo#|","oooo#|"],"held":[2,1],"share":[4,4],"changes":[[0,0,3],[0,0,4],[0,1,5]]},{"strings":["o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|o","oo#","oooo#","oooo#","ooo#","oooo#","ooooo#"],"held":[0,1],"share":[5,0],"changes":[[1,0,3],[3,1,null]]},{"strings":["o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","oo#","oooo#","oooo#","ooo#","oooo#","oooo#"],"held":[1,1],"share":[5,0],"changes":[[0,0,5]]},{"strings":["o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|o","o#|ooo","o#|ooo","o#|oo","o#|ooo","o#|ooo"],"held":[1,1],"share":[0,0],"changes":[[3,0,null]]},{"strings":["#|o","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","#|","o#|ooo","o#|ooo","o#|oo","o#|ooo","o#|ooo"],"held":[2,2],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["o#|","o#|oo","oo#|oo","oo#|oo","oo#|oo","oo#|oo","#|","oo#|oo","oo#|ooo","oo#|oo","oo#|ooo","oo#|ooo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,1]]},{"strings":["o#|","#|o","o#|o","oo#|oo","oo#|oo","oo#|oo","#|","o#|o","o#|oo","oo#|oo","oo#|ooo","oo#|ooo"],"held":[2,2],"share":[1,1],"changes":[[0,0,1],[0,0,2],[0,1,1],[0,1,2]]},{"strings":["oo#|","o#|","o#|o","ooo#|oo","ooo#|oo","ooo#|oo","o#|","o#|o","oo#|o","ooo#|oo","ooo#|ooo","ooo#|ooo"],"held":[0,0],"share":[2,2],"changes":[[1,0,1],[1,1,2]]},{"strings":["oo#|","o#|","#|o","oo#|o","ooo#|o","ooo#|oo","o#|","o#|o","oo#|","oo#|o","oo#|ooo","ooo#|ooo"],"held":[2,2],"share":[2,2],"changes":[[0,0,3],[0,0,4],[0,1,2],[0,1,3]]},{"strings":["ooo#|","oo#|","o#|","oo#|o","oooo#|o","oooo#|oo","oo#|","oo#|o","oo#|","ooo#|","ooo#|ooo","oooo#|ooo"],"held":[0,0],"share":[3,3],"changes":[[1,0,2],[1,1,3]]},{"strings":["ooo#|","oo#|","o#|","oo#|","ooo#|o","ooo#|o","oo#|","oo#|o","oo#|","oo#|","ooo#|oo","ooo#|oo"],"held":[2,2],"share":[3,3],"changes":[[0,0,5],[0,0,3],[0,1,4],[0,1,5]]},{"strings":["oooo#|","ooo#|","oo#|","ooo#|","ooo#|","oooo#|o","ooo#|","ooo#|o","ooo#|","ooo#|","ooo#|o","oooo#|oo"],"held":[0,0],"share":[4,4],"changes":[[1,0,4],[1,1,4]]},{"strings":["oooo#|","oo#|","oo#|","ooo#|","oo#|","oooo#|","ooo#|","ooo#|","ooo#|","ooo#|","ooo#|","ooo#|oo"],"held":[1,2],"share":[4,4],"changes":[[0,0,5],[0,1,4],[0,1,1]]},{"strings":["ooooo#","ooo#","ooo#","oooo#","ooo#","oooo#","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|o"],"held":[1,0],"share":[0,5],"changes":[[3,0,null],[1,1,5]]},{"strings":["ooooo#","ooo#","ooo#","oooo#","ooo#","ooo#","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|"],"held":[1,1],"share":[0,5],"changes":[[0,1,5]]},{"strings":["o#|oooo","o#|oo","o#|oo","o#|ooo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo"],"held":[1,1],"share":[0,0],"changes":[[3,1,null]]},{"strings":["#|ooo","o#|oo","o#|oo","o#|ooo","o#|oo","o#|oo","#|o","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo"],"held":[2,2],"share":[0,0],"changes":[[0,1,0],[0,0,0]]},{"strings":["#|oo","oo#|oo","oo#|oo","oo#|ooo","oo#|oo","oo#|oo","#|","oo#|oo","oo#|oo","oo#|oo","oo#|oo","oo#|oo"],"held":[0,0],"share":[1,1],"changes":[[1,1,0],[1,0,0]]},{"strings":["#|oo","o#|o","o#|o","oo#|ooo","oo#|oo","oo#|oo","#|","o#|o","o#|o","oo#|oo","oo#|oo","oo#|oo"],"held":[2,2],"share":[1,1],"changes":[[0,1,1],[0,1,2],[0,0,1],[0,0,2]]},{"strings":["o#|o","o#|o","oo#|o","ooo#|ooo","ooo#|oo","ooo#|oo","#|","oo#|","oo#|o","ooo#|oo","ooo#|oo","ooo#|oo"],"held":[0,0],"share":[2,2],"changes":[[1,1,1],[1,0,0]]},{"strings":["o#|o","o#|o","oo#|o","oo#|oo","oo#|o","ooo#|oo","#|","oo#|","oo#|o","oo#|o","oo#|o","ooo#|oo"],"held":[2,2],"share":[2,2],"changes":[[0,1,3],[0,1,4],[0,0,3],[0,0,4]]},{"strings":["oo#|o","oo#|o","oo#|o","ooo#|o","ooo#|o","oooo#|oo","o#|","ooo#|","ooo#|","oo#|o","ooo#|o","oooo#|oo"],"held":[0,0],"share":[3,3],"changes":[[1,1,2],[1,0,3]]},{"strings":["oo#|","oo#|o","oo#|o","oo#|","ooo#|o","ooo#|oo","#|","ooo#|","ooo#|","o#|","ooo#|o","oooo#|o"],"held":[2,2],"share":[3,3],"changes":[[0,1,5],[0,1,3],[0,0,3],[0,0,0]]},{"strings":["ooo#|","ooo#|o","ooo#|o","ooo#|","ooo#|","oooo#|oo","o#|","oooo#|","oooo#|","oo#|","ooo#|","ooooo#|o"],"held":[0,0],"share":[4,4],"changes":[[1,1,4],[1,0,4]]},{"strings":["ooo#|","ooo#|","ooo#|o","ooo#|","ooo#|","ooo#|o","o#|","ooo#|","oooo#|","oo#|","ooo#|","oooo#|"],"held":[2,1],"share":[4,4],"changes":[[0,1,5],[0,0,5],[0,0,1]]},{"strings":["o#|oo|","o#|oo|","o#|oo|o","o#|oo|","o#|oo|","o#|oo|","oo#","oooo#","ooooo#","ooo#","oooo#","oooo#"],"held":[0,1],"share":[5,0],"changes":[[3,1,null],[1,0,5]]},{"strings":["o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","o#|oo|","oo#","oooo#","oooo#","ooo#","oooo#","oooo#"],"held":[1,1],"share":[5,0],"changes":[[0,0,2]]},{"strings":["o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|oo","o#|o","o#|ooo","o#|ooo","o#|oo","o#|ooo","o#|ooo"],"held":[1,1],"share":[0,0],"changes":[[3,0,null]]}],"ends":[12,24,36],"turns":[{"step":10,"cell":1,"turn":1,"came":[2,2,2,2,2,2],"share":4,"ruleCame":[2,2,2,2,2,2],"ruleShare":4},{"step":12,"cell":0,"turn":1,"came":[4,2,2,3,2,2],"share":5,"ruleCame":[4,2,2,3,2,2],"ruleShare":5},{"step":22,"cell":0,"turn":2,"came":[2,2,2,2,2,2],"share":4,"ruleCame":[2,2,2,2,2,2],"ruleShare":4},{"step":24,"cell":1,"turn":2,"came":[1,3,3,2,3,3],"share":5,"ruleCame":[1,3,3,2,3,3],"ruleShare":5},{"step":34,"cell":1,"turn":3,"came":[2,2,2,2,2,2],"share":4,"ruleCame":[2,2,2,2,2,2],"ruleShare":4},{"step":36,"cell":0,"turn":3,"came":[4,2,2,3,2,2],"share":5,"ruleCame":[4,2,2,3,2,2],"ruleShare":5}],"rules":["take","share","next, 0 held","next, 1 held","next, 2 held"]},{"key":"mirror","title":"A mirror all round","text":"One cell shut in by mirrors that send every number back with its sign changed. There is no sign and no mirror in the graph: the cell has an underside, a second cell on which the same wave lies upside down, and its strings lead there and back. Look at the table: the two waves always add up to nothing.","names":["upper side","underside"],"ways":4,"places":1,"sea":4,"lanes":[[1,0],[1,1],[1,2],[1,3],[0,0],[0,1],[0,2],[0,3]],"start":{"strings":["o#|oooooo","o#|oooo","o#|oooo","o#|oooo","o#|oo","o#|oooo","o#|oooo","o#|oooo"],"held":[0,0]},"steps":[{"strings":["#|ooooo","o#|oooo","o#|oooo","o#|oooo","#|o","o#|oooo","o#|oooo","o#|oooo"],"held":[1,1],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["#|oooo","oo#|oooo","oo#|oooo","oo#|oooo","#|","oo#|oooo","oo#|oooo","oo#|oooo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|oooo","o#|ooo","oo#|oooo","oo#|oooo","#|","o#|ooo","oo#|oooo","oo#|oooo"],"held":[1,1],"share":[1,1],"changes":[[0,0,1],[0,1,1]]},{"strings":["o#|ooo","o#|ooo","ooo#|oooo","ooo#|oooo","#|","oo#|oo","ooo#|oooo","ooo#|oooo"],"held":[0,0],"share":[2,2],"changes":[[1,0,0],[1,1,1]]},{"strings":["o#|ooo","#|ooo","ooo#|ooo","ooo#|oooo","#|","oo#|o","oo#|oooo","ooo#|oooo"],"held":[1,1],"share":[2,2],"changes":[[0,0,2],[0,1,1]]},{"strings":["oo#|oo","#|ooo","oooo#|ooo","oooo#|oooo","#|","ooo#|","ooo#|oooo","oooo#|oooo"],"held":[0,0],"share":[3,3],"changes":[[1,0,0],[1,1,1]]},{"strings":["oo#|oo","#|ooo","ooo#|ooo","oooo#|ooo","#|","ooo#|","ooo#|ooo","ooo#|oooo"],"held":[1,1],"share":[3,3],"changes":[[0,0,3],[0,1,2]]},{"strings":["ooo#|o","o#|ooo","ooo#|ooo","ooooo#|ooo","#|","oooo#|","oooo#|oo","oooo#|oooo"],"held":[0,0],"share":[4,4],"changes":[[1,0,0],[1,1,2]]},{"strings":["ooo#|o","o#|oo","oo#|ooo","ooooo#|ooo","#|","ooo#|","oooo#|o","oooo#|oooo"],"held":[1,1],"share":[4,4],"changes":[[0,0,1],[0,1,2]]},{"strings":["oooo#|","oo#|oo","oo#|ooo","oooooo#|ooo","#|","oooo#|","ooooo#|","ooooo#|oooo"],"held":[0,0],"share":[5,5],"changes":[[1,0,0],[1,1,2]]},{"strings":["oooo#|","oo#|oo","oo#|oo","ooooo#|ooo","#|","oooo#|","oooo#|","ooooo#|ooo"],"held":[1,1],"share":[5,5],"changes":[[0,0,2],[0,1,3]]},{"strings":["ooooo#|","ooo#|o","ooo#|oo","ooooo#|ooo","o#|","oooo#|","ooooo#|","oooooo#|oo"],"held":[0,0],"share":[6,6],"changes":[[1,0,1],[1,1,3]]},{"strings":["ooooo#|","ooo#|","ooo#|oo","oooo#|ooo","o#|","ooo#|","ooooo#|","oooooo#|o"],"held":[1,1],"share":[6,6],"changes":[[0,0,1],[0,1,3]]},{"strings":["oooooo#|","oooo#|","oooo#|o","oooo#|ooo","oo#|","oooo#|","ooooo#|","ooooooo#|"],"held":[0,0],"share":[7,7],"changes":[[1,0,2],[1,1,3]]},{"strings":["o#|ooooo|","o#|ooo|","o#|ooo|","o#|ooo|ooo","oo#","oooo#","oooo#","ooooooo#"],"held":[1,0],"share":[7,0],"changes":[[0,0,2],[2,1,null]]},{"strings":["o#|ooooo|","o#|ooo|","o#|ooo|","o#|ooo|oo","ooo#","ooooo#","ooooo#","ooooooo#"],"held":[0,0],"share":[8,0],"changes":[[1,0,3]]},{"strings":["o#|ooooo|","o#|ooo|","o#|ooo|","o#|ooo|o","ooo#","ooooo#","ooooo#","oooooo#"],"held":[1,0],"share":[8,0],"changes":[[0,0,3]]},{"strings":["o#|ooooo|","o#|ooo|","o#|ooo|","o#|ooo|","oooo#","oooooo#","oooooo#","oooooo#"],"held":[0,0],"share":[9,0],"changes":[[1,0,3]]},{"strings":["o#|ooooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooooo","o#|ooooo","o#|ooooo"],"held":[0,0],"share":[0,0],"changes":[[2,0,null]]},{"strings":["#|oooo","o#|ooo","o#|ooo","o#|ooo","#|oo","o#|ooooo","o#|ooooo","o#|ooooo"],"held":[1,1],"share":[0,0],"changes":[[0,0,0],[0,1,0]]},{"strings":["#|ooo","oo#|ooo","oo#|ooo","oo#|ooo","#|o","oo#|ooooo","oo#|ooooo","oo#|ooooo"],"held":[0,0],"share":[1,1],"changes":[[1,0,0],[1,1,0]]},{"strings":["#|ooo","o#|oo","oo#|ooo","oo#|ooo","#|o","o#|oooo","oo#|ooooo","oo#|ooooo"],"held":[1,1],"share":[1,1],"changes":[[0,0,1],[0,1,1]]},{"strings":["o#|oo","o#|oo","ooo#|ooo","ooo#|ooo","#|o","oo#|ooo","ooo#|ooooo","ooo#|ooooo"],"held":[0,0],"share":[2,2],"changes":[[1,0,0],[1,1,1]]},{"strings":["o#|oo","#|oo","ooo#|oo","ooo#|ooo","#|o","oo#|oo","oo#|ooooo","ooo#|ooooo"],"held":[1,1],"share":[2,2],"changes":[[0,0,2],[0,1,1]]},{"strings":["oo#|oo","#|oo","oooo#|o","oooo#|ooo","o#|o","ooo#|o","oo#|ooooo","oooo#|ooooo"],"held":[0,0],"share":[3,3],"changes":[[1,0,2],[1,1,1]]},{"strings":["o#|oo","#|oo","oooo#|","oooo#|ooo","o#|","ooo#|o","o#|ooooo","oooo#|ooooo"],"held":[1,1],"share":[3,3],"changes":[[0,0,2],[0,1,0]]},{"strings":["oo#|oo","#|o","ooooo#|","ooooo#|ooo","oo#|","ooo#|","oo#|ooooo","ooooo#|ooooo"],"held":[0,0],"share":[4,4],"changes":[[1,0,1],[1,1,1]]},{"strings":["oo#|oo","#|","oooo#|","ooooo#|ooo","oo#|","oo#|","oo#|oooo","ooooo#|ooooo"],"held":[1,1],"share":[4,4],"changes":[[0,0,1],[0,1,2]]},{"strings":["ooo#|o","o#|","oooo#|","oooooo#|ooo","oo#|","ooo#|","ooo#|ooo","oooooo#|ooooo"],"held":[0,0],"share":[5,5],"changes":[[1,0,0],[1,1,2]]},{"strings":["ooo#|","o#|","ooo#|","oooooo#|ooo","o#|","ooo#|","ooo#|oo","oooooo#|ooooo"],"held":[1,1],"share":[5,5],"changes":[[0,0,0],[0,1,2]]},{"strings":["oooo#|","oo#|","ooo#|","ooooooo#|oo","oo#|","oooo#|","oooo#|o","oooooo#|ooooo"],"held":[0,0],"share":[6,6],"changes":[[1,0,3],[1,1,2]]},{"strings":["oooo#|","oo#|","oo#|","ooooooo#|o","oo#|","oooo#|","oooo#|","ooooo#|ooooo"],"held":[1,1],"share":[6,6],"changes":[[0,0,3],[0,1,2]]},{"strings":["ooooo#|","ooo#|","ooo#|","ooooooo#|","ooo#|","ooooo#|","ooooo#|","ooooo#|oooo"],"held":[0,0],"share":[7,7],"changes":[[1,0,3],[1,1,3]]},{"strings":["ooooo#","ooo#","ooo#","oooooo#","o#|oo|","o#|oooo|","o#|oooo|","o#|oooo|ooo"],"held":[0,1],"share":[0,7],"changes":[[2,0,null],[0,1,3]]},{"strings":["oooooo#","oooo#","oooo#","oooooo#","o#|oo|","o#|oooo|","o#|oooo|","o#|oooo|oo"],"held":[0,0],"share":[0,8],"changes":[[1,1,3]]},{"strings":["oooooo#","oooo#","oooo#","ooooo#","o#|oo|","o#|oooo|","o#|oooo|","o#|oooo|o"],"held":[0,1],"share":[0,8],"changes":[[0,1,3]]},{"strings":["ooooooo#","ooooo#","ooooo#","ooooo#","o#|oo|","o#|oooo|","o#|oooo|","o#|oooo|"],"held":[0,0],"share":[0,9],"changes":[[1,1,3]]},{"strings":["o#|oooooo","o#|oooo","o#|oooo","o#|oooo","o#|oo","o#|oooo","o#|oooo","o#|oooo"],"held":[0,0],"share":[0,0],"changes":[[2,1,null]]},{"strings":["#|ooooo","o#|oooo","o#|oooo","o#|oooo","#|o","o#|oooo","o#|oooo","o#|oooo"],"held":[1,1],"share":[0,0],"changes":[[0,1,0],[0,0,0]]},{"strings":["#|oooo","oo#|oooo","oo#|oooo","oo#|oooo","#|","oo#|oooo","oo#|oooo","oo#|oooo"],"held":[0,0],"share":[1,1],"changes":[[1,1,0],[1,0,0]]},{"strings":["#|oooo","o#|ooo","oo#|oooo","oo#|oooo","#|","o#|ooo","oo#|oooo","oo#|oooo"],"held":[1,1],"share":[1,1],"changes":[[0,1,1],[0,0,1]]},{"strings":["o#|ooo","o#|ooo","ooo#|oooo","ooo#|oooo","#|","oo#|oo","ooo#|oooo","ooo#|oooo"],"held":[0,0],"share":[2,2],"changes":[[1,1,1],[1,0,0]]},{"strings":["o#|ooo","#|ooo","ooo#|ooo","ooo#|oooo","#|","oo#|o","oo#|oooo","ooo#|oooo"],"held":[1,1],"share":[2,2],"changes":[[0,1,1],[0,0,2]]},{"strings":["oo#|ooo","#|ooo","oooo#|oo","oooo#|oooo","o#|","ooo#|","oo#|oooo","oooo#|oooo"],"held":[0,0],"share":[3,3],"changes":[[1,1,1],[1,0,2]]},{"strings":["oo#|ooo","#|ooo","ooo#|o","oooo#|oooo","o#|","ooo#|","o#|ooo","oooo#|oooo"],"held":[1,1],"share":[3,3],"changes":[[0,1,2],[0,0,2]]},{"strings":["ooo#|ooo","o#|oo","ooo#|o","ooooo#|oooo","oo#|","ooo#|","oo#|oo","ooooo#|oooo"],"held":[0,0],"share":[4,4],"changes":[[1,1,2],[1,0,1]]},{"strings":["ooo#|ooo","o#|o","oo#|o","ooooo#|oooo","oo#|","oo#|","oo#|o","ooooo#|oooo"],"held":[1,1],"share":[4,4],"changes":[[0,1,2],[0,0,1]]},{"strings":["oooo#|oo","oo#|o","oo#|o","oooooo#|oooo","oo#|","ooo#|","ooo#|","oooooo#|oooo"],"held":[0,0],"share":[5,5],"changes":[[1,1,2],[1,0,0]]},{"strings":["oooo#|o","oo#|o","oo#|o","ooooo#|oooo","o#|","ooo#|","ooo#|","oooooo#|ooo"],"held":[1,1],"share":[5,5],"changes":[[0,1,3],[0,0,0]]},{"strings":["ooooo#|o","ooo#|","ooo#|o","ooooo#|oooo","oo#|","ooo#|","oooo#|","ooooooo#|oo"],"held":[0,0],"share":[6,6],"changes":[[1,1,3],[1,0,1]]},{"strings":["ooooo#|o","ooo#|","ooo#|o","oooo#|ooo","oo#|","ooo#|","oooo#|","oooooo#|o"],"held":[1,1],"share":[6,6],"changes":[[0,1,3],[0,0,3]]},{"strings":["oooooo#|o","oooo#|","oooo#|o","oooo#|oo","ooo#|","oooo#|","ooooo#|","oooooo#|"],"held":[0,0],"share":[7,7],"changes":[[1,1,3],[1,0,3]]},{"strings":["o#|ooooo|o","o#|ooo|","o#|ooo|o","o#|ooo|o","ooo#","oooo#","ooooo#","ooooo#"],"held":[1,0],"share":[7,0],"changes":[[2,1,null],[0,0,3]]},{"strings":["o#|ooooo|o","o#|ooo|","o#|ooo|o","o#|ooo|","oooo#","ooooo#","oooooo#","ooooo#"],"held":[0,0],"share":[8,0],"changes":[[1,0,3]]},{"strings":["o#|ooooo|o","o#|ooo|","o#|ooo|","o#|ooo|","oooo#","ooooo#","ooooo#","ooooo#"],"held":[1,0],"share":[8,0],"changes":[[0,0,2]]},{"strings":["o#|ooooo|","o#|ooo|","o#|ooo|","o#|ooo|","oooo#","oooooo#","oooooo#","oooooo#"],"held":[0,0],"share":[9,0],"changes":[[1,0,0]]},{"strings":["o#|ooooo","o#|ooo","o#|ooo","o#|ooo","o#|ooo","o#|ooooo","o#|ooooo","o#|ooooo"],"held":[0,0],"share":[0,0],"changes":[[2,0,null]]}],"ends":[19,38,57],"turns":[{"step":15,"cell":1,"turn":1,"came":[2,4,4,4],"share":7,"ruleCame":[2,4,4,4],"ruleShare":7},{"step":19,"cell":0,"turn":1,"came":[6,4,4,4],"share":9,"ruleCame":[6,4,4,4],"ruleShare":9},{"step":34,"cell":0,"turn":2,"came":[5,3,3,3],"share":7,"ruleCame":[5,3,3,3],"ruleShare":7},{"step":38,"cell":1,"turn":2,"came":[3,5,5,5],"share":9,"ruleCame":[3,5,5,5],"ruleShare":9},{"step":53,"cell":1,"turn":3,"came":[2,4,4,4],"share":7,"ruleCame":[2,4,4,4],"ruleShare":7},{"step":57,"cell":0,"turn":3,"came":[6,4,4,4],"share":9,"ruleCame":[6,4,4,4],"ruleShare":9}],"rules":["take","share","next, 0 held","next, 1 held"]}]}</script>
+<script>
+// The page "The wave rule on strings of beads": draws the stored runs (page_beads.py) and computes nothing about
+// the rules or the graph. A picture changes when a button is pressed and at no other time.
+(function () {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const DATA = JSON.parse($("beads-data").textContent);
+  const at = { run: 0, step: 0, turn: false };
+  const run = () => DATA.runs[at.run];
+  const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+  const signed = (n) => (n > 0 ? "+" + n : String(n).replace("-", "\u2212"));
+  const familyOf = (name) => name.split(",")[0];
+
+  const STEP = 17, R = 6; // from bead to bead, and how large one is
+
+  // ---------- strings ----------
+
+  // The pieces of a string from x0 to x1 (it may run to the left): what lies before the gate stands at its beginning,
+  // everything behind it is packed at its end.
+  function string(pieces, x0, x1, y) {
+    const way = x1 > x0 ? 1 : -1, gate = pieces.indexOf("#"), out = [];
+    out.push(`<path class="string" d="M${x0},${y}H${x1}"/>`);
+    [...pieces].forEach((piece, i) => {
+      const x = i <= gate ? x0 + way * STEP * (i + 0.8) : x1 - way * STEP * (pieces.length - 1 - i + 0.8);
+      if (piece === "o") out.push(`<circle class="bead${i < gate ? " waits" : ""}" cx="${x}" cy="${y}" r="${R}"/>`);
+      if (piece === "|") out.push(`<path class="mark" d="M${x},${y - 8}V${y + 8}"/>`);
+      if (piece === "#") out.push(`<path class="gate" d="M${x - 3},${y - 8}V${y + 8}M${x + 3},${y - 8}V${y + 8}"/>`);
+    });
+    return out.join("");
+  }
+
+  const place = (x, y, held) => `<circle class="place${held ? " held" : ""}" cx="${x}" cy="${y}" r="7"/>`;
+
+  // ---------- the world ----------
+
+  const stateNow = () => (at.step ? run().steps[at.step - 1] : { ...run().start, share: [0, 0], changes: [] });
+  const shownSteps = () => {
+    if (!at.step) return [];
+    if (!at.turn) return [run().steps[at.step - 1]];
+    const before = run().ends.filter((end) => end < at.step).pop() || 0;
+    return run().steps.slice(before, at.step);
+  };
+  const longest = (stored) => Math.max(...[stored.start, ...stored.steps].flatMap((s) => s.strings.map((t) => t.length)));
+
+  function drawGraph() {
+    const now = run(), state = stateNow(), svg = $("graph");
+    const LANE = 26, box = 104, long = (longest(now) + 1.6) * STEP, high = now.ways * 2 * LANE + 26;
+    const left = box, right = box + long, wide = 2 * box + long;
+    // a lane for each string: the one from the left cell above the one that comes back
+    const lane = (cell, way) => 26 + (2 * way + (cell === 0 ? 0 : 1)) * LANE;
+    const out = [];
+    const last = shownSteps().flatMap((step) => step.changes);
+    now.lanes.forEach(([cell, way], i) => {
+      out.push(cell === 0 ? string(state.strings[i], left, right, lane(0, way)) : string(state.strings[i], right, left, lane(1, way)));
+    });
+    for (const cell of [0, 1]) {
+      const x = cell === 0 ? 3 : right, mid = x + (box - 3) / 2, middle = high / 2;
+      const changed = last.some((change) => change[1] === cell);
+      out.push(`<rect class="cell${changed ? " changed" : ""}" x="${x}" y="8" width="${box - 3}" height="${high - 14}"/>`);
+      out.push(`<text class="name" x="${mid}" y="${middle - 34}" font-size="15">${escape(now.names[cell])}</text>`);
+      for (let k = 0; k < now.places; k++) out.push(place(mid + (k - (now.places - 1) / 2) * 20, middle - 8, k < state.held[cell]));
+      out.push(`<text class="soft" x="${mid}" y="${middle + 16}" font-size="13">share so far</text>`);
+      out.push(`<text class="strong" x="${mid}" y="${middle + 36}" font-size="19">${state.share[cell]}</text>`);
+      // where a bead was taken: at the door by which it came in
+      new Set(last.filter((c) => c[1] === cell && c[2] !== null).map((c) => c[2])).forEach((way) => {
+        out.push(`<circle class="used" cx="${cell === 0 ? left : right}" cy="${lane(1 - cell, way)}" r="9"/>`);
+      });
+    }
+    svg.setAttribute("viewBox", `0 0 ${wide} ${high}`);
+    svg.style.maxWidth = `${Math.round(wide * 1.5)}px`;
+    svg.innerHTML = out.join("");
+  }
+
+  function drawSays() {
+    const now = run(), last = shownSteps().flatMap((step) => step.changes);
+    $("says").innerHTML = [0, 1].map((cell) => {
+      const times = new Map();
+      last.filter((change) => change[1] === cell).forEach(([rule]) => times.set(rule, (times.get(rule) || 0) + 1));
+      const said = [...times].map(([rule, n]) => `${escape(now.rules[rule])}${n > 1 ? ` (${n} times)` : ""}`);
+      return `<p><b>${escape(now.names[cell])}</b>: ${said.join("; ") || (at.step ? "nothing: it waits" : "at the start")}</p>`;
+    }).join("");
+    const used = new Set(last.map(([rule]) => familyOf(now.rules[rule])));
+    document.querySelectorAll("#cards .rule").forEach((card) => card.classList.toggle("now", used.has(card.dataset.family)));
+  }
+
+  function drawTable() {
+    const now = run(), done = now.turns.filter((turn) => turn.step <= at.step);
+    const right = (turn) => turn.share === turn.ruleShare && turn.came.join() === turn.ruleCame.join();
+    // (the room of all turns is kept, so that nothing below moves)
+    $("table").tBodies[0].innerHTML = now.turns.map((turn) => {
+      if (turn.step > at.step) return "<tr><td>\u00a0</td><td></td><td></td><td></td><td></td><td></td></tr>";
+      const cells = [escape(now.names[turn.cell]), turn.turn, turn.came.join(" "), turn.share, turn.ruleShare, signed(turn.share - 2 * now.sea)];
+      return `<tr class="${right(turn) ? "same" : "differs"}${turn.step === at.step ? " now" : ""}">${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    }).join("");
+    const wrong = done.filter((turn) => !right(turn)).length, check = $("check");
+    check.className = "check-line" + (done.length ? (wrong ? " fail" : " ok") : "");
+    check.textContent = !done.length ? "No cell has finished a turn yet."
+      : wrong ? `NO: ${wrong} of ${done.length} finished turns differ from the number rule.`
+        : `Yes. ${plural(done.length, "turn", "turns")} finished up to here, each with the numbers of the rule.`;
+  }
+
+  function drawStatus() {
+    const now = run(), end = now.steps.length;
+    $("status").textContent = `step ${at.step} of ${end}` + (at.step === end ? ": the stored run ends here" : "");
+    for (const id of ["to-start", "back-turn", "back-step"]) $(id).disabled = at.step === 0;
+    for (const id of ["on-step", "on-turn"]) $(id).disabled = at.step === end;
+  }
+
+  // The words under the drawing and over the table change with every step: the room of the longest is kept, so that
+  // nothing below them moves.
+  function keepRoom() {
+    const ids = ["says", "status", "check", "table-room"], most = ids.map(() => 0), was = { ...at };
+    ids.forEach((id) => { $(id).style.minHeight = "0"; });
+    const look = () => {
+      drawSays(); drawTable(); drawStatus();
+      ids.forEach((id, i) => { most[i] = Math.max(most[i], $(id).offsetHeight); });
+    };
+    for (let step = 0; step <= run().steps.length; step++) {
+      Object.assign(at, { step, turn: false });
+      look();
+      if (run().ends.includes(step)) { at.turn = true; look(); }
+    }
+    ids.forEach((id, i) => { $(id).style.minHeight = `${most[i]}px`; });
+    Object.assign(at, was);
+  }
+
+  function show() { drawGraph(); drawSays(); drawTable(); drawStatus(); }
+
+  function choose(index) {
+    Object.assign(at, { run: index, step: 0, turn: false });
+    document.querySelectorAll("#run-row button").forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    $("run-text").textContent = run().text;
+    keepRoom();
+    show();
+  }
+  function go(step, turn) {
+    at.step = Math.max(0, Math.min(run().steps.length, step));
+    at.turn = turn;
+    show();
+  }
+
+  // ---------- the pictures of the rules, and the legend ----------
+
+  // one side of a rule: rows of [what arrives, what lies behind the door, the string beyond, words], places held
+  function side(rows, held, y0) {
+    const cell = 118, out = [], high = rows.length * 34 + 12;
+    rows.forEach(([before, behind, beyond, words], i) => {
+      const y = y0 + 26 + i * 34, rest = beyond === undefined ? "" : beyond;
+      out.push(string(before, 20, cell, y));
+      const length = behind.length + rest.length;
+      out.push(`<path class="string" d="M${cell + 64},${y}H${words ? cell + 64 + STEP * (length + 0.8) : 340}"/>`);
+      [...(behind + rest)].forEach((piece, k) => {
+        const x = cell + 64 + STEP * (k + 0.8), waits = k < behind.length && behind.includes("#");
+        if (piece === "o") out.push(`<circle class="bead${waits ? " waits" : ""}" cx="${x}" cy="${y}" r="${R}"/>`);
+        if (piece === "|") out.push(`<path class="mark" d="M${x},${y - 8}V${y + 8}"/>`);
+        if (piece === "#") out.push(`<path class="gate" d="M${x - 3},${y - 8}V${y + 8}M${x + 3},${y - 8}V${y + 8}"/>`);
+      });
+      if (words) out.push(`<text class="soft" x="${cell + 64 + STEP * (length + 0.8) + 6}" y="${y}" font-size="12" style="text-anchor:start">${words}</text>`);
+    });
+    out.push(`<rect class="cell" x="${cell}" y="${y0 + 4}" width="64" height="${high}"/>`);
+    held.forEach((full, k) => out.push(place(cell + 32 + (k - (held.length - 1) / 2) * 20, y0 + 4 + high / 2, full)));
+    return [out.join(""), high + 8];
+  }
+  const PICTURES = {
+    take: [[[["o", "oo#"]], [false]], [[["", "o#"]], [true]]],
+    share: [
+      [[["o", "o#"], ["", "o#", "", "at five more doors"]], [true, true]],
+      [[["", "o#"], ["", "oo#", "", "at each of these"]], [false, false]],
+    ],
+    next: [[[["|", "oooo#", "", "at all six doors"]], []], [[["", "o#", "|ooo"]], []]],
+  };
+  document.querySelectorAll("[data-picture]").forEach((slot) => {
+    const [before, after] = PICTURES[slot.dataset.picture];
+    const [top, high] = side(before[0], before[1], 0);
+    const [bottom, low] = side(after[0], after[1], high + 26);
+    const arrow = `<path class="arrow-down" d="M143,${high + 6}h14v8h7l-14,12l-14,-12h7z"/>`;
+    slot.innerHTML = `<svg viewBox="0 0 380 ${high + low + 30}" role="img" aria-label="looked for above, put in its place below">${top}${arrow}${bottom}</svg>`;
+  });
+
+  const key = (inner) => `<svg class="key-bead" viewBox="0 0 40 20"><path class="string" d="M0,10H40"/>${inner}</svg>`;
+  $("legend").innerHTML = [
+    [key('<circle class="bead" cx="20" cy="10" r="6"/>'), "a bead on its way"],
+    [key('<circle class="bead waits" cx="20" cy="10" r="6"/>'), "a bead before the gate: not sent yet"],
+    [key('<path class="gate" d="M17,2V18M23,2V18"/>'), "a gate"],
+    [key('<path class="mark" d="M20,2V18"/>'), "a mark: the end of a turn"],
+    ['<svg class="key-bead" viewBox="0 0 40 20"><circle class="place" cx="11" cy="10" r="7"/><circle class="place held" cx="30" cy="10" r="7"/></svg>', "a place, free and held"],
+    ['<svg class="key-bead" viewBox="0 0 40 20"><circle class="used" cx="20" cy="10" r="8"/></svg>', "here a bead was just taken"],
+  ].map(([picture, words]) => `<li>${picture}${words}</li>`).join("");
+
+  $("run-row").innerHTML = DATA.runs.map((entry, i) => `<button type="button" data-run="${i}">${escape(entry.title)}</button>`).join("");
+  $("run-row").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-run]");
+    if (button) choose(Number(button.dataset.run));
+  });
+  $("to-start").addEventListener("click", () => go(0, false));
+  $("back-step").addEventListener("click", () => go(at.step - 1, false));
+  $("on-step").addEventListener("click", () => go(at.step + 1, false));
+  $("back-turn").addEventListener("click", () => go(run().ends.filter((end) => end < at.step).pop() || 0, true));
+  $("on-turn").addEventListener("click", () => go(run().ends.find((end) => end > at.step) || run().steps.length, true));
+
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    keepRoom();
+    show();
+  });
+
+  choose(0);
+  // for the check of the page (docker/check-beads-page.py)
+  window.beadsPage = { data: DATA, at: () => ({ ...at }) };
+  document.body.dataset.ready = "1";
+})();
+
+</script>
+</body>
+</html>
