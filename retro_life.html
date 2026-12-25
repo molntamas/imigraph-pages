@@ -731,7 +731,10 @@ body[data-tokens="1"][data-split="1"] #waves-tools { left: calc(100% - var(--sid
 /* (the words in the column: their top and most height set by app-wavetokens.js, logic.tokensWordsRoom, below INFO and
    above the group of time; longer, they scroll inside the box, never under a control) */
 body[data-tokens="1"][data-split="1"] #tokens-read { top: 172px; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
-body:is([data-tokens="1"], [data-cogs="1"], [data-insight="1"]) :is(#organism-pick, #organism-ways, #organism-name, #organism-fate, #graph-legend, #organism-views) { display: none !important; }
+body:is([data-tokens="1"], [data-cogs="1"], [data-insight="1"]) :is(#organism-pick, #organism-name, #organism-fate, #graph-legend, #organism-views) { display: none !important; }
+body:is([data-tokens="1"], [data-insight="1"]) #organism-ways, body:not([data-cogs="1"]) #cogs-views { display: none !important; }
+body[data-cogs="1"] #line-views { display: none !important; }
+body[data-cogs="1"]:is([data-cogs-shows="graph"], [data-cogs-shows="plain"]) #hooft-cogs { cursor: grab; }
 /* the world 'T HOOFT (app-hooft.js): its sheet of cogs on the map (#hooft, a square of whole pixels a cell), its line
    under the card; COGS, its second screen (app-hooftcogs.js; data-cogs): the wheels (#hooft-cogs) and their words */
 #hooft, #hooft-cogs { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; outline-offset: -4px; }
@@ -1908,6 +1911,12 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         <button type="button" data-mode="numbers" aria-pressed="false" title="What the coming generation does: on every cell the number of its alive neighbours; who stays, who dies, who is born"><span class="label-long" data-px="NUMBERS"></span><span class="label-short" data-px="NUM"></span></button>
         <button type="button" data-mode="graph" aria-pressed="false" title="Every cell opened up into a ring of eight nodes, with the arrows between them (under a block rule: the rule's graph of a window)" data-px="GRAPH"></button>
         <button type="button" data-mode="plain" aria-pressed="false" title="The whole world as nothing but its graph (a plain graph), rewritten by the rules at every step, drawn with forces" data-px="PLAIN"></button>
+      </div>
+      <!-- COGS of 'T HOOFT: the wheels, the graph of the same cogs, and that graph in one ink (app-cogsgraph.js) -->
+      <div id="cogs-views" class="row" role="group" aria-label="What COGS shows">
+        <button type="button" data-cogs-shows="wheels" aria-pressed="true" title="The cogs as wheels, beside them the whole small world as one wheel" data-px="WHEELS"></button>
+        <button type="button" data-cogs-shows="graph" aria-pressed="false" title="The same cogs as their graph, every node and arrow: hands and fingers in colour, a filled hub turns next. Drag to move it, the wheel or two fingers zoom, 0 shows all of it" data-px="GRAPH"></button>
+        <button type="button" data-cogs-shows="plain" aria-pressed="false" title="The same graph as nothing but nodes and arrows, in one ink; one step is one rewriting step" data-px="PLAIN"></button>
       </div>
       <!-- 1D AUTOMATA, rule 90's GRAPH: NORMAL, a window of the graph with alive filled; PLAIN, the
            whole graph in one ink at the same places, sizes and shapes (app-linegraph.js) -->
@@ -5678,6 +5687,7 @@ share of level k  =
             <li>Watch the 36 cogs while you change the quantum state: they do the same as before. That is the whole point of the next pages.</li>
           </ol>
           <p><b>The three starts.</b> 3 TEETH: one cog turned by one, the rule of the sum. 5 TEETH: the same with five teeth. ENERGY: three cogs in ten set by chance, the rule that keeps the energy. Another start can lie on another wheel: the small world has far more states than its loop has steps.</p>
+          <p><b>The same cogs as a graph.</b> The row WHEELS, GRAPH, PLAIN changes the picture, never the cogs. <b>GRAPH</b> shows all their nodes and arrows, the hands in colour; one step is one step of the cogs. <b>PLAIN</b> shows the same in one colour, and one step is one <b>rewriting step</b>: for the sum, six of them make one turn. The next page tells what they do. This graph is the small world's alone; the map has far too many cogs to draw so.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="hooft" data-title="Graph rules" data-screen="rules">
@@ -5699,7 +5709,7 @@ share of level k  =
           <p><b>The way back.</b> Swap the two sides of every rule, BEFORE and AFTER, and the same graph runs back to its start. The map keeps this promise with a second formula; here it is the same rule read from right to left.</p>
           <p><b>What it costs.</b> The number of teeth is written into the rules: 4 rules for two teeth, 5 for three, 7 for five, and 28 for five teeth that keep the energy. And a turn is several steps: 6 for the sum of four.</p>
           <p><b>What it is not.</b> The map and COGS compute with numbers, which is much faster; tests hold that the graph gives the same cogs. And it says nothing new about quantum mechanics: it is another way to write down the same clockwork.</p>
-          <p>The research page "'t Hooft's cogs as graph rules" of this project (hooft_as_graph_rules.html) has whole small sheets to step through and every rule drawn.</p>
+          <p>To watch it on 36 cogs at once, choose PLAIN on the screen Cogs. The research page "'t Hooft's cogs as graph rules" of this project (hooft_as_graph_rules.html) has whole small sheets to step through and every rule drawn.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="hooft" data-title="From a wheel to levels of energy">
@@ -6613,6 +6623,22 @@ to C:   0  1  0</pre>
     <!-- COGS, the second screen of 'T HOOFT (app-hooftcogs.js): the start of its small world, the quantum state -->
     <section id="cogs-part">
       <h3 data-px="COGS"></h3>
+      <div id="cogs-show" class="menu-group">
+        <h4 data-px="VIEW"></h4>
+        <div id="cogs-modes" class="row" role="group" aria-label="What COGS shows">
+          <button type="button" data-cogs-shows="wheels" aria-pressed="true" title="The cogs as wheels, beside them the whole small world as one wheel" data-px="WHEELS"></button>
+          <button type="button" data-cogs-shows="graph" aria-pressed="false" title="The same cogs as their graph, every node and arrow: hands and fingers in colour, a filled hub turns next. Drag to move it, the wheel or two fingers zoom, 0 shows all of it" data-px="GRAPH"></button>
+          <button type="button" data-cogs-shows="plain" aria-pressed="false" title="The same graph as nothing but nodes and arrows, in one ink; one step is one rewriting step" data-px="PLAIN"></button>
+        </div>
+      </div>
+      <div id="cogs-window" class="menu-group">
+        <h4 data-px="WINDOW"></h4>
+        <div class="chips">
+          <button type="button" id="cogs-zoom-out" title="Smaller: more of the graph" aria-label="Smaller" data-icon="minus"></button>
+          <button type="button" id="cogs-zoom-in" title="Larger: closer to the cogs" aria-label="Larger" data-icon="add"></button>
+          <button type="button" id="cogs-zoom-fit" title="All of the graph in the picture (key 0)" data-px="FIT"></button>
+        </div>
+      </div>
       <div id="cogs-starts" class="menu-group">
         <h4 data-px="START"></h4>
         <div id="hooft-start-list" class="row" role="group" aria-label="The start of the small world of cogs">
@@ -7135,6 +7161,7 @@ to C:   0  1  0</pre>
         <p><b>Two other rules</b> have maps of their own. <b>Two pass through</b> and <b>On or off</b>: a cell looks only left and right, and becomes left + right − its number before; pictures run through each other unharmed. <b>Energy kept</b>: a cog moves only to a position just as far from its neighbours, so the number ENERGY never changes.</p>
         <p><b>2. The way back.</b> The neighbours a cog has read still stand where they stood. So BACK reads the same sum and turns the other way: nothing is ever lost, and no earlier picture is stored. The sheet wraps round, so it has a finite number of states, and one day the start must come again. After how many steps is the number <b>LOOP</b>.</p>
         <p><b>3. The whole world as one wheel.</b> On COGS all 36 cogs together go from state to state, and after 24, 60 or 20 steps they are back. So the small world is one single cogwheel with so many teeth, turning by one tooth a step. It is drawn beside the cogs, its hand at the state now.</p>
+        <p><b>The same cogs as a graph.</b> The row on COGS has three views. WHEELS is the one just told. GRAPH draws the 36 cogs as nodes and arrows, all of them. PLAIN is that graph in one colour, and there one step is a single rewriting step, so that you can follow how a cog reads its neighbours one after the other.</p>
         <p><b>4. The ladder.</b> In quantum mechanics, energy says how fast a thing goes round. A wheel with 24 teeth has 24 levels of energy, all the same distance apart: the ladder. This is exact, a second way to write down the same wheel.</p>
         <p><b>5. The quantum state.</b> A list with an arrow for every tooth. The length of an arrow times itself is the chance of that state, the bar inside the rim; a bar on the ladder is the share of that level. A step moves all arrows on by one tooth, just as Schrödinger's equation says. Tap the wheel for the next of four:</p>
         <ul class="steps">
@@ -7158,8 +7185,10 @@ to C:   0  1  0</pre>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M14 1H16V19H14ZM3 9H27V11H3Z" data-fill="star"/><path d="M9 4H21V6H9ZM9 14H21V16H9ZM9 6H11V14H9ZM19 6H21V14H19Z" data-fill="star"/></svg><span><b>A frame with four lines</b>: the cog you chose and the four neighbours that turn it.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="13" cy="11" r="6" fill="none" stroke-width="1" data-stroke="rock"/><path d="M12.5 11V5.5H13.5V11Z" data-fill="star"/><path d="M12 6H14V9H12ZM16 9H18V11H16Z" data-fill="born"/><path d="M12.5 4H13.5V2H15L13 0L11 2H12.5ZM22 13H23V10H24.5L22.5 8L20.5 10H22Z" data-fill="star"/></svg><span><b>The one wheel</b>: the whole small world, a tooth for every state it goes through; the hand is at the state now. An arrow outside a tooth and the bar inside, its chance, are the quantum state.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M6 3H24V4H6ZM6 7H24V8H6ZM6 15H24V16H6Z" data-fill="rock"/><path d="M6 10.5H24V12.5H6Z" data-fill="born"/></svg><span><b>The ladder</b>: the evenly spaced levels of energy that wheel has in the language of quantum mechanics; a bright bar is the share of a level in the quantum state.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="12" cy="13" r="3.4" data-fill="star"/><path d="M13.5 10.5L20 4L21.2 5.2L14.7 11.7Z" data-fill="cogRight"/><circle cx="21" cy="4.5" r="2.4" data-fill="cogRight"/></svg><span><b>GRAPH</b>: a hub with a <span data-ink="right">pink</span> arrow, its hand, to the tooth where the cog stands. A filled hub turns in the next step: both arrows of its links point at it. The <span data-ink="left">mint</span> arrow is the finger that will read the neighbours.</span></p>
+          <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M6 9.5H20V10.5H6Z" data-fill="star"/><path d="M19 7L24 10L19 13Z" data-fill="star"/><circle cx="6" cy="10" r="2" data-fill="star"/><circle cx="25" cy="10" r="2" data-fill="star"/></svg><span><b>PLAIN</b>: every node alike, every arrow alike. All that the rules see.</span></p>
         </div>
-        <p class="keys">Keys, on both: Space start/stop · . one step · , back · Backspace the start · + − speed · M menu · S look · N maps. On the map: ↑ ↓ the world before, the next · J the next map · → COGS. On COGS: ↑ ↓ the cog before, the next · J the next start · ← the map · → GRAPH RULES</p>
+        <p class="keys">Keys, on both: Space start/stop · . one step · , back · Backspace the start · + − speed · M menu · S look · N maps. On the map: ↑ ↓ the world before, the next · J the next map · → COGS. On COGS: ↑ ↓ the cog before, the next · J the next start · 0 the whole graph · ← the map · → GRAPH RULES</p>
       </div>
       </div>
     </section>
@@ -16666,6 +16695,274 @@ to C:   0  1  0</pre>
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
 </script>
+<script id="script-cogsgraph">
+// the graph of the cogs of 'T HOOFT, whole: what the views GRAPH and PLAIN of COGS draw (app-cogsgraph.js)
+//
+// The model is wolframs_game_of_life.model_cogs (its head says every part and why the rules work), the places are
+// those of its research page (drawing_cogs); tests/test_js_cogs_graph.py holds this file equal to both, arrow for
+// arrow. A cog is a hub, its teeth, a zero mark, a port for each neighbour, a home and the nodes of its links to the
+// right and down; under "energy" a tally of its own beside it. No rule makes or removes a node, so a node keeps
+// its number and its place for the whole run.
+//
+// `startArrows` writes the graph down from the positions, with every cog at rest and all links pointing at the
+// cogs that turn next. `create` hands it to the rewriting engine (rewrite.js) with the rules of GRAPH RULES, and
+// `step` plays one rewriting step: everything that fits at once. Cogs work beside each other and need not finish
+// together (under "energy" they do not), so `finished` counts the steps of the automaton that every cog has done.
+//
+// A module of plain numbers (no pages, no pictures): window.RetroLife.cogsGraph.
+"use strict";
+(function (root) {
+  root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
+  const rewrite = () => root.RetroLife.rewrite;
+
+  const FIRST_NODE = 1;
+  // the places: a cell is a square of PITCH, the cog in its middle
+  const PITCH = 10;
+  const WHEEL = 2.2, RIM = 3.5, MARK = 1.3, TALLY = PITCH / 2, TALLY_WHEEL = 1.75;
+  const FIRST_TOOTH = -63, HOME = 135, FIRST_TALLY = -135;
+  const SIDES = Object.freeze([[-1, 0], [1, 0], [0, -1], [0, 1]]);  // left, right, up, down
+  // the arrows of the rim that would run through the hub (port 0 to 1, port 2 to 3): the point they bend towards
+  const BENDS = /** @type {Readonly<Record<number, number[]>>} */ (Object.freeze({ 0: [0, 5.3], 2: [-5.3, 0] }));
+  const KEPT = 600;  // rewriting steps kept for the way back
+
+  // what an arrow is, by the parts it joins (model_cogs.kind_of)
+  /** @type {Readonly<Record<string, string>>} */
+  const KINDS = Object.freeze({
+    "tooth>tooth": "wheel", "hub>tooth": "hand", "mark>hub": "mark", "mark>tooth": "mark", "home>port": "rim", "port>home": "rim",
+    "port>port": "rim", "port>hub": "port", "hub>port": "finger", "hub>home": "finger", "home>hub": "home", "port>link": "link",
+    "link>port": "link", "tally>tally": "tally", "tally hub>tally": "tally hand", "tally>mark": "tally sign",
+    "tally>tally hub": "tally sign", "tally hub>hub": "tally hub",
+  });
+
+  /** @type {CogsGraphApi["layout"]} */
+  function layout(size, kind, teeth) {
+    if (kind !== "add" && kind !== "energy") throw new Error("cogsgraph: no graph for the rule " + kind);
+    const tally = kind === "energy" ? 8 * Math.floor(teeth / 2) + 1 : 0;
+    /** @type {[string, number][]} */
+    const parts = [["hub", 0]];
+    const add = (/** @type {string} */ part, /** @type {number} */ count) => {
+      for (let i = 0; i < count; i++) parts.push([part, i]);
+    };
+    add("tooth", teeth);
+    add("mark", 1);
+    add("port", 4);
+    add("home", 1);
+    add("link", 2);
+    if (tally) add("tally hub", 1);
+    add("tally", tally);
+    return { size, kind, teeth, tally, parts, perCell: parts.length, nodes: size * size * parts.length };
+  }
+
+  /** @type {CogsGraphApi["node"]} */
+  function node(at, cell, part, index = 0) {
+    const place = at.parts.findIndex(([name, i]) => name === part && i === index);
+    if (place < 0) throw new Error("cogsgraph: no part " + part + " " + index);
+    return FIRST_NODE + cell * at.perCell + place;
+  }
+  /** @type {CogsGraphApi["what"]} */
+  function what(at, one) {
+    const place = one - FIRST_NODE;
+    const [part, index] = at.parts[place % at.perCell];
+    return { cell: Math.floor(place / at.perCell), part, index };
+  }
+
+  /** @type {CogsGraphApi["kindOf"]} */
+  function kindOf(at, tail, head) {
+    if (tail === head) return "loop";
+    const kind = KINDS[what(at, tail).part + ">" + what(at, head).part];
+    if (!kind) throw new Error("cogsgraph: no arrow goes from " + tail + " to " + head);
+    return kind;
+  }
+
+  // The graph before step `t` of the positions `q`, row after row: [tail, head, tail, head, ...].
+  /** @type {CogsGraphApi["startArrows"]} */
+  function startArrows(q, at, t) {
+    const { size, teeth, tally } = at;
+    /** @type {number[]} */
+    const flat = [];
+    /** @param {number[]} ring every arrow from a node of the ring to the one before it */
+    const wheel = (ring) => ring.forEach((one, i) => flat.push(ring[(i + 1) % ring.length], one));
+    for (let cell = 0; cell < size * size; cell++) {
+      const row = Math.floor(cell / size), column = cell % size;
+      const of = (/** @type {string} */ part, index = 0) => node(at, cell, part, index);
+      const all = (/** @type {string} */ part, /** @type {number} */ count) => Array.from({ length: count }, (_, i) => of(part, i));
+      const hub = of("hub"), mark = of("mark"), home = of("home"), ports = all("port", 4), ring = all("tooth", teeth);
+      flat.push(hub, hub);
+      wheel(ring);
+      flat.push(hub, ring[q[cell]], mark, hub, mark, mark, mark, ring[0]);
+      const rim = [home, ...ports, home];
+      for (let i = 0; i < rim.length - 1; i++) flat.push(rim[i], rim[i + 1]);
+      for (const port of ports) flat.push(port, hub);
+      if (tally) {
+        const count = all("tally", tally), other = of("tally hub");
+        for (const tooth of count) flat.push(tooth, tooth);
+        wheel(count);
+        flat.push(count[0], mark);
+        for (const tooth of count.slice(1)) flat.push(tooth, other);
+        flat.push(other, hub, other, count[0]);
+      }
+      flat.push(home, hub);
+      // (a cell has the links to its right and down; both arrows of a link point at the cog whose turn it is)
+      const turns = (row + column) % 2 === t % 2;
+      const beyond = [row * size + ((column + 1) % size), ((row + 1) % size) * size + column];
+      beyond.forEach((other, k) => {
+        const middle = of("link", k), near = ports[2 * k + 1], far = node(at, other, "port", 2 * k);
+        flat.push(turns ? far : near, middle, middle, turns ? near : far);
+      });
+    }
+    return flat;
+  }
+
+  // The position of every cog and whether it is at work (its finger not at home), read off the arrows.
+  /** @type {CogsGraphApi["read"]} */
+  function read(flat, at) {
+    const cells = at.size * at.size;
+    /** @type {number[]} */
+    const hand = Array(cells).fill(-1), mark = Array(cells).fill(-1);
+    /** @type {boolean[]} */
+    const works = Array(cells).fill(true);
+    for (let k = 0; k < flat.length; k += 2) {
+      const from = what(at, flat[k]), to = what(at, flat[k + 1]);
+      if (to.part === "tooth" && from.part === "hub") hand[from.cell] = to.index;
+      else if (to.part === "tooth" && from.part === "mark") mark[from.cell] = to.index;
+      else if (from.part === "home" && to.part === "hub") works[from.cell] = false;
+    }
+    return { q: hand.map((tooth, cell) => (tooth - mark[cell] + at.teeth) % at.teeth), works };
+  }
+
+  // ---- places, in units of which a cell has PITCH across; the middle of the first cog is (0, 0)
+
+  /** @param {number} radius @param {number} degrees @returns {[number, number]} */
+  const round = (radius, degrees) => [radius * Math.cos((degrees * Math.PI) / 180), radius * Math.sin((degrees * Math.PI) / 180)];
+  // the zero mark: in the gap between two teeth that is furthest from the arrows to the hub
+  /** @param {number} teeth */
+  function markAt(teeth) {
+    let best = 0, most = -1;
+    for (let i = 0; i < teeth; i++) {
+      const gap = FIRST_TOOTH + (360 * (i + 0.5)) / teeth;
+      const past = ((gap % 45) + 45) % 45;
+      const free = Math.min(past, 45 - past);
+      if (free > most + 1e-9) [best, most] = [gap, free];
+    }
+    return round(MARK, best);
+  }
+  /** @type {CogsGraphApi["places"]} */
+  function places(at) {
+    const own = at.parts.map(([part, index]) => {
+      switch (part) {
+        case "tooth": return round(WHEEL, FIRST_TOOTH + (360 * index) / at.teeth);
+        case "mark": return markAt(at.teeth);
+        case "port": return [RIM * SIDES[index][0], RIM * SIDES[index][1]];
+        case "home": return round(RIM, HOME);
+        case "link": return index ? [0, PITCH / 2] : [PITCH / 2, 0];
+        case "tally hub": return [TALLY, TALLY];
+        case "tally": return round(TALLY_WHEEL, FIRST_TALLY + (360 * index) / at.tally).map((v) => TALLY + v);
+        default: return [0, 0];
+      }
+    });
+    /** @type {number[][]} */
+    const all = [];
+    for (let cell = 0; cell < at.size * at.size; cell++) {
+      const x = PITCH * (cell % at.size), y = PITCH * Math.floor(cell / at.size);
+      for (const [dx, dy] of own) all.push([x + dx, y + dy]);
+    }
+    return all;
+  }
+  /** @type {CogsGraphApi["placeOf"]} */
+  const placeOf = (all, one) => all[one - FIRST_NODE];
+
+  // The point an arrow bends towards (the middle point of a quadratic curve), or null for a straight one.
+  /** @type {CogsGraphApi["bend"]} */
+  function bend(at, tail, head) {
+    const a = what(at, tail), b = what(at, head);
+    if (a.part !== "port" || b.part !== "port" || a.cell !== b.cell || b.index !== a.index + 1 || !BENDS[a.index]) return null;
+    const [x, y] = BENDS[a.index];
+    return [PITCH * (a.cell % at.size) + x, PITCH * Math.floor(a.cell / at.size) + y];
+  }
+
+  // Which way a loop lies beside its node (radians, 0 to the right, y down): of a mark and a tooth of the tally
+  // outwards from its hub; of a hub in the widest gap between everything round it.
+  /** @type {CogsGraphApi["loopAngle"]} */
+  function loopAngle(at, one) {
+    const { part, index } = what(at, one);
+    if (part === "tally") return ((FIRST_TALLY + (360 * index) / at.tally) * Math.PI) / 180;
+    const [x, y] = markAt(at.teeth);
+    if (part !== "hub") return Math.atan2(y, x);
+    const round = [0, 90, 180, 270, HOME, ...(at.tally ? [45] : []), (Math.atan2(y, x) * 180) / Math.PI,
+      ...Array.from({ length: at.teeth }, (_, i) => FIRST_TOOTH + (360 * i) / at.teeth)].map((angle) => (angle + 360) % 360).sort((a, b) => a - b);
+    let widest = 0, middle = 0;
+    round.forEach((angle, i) => {
+      const gap = (i + 1 < round.length ? round[i + 1] : round[0] + 360) - angle;
+      if (gap > widest + 1e-9) [widest, middle] = [gap, angle + gap / 2];
+    });
+    return (middle * Math.PI) / 180;
+  }
+
+  // ---- the graph played by the engine
+
+  /** @type {CogsGraphApi["create"]} */
+  function create(run, rules) {
+    const at = layout(run.size, run.map.kind, run.map.teeth);
+    return {
+      layout: at,
+      graph: rewrite().createGraph(startArrows(run.q, at, run.t)),
+      rules: rules.map((rule) => rewrite().parseRule(rule.notation)),
+      names: rules.map((rule) => rule.name),
+      waits: Array.from(run.q, (_, cell) => (Math.floor(cell / run.size) + (cell % run.size) + run.t) % 2),
+      turns: Array.from(run.q, () => 0),
+      from: run.t,
+      steps: 0,
+      last: [],
+      kept: [],
+    };
+  }
+
+  // The step of the automaton that every cog has done its part of. A cog works every second step, so with k turns
+  // done it is ready for the 2k-th step after its first.
+  /** @type {CogsGraphApi["finished"]} */
+  const finished = (play) => play.from + Math.min(...play.turns.map((turns, cell) => 2 * turns + play.waits[cell]));
+
+  // One rewriting step: every change that fits, at once. Returns the limit of the engine that was run into, or
+  // null (then `play.last` says how often each rule changed something, by its name).
+  /** @type {CogsGraphApi["step"]} */
+  function step(play) {
+    rewrite().compact(play.graph);
+    const plan = rewrite().planStep(play.graph, play.rules);
+    if (plan.over) return plan.over;
+    play.kept.push({ arrows: rewrite().arrowsOf(play.graph), turns: play.turns.slice(), last: play.last });
+    if (play.kept.length > KEPT) play.kept.shift();
+    /** @type {Map<number, number>} */
+    const count = new Map();
+    for (const event of plan.events) {
+      const rule = play.rules[event.rule];
+      count.set(event.rule, (count.get(event.rule) || 0) + 1);
+      if (play.names[event.rule] === "end") play.turns[what(play.layout, event.nodes[rule.names.indexOf("x")]).cell]++;
+      rewrite().applyEvent(play.graph, play.rules, event);
+    }
+    play.last = [...count].sort((a, b) => a[0] - b[0]).map(([rule, times]) => ({ name: play.names[rule], times }));
+    play.steps++;
+    return null;
+  }
+
+  // One rewriting step back, to the graph kept before it; false where none is kept.
+  /** @type {CogsGraphApi["back"]} */
+  function back(play) {
+    const before = play.kept.pop();
+    if (!before) return false;
+    play.graph = rewrite().createGraph(before.arrows);
+    play.turns = before.turns;
+    play.last = before.last;
+    play.steps--;
+    return true;
+  }
+
+  /** @type {CogsGraphApi["arrows"]} */
+  const arrows = (play) => rewrite().arrowsOf(play.graph);
+
+  root.RetroLife.cogsGraph = Object.freeze({ PITCH, layout, node, what, kindOf, startArrows, read, places, placeOf, bend, loopAngle, create, finished, step, back, arrows });
+})(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
+
+</script>
 <script id="script-insight">
 // INSIGHT, the third screen of the mode WOLFRAM: what its pages compute. retro_game/insight.py is the
 // reference (its head says what each part is, its functions say how), tests/test_js_insight.py holds the two
@@ -25255,9 +25552,16 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "insight-pages-group", title: "", controls: [{ id: "insight-pages", worlds: ["wolfram"] }] },
     ] },
     // COGS, the second screen of 'T HOOFT: the start of its small world, the quantum state on its one wheel
+    // (its views, the wheels or the graph of its cogs; WINDOW with the graph, the quantum state with the wheels)
     { id: "cogs-part", tab: "organisms", place: "lead", screens: ["organism"], groups: [
+      { id: "cogs-show", title: "VIEW", controls: [{ id: "cogs-modes", worlds: ["hooft"] }] },
+      { id: "cogs-window", title: "WINDOW", controls: [
+        { id: "cogs-zoom-out", worlds: ["hooft"], needs: "cogsGraph" },
+        { id: "cogs-zoom-in", worlds: ["hooft"], needs: "cogsGraph" },
+        { id: "cogs-zoom-fit", worlds: ["hooft"], needs: "cogsGraph" },
+      ] },
       { id: "cogs-starts", title: "START", controls: [{ id: "hooft-start-list", worlds: ["hooft"] }] },
-      { id: "cogs-states", title: "QUANTUM STATE", controls: [{ id: "hooft-state-list", worlds: ["hooft"] }] },
+      { id: "cogs-states", title: "QUANTUM STATE", controls: [{ id: "hooft-state-list", worlds: ["hooft"], needs: "cogsWheels" }] },
     ] },
     // on every screen, not on a big map
     { id: "world-part", tab: "world", place: "world", groups: [
@@ -25451,7 +25755,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // The situation as the table reads it, from the one the page gives. Unknown values throw. A big
   // map is a map.
-  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean; graph: boolean; universeCausal: boolean; universeState: boolean; universeHorizon: boolean; universeSlices: boolean; wavesBright: boolean }} */
+  /** @param {MenuSituation} s @returns {{ screen: MenuScreen; world: MenuWorld; mode: MenuMode; fullscreen: boolean; narrow: boolean; level: number; pixels: boolean; rings: boolean; oneRow: boolean; causal: boolean; graph: boolean; universeCausal: boolean; universeState: boolean; universeHorizon: boolean; universeSlices: boolean; wavesBright: boolean; cogsGraph: boolean; cogsWheels: boolean }} */
   const menuSeen = (s) => {
     const screen = /** @type {MenuScreen} */ (menuKnown("screen", MENU_SCREENS, s.screen));
     const world = /** @type {MenuWorld} */ (menuKnown("world", MENU_WORLDS, s.world));
@@ -25462,7 +25766,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (TWO RINGS: `rings` the shape shown is two rings, `oneRow` it is not)
     const rings = s.rings === true;
     // (CAUSAL on 1D AUTOMATA's GRAPH: its lamp SLICES)
-    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true, graph: s.cells !== true, universeCausal: s.universeCausal === true, universeState: s.universeCausal !== true, universeHorizon: s.universeHorizon === true, universeSlices: s.universeSlices === true, wavesBright: s.wavesBright === true };
+    const seen = { screen: mode === "big" ? /** @type {MenuScreen} */ ("map") : screen, world, mode, fullscreen: s.fullscreen, narrow: s.narrow === true, level, pixels: s.pixels !== false, rings, oneRow: !rings, causal: s.causal === true, graph: s.cells !== true, universeCausal: s.universeCausal === true, universeState: s.universeCausal !== true, universeHorizon: s.universeHorizon === true, universeSlices: s.universeSlices === true, wavesBright: s.wavesBright === true, cogsGraph: s.cogsGraph === true, cogsWheels: s.cogsGraph !== true };
     // the mode WOLFRAM has the map, GRAPH RULES and INSIGHT only (universeViews); a menu of another
     // screen in it is a mistake of the caller
     if (seen.world === "wolfram" && !logic.UNIVERSE_SCREENS.includes(seen.screen)) throw new Error("no screen " + seen.screen + " in the mode WOLFRAM");
@@ -28115,9 +28419,83 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const hooftLoopWords = (step, loop) => "In the next step the " + (step % 2 ? "other half" : "first half") + " turns, the wheels with the bright rim. After " + loop +
     " steps the small world is back, so it is one single wheel with " + loop + " teeth, now at tooth " + hooftTooth(step, loop) + ".";
 
+  // ---- the views of COGS: the wheels, and the graph of the same cogs, GRAPH (in colour) and PLAIN (one ink);
+  // cogsgraph.js has the graph and its places, app-cogsgraph.js draws it
+
+  /** @type {Logic["COGS_VIEWS"]} */
+  const COGS_VIEWS = Object.freeze(["wheels", "graph", "plain"]);
+  /** @type {Logic["cogsLabel"]} */
+  function cogsLabel(view) {
+    if (view === "wheels") return "COGS: a small world of 6 by 6 cogwheels, those that turn in the next step with a bright rim, the chosen one framed with lines to its four neighbours; beside it the whole small world as one wheel, and its ladder of energy levels. Tap a cog to choose it.";
+    return "COGS: the whole graph of the 6 by 6 cogs, every node and every arrow" + (view === "graph" ? ", the hands in colour. Tap a cog to choose it." : ", all in one ink. One step is one rewriting step.");
+  }
+  // The colour of an arrow in GRAPH (a key of the look), as GRAPH RULES has them: a cog's hand, its finger at home, the
+  // hand of its tally; the links in the ink, the rest of the cog grey.
+  /** @type {Readonly<Record<string, string>>} */
+  const COGS_ARROWS = Object.freeze({ hand: "young", finger: "old", home: "old", "tally hand": "born", link: "star" });
+  /** @type {Logic["COGS_ARROW_LOOKS"]} */
+  const COGS_ARROW_LOOKS = Object.freeze(["rock", "star", "old", "born", "young"]);  // (in the order they are drawn)
+  /** @type {Logic["cogsArrowLook"]} */
+  const cogsArrowLook = (kind) => COGS_ARROWS[kind] || "rock";
+  // The ink of such a key in a look: its own colour, and where a look has no colours the finger grey, as the words
+  // call it (hooftInks), so that it is told from the hand.
+  /** @type {Logic["cogsInk"]} */
+  const cogsInk = (theme, look) => (look === "old" ? hooftInks(theme).left : /** @type {string} */ (theme[/** @type {"star"} */ (look)]));
+  // A node in GRAPH, its fill and its ring (keys of the look, "space" the ground). `on`: a hub whose turn is next, the
+  // tooth at the hand; the others are hollow. The node of a link and the ports are dots.
+  /** @type {Logic["cogsNodeLook"]} */
+  function cogsNodeLook(part, on) {
+    if (part === "hub") return { fill: on ? "star" : "space", ring: "star" };
+    if (part === "tooth") return { fill: on ? "young" : "space", ring: on ? "young" : "rock" };
+    if (part === "tally") return { fill: on ? "born" : "space", ring: on ? "born" : "rock" };
+    if (part === "link") return { fill: "star", ring: "" };
+    return { fill: part === "home" ? "old" : "rock", ring: "" };
+  }
+  // How large a node is, in the size all have in PLAIN.
+  /** @type {Logic["cogsNodeSize"]} */
+  const cogsNodeSize = (part, plain) => plain ? 1 : part === "hub" ? 2 : part === "tooth" ? 1.4 : part === "link" ? 0.8 : 1;
+  // The marks of the graph in pixels, at `scale` pixels a unit of the places: a share of a cog far out, and no larger
+  // than a few pixels close up, so that zoomed in the nodes move apart.
+  /** @type {Logic["cogsGraphMarks"]} */
+  function cogsGraphMarks(scale) {
+    const mark = (/** @type {number} */ share, /** @type {number} */ least, /** @type {number} */ most) => Math.max(least, Math.min(most, share * scale));
+    return { node: mark(0.24, 1, 6), line: mark(0.07, 0.5, 1.6), head: mark(0.6, 2.2, 10), loop: mark(0.36, 1.4, 9), lane: mark(0.16, 0.8, 5) };
+  }
+  // The part of the plane the picture shows fitted: every node and a margin (an arrow over the edge reaches a little out).
+  const COGS_MARGIN = 1.6;
+  /** @type {Logic["cogsGraphBox"]} */
+  function cogsGraphBox(places) {
+    const xs = places.map(([x]) => x), ys = places.map(([, y]) => y);
+    // (at the left and at the top the links over the edge come in, half a cell from the hub, as they leave at the right)
+    const x = Math.min(...xs, -5) - COGS_MARGIN, y = Math.min(...ys, -5) - COGS_MARGIN;
+    return { x, y, width: Math.max(...xs) + COGS_MARGIN - x, height: Math.max(...ys) + COGS_MARGIN - y };
+  }
+  // The hand zooms from the fitted picture to one cog and its neighbours.
+  /** @type {Logic["cogsGraphLimits"]} */
+  const cogsGraphLimits = (fit, width, height) => ({ min: fit, max: Math.max(4 * fit, 36), width, height });
+  // Half the side of the frame round the chosen cog, inside the nodes of its links.
+  const COGS_FRAME = 4.2;
+  // The cog a point of the plane is at (its cell of `pitch`), or null beside the sheet.
+  /** @type {Logic["cogsGraphCellAt"]} */
+  const cogsGraphCellAt = (x, y, pitch, size) => hooftCellAt(x + pitch / 2, y + pitch / 2, pitch, size);
+  // The words beside the graph (colours in {} named by the look, logic.inked): GRAPH: what its marks say; PLAIN: what a
+  // step is and what the last one did.
+  /** @type {Logic["cogsGraphWords"]} */
+  function cogsGraphWords({ plain, kind, nodes, arrows, step, last, first }) {
+    const size = whole(nodes) + " nodes, " + whole(arrows) + " arrows";
+    if (!plain) {
+      return "The whole graph of the cogs: " + size + ". A filled hub turns in the next step, both arrows of its links point at it. The thick {right} arrow out of a hub is the hand, at the tooth where the cog stands. The thick {left} one into it is the finger, at home while the cog waits."
+        + (kind === "energy" ? " The {on} one beside it is the hand of the tally, which counts the energy." : "");
+    }
+    const did = last.map((one) => one.name + (one.times > 1 ? " × " + one.times : "")).join(", ");
+    return "The same graph, nothing but nodes and arrows: " + size + ". One step here is one rewriting step: every rule of these cogs at work wherever it fits. "
+      + (first || !did ? (step ? "All cogs stand as after step " + step + "." : "All cogs stand as at the start.") : "Just now: " + did + ". " + (step === 0 ? "No step" : "Step " + step) + " is done by all cogs.");
+  }
+
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     hooftCellPixels, hooftInks, INK_WORDS, inked, hooftCellAt, hooftCardWords, hooftReadWords, hooftTurnWords, hooftCellWords, hooftRulesKey, hooftNot,
     HOOFT_HEADS, HOOFT_SMALL_STARTS, hooftTooth, hooftStateWords, hooftCogsTap, hooftRoom, hooftLayout, hooftCogAt, hooftWheel, hooftTitles, hooftCogsWords, hooftLoopWords,
+    COGS_VIEWS, cogsLabel, COGS_ARROW_LOOKS, cogsArrowLook, cogsInk, cogsNodeLook, cogsNodeSize, cogsGraphMarks, cogsGraphBox, cogsGraphLimits, COGS_FRAME, cogsGraphCellAt, cogsGraphWords,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -30800,6 +31178,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     "organism line causal": { title: "Causal", text: "Every change of the graph is a node at its cell and generation, with an arrow to each change that used it. A tap on one shows what it came from and what came of it." },
     "organism waves": { title: "Tokens", text: "A small world of its own, 4 x 4 cells, not a piece of the map: the wave rule with no arithmetic. A number is so many plus or minus tokens, and tables of three tokens do the sum: copy, flip, cancel, merge, leftover, spread, cancel, move. STEP shows the next small step of the framed cell; a tap chooses a cell." },
     "organism hooft": { title: "Cogs", text: "A small world of its own, 6 x 6 cogs, not a piece of the map. Beside it the same world as one single wheel, with as many teeth as it has steps until it repeats. Bars in the wheel are the chance of each state, bars on the ladder the share of each energy. A tap on the wheel chooses another quantum state, on the ladder a level; the cogs turn the same." },
+    "organism hooft graph": { title: "Graph", text: "The 36 cogs of the small world as their graph, every node and every arrow. A cog is a hub with its teeth round it, a port towards each neighbour and links from port to port. A link points at the cog whose turn it is. One step is one step of the cogs. Drag to move it, the wheel or two fingers zoom, a tap frames a cog." },
+    "organism hooft plain": { title: "Plain graph", text: "The same graph as nothing but nodes and arrows, changed by rewriting rules like those on GRAPH RULES, the next screen. Each press is one rewriting step; a step of the cogs takes several. No node is made, removed or moved: only arrows change." },
     rules: { title: "Graph rules", text: "The rules that change the graph of the screen to the left. A tap on a small picture shows that rule; start shows them at work on an example." },
     "rules hooft": { title: "Graph rules", text: "The cogs of the map as a graph of nodes and arrows, and the rules that turn them. A tap on a small picture shows that rule; start shows one cog take its turn, step by step." },
     "rules wolfram": { title: "Graph rules", text: "The rule of this universe: the relations it looks for, and what it puts in their place. Under it the first steps of the run, a picture at a press. INSIGHT, the next screen to the right, shows what such rules have to do with physics." },
@@ -30808,7 +31188,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   function infoAbout(world, view, mode) {
     const words = view === "map" ? INFO_WORLDS[world]
       : view === "rules" ? INFO_SCREENS["rules " + world] || INFO_SCREENS.rules
-        : view === "organism" ? INFO_SCREENS["organism " + world + (world === "life" || world === "line" ? " " + mode : "")] ||
+        : view === "organism" ? INFO_SCREENS["organism " + world + (world === "life" || world === "line" || (world === "hooft" && mode !== "normal") ? " " + mode : "")] ||
           INFO_SCREENS["organism blocks" + (mode === "plain" ? " plain" : "")]
           : null;  // (the surfaces: the words of the surface shown, app-screens.js)
     if (view !== "donut" && !words) throw new Error("infoAbout: no words for " + world + ", " + view + ", " + mode);
@@ -40537,7 +40917,7 @@ window.RetroLife.app.info = function (ctx) {
   const split = () => document.body.dataset.split === "1";
   const world = () => ctx.hooftOn() ? "hooft" : ctx.wavesOn() ? "waves" : ctx.quantumOn() ? "quantum" : ctx.gravityOn() ? "gravity" : ctx.universeOn() ? "wolfram" : state.world.rule;
   // the view of the third screen (CAUSAL is a switch of its own beside the mode)
-  const mode = () => (ctx.lineCausalOn() ? "causal" : state.world.rule === "line" && state.mode !== "plain" ? "normal" : state.mode);
+  const mode = () => (ctx.hooftOn() ? (ctx.cogsGraphOn() ? ctx.cogsShows() : "normal") : ctx.lineCausalOn() ? "causal" : state.world.rule === "line" && state.mode !== "plain" ? "normal" : state.mode);
   const where = () => (state.big ? "big" : world() + "|" + state.view);
   const shown = (/** @type {string} */ id) => $(id).getClientRects().length > 0;
   const boxOf = (/** @type {string} */ id) => $(id).getBoundingClientRect();
@@ -41143,6 +41523,7 @@ window.RetroLife.app.organism = function (ctx) {
   // 0: as the organism needs it; otherwise the step nearest to `across`
   /** @type {OrganismPart["setAcross"]} */
   function setAcross(across) {
+    if (ctx.cogsOn()) return ctx.fitCogsGraph();  // (key 0 on COGS of 'T HOOFT: its graph fitted)
     if (ctx.plainOn() && !across) return ctx.fitPlain();  // (FIT, key 0, on PLAIN: the picture as it opened)
     if (ctx.blocksOn() && !across) return ctx.fitBlocks();  // (FIT on GRAPH under Bounce Gas II)
     if (ctx.cubeOn()) return ctx.fitCube();  // (FIT on GRAPH under Bounce Gas 3D: its window and view as it opens)
@@ -41341,6 +41722,22 @@ window.RetroLife.app.organism = function (ctx) {
   const COLUMN_GAP = 12;
   // the view of 1D AUTOMATA's GRAPH shown (CAUSAL is a switch of its own beside the mode), for INFO
   const graphView = () => (ctx.lineCausalOn() ? "causal" : state.mode === "plain" ? "plain" : "normal");
+  // COGS of 'T HOOFT and GRAPH of 1D AUTOMATA not split (the group of time on their views, in the map's place
+  // at the bottom left): the row of views beside the group where it fits before the stage's right edge, else
+  // above it (logic.lineGraphWays); the same on every view, so nothing moves when one is pressed
+  /** @param {HTMLElement} ways */
+  function waysAtTime(ways) {
+    const body = document.body.dataset;
+    const cogs = body.cogs === "1";
+    if (!(body.linegraph === "1" || cogs) || body.time !== "1" || body.split === "1" || !shown("time")) return { left: "", bottom: "" };
+    const stage = $("stage").getBoundingClientRect();
+    const time = $("time").getBoundingClientRect();
+    // (COGS on a phone held sideways: always above, so that the picture beside them keeps its width)
+    const right = cogs && stage.width >= stage.height * 1.5 ? 0 : stage.width;
+    const at = logic.lineGraphWays({ left: time.left - stage.left, top: time.top - stage.top, right: time.right - stage.left, bottom: time.bottom - stage.top },
+      { width: ways.getBoundingClientRect().width }, right, stage.height, COLUMN_GAP - 4);
+    return { left: Math.round(at.left) + "px", bottom: Math.round(at.bottom) + "px" };
+  }
   function showControls() {
     const body = document.body.dataset;
     const off = body.off === "1";
@@ -41358,19 +41755,7 @@ window.RetroLife.app.organism = function (ctx) {
       top = Math.round(Math.max(...above) + COLUMN_GAP - stage.top) + "px";
     }
     if (ways.style.top !== top) ways.style.top = top;
-    // GRAPH of 1D AUTOMATA not split (the group of time on its three views, in the map's place at the
-    // bottom left): the row of views beside the group where it fits before the stage's right edge, else
-    // above it (logic.lineGraphWays); the same on every view, so nothing moves when one is pressed
-    let left = "", bottom = "";
-    if (third && body.linegraph === "1" && body.time === "1" && body.split !== "1" && shown("time")) {
-      const stage = $("stage").getBoundingClientRect();
-      const time = $("time").getBoundingClientRect();
-      const right = stage.width;
-      const at = logic.lineGraphWays({ left: time.left - stage.left, top: time.top - stage.top, right: time.right - stage.left, bottom: time.bottom - stage.top },
-        { width: ways.getBoundingClientRect().width }, right, stage.height, COLUMN_GAP - 4);
-      left = Math.round(at.left) + "px";
-      bottom = Math.round(at.bottom) + "px";
-    }
+    const { left, bottom } = third ? waysAtTime(ways) : { left: "", bottom: "" };
     if (ways.style.left !== left) ways.style.left = left;
     if (ways.style.bottom !== bottom) ways.style.bottom = bottom;
   }
@@ -52792,6 +53177,9 @@ window.RetroLife.app.hooft = function (ctx) {
 // The words lie in plain text (#hooft-words): on a desktop all of them in the column, elsewhere the line of
 // the step, and a tap on a cog says the rest in the hint. A wheel jumps to its next position, nothing slides.
 //
+// Its row of views, WHEELS, GRAPH and PLAIN: the wheels are drawn here, the graph of the same cogs, at the same step of
+// the same run, by app-cogsgraph.js into the same canvas.
+//
 // A section of the page (see app.js): window.RetroLife.app.hooftCogs(ctx) makes its functions and returns
 // the ones other sections call; `init` binds its events once all sections exist.
 "use strict";
@@ -52817,22 +53205,23 @@ window.RetroLife.app.hooftCogs = function (ctx) {
 
   /** @type {HooftCogsPart["cogsStep"]} */
   function cogsStep() {
-    engine.step(run);
+    if (ctx.cogsPlainOn()) ctx.cogsPlainStep(run); else engine.step(run);  // (PLAIN: one rewriting step)
     state.dirty = true;
   }
   /** @type {HooftCogsPart["cogsBack"]} */
   function cogsBack() {
-    if (!engine.back(run)) return false;
+    if (!(ctx.cogsPlainOn() ? ctx.cogsPlainBack(run) : engine.back(run))) return false;
     requestDraw();
     return true;
   }
   /** @type {HooftCogsPart["cogsReset"]} */
   function cogsReset() {
     engine.reset(run);
+    ctx.forgetCogsPlain();
     requestDraw();
   }
   /** @type {HooftCogsPart["cogsTime"]} */
-  const cogsTime = () => (cogsOn() ? { step: run.t, canGoBack: engine.canGoBack(run) } : null);
+  const cogsTime = () => (cogsOn() ? { step: run.t, canGoBack: ctx.cogsPlainOn() ? ctx.cogsPlainCanGoBack(run) : engine.canGoBack(run) } : null);
 
   function showRow() {
     for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("cogs-part").querySelectorAll("[data-hooft-start], [data-hooft-state]"))) {
@@ -53020,9 +53409,33 @@ window.RetroLife.app.hooftCogs = function (ctx) {
     ctx.tokensPen.letters(c, text, Math.round(x - ctx.tokensPen.lettersWide(text, s) / 2), Math.round(y + down - 3.5 * s), s, theme.star, Boolean(theme.plain));
   }
 
+  // The wheels: the small world, the one wheel, the ladder, where there is room for them.
+  /** @param {CanvasRenderingContext2D} c @param {{ left: number, top: number, bottom: number }} room @param {number} ratio @param {Theme} theme */
+  function drawWheels(c, room, ratio, theme) {
+    const loop = loopOf();
+    const margin = Math.round(12 * ratio);
+    const top = Math.round(room.top * ratio) + margin;
+    const left = Math.round(room.left * ratio) + margin;
+    const layout = logic.hooftLayout(canvas.width - left - margin, Math.round((room.bottom - room.top) * ratio) - 2 * margin, run.size);
+    if (layout) {
+      const titles = logic.hooftTitles(loop, layout.short);
+      for (const part of /** @type {("world" | "wheel" | "ladder")[]} */ (["world", "wheel", "ladder"])) {
+        const at = layout.titles[part];
+        ctx.tokensPen.letters(c, titles[part], left + at.x, top + at.y, layout.s, theme.star, Boolean(theme.plain));
+      }
+      drawWorld(c, layout, left, top, theme);
+      const arrows = engine.quantumState(quantum, loop, level, run.t);
+      drawWheel(c, layout, left, top, theme, arrows);
+      drawLadder(c, layout, left, top, theme, engine.shares(arrows), ratio);
+    }
+    drawn = { layout, ratio, left, top, read: logic.hooftStateWords(quantum, loop, level, engine.LEVELS_APART) };
+    return drawn.read;
+  }
+
   /** @type {HooftCogsPart["drawCogs"]} */
   function drawCogs() {
     const begin = performance.now();
+    ctx.showPlaces();  // (the row of views and the group of time in their places before the room is measured)
     const theme = renderer.theme();
     const ratio = window.devicePixelRatio || 1;
     const box = canvas.getBoundingClientRect();
@@ -53041,33 +53454,23 @@ window.RetroLife.app.hooftCogs = function (ctx) {
     setPixels("hud-alive", "LOOP " + loop);
     $("hud-generation").title = "Steps played since the start of the small world";
     $("hud-alive").title = "After so many steps the small world is as it began";
-    const read = logic.hooftCogsWords(chosenCell(), run.map.kind, run.map.teeth, logic.hooftStateWords(quantum, loop, level, engine.LEVELS_APART));
-    ctx.infoLive(logic.hooftLoopWords(run.t, loop) + "\n" + read);
+    const room = logic.hooftRoom(box, ["hud", "time", "organism-ways"].map((id) => $(id).getBoundingClientRect()));
+    const graph = ctx.cogsGraphOn();
+    const says = graph
+      ? logic.inked(ctx.drawCogsGraph(c, run, chosen, { left: room.left + 6, top: room.top + 6, right: box.width - 6, bottom: room.bottom - 6 }, ratio), state.theme)
+      : drawWheels(c, room, ratio, theme);
+    // (PLAIN tells no cog from another: no words of the framed one)
+    const read = ctx.cogsPlainOn() ? says : logic.hooftCogsWords(chosenCell(), run.map.kind, run.map.teeth, says);
+    ctx.infoLive((graph ? "" : logic.hooftLoopWords(run.t, loop) + "\n") + read);
     if ($("hooft-words").textContent !== read) $("hooft-words").textContent = read;
-    ctx.placeColumnWords("hooft-cogs-read", ["hud"], split);
-    const room = logic.hooftRoom(box, ["hud", "time"].map((id) => $(id).getBoundingClientRect()));
-    const margin = Math.round(12 * ratio);
-    const top = Math.round(room.top * ratio) + margin;
-    const left = Math.round(room.left * ratio) + margin;
-    const layout = logic.hooftLayout(width - left - margin, Math.round((room.bottom - room.top) * ratio) - 2 * margin, run.size);
-    if (layout) {
-      const titles = logic.hooftTitles(loop, layout.short);
-      for (const part of /** @type {("world" | "wheel" | "ladder")[]} */ (["world", "wheel", "ladder"])) {
-        const at = layout.titles[part];
-        ctx.tokensPen.letters(c, titles[part], left + at.x, top + at.y, layout.s, theme.star, Boolean(theme.plain));
-      }
-      drawWorld(c, layout, left, top, theme);
-      const arrows = engine.quantumState(quantum, loop, level, run.t);
-      drawWheel(c, layout, left, top, theme, arrows);
-      drawLadder(c, layout, left, top, theme, engine.shares(arrows), ratio);
-    }
+    ctx.placeColumnWords("hooft-cogs-read", ["hud", "organism-ways"], split);
+    if (drawn) drawn.read = read;
     document.body.dataset.generation = String(run.t);
-    drawn = { layout, ratio, left, top, read };
     return performance.now() - begin;
   }
 
   /** @type {HooftCogsPart["cogsView"]} */
-  const cogsView = () => (drawn ? { ...drawn, key: run.map.key, step: run.t, loop: run.map.loop, quantum, level, tooth: logic.hooftTooth(run.t, loopOf()), chosen, cell: chosenCell(), cells: Array.from(run.q) } : null);
+  const cogsView = () => (drawn || ctx.cogsGraphOn() ? { ...drawn, key: run.map.key, step: run.t, loop: run.map.loop, quantum, level, tooth: logic.hooftTooth(run.t, loopOf()), chosen, cell: chosenCell(), cells: Array.from(run.q), graph: ctx.cogsGraphView() } : null);
 
   return {
     cogsOn,
@@ -53094,6 +53497,11 @@ window.RetroLife.app.hooftCogs = function (ctx) {
         if (button) setCogsState(/** @type {string} */ (button.dataset.hooftState));
       });
       ctx.hooftTaps(canvas, cogsOn, (x, y) => {
+        if (ctx.cogsGraphOn()) {
+          const cog = ctx.cogsGraphCell(x, y);
+          if (cog) chooseCog(cog.row, cog.column);
+          return;
+        }
         if (!drawn || !drawn.layout) return;
         const at = logic.hooftCogsTap(x * drawn.ratio - drawn.left, y * drawn.ratio - drawn.top, drawn.layout, run.size, loopOf());
         if (!at) return;
@@ -53101,6 +53509,362 @@ window.RetroLife.app.hooftCogs = function (ctx) {
         else if ("level" in at) chooseLevel(at.level);
         else setCogsState(logic.nextInRound(engine.QUANTUM_STATES, quantum));
       });
+    },
+  };
+};
+
+</script>
+<script id="script-app-cogsgraph">
+// the views GRAPH and PLAIN of COGS, the second screen of 'T HOOFT: the graph of the small world's cogs, whole,
+// every node and every arrow (cogsgraph.js), at the same places in both views, drawn into the canvas of the wheels
+//
+// GRAPH draws the graph as it stands before the next step of the automaton, every cog at rest: the hands and the
+// fingers in colour, the hub of a cog that turns next filled, the framed cog framed. One step is one step of the
+// automaton, as on the wheels.
+// PLAIN is nothing but the graph: every node a circle, every arrow a line with a head, one ink. It is handed to the
+// rewriting engine once, and one step is one rewriting step by the rules of these cogs (as GRAPH RULES shows
+// them for the map). The run of COGS follows:
+// it takes a step when every cog has done its part of it (tests/test_js_cogs_graph.py holds the two equal). Back
+// takes kept rewriting steps, then whole steps of the automaton.
+//
+// Nothing moves by itself and no node ever changes its place. The picture opens fitted; the wheel, two fingers and
+// WINDOW in the menu zoom it, a drag moves it, FIT (key 0) fits it again. A tap on a cog chooses it.
+//
+// A section of the page (see app.js): window.RetroLife.app.cogsGraph(ctx) makes its functions and returns
+// the ones other sections call; `init` binds its events once all sections exist.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.cogsGraph = function (ctx) {
+  const { $, TAP, data, hint, logic, renderer, requestDraw } = ctx;
+  const engine = window.RetroLife.hooft;
+  const graph = window.RetroLife.cogsGraph;
+  const canvas = /** @type {HTMLCanvasElement} */ ($("hooft-cogs"));
+  const ZOOM_STEP = 1.5;  // minus and plus of the menu zoom by this (as app-plain.js)
+
+  let shows = logic.COGS_VIEWS[0];
+  /** @type {{ run: HooftRun, play: CogsPlay } | null} the graph the engine plays (PLAIN) */
+  let playing = null;
+  /** @type {{ key: string, layout: CogsLayout, places: number[][], box: { x: number, y: number, width: number, height: number } } | null} */
+  let laid = null;
+  /** @type {{ key: string, camera: Camera } | null} the camera where the hand left it; null: fitted */
+  let held = null;
+  /** @type {CogsHand | null} the room, the limits and the camera of the last picture */
+  let hand = null;
+  /** @type {CogsGraphDrawn | null} */
+  let drawn = null;
+
+  /** @type {CogsGraphPart["cogsShows"]} */
+  const cogsShows = () => shows;
+  /** @type {CogsGraphPart["cogsGraphOn"]} */
+  const cogsGraphOn = () => ctx.cogsOn() && shows !== "wheels";
+  /** @type {CogsGraphPart["cogsPlainOn"]} */
+  const cogsPlainOn = () => ctx.cogsOn() && shows === "plain";
+
+  /** @type {CogsGraphPart["setCogsShows"]} */
+  function setCogsShows(key) {
+    if (!logic.COGS_VIEWS.includes(key)) return;
+    if (key !== shows) ctx.pause();
+    shows = key;
+    document.body.dataset.cogsShows = key;
+    canvas.setAttribute("aria-label", logic.cogsLabel(key));
+    for (const button of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll("button[data-cogs-shows]"))) {
+      button.setAttribute("aria-pressed", String(button.dataset.cogsShows === key));
+    }
+    ctx.showMenu();  // (WINDOW and QUANTUM STATE: each with its views)
+    requestDraw();
+  }
+
+  // ---- the graph played by the engine
+
+  // the play of the run where it stands: made anew where the run went on without it (on the other views)
+  /** @param {HooftRun} run */
+  function playOf(run) {
+    if (!playing || playing.run !== run || graph.finished(playing.play) !== run.t) {
+      playing = { run, play: graph.create(run, data.graphRules.models[logic.hooftRulesKey(run.map.kind, run.map.teeth)].rules) };
+    }
+    return playing.play;
+  }
+  /** @type {CogsGraphPart["cogsPlainStep"]} */
+  function cogsPlainStep(run) {
+    const play = playOf(run);
+    const over = graph.step(play);
+    if (over || !play.last.length) {
+      ctx.pause();
+      hint(logic.plainStopWords(over, over ? play.names[over.rule] : ""), 6400);
+      return;
+    }
+    while (run.t < graph.finished(play)) engine.step(run);
+  }
+  /** @type {CogsGraphPart["cogsPlainBack"]} */
+  function cogsPlainBack(run) {
+    const play = playOf(run);
+    if (!graph.back(play)) return engine.back(run);  // (nothing kept: the step of the automaton before)
+    while (run.t > graph.finished(play)) engine.back(run);
+    return true;
+  }
+  /** @type {CogsGraphPart["cogsPlainCanGoBack"]} */
+  const cogsPlainCanGoBack = (run) => playOf(run).kept.length > 0 || engine.canGoBack(run);
+  /** @type {CogsGraphPart["forgetCogsPlain"]} */
+  function forgetCogsPlain() {
+    playing = null;
+  }
+
+  // ---- places and the hand
+
+  /** @param {HooftRun} run */
+  function laidOut(run) {
+    const { kind, teeth } = run.map;
+    const key = [run.size, kind, teeth].join("|");
+    if (laid && laid.key === key) return laid;
+    const layout = graph.layout(run.size, kind, teeth);
+    const places = graph.places(layout);
+    laid = { key, layout, places, box: logic.cogsGraphBox(places) };
+    return laid;
+  }
+  /** @param {Camera} camera */
+  function hold(camera) {
+    if (!hand) return;
+    held = { key: hand.key, camera };
+    requestDraw();
+  }
+  /** @type {CogsGraphPart["fitCogsGraph"]} */
+  function fitCogsGraph() {
+    held = null;
+    requestDraw();
+  }
+  /** @type {CogsGraphPart["zoomCogsGraph"]} */
+  function zoomCogsGraph(by) {
+    if (hand && cogsGraphOn()) hold(logic.zoomedCamera(hand.camera, hand.view, hand.view.width / 2, hand.view.height / 2, ZOOM_STEP ** by, hand.limits));
+  }
+  /** @type {CogsGraphPart["cogsGraphCell"]} */
+  function cogsGraphCell(x, y) {
+    if (!hand || !laid || x < hand.room.left || x > hand.room.right || y < hand.room.top || y > hand.room.bottom) return null;
+    return logic.cogsGraphCellAt((x - hand.frame.x) / hand.frame.scale, (y - hand.frame.y) / hand.frame.scale, graph.PITCH, laid.layout.size);
+  }
+
+  // ---- the picture
+
+  // the pieces of an arrow in pixels: from, the point it bends towards (or null), to, whether its head is drawn.
+  // An arrow over the edge of the sheet is drawn on both sides, its head where it comes in (as app-plain.js)
+  /** @param {CogsLayout} layout @param {number[][]} places @param {number} a @param {number} b @param {(from: number[], to: number[], bend: number[] | null, headed: boolean) => void} each */
+  function piecesOf(layout, places, a, b, each) {
+    const from = graph.placeOf(places, a), to = graph.placeOf(places, b);
+    const side = layout.size * graph.PITCH;
+    const pieces = logic.seamPieces(from, to, [side, side]);
+    if (!pieces) return each(from, to, graph.bend(layout, a, b), true);
+    each(pieces[0][0], pieces[0][1], null, false);
+    each(pieces[1][0], pieces[1][1], null, true);
+  }
+
+  // One look of arrows: their lines in one path, their heads in another.
+  /** @param {CanvasRenderingContext2D} c @param {Path2D[]} paths @param {string} ink @param {number} width */
+  function paint(c, [lines, heads], ink, width) {
+    c.strokeStyle = c.fillStyle = ink;
+    c.lineWidth = width;
+    c.stroke(lines);
+    c.fill(heads);
+  }
+  /** @param {Path2D} heads @param {number} x @param {number} y @param {number} dx @param {number} dy @param {number} long */
+  function headAt(heads, x, y, dx, dy, long) {
+    const reach = Math.hypot(dx, dy) || 1;
+    const ux = dx / reach, uy = dy / reach;
+    heads.moveTo(x, y);
+    heads.lineTo(x - ux * long - uy * long * 0.42, y - uy * long + ux * long * 0.42);
+    heads.lineTo(x - ux * long + uy * long * 0.42, y - uy * long - ux * long * 0.42);
+    heads.closePath();
+  }
+
+  // Every arrow of the graph, a path for each look (PLAIN: one look); returns how many were drawn.
+  /** @param {CanvasRenderingContext2D} c @param {ArrayLike<number>} flat @param {CogsPicture} p */
+  function drawArrows(c, flat, p) {
+    const { layout, places, px, marks, plain, theme } = p;
+    /** @type {Map<string, Path2D[]>} */
+    const paths = new Map();
+    const both = new Set();  // (two arrows between the same two nodes, one each way: a little apart)
+    for (let k = 0; k < flat.length; k += 2) both.add(flat[k] + ">" + flat[k + 1]);
+    const radius = (/** @type {number} */ one) => marks.node * logic.cogsNodeSize(graph.what(layout, one).part, plain);
+    let count = 0;
+    for (let k = 0; k < flat.length; k += 2) {
+      const a = flat[k], b = flat[k + 1];
+      const kind = graph.kindOf(layout, a, b);
+      const look = plain ? "" : logic.cogsArrowLook(kind);
+      let path = paths.get(look);
+      if (!path) paths.set(look, (path = [new Path2D(), new Path2D()]));
+      const [lines, heads] = path;
+      count++;
+      if (a === b) {
+        const [x, y] = px(graph.placeOf(places, a));
+        const angle = graph.loopAngle(layout, a), r = marks.loop, out = radius(a) + r;
+        const cx = x + Math.cos(angle) * out, cy = y + Math.sin(angle) * out;
+        const from = angle + Math.PI + 0.75, to = angle + Math.PI - 0.75;
+        lines.moveTo(cx + r * Math.cos(from), cy + r * Math.sin(from));
+        lines.arc(cx, cy, r, from, to);
+        headAt(heads, cx + r * Math.cos(to), cy + r * Math.sin(to), -Math.sin(to), Math.cos(to), Math.min(marks.head, r * 1.1));
+        continue;
+      }
+      const lane = both.has(b + ">" + a) ? marks.lane : 0;
+      piecesOf(layout, places, a, b, (from, to, bend, headed) => {
+        const [sx, sy] = px(from), [tx, ty] = px(to);
+        const length = Math.hypot(tx - sx, ty - sy) || 1;
+        const [mx, my] = bend ? px(bend) : [(sx + tx) / 2 - ((ty - sy) / length) * 2 * lane, (sy + ty) / 2 + ((tx - sx) / length) * 2 * lane];
+        const reach = Math.hypot(tx - mx, ty - my) || 1;
+        const dx = (tx - mx) / reach, dy = (ty - my) / reach;
+        const ex = tx - dx * radius(b), ey = ty - dy * radius(b);
+        lines.moveTo(sx, sy);
+        lines.quadraticCurveTo(mx, my, ex, ey);
+        if (headed) headAt(heads, ex, ey, dx, dy, Math.min(marks.head, length * (kind === "tally sign" ? 0.2 : 0.4)));  // (many into one hub)
+      });
+    }
+    // (the structure first, what tells the state over it)
+    for (const look of ["", ...logic.COGS_ARROW_LOOKS]) {
+      const path = paths.get(look);
+      if (path) paint(c, path, logic.cogsInk(theme, look || "star"), marks.line * (look && look !== "rock" ? 1.8 : 1));
+    }
+    return count;
+  }
+
+  // Every node: in PLAIN a filled circle, all alike; in GRAPH by its part, filled where it tells the state.
+  /** @param {CanvasRenderingContext2D} c @param {HooftRun} run @param {CogsPicture} p */
+  function drawNodes(c, run, p) {
+    const { layout, places, px, marks, plain, theme } = p;
+    c.lineWidth = marks.line * 1.4;
+    for (let k = 0; k < layout.nodes; k++) {
+      const { cell, part, index } = graph.what(layout, k + 1);
+      const [x, y] = px(places[k]);
+      const turns = (Math.floor(cell / run.size) + (cell % run.size)) % 2 === run.t % 2;
+      const look = plain ? { fill: "star", ring: "" } : logic.cogsNodeLook(part, part === "hub" ? turns : part === "tooth" ? index === run.q[cell] : index === 0);
+      c.beginPath();
+      c.arc(x, y, marks.node * logic.cogsNodeSize(part, plain), 0, 2 * Math.PI);
+      c.fillStyle = logic.cogsInk(theme, look.fill);
+      c.fill();
+      if (!look.ring) continue;
+      c.strokeStyle = logic.cogsInk(theme, look.ring);
+      c.stroke();
+    }
+    return layout.nodes;
+  }
+
+  /** @type {CogsGraphPart["drawCogsGraph"]} */
+  function drawCogsGraph(c, run, chosen, room, ratio) {
+    const theme = renderer.theme();
+    const plain = shows === "plain";
+    const { key, layout, places, box } = laidOut(run);
+    const view = { width: room.right - room.left, height: room.bottom - room.top };
+    const fit = Math.min(view.width / box.width, view.height / box.height);
+    const limits = logic.cogsGraphLimits(fit, box.width, box.height);
+    const fitted = logic.plainFitted(fit, box.width, box.height);
+    const moved = held !== null && held.key === key;
+    const camera = moved ? logic.clampedCamera(/** @type {{ camera: Camera }} */ (held).camera, limits) : fitted;
+    const frame = logic.plainFrame(camera, box, room);
+    hand = { key, room, view, limits, camera, frame };
+    const flat = plain ? graph.arrows(playOf(run)) : graph.startArrows(run.q, layout, run.t);
+    const marks = logic.cogsGraphMarks(frame.scale);
+    const px = (/** @type {number[]} */ at) => [frame.x + at[0] * frame.scale, frame.y + at[1] * frame.scale];
+    const picture = { layout, places, px, marks, plain, theme };
+    c.save();
+    c.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // (zoomed or moved, the picture keeps to its room: the card and the buttons stay on the plain ground)
+    c.beginPath();
+    c.rect(room.left, room.top, view.width, view.height);
+    c.clip();
+    c.lineCap = "round";
+    const arrows = drawArrows(c, flat, picture);
+    const nodes = drawNodes(c, run, picture);
+    if (!plain) {
+      const reach = logic.COGS_FRAME, [x, y] = px([chosen.column * graph.PITCH - reach, chosen.row * graph.PITCH - reach]);
+      c.strokeStyle = theme.star;
+      c.lineWidth = marks.line * 1.8;
+      c.strokeRect(x, y, 2 * reach * frame.scale, 2 * reach * frame.scale);
+    }
+    c.restore();
+    showZoom(moved);
+    const play = plain ? playOf(run) : null;
+    drawn = { nodes, arrows, scale: frame.scale, frame, room, moved, key, steps: play ? play.steps : 0, last: play ? play.last : [] };
+    return logic.cogsGraphWords({ plain, kind: run.map.kind, nodes, arrows, step: run.t, last: play ? play.last : [], first: play !== null && play.kept.length === 0 });
+  }
+
+  // minus, plus and FIT of the menu, greyed out at the ends
+  /** @param {boolean} moved */
+  function showZoom(moved) {
+    if (!hand) return;
+    $("cogs-zoom-in").disabled = hand.camera.scale >= hand.limits.max;
+    $("cogs-zoom-out").disabled = hand.camera.scale <= hand.limits.min;
+    $("cogs-zoom-fit").disabled = !moved;
+  }
+
+  /** @type {CogsGraphPart["cogsGraphView"]} */
+  const cogsGraphView = () => (cogsGraphOn() && drawn ? { shows, ...drawn, flat: playing && shows === "plain" ? Array.from(graph.arrows(playing.play)) : null } : { shows });
+
+  return {
+    cogsShows,
+    cogsGraphOn,
+    cogsPlainOn,
+    setCogsShows,
+    cogsPlainStep,
+    cogsPlainBack,
+    cogsPlainCanGoBack,
+    forgetCogsPlain,
+    fitCogsGraph,
+    zoomCogsGraph,
+    cogsGraphCell,
+    drawCogsGraph,
+    cogsGraphView,
+    init() {
+      document.body.dataset.cogsShows = shows;
+      for (const id of ["cogs-views", "cogs-modes"]) {
+        $(id).addEventListener("click", (event) => {
+          const button = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (event.target).closest("[data-cogs-shows]"));
+          if (button) setCogsShows(/** @type {string} */ (button.dataset.cogsShows));
+        });
+      }
+      $("cogs-zoom-in").addEventListener("click", () => zoomCogsGraph(1));
+      $("cogs-zoom-out").addEventListener("click", () => zoomCogsGraph(-1));
+      $("cogs-zoom-fit").addEventListener("click", fitCogsGraph);
+
+      // the hand: a drag moves the picture, two fingers and the wheel zoom it (a tap: app-hooftcogs.js)
+      /** @type {Map<number, { x: number, y: number }>} */
+      const fingers = new Map();
+      /** @type {{ x: number, y: number, moved: boolean } | null} */
+      let press = null;
+      /** @type {{ from: Camera, grip: Grip } | null} */
+      let pinch = null;
+      const inRoom = (/** @type {{ x: number, y: number }} */ at) => {
+        const box = canvas.getBoundingClientRect(), room = /** @type {CogsHand} */ (hand).room;
+        return { x: at.x - box.left - room.left, y: at.y - box.top - room.top };
+      };
+      const gripNow = () => {
+        const [a, b] = [...fingers.values()].map(inRoom);
+        return { middle: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)) };
+      };
+      canvas.addEventListener("pointerdown", (event) => {
+        if (!cogsGraphOn() || !hand) return;
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        press = fingers.size === 1 ? { x: event.clientX, y: event.clientY, moved: false } : null;
+        pinch = fingers.size === 2 ? { from: hand.camera, grip: gripNow() } : null;
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        const before = fingers.get(event.pointerId);
+        if (!before || !hand || !cogsGraphOn()) return;
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinch) return hold(logic.pinchedCamera(pinch.from, pinch.grip, gripNow(), hand.view, hand.limits));
+        if (!press) return;
+        if (Math.hypot(event.clientX - press.x, event.clientY - press.y) >= TAP) press.moved = true;
+        if (press.moved) hold(logic.pannedCamera(hand.camera, event.clientX - before.x, event.clientY - before.y, hand.limits));
+      });
+      for (const type of /** @type {("pointerup" | "pointercancel")[]} */ (["pointerup", "pointercancel"])) {
+        // (a finger left over moves nothing until it is lifted)
+        canvas.addEventListener(type, (event) => {
+          fingers.delete(event.pointerId);
+          press = pinch = null;
+        });
+      }
+      canvas.addEventListener("wheel", (event) => {
+        if (!cogsGraphOn() || !hand) return;
+        event.preventDefault();
+        const at = inRoom({ x: event.clientX, y: event.clientY });
+        hold(logic.zoomedCamera(hand.camera, hand.view, at.x, at.y, logic.wheelFactor(event.deltaY, event.deltaMode, event.ctrlKey), hand.limits));
+      }, { passive: false });
     },
   };
 };
@@ -60213,6 +60977,8 @@ window.RetroLife.app.sheets = function (ctx) {
     // (SLICES, in LAYERED of a universe with a step of more than one change)
     universeSlices: ctx.universeOn() && ctx.universeCausalOn() && ctx.universeSlicesShown(),
     // (WAVES: the row WAVE | BRIGHTNESS on a map with sources, which adds up a brightness)
+    // (COGS: WINDOW with the graph of its cogs, the quantum state with the wheels)
+    cogsGraph: ctx.cogsGraphOn(),
     wavesBright: ctx.wavesOn() && Boolean(data.wavesMaps.find((entry) => entry.key === state.waves?.key)?.bright),
   });
 
@@ -61216,7 +61982,7 @@ window.RetroLife.app.probe = function (ctx) {
         insightView: ctx.insightView, openInsight: ctx.openInsight, chooseInsight: ctx.chooseInsight, tapInsight: ctx.tapInsight,
         openInsightWalk: ctx.openInsightWalk, stepInsightWalk: ctx.stepInsightWalk, answerInsight: ctx.answerInsight,
         hooftView: ctx.hooftView, cogsView: ctx.cogsView, enterHooft: ctx.enterHooft, leaveHooft: ctx.leaveHooft, hooftOn: ctx.hooftOn, hooftTime: ctx.hooftTime,
-        chooseHooft: ctx.chooseHooft, hooftRead: ctx.hooftRead, setCogsStart: ctx.setCogsStart, setCogsState: ctx.setCogsState, chooseLevel: ctx.chooseLevel, chooseCog: ctx.chooseCog,
+        chooseHooft: ctx.chooseHooft, hooftRead: ctx.hooftRead, setCogsStart: ctx.setCogsStart, setCogsState: ctx.setCogsState, chooseLevel: ctx.chooseLevel, chooseCog: ctx.chooseCog, setCogsShows: ctx.setCogsShows, zoomCogsGraph: ctx.zoomCogsGraph,
         // the world WAVES: what it drew last, in and out, its run, what it draws, a tap, back
         wavesView: ctx.wavesView, wavesHowView: ctx.wavesHowView, enterWaves: ctx.enterWaves, leaveWaves: ctx.leaveWaves, wavesOn: ctx.wavesOn, wavesTime: ctx.wavesTime,
         setWavesShown: ctx.setWavesShown, chooseWaves: ctx.chooseWaves, wavesRead: ctx.wavesRead, wavesBack: ctx.wavesBack, wavesStep: ctx.wavesStep, wavesZoom: ctx.wavesZoom,
@@ -61643,7 +62409,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "info", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineRun", "lineGraph", "lineCausal", "lineCausalDraw", "lineSurface", "ruleKey", "universe", "gravity", "quantum", "waves", "waveTokens", "waveHow", "hooft", "hooftCogs", "insightDraw", "insight", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "info", "bigmode", "camera", "organism", "book", "worlds", "rings", "blockgraph", "cube", "line", "lineRun", "lineGraph", "lineCausal", "lineCausalDraw", "lineSurface", "ruleKey", "universe", "gravity", "quantum", "waves", "waveTokens", "waveHow", "hooft", "hooftCogs", "cogsGraph", "insightDraw", "insight", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
     "screens", "wires", "stamps", "touch", "sheets", "buttons", "browser", "probe",
   ];
   const binders = [];
