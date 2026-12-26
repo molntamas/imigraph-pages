@@ -752,7 +752,7 @@ body[data-cogs="1"]:is([data-cogs-shows="graph"], [data-cogs-shows="plain"]) #ho
 /* the world 'T HOOFT (app-hooft.js): its sheet of cogs on the map (#hooft, a square of whole pixels a cell), its line
    under the card; COGS, its second screen (app-hooftcogs.js; data-cogs): the wheels (#hooft-cogs) and their words */
 #hooft, #hooft-cogs, #pull-cells { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; outline-offset: -4px; }
-/* the world PARTICLE WAVES (app-pull.js): its bricks on the map (#pull), drawn as those of WAVES (app-bricks.js) */
+/* the world WAVE LUMPS (app-pull.js): its bricks on the map (#pull), drawn as those of WAVES (app-bricks.js) */
 #pull { position: absolute; inset: 0; width: 100%; height: 100%; display: none; touch-action: none; outline-offset: -4px; }
 #hooft-cogs-read, #pull-cells-read { position: absolute; left: 12px; top: 118px; display: none; margin: 0; pointer-events: none; max-width: min(420px, calc(100% - 24px)); box-sizing: border-box;
   padding: 3px 10px; background: var(--surface); border: var(--px) solid var(--ink); color: var(--ink); font-size: 14px; line-height: 1.35; white-space: pre-wrap; }
@@ -1051,7 +1051,7 @@ body[data-view="organism"]:not([data-split="1"]) #hud-small { color: var(--space
 body[data-view="map"] .hud-title { max-width: calc(100vw - 154px); }  /* (INFO at the top right)*/
 @media (max-width: 389px) { body[data-view="map"] .hud-title .px { height: 18px; } body[data-view="donut"][data-view] .hud-title .px { height: 14px; } }
 @media (max-width: 349px) { body[data-view="map"] .hud-title .px { height: 14px; } }
-/* (PARTICLE WAVES, one letter longer than BOUNCE GAS 3D, a step smaller sooner) */
+/* (WAVE LUMPS, one letter longer than BOUNCE GAS 3D, a step smaller sooner) */
 @media (max-width: 419px) { body[data-world-rule="pull"][data-view="map"] .hud-title .px { height: 18px; } body[data-theme="kuroi"][data-world-rule="pull"][data-view="map"] .hud-title .plain { font-size: 17px; } }
 @media (max-width: 379px) { body[data-world-rule="pull"][data-view="map"] .hud-title .px { height: 14px; } }
 /* On the third screen the picture keeps clear of this card, and a picture must not move
@@ -1889,12 +1889,12 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <!-- the world 'T HOOFT (app-hooft.js): its sheet of cogs on the map, a square a cell; the rule, the teeth and when
          the start comes again, plain text -->
     <canvas id="hooft" aria-label="'T HOOFT: a sheet of cogwheels, one a cell, one colour turned to the right of its rest, another to the left. Tap a cell to read how it turns next."></canvas>
-    <!-- the world PARTICLE WAVES (app-pull.js): its cells on the map as bricks, by the way each arrow points, by
+    <!-- the world WAVE LUMPS (app-pull.js): its cells on the map as bricks, by the way each arrow points, by
          what each gives to the pull, and the pull in steps of colour or as lines -->
-    <canvas id="pull" aria-label="PARTICLE WAVES: one wave on the triangle grid, held together in round lumps by the pull it makes. The colour of a cell is the way its arrow points, stronger the longer the arrow; the menu has other pictures. Tap a cell to read it."></canvas>
+    <canvas id="pull" aria-label="WAVE LUMPS: one wave on the triangle grid, held together in round lumps by the pull it makes. The colour of a cell is the way its arrow points, stronger the longer the arrow; the menu has other pictures. Tap a cell to read it."></canvas>
     <!-- CELLS, its second screen (app-pullcells.js): a piece of the map cell by cell, or One lump twice; its words, in the desktop's
          column -->
-    <canvas id="pull-cells" aria-label="CELLS: the automaton of PARTICLE WAVES cell by cell"></canvas>
+    <canvas id="pull-cells" aria-label="CELLS: the automaton of WAVE LUMPS cell by cell"></canvas>
     <div id="pull-cells-read" title="The framed cell in numbers, or what the two pictures show" aria-live="off"><p id="pull-cells-words"></p></div>
     <!-- COGS, its second screen (app-hooftcogs.js): the small world as wheels, the same as one wheel, the ladder;
          the words, on a desktop in the column (placeColumnWords, app-wavetokens.js) -->
@@ -2020,7 +2020,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           </div>
         </div>
       </div>
-      <!-- CELLS of PARTICLE WAVES: the cells with their arrows, the same as a graph, one lump with and without its pull
+      <!-- CELLS of WAVE LUMPS: the cells with their arrows, the same as a graph, one lump with and without its pull
            (app-pullcells.js); and one step taken apart (#pull-how) -->
       <div id="pull-views" class="row" role="group" aria-label="What CELLS shows">
         <button type="button" data-pull-cells="arrows" aria-pressed="true" title="A piece of the map cell by cell: the arrow of every cell, and on its disc how strong the pull is there" data-px="ARROWS"></button>
@@ -2353,7 +2353,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <p class="note" data-rule-only="quantum" hidden>The maps of Quantum: one electron on a line between hard walls 40 nm apart, its wave a packet or standing waves. Each opens at step 0 and plays. Under CRANK-NICOLSON (World, STEP RULE) the total chance stays 100 %; under EULER it grows until the wave breaks up. Each line says what the map does, every claim measured.</p>
     <p class="note" data-rule-only="waves" hidden>The maps of WAVES: 128 x 148 cells moved by the wave rule, and one of 4 x 4 to compare with GRAPH. Each opens at step 0 and plays; one with an open edge stops at a stated step.</p>
     <p class="note" data-rule-only="hooft" hidden>The maps of 'T HOOFT: sheets of cogwheels. Each opens at step 0 and plays, and each can be run back exactly. They show three of the automata in his book, each under a heading.</p>
-    <p class="note" data-rule-only="pull" hidden>The maps of PARTICLE WAVES. The lumps were worked out beforehand and are loaded: the maps show what they do, not how they come about. The world is small and wraps round, so a lump also feels its own copies, and what a map shows is true for that map only. Each opens at step 0 and plays, and its rule also runs back exactly; all but One lump stop at a stated step and say why.</p>
+    <p class="note" data-rule-only="pull" hidden>The maps of WAVE LUMPS. The lumps were worked out beforehand and are loaded: the maps show what they do, not how they come about. The world is small and wraps round, so a lump also feels its own copies, and what a map shows is true for that map only. Each opens at step 0 and plays, and its rule also runs back exactly; all but One lump stop at a stated step and say why.</p>
     <div id="map-list" class="rows"></div>
     <div id="big-maps">
       <h3 data-px="BIG MAPS"></h3>
@@ -2367,7 +2367,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     </div>
   </aside>
 
-  <!-- HOW IT WORKS of PARTICLE WAVES (app-pullhow.js): one step of the rule at one cell in its five parts -->
+  <!-- HOW IT WORKS of WAVE LUMPS (app-pullhow.js): one step of the rule at one cell in its five parts -->
   <aside id="pull-how" class="sheet" hidden role="dialog" aria-label="How it works: one step of one cell in its five parts">
     <header><h2><span data-px="HOW IT WORKS"></span></h2><button type="button" class="close" aria-label="Close" data-icon="close"></button></header>
     <p id="pull-how-idea">Each cell holds an arrow, the arrow it had a step before, and the pull. In one step every cell does these five things, all at once:</p>
@@ -6116,9 +6116,27 @@ to C:   0  1  0</pre>
           <p><b>In this game</b>: WAVES, a rule in whole numbers that also runs back exactly and shows two slits; Quantum, one particle by Schrödinger's equation itself; Critters and Bounce Gas II, two more automata that lose nothing.</p>
         </div>
       </article>
-      <article class="worlds-page" data-world="pull" data-title="What you see" data-screen="map">
+      <article class="worlds-page" data-world="pull" data-title="The big picture" data-screen="map">
         <div class="book-page">
-          <div class="group" data-px="PARTICLE WAVES"></div>
+          <div class="group" data-px="WAVE LUMPS"></div>
+          <div class="title" data-px="THE BIG PICTURE"></div>
+          <p><b>The limits first.</b> This is <b>not how physics explains an electron or a stone</b>. It shows one thing that a wave can do, by a rule that we put in.</p>
+          <p><b>What is a lump?</b> A wave alone spreads out, thinner and thinner, until nothing is left that one could call a thing. The map <b>The same wave without the pull</b> shows it. A <b>lump</b> is a wave that <b>holds itself together</b>, here by a pull that it makes itself. It stays in one piece, it can be pushed, and it can meet another.</p>
+          <p><b>What is it good for?</b> To see what it takes for a wave to behave like a thing, and what happens when two such things meet: here they pile up, go round each other, or melt into one. <a href="https://en.wikipedia.org/wiki/Soliton" target="_blank" rel="noopener noreferrer">Waves that hold together</a> are real: a hump of water that runs on along a canal, a flash of light in a glass fibre, a cloud of very cold atoms. What holds them together is another thing each time, and not the pull of this rule.</p>
+          <p><b>What is it not good for?</b> Explaining real matter. The wave of an electron does spread out; what is always whole is the electron that one <b>finds</b>. The world <b>Quantum</b> shows that. And a stone holds together because its many particles attract each other, not because of one wave.</p>
+          <p><b>How it hangs together with the other waves.</b> It is one rule with one thing more each time:</p>
+          <ol>
+            <li><b>The wave rule</b>, as in the world <b>WAVES</b>: long waves all run at one top speed, and none can rest.</li>
+            <li><b>A mass.</b> A cell keeps a part for itself. Now its arrow turns even where nothing moves, and a wave can be slow or stand still.</li>
+            <li><b>Slower turning in some places.</b> Where the arrows turn more slowly, a wave is drawn there: it falls.</li>
+            <li><b>The wave makes those places itself.</b> That is the pull, and it is what makes lumps.</li>
+          </ol>
+          <p>So the mass and the slower turning are both in this world. The way to real particles leaves it after the third step: there the wave is left free to spread, and says only where the particle may be found.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="pull" data-title="What you see">
+        <div class="book-page">
+          <div class="group" data-px="WAVE LUMPS"></div>
           <div class="title" data-px="WHAT YOU SEE"></div>
           <p><b>The limits first.</b> The lumps do not come into being on these maps: they were worked out beforehand and are loaded. They are thick places of <b>one wave</b>, a little like particles, but not particles. The world is small, 128 x 148 cells, and wraps round, so a lump also feels its own copies over the edge. What a map shows is true for that map.</p>
           <p><b>Now what there is to see.</b> Every cell holds a small <b>arrow</b> that turns round and round. The map opens with <b>DIRECTIONS</b>: the colour is the way the arrow points, <span data-ink="wayRight">pink</span> right, <span data-ink="wayUp">yellow</span> up, <span data-ink="wayLeft">mint</span> left, <span data-ink="wayDown">blue</span> down, and the stronger the colour, the longer the arrow. The turn that all arrows share is taken out, as if you turned with them; else the picture would flicker. Stripes of colour in a lump mean that it moves.</p>
@@ -6204,7 +6222,7 @@ to C:   0  1  0</pre>
       </article>
       <article class="worlds-page" data-world="pull" data-title="How one step works" data-screen="organism">
         <div class="book-page">
-          <div class="group" data-px="PARTICLE WAVES"></div>
+          <div class="group" data-px="WAVE LUMPS"></div>
           <div class="title" data-px="ONE STEP, FIVE PARTS"></div>
           <p>A cell has six neighbours and holds three things, all in whole numbers: its <b>arrow</b> (two numbers: how far right, how far up), the <b>arrow of the step before</b>, and the <b>pull</b>, now and a step before. The screen <b>CELLS</b> writes these numbers into the cells (NUMBERS). In a step every cell does the same five things, all at once. <b>The example</b> is the cell in the very middle of One lump, in the first step.</p>
           <ol class="worlds-steps">
@@ -6281,7 +6299,7 @@ to C:   0  1  0</pre>
       </article>
       <article class="worlds-page" data-world="pull" data-title="Put in by hand, and what it is not">
         <div class="book-page">
-          <div class="group" data-px="PARTICLE WAVES"></div>
+          <div class="group" data-px="WAVE LUMPS"></div>
           <div class="title" data-px="PUT IN BY HAND"></div>
           <p>Much here is <b>put in by hand</b>. We chose:</p>
           <ul class="facts words">
@@ -7044,7 +7062,7 @@ to C:   0  1  0</pre>
       </div>
     </section>
 
-    <!-- CELLS, the second screen of PARTICLE WAVES (app-pullcells.js): its views -->
+    <!-- CELLS, the second screen of WAVE LUMPS (app-pullcells.js): its views -->
     <section id="pull-cells-part">
       <h3 data-px="CELLS"></h3>
       <div id="pull-cells-show" class="menu-group">
@@ -7083,8 +7101,8 @@ to C:   0  1  0</pre>
           <button type="button" data-rule="waves" aria-pressed="false" title="WAVES: water on the triangle grid moved by a rule of whole numbers: a drop, two sources, one slit, two slits, a mirror, a box" data-px="WAVES"></button>
           <!-- and the fourth world of level 5: 'T HOOFT, a sheet of cogwheels (app-hooft.js) -->
           <button type="button" data-rule="hooft" aria-pressed="false" title="'T HOOFT: Gerard 't Hooft's cellular automaton, a sheet of cogwheels that turn each other and can always be turned back" data-px="'T HOOFT"></button>
-          <!-- and the fifth world of level 5: PARTICLE WAVES, a wave held together by the pull it makes (app-pull.js) -->
-          <button type="button" data-rule="pull" aria-pressed="false" title="PARTICLE WAVES: one wave that makes a pull and is held together by it, in round lumps; two of them go round each other" data-px="PARTICLE WAVES"></button>
+          <!-- and the fifth world of level 5: WAVE LUMPS, a wave held together by the pull it makes (app-pull.js) -->
+          <button type="button" data-rule="pull" aria-pressed="false" title="WAVE LUMPS: one wave that makes a pull and is held together by it, in round lumps; two of them go round each other" data-px="WAVE LUMPS"></button>
         </div>
         <!-- one short note per world (the long texts are in the World Explanations)-->
         <p class="note world-says" data-rule-only="life"><b>Conway's Life</b>: a cell is born or dies by its eight neighbours. A switch to Bounce Gas II and back keeps the cells.</p>
@@ -7098,7 +7116,7 @@ to C:   0  1  0</pre>
         <p class="note world-says" data-rule-only="quantum" hidden><b>Quantum</b>: one electron on a line, its wave moved by Schroedinger's equation, drawn as columns of cells: where the wave is high, the electron is likely to be found. Tap a column to look for it there. Your world of cells waits untouched: a rule of cells brings it back. You can find a more detailed simulation game here: <a href="https://molntamas.github.io/imigraph-pages/pixel_quantum" target="_blank" rel="noopener noreferrer">Pixel Quantum</a>, with its learning page (in a tab of its own).</p>
         <p class="note world-says" data-rule-only="waves" hidden><b>WAVES</b>: water on the triangle grid moved by a wave rule of whole numbers. Every step each cell adds the six numbers that came in from its neighbours, takes a third of the sum (its height, the colour) and sends each neighbour that height less what came from it. WHAT THIS IS, further down, goes through it step by step. TOKENS, the screen to the right, plays the same rule as tokens on a small world of its own, not a piece of the map; GRAPH and PLAIN there play it as a graph on another, and GRAPH RULES, the last screen, shows the rules of that graph. Your world of cells waits untouched: a rule of cells brings it back. The rule on pages of its own: <a href="https://molntamas.github.io/imigraph-pages/waves_in_whole_numbers.html" target="_blank" rel="noopener noreferrer">Waves in whole numbers</a> and <a href="https://molntamas.github.io/imigraph-pages/waves_as_tokens.html" target="_blank" rel="noopener noreferrer">The wave rule as tokens</a> (each in a tab of its own).</p>
         <p class="note world-says" data-rule-only="hooft" hidden><b>'T HOOFT</b>: a sheet of cogwheels, after the physicist Gerard 't Hooft. The cells are laid out like a chessboard; in one step all the black squares turn, each by what its four neighbours say, in the next all the white ones. Every step can be undone exactly. COGS, the screen to the right, shows how it works on a small world of its own, and GRAPH RULES the same cogs as a graph. Your world of cells waits untouched: a rule of cells brings it back.</p>
-        <p class="note world-says" data-rule-only="pull" hidden><b>PARTICLE WAVES</b>: one wave that makes a pull, and the pull holds the wave together. So it stays in round lumps that stand still, meet or go round each other, a little like particles. They are not particles, only thick places of one wave, and they were worked out beforehand: the map does not make them. Every step is whole numbers and can be undone exactly. Your world of cells waits untouched: a rule of cells brings it back.</p>
+        <p class="note world-says" data-rule-only="pull" hidden><b>WAVE LUMPS</b>: a wave alone spreads out until nothing is left that one could call a thing. This one makes a pull, and the pull holds it together. So it stays in round lumps that stand still, meet or go round each other, a little like particles. They are not particles, only thick places of one wave, and they were worked out beforehand: the map does not make them. Every step is whole numbers and can be undone exactly. Your world of cells waits untouched: a rule of cells brings it back.</p>
       </div>
       <!-- 1D AUTOMATA on a phone held upright: the map's sentence, which left the phone's map ("The text
            belongs in the menu or so for the mobile view"), and SHOW ALL / NEWEST, whose button the
@@ -7204,7 +7222,7 @@ to C:   0  1  0</pre>
           <button type="button" data-waves-shown="bright" aria-pressed="false" title="Brightness: the squares of each cell's height added up over the map's stated swings: bright where waves add, the ground where they cancel" data-px="BRIGHTNESS"></button>
         </div>
       </div>
-      <!-- PARTICLE WAVES: what the map draws, the directions, the lumps, the pull or both (a choice of four: a row; app-pull.js) -->
+      <!-- WAVE LUMPS: what the map draws, the directions, the lumps, the pull or both (a choice of four: a row; app-pull.js) -->
       <div id="pull-ways" class="menu-group">
         <h4 data-px="WHAT IS SHOWN"></h4>
         <div id="pull-shown-list" class="row" role="group" aria-label="What the map draws">
@@ -7353,7 +7371,7 @@ to C:   0  1  0</pre>
           <button type="button" data-level="2" aria-pressed="false" title="Conway's Life on the surfaces in 3D too: the donut and the others" data-px="2 DONUT"></button>
           <button type="button" data-level="3" aria-pressed="false" title="The other worlds too: WIREWORLD, Critters, Bounce Gas II, Bounce Gas 3D, 1D automata and the Wolfram universes" data-px="3 WORLDS"></button>
           <button type="button" data-level="4" aria-pressed="false" title="The graphs too: GRAPH, PLAIN GRAPH, GRAPH RULES and the RPG" data-px="4 GRAPHS"></button>
-          <button type="button" data-level="5" aria-pressed="false" title="Everything of level 4, Gravity (bodies in space pulling each other by Newton's law), Quantum (one electron on a line), WAVES (waves on water from a rule of whole numbers), 'T HOOFT (a sheet of cogwheels that turn each other) and PARTICLE WAVES (a wave held together by the pull it makes)" data-px="5 PHYSICS"></button>
+          <button type="button" data-level="5" aria-pressed="false" title="Everything of level 4, Gravity (bodies in space pulling each other by Newton's law), Quantum (one electron on a line), WAVES (waves on water from a rule of whole numbers), 'T HOOFT (a sheet of cogwheels that turn each other) and WAVE LUMPS (a wave held together by the pull it makes)" data-px="5 PHYSICS"></button>
         </div>
         <p class="note" id="level-says"></p>
         <!-- (at level 4 only, logic.MENU) -->
@@ -7605,9 +7623,10 @@ to C:   0  1  0</pre>
         </div>
         <p class="keys">Keys, on both: Space start/stop · . one step · , back · Backspace the start · + − speed · M menu · S look · N maps. On the map: ↑ ↓ the world before, the next · J the next map · → COGS. On COGS: ↑ ↓ the cog before, the next · J the next start · 0 the whole graph · ← the map · → GRAPH RULES</p>
       </div>
-      <!-- the world PARTICLE WAVES (level 5): the limits first, then the step, why the lumps hold, what a map shows -->
+      <!-- the world WAVE LUMPS (level 5): the limits first, then the step, why the lumps hold, what a map shows -->
       <div id="pull-about" data-rule-only="pull" hidden>
-        <p><b>Map</b> under PARTICLE WAVES: one wave on a sheet of cells. The wave makes a <b>pull</b>, and the pull holds the wave together in round <b>lumps</b>.</p>
+        <p><b>Map</b> under WAVE LUMPS: one wave on a sheet of cells. The wave makes a <b>pull</b>, and the pull holds the wave together in round <b>lumps</b>.</p>
+        <p><b>What it is good for.</b> A wave alone spreads out until nothing is left that one could call a thing. A lump stays in one piece, can be pushed and can meet another, so one can see what it takes for a wave to behave like a thing. Waves that hold together are real, in water, in glass fibres, in very cold atoms. But an electron or a stone is not explained so. <b>The big picture</b>, in the World Explanations, says why, and how this world hangs together with the other waves.</p>
         <p><b>What it is not.</b> The lumps do not come into being here: they were worked out beforehand and are loaded when a map opens. They are not particles but thick places of one wave. It is not gravity either: lumps whose arrows turn opposite ways would push each other apart. How strong the pull is, how far it reaches and how fast it moves is put in by hand. And the world is small and wraps round, so a lump also feels its own copies over the edge; what a map shows is true for that map. A loud wave laid into the pull can make the rule run away; no map does that.</p>
         <p><b>One step</b>, the same in every cell. A cell holds an arrow, the arrow it had a step before, and the pull, all in whole numbers:</p>
         <ol class="steps">
@@ -7786,7 +7805,7 @@ to C:   0  1  0</pre>
         </div>
         <p class="keys">Keys: ↑ ↓ the page before, the next · J the next choice · H how it works · Space start/stop · . one step · , back · Backspace the start · + − speed · ← → screens · M menu</p>
       </div>
-      <!-- under PARTICLE WAVES it is CELLS, a piece of the map cell by cell (app-pullcells.js) -->
+      <!-- under WAVE LUMPS it is CELLS, a piece of the map cell by cell (app-pullcells.js) -->
       <div id="pull-cells-about" data-rule-only="pull" hidden>
         <p><b>Cells</b> <span lang="ja">(さいぼう)</span>: the automaton itself, a piece of the map up close. <b>A cell</b> has six neighbours and holds an arrow and a pull (and both as they were a step before). In a step every cell looks at its six neighbours and works out its new arrow and its new pull. The rule has nothing else: no lumps, no ways, nothing about meeting or going round.</p>
         <p><b>Its limits</b>: the lumps are not made here. They were worked out beforehand and set down at the start; the cells keep them together and move them on. They are thick places of one wave, not particles, and this small world wraps round, so a lump also feels its own copies.</p>
@@ -17845,7 +17864,7 @@ to C:   0  1  0</pre>
 
 </script>
 <script id="script-pull">
-// the world PARTICLE WAVES (level 5, PHYSICS; key "pull"): one wave on the triangle grid that makes a pull and is
+// the world WAVE LUMPS (level 5, PHYSICS; key "pull"): one wave on the triangle grid that makes a pull and is
 // turned by it; retro_game/pull.py is the reference (its head says the rule, its source and its limits),
 // tests/test_js_pull.py holds the two equal at every step
 //
@@ -25743,14 +25762,14 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // seconds a turn) (the map Sixteen cells of WAVES 2/s: its cells are
   // so large that at the speed of the other maps the whole screen would flash) ('T HOOFT 5/s: a
   // cell turns in every other step, at most 2.5 times a second, below the three flashes a second to stay under; its COGS 1/s) (INSIGHT, the third screen of the mode WOLFRAM: the
-  // steps of its pictures, 2/s, slow enough to follow; other than its universes, which play at 30/s) (PARTICLE WAVES 60/s: from one
+  // steps of its pictures, 2/s, slow enough to follow; other than its universes, which play at 30/s) (WAVE LUMPS 60/s: from one
   // step to the next its picture hardly changes, and two lumps need some 900 steps to go round once; its maps that are over after some hundred
   // steps 20/s: at 60 two lumps would have met after a second and a half; its second screen, CELLS, 2/s: there every arrow is seen to turn, a
   // quarter of a right angle or so a step; its COMPARE 10/s, whose pictures do not spin and need some 60 steps to say something)
   /** @type {Logic["SPEED_DEFAULTS"]} */
   const SPEED_DEFAULTS = { life: 2, bounce: 1, bounce3d: 1, critters: 1, line: 2, wolfram: 30, gravity: 30, quantum: 30, waves: 30, sixteen: 2, wireworld: 2, tokens: 2, beads: 2, hooft: 5, cogs: 1, insight: 2, pull: 60, pullslow: 20, pullcells: 2, pullpair: 10 };
   const wavesSpeed = (/** @type {boolean} */ tokens, /** @type {boolean} */ beads, /** @type {boolean} */ sixteen) => (beads ? "beads" : tokens ? "tokens" : sixteen ? "sixteen" : "waves");
-  // the world whose speed the group of time shows: PARTICLE WAVES (`pull`: the pace of what it shows, or null), INSIGHT of the mode WOLFRAM, COGS of 'T HOOFT, 'T HOOFT, TOKENS of WAVES (its own: a small step is not a step),
+  // the world whose speed the group of time shows: WAVE LUMPS (`pull`: the pace of what it shows, or null), INSIGHT of the mode WOLFRAM, COGS of 'T HOOFT, 'T HOOFT, TOKENS of WAVES (its own: a small step is not a step),
   // GRAPH and PLAIN of WAVES (`beads`: a step of the engine is no turn), its map of sixteen cells, WAVES,
   // Quantum, Gravity, the mode WOLFRAM, else the world's rule
   /** @type {Logic["speedWorld"]} */
@@ -25780,7 +25799,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       if (!under.length) throw new Error("speedRow: no speed up to " + slowest);
       return under;
     }
-    // (CELLS of PARTICLE WAVES: its arrows turn by some 27 degrees a step; faster than 5 steps a second they would whirl)
+    // (CELLS of WAVE LUMPS: its arrows turn by some 27 degrees a step; faster than 5 steps a second they would whirl)
     if (world === "pullcells") return all.filter((k) => rates[k] > 0 && rates[k] <= PULL_CELLS_FASTEST);
     if (world !== "line" || !fixed) return all;
     return all.filter((k) => rates[k] === 0 || rates[k] <= LINE_FIXED_FASTEST);
@@ -26299,7 +26318,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (s.waves && !s.learn) return plan([s.view === "map" ? "waves" : s.view === "organism" ? (s.beads ? "waves-beads" : "waves-tokens") : s.view === "rules" ? "rules" : "screen-off"]);
     // the world 'T HOOFT: its cogs on the map, its small world on COGS (the third screen), GRAPH RULES
     if (s.hooft && !s.learn) return plan([s.view === "map" ? "hooft" : s.view === "organism" ? "hooft-cogs" : s.view === "rules" ? "rules" : "screen-off"]);
-    // the world PARTICLE WAVES: its wave on the map, a piece of it cell by cell on CELLS (the third screen)
+    // the world WAVE LUMPS: its wave on the map, a piece of it cell by cell on CELLS (the third screen)
     if (s.pull && !s.learn) return plan([s.view === "map" ? "pull" : s.view === "organism" ? "pull-cells" : "screen-off"]);
     // (the tutorial is Conway's Life, and has no PLAIN)
     const world = s.learn ? "life" : s.world;
@@ -26408,7 +26427,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // World Explanations (Bouncing Balls is their name for Bounce Gas II). The order of the rules of
   // the engine (life.RULES) is another thing and stays.
   /** @type {Logic["WORLD_ORDER"]} */
-  // (Gravity, Quantum, WAVES, 'T HOOFT and PARTICLE WAVES last: the worlds of level 5, PHYSICS) (WIREWORLD second, right after Conway's
+  // (Gravity, Quantum, WAVES, 'T HOOFT and WAVE LUMPS last: the worlds of level 5, PHYSICS) (WIREWORLD second, right after Conway's
   // Life, and open from level 3, WORLDS, as every other world: the developer's decisions of 2026-12-19 and 2026-12-25)
   const WORLD_ORDER = Object.freeze(["life", "wireworld", "critters", "bounce", "bounce3d", "line", "wolfram", "gravity", "quantum", "waves", "hooft", "pull"]);
   // the worlds of level 5 alone, PHYSICS: each beside the world of cells, on its map
@@ -26423,7 +26442,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // every world, WIREWORLD and WOLFRAM too (the globes and the row of the rule from here on), still no graph. 4 GRAPHS: everything: the graph views, GRAPH RULES (WOLFRAM's too), the
   // RPG. 5 PHYSICS: everything of level 4 and the worlds Gravity (bodies pulling each other), Quantum
   // (one electron on a line), WAVES (the wave rule in whole numbers on the triangle grid), 'T HOOFT (a
-  // sheet of cogwheels that turn each other) and PARTICLE WAVES (a wave held together by the pull it makes), which no level before it shows. Level 2 is the start of someone new; the level is kept by the browser and a
+  // sheet of cogwheels that turn each other) and WAVE LUMPS (a wave held together by the pull it makes), which no level before it shows. Level 2 is the start of someone new; the level is kept by the browser and a
   // link may set it (?level=1).
   /** @type {Logic["LEVELS"]} */
   const LEVELS = Object.freeze([1, 2, 3, 4, 5]);
@@ -26435,7 +26454,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     2: Object.freeze({ name: "DONUT", says: "Level 2, DONUT: the surfaces are open. The arrow on the right leads from the map to Conway's Life laid on a donut in 3D; up and down there go through the other surfaces." }),
     3: Object.freeze({ name: "WORLDS", says: "Level 3, WORLDS: other worlds are open. The globe buttons on the map switch to other cellular automata: WIREWORLD, electrons running along wires, Critters, Bounce Gas II, Bounce Gas 3D and 1D automata, and to the Wolfram universes." }),
     4: Object.freeze({ name: "GRAPHS", says: "Level 4, GRAPHS: the graphs are open. Go right to the graph views and to GRAPH RULES, the Wolfram universes' too." }),
-    5: Object.freeze({ name: "PHYSICS", says: "Level 5, PHYSICS: Gravity, Quantum, WAVES, 'T HOOFT and PARTICLE WAVES are open, the last globes of the worlds: stars and planets pulling each other by Newton's law, one electron on a line moved by Schroedinger's equation, WAVES, a light-like wave (not light, not quantum) on the triangle grid moved by a rule of whole numbers, also played as tokens with no arithmetic, 'T HOOFT, a sheet of cogwheels that can always be turned back, and PARTICLE WAVES, a wave that a pull of its own making holds together in lumps. Two step rules show how a computer moves the first two, and why one of them fails." }),
+    5: Object.freeze({ name: "PHYSICS", says: "Level 5, PHYSICS: Gravity, Quantum, WAVES, 'T HOOFT and WAVE LUMPS are open, the last globes of the worlds: stars and planets pulling each other by Newton's law, one electron on a line moved by Schroedinger's equation, WAVES, a light-like wave (not light, not quantum) on the triangle grid moved by a rule of whole numbers, also played as tokens with no arithmetic, 'T HOOFT, a sheet of cogwheels that can always be turned back, and WAVE LUMPS, a wave that a pull of its own making holds together in lumps. Two step rules show how a computer moves the first two, and why one of them fails." }),
   });
 
   // A level from a stored value or the address (a number or its digits), or null.
@@ -26489,8 +26508,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // And under 'T HOOFT: its map, COGS (the third screen's key too) and GRAPH RULES; no surfaces.
   const HOOFT_THREE_SCREENS = "'T HOOFT has three screens: its map, COGS, how the cogwheels turn each other on a small world, and GRAPH RULES, the same cogs as a graph and its rules.";
 
-  // And under PARTICLE WAVES.
-  const PULL_TWO_SCREENS = "PARTICLE WAVES has two screens: its map, a wave and the pull it makes, and CELLS, what a cell of it holds and does.";
+  // And under WAVE LUMPS.
+  const PULL_TWO_SCREENS = "WAVE LUMPS has two screens: its map, a wave and the pull it makes, and CELLS, what a cell of it holds and does.";
 
   /** @param {number} level */
   const levelKnown = (level) => {
@@ -26513,7 +26532,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // is Conway's Life's third screen from level 2 (its graph views only at level 4: levelModes); the
   // third screen of the other worlds is their GRAPH, and GRAPH RULES is graphs too: level 4 (the mode
   // WOLFRAM's too: its map from level 3). 1D AUTOMATA has its surfaces from level 3 as the other worlds.
-  // Gravity and Quantum have their map alone, PARTICLE WAVES its map and CELLS (the key organism), WAVES its map, TOKENS and GRAPH RULES, 'T HOOFT its map, COGS (the key organism both) and GRAPH RULES, at the
+  // Gravity and Quantum have their map alone, WAVE LUMPS its map and CELLS (the key organism), WAVES its map, TOKENS and GRAPH RULES, 'T HOOFT its map, COGS (the key organism both) and GRAPH RULES, at the
   // one level that has them.
   /** @type {Logic["levelViews"]} */
   function levelViews(level, world) {
@@ -26724,7 +26743,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "cogs-starts", title: "START", controls: [{ id: "hooft-start-list", worlds: ["hooft"] }] },
       { id: "cogs-states", title: "QUANTUM STATE", controls: [{ id: "hooft-state-list", worlds: ["hooft"], needs: "cogsWheels" }] },
     ] },
-    // CELLS, the second screen of PARTICLE WAVES: its views
+    // CELLS, the second screen of WAVE LUMPS: its views
     { id: "pull-cells-part", tab: "organisms", place: "lead", screens: ["organism"], groups: [
       { id: "pull-cells-show", title: "", controls: [{ id: "pull-cells-modes", worlds: ["pull"] }] },
     ] },
@@ -26773,7 +26792,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       { id: "quantum-more", title: "PIXEL QUANTUM", controls: [{ id: "quantum-pixel", worlds: ["quantum"] }] },
       // WAVES: what the map draws, the wave or the brightness (only on the maps with sources: `wavesBright`)
       { id: "waves-ways", title: "HOW IT IS DRAWN", controls: [{ id: "waves-shown-list", screens: ["map"], worlds: ["waves"], needs: "wavesBright" }] },
-      // PARTICLE WAVES: what the map draws, the lumps, the pull or both
+      // WAVE LUMPS: what the map draws, the lumps, the pull or both
       { id: "pull-ways", title: "WHAT IS SHOWN", controls: [{ id: "pull-shown-list", screens: ["map"], worlds: ["pull"] }] },
       // (the lamps draw the state: not while CAUSAL shows what caused what, which has its own layouts; but
       // HORIZON, which draws in both)
@@ -26940,7 +26959,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (Gravity has its map alone)
     if (seen.world === "gravity" && seen.screen !== "map") throw new Error("no screen " + seen.screen + " under Gravity");
     if (seen.world === "quantum" && seen.screen !== "map") throw new Error("no screen " + seen.screen + " under Quantum");
-    if (seen.world === "pull" && seen.screen !== "map" && seen.screen !== "organism") throw new Error("no screen " + seen.screen + " under PARTICLE WAVES");
+    if (seen.world === "pull" && seen.screen !== "map" && seen.screen !== "organism") throw new Error("no screen " + seen.screen + " under WAVE LUMPS");
     if (seen.world === "waves" && seen.screen === "donut") throw new Error("no screen " + seen.screen + " under WAVES");
     if (seen.world === "hooft" && seen.screen === "donut") throw new Error("no screen " + seen.screen + " under 'T HOOFT");
     return seen;
@@ -27271,7 +27290,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return !edges.length || edges.includes(now) ? now : edges[0];
   }
 
-  // The third screen's key under WAVES, 'T HOOFT and PARTICLE WAVES, their second screen: TOKENS, the token automaton's small world,
+  // The third screen's key under WAVES, 'T HOOFT and WAVE LUMPS, their second screen: TOKENS, the token automaton's small world,
   // COGS, a small world drawn as cogwheels, and CELLS, a piece of the map cell by cell.
   /** @type {Readonly<Record<string, { name: string, kana: string }>>} */
   const SMALL_WORLD_WORDS = Object.freeze({ waves: { name: "TOKENS", kana: "トークン" }, hooft: { name: "COGS", kana: "ハグルマ" }, pull: { name: "CELLS", kana: "さいぼう" } });
@@ -27286,7 +27305,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (rule === "wolfram" && key === "organism") return { key, name: "INSIGHT", kana: "なるほど" };
     if (rule === "wolfram") return views.find((entry) => entry.key === key) || null;
     if (key === "organism" && Object.hasOwn(SMALL_WORLD_WORDS, rule)) return { key, ...SMALL_WORLD_WORDS[rule] };
-    // (Gravity, Quantum, WAVES, 'T HOOFT and PARTICLE WAVES: their map, named by the world, mapWords)
+    // (Gravity, Quantum, WAVES, 'T HOOFT and WAVE LUMPS: their map, named by the world, mapWords)
     if (logic.LEVEL_FIVE.includes(rule)) return views.find((entry) => entry.key === key) || null;
     // (every block rule: Bounce Gas II, Bounce Gas 3D, and Critters)
     if (ruleKind(rule) !== "life" && key === "organism") return { key, name: "GRAPH", kana: "グラフ" };
@@ -27320,7 +27339,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     // (Gerard 't Hooft's name, by its sound)
     hooft: { name: "'T HOOFT", kana: "トホーフト" },
     // ("wave grains": 波粒, namitsubu)
-    pull: { name: "PARTICLE WAVES", kana: "なみつぶ" },
+    pull: { name: "WAVE LUMPS", kana: "なみのかたまり" },
   });
   /** @type {Logic["mapWords"]} */
   function mapWords(rule) {
@@ -27702,10 +27721,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const WAVES_SCREENS = ["map", "organism", "rules"];
   // those of 'T HOOFT: the map, COGS (the same key) and GRAPH RULES
   const HOOFT_SCREENS = ["map", "organism", "rules"];
-  // those of PARTICLE WAVES: the map and CELLS (the same key)
+  // those of WAVE LUMPS: the map and CELLS (the same key)
   const PULL_SCREENS = ["map", "organism"];
   // The screens a world has, in their order (left and right go through these): the mode WOLFRAM the
-  // map, GRAPH RULES and INSIGHT, every other world all four (Gravity and Quantum their map alone, PARTICLE WAVES its map and CELLS, WAVES and
+  // map, GRAPH RULES and INSIGHT, every other world all four (Gravity and Quantum their map alone, WAVE LUMPS its map and CELLS, WAVES and
   // 'T HOOFT no surfaces, WIREWORLD no surfaces); with SURFACES off (`surfaces` false) none has the second screen.
   /** @type {Logic["worldViews"]} */
   const worldViews = (views, world, surfaces = true) => {
@@ -29570,7 +29589,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     ? { right: theme.star, left: theme.rock, on: theme.star }
     : { right: theme.young, left: theme.old, on: theme.born });
   // The names of the colours in the texts, look by look (index.html: data-ink): a height of WAVES above zero and
-  // below, a cog turned right, left, and turned with two teeth; the pull of PARTICLE WAVES (logic.pullInk) and the four ways its arrows
+  // below, a cog turned right, left, and turned with two teeth; the pull of WAVE LUMPS (logic.pullInk) and the four ways its arrows
   // point (logic.pullWayColour).
   /** @type {Logic["INK_WORDS"]} */
   const INK_WORDS = {
@@ -29882,7 +29901,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
 </script>
 <script id="script-logic-pull">
-// Decisions of the page that need no page: the world PARTICLE WAVES (level 5, PHYSICS): what its map draws (the
+// Decisions of the page that need no page: the world WAVE LUMPS (level 5, PHYSICS): what its map draws (the
 // directions of the arrows, the lumps, the pull or both), the steps of colour of the pull and where a line of equal pull runs, and its words.
 //
 // One of the files logic-<area>.js that together make `RetroLife.logic` (which ones, in which order:
@@ -30053,13 +30072,13 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return gives + "The pull, " + signed(cell.pull) + ", turns it " + way + "by " + (degrees < 0.1 ? "less than 0.1" : degrees.toFixed(1)) + " degrees a step." + rest;
   }
 
-  // What a press says where PARTICLE WAVES has nothing of it: the plus and a finger, RANDOM and CLEAR, the edge.
+  // What a press says where WAVE LUMPS has nothing of it: the plus and a finger, RANDOM and CLEAR, the edge.
   /** @type {Logic["pullNot"]} */
   function pullNot(what) {
     switch (what) {
-      case "add": return "PARTICLE WAVES: nothing is drawn or added: a lump has to be worked out beforehand, with its pull, or it falls apart. A tap reads a cell; the wheel or two fingers zoom, and a drag then moves the picture. The panel of the maps has the others.";
-      case "cells": return "PARTICLE WAVES has no cells to fill or clear: each map is a wave worked out beforehand. The panel of the maps has the others.";
-      case "edge": return "PARTICLE WAVES: every map wraps round, so a lump also feels its own copies over the edge.";
+      case "add": return "WAVE LUMPS: nothing is drawn or added: a lump has to be worked out beforehand, with its pull, or it falls apart. A tap reads a cell; the wheel or two fingers zoom, and a drag then moves the picture. The panel of the maps has the others.";
+      case "cells": return "WAVE LUMPS has no cells to fill or clear: each map is a wave worked out beforehand. The panel of the maps has the others.";
+      case "edge": return "WAVE LUMPS: every map wraps round, so a lump also feels its own copies over the edge.";
       default: throw new Error("pullNot: no " + what);
     }
   }
@@ -30071,7 +30090,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
 </script>
 <script id="script-logic-pullcells">
-// Decisions of the page that need no page: CELLS, the second screen of the world PARTICLE WAVES (level 5, PHYSICS), which shows
+// Decisions of the page that need no page: CELLS, the second screen of the world WAVE LUMPS (level 5, PHYSICS), which shows
 // its automaton itself: a piece of the running map cell by cell (ARROWS), the same as cells and their neighbours (GRAPH), one
 // lump twice, with its pull and without (COMPARE); and HOW IT WORKS, one step at one cell in its five parts.
 //
@@ -32857,7 +32876,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       return key === "Escape" ? ["close-sheets"] : null;
     }
     if (s.wavesHow) {
-      // HOW IT WORKS of WAVES or of PARTICLE WAVES is open: the arrows go from part to part of the step, Esc closes it
+      // HOW IT WORKS of WAVES or of WAVE LUMPS is open: the arrows go from part to part of the step, Esc closes it
       if (key === "ArrowLeft") return ["waves-how", -1];
       if (key === "ArrowRight") return ["waves-how", 1];
       return key === "Escape" ? ["close-sheets"] : null;
@@ -32931,7 +32950,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     if (key === "ArrowLeft") return ["move-view", -1];
     if (key === "ArrowRight") return ["move-view", 1];
     const vertical = key === "ArrowUp" ? -1 : key === "ArrowDown" ? 1 : 0;
-    // (TOKENS of WAVES, COGS of 'T HOOFT, CELLS of PARTICLE WAVES: the cell before or the next)
+    // (TOKENS of WAVES, COGS of 'T HOOFT, CELLS of WAVE LUMPS: the cell before or the next)
     if (vertical && s.view === "organism" && (s.world === "waves" || s.world === "hooft" || s.world === "pull") && !s.shade && !s.learn) return ["tokens-cell", vertical];
     // (INSIGHT of the mode WOLFRAM: the page before or the next one)
     if (vertical && s.view === "organism" && s.universe && !s.shade && !s.learn) return ["step-insight", vertical];
@@ -33517,7 +33536,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
       // developer, 2026-12-24, "adjust the colors of Waves, so it matches the game style colors". Of the pairs of a
       // look this one is told apart best by an eye that sees red and green alike)
       wavesPlus: "#ffd36e", wavesMinus: "#7fd8be",
-      // (PARTICLE WAVES, DIRECTIONS: the fourth colour, an arrow that points down, beside `young`, `born` and `old`)
+      // (WAVE LUMPS, DIRECTIONS: the fourth colour, an arrow that points down, beside `young`, `born` and `old`)
       pullDown: "#7396ff",
     },
     hiru: {
@@ -42748,7 +42767,7 @@ window.RetroLife.app.basics = function (ctx) {
       wavesWays: ctx.wavesPrefs(),
       // the world 'T HOOFT (level 5) and its map, or null
       hooft: state.hooft ? state.hooft.key : null,
-      // the world PARTICLE WAVES (level 5) and its map, or null; what it draws
+      // the world WAVE LUMPS (level 5) and its map, or null; what it draws
       pull: state.pull ? state.pull.key : null,
       pullWays: ctx.pullPrefs(),
       // 1D AUTOMATA: its rule, shape, width and edge, or null
@@ -43450,7 +43469,7 @@ window.RetroLife.app.organism = function (ctx) {
   // 0: as the organism needs it; otherwise the step nearest to `across`
   /** @type {OrganismPart["setAcross"]} */
   function setAcross(across) {
-    if (ctx.pullCellsOn()) return ctx.findPullLump();  // (key 0 on CELLS of PARTICLE WAVES: where the lump is now)
+    if (ctx.pullCellsOn()) return ctx.findPullLump();  // (key 0 on CELLS of WAVE LUMPS: where the lump is now)
     if (ctx.cogsOn()) return ctx.fitCogsGraph();  // (key 0 on COGS of 'T HOOFT: its graph fitted)
     if (ctx.wavesOn()) return ctx.fitBeads();  // (and on GRAPH and PLAIN of WAVES)
     if (ctx.plainOn() && !across) return ctx.fitPlain();  // (FIT, key 0, on PLAIN: the picture as it opened)
@@ -43719,7 +43738,7 @@ window.RetroLife.app.organism = function (ctx) {
     const waves = universe || quantum ? null : ctx.wavesLegendOf();
     // (and the map of 'T HOOFT: its marks, all of them)
     const hooft = universe || quantum || waves ? null : ctx.hooftLegendOf();
-    // (and the map of PARTICLE WAVES: the marks of what it draws, the lumps, the steps or the lines)
+    // (and the map of WAVE LUMPS: the marks of what it draws, the lumps, the steps or the lines)
     const pull = universe || quantum || waves || hooft ? null : ctx.pullLegendOf();
     const chosen = universe ? { marks: "universe-marks", view: universe.view }
       : quantum ? { marks: "quantum-marks", view: "map" }
@@ -44283,7 +44302,7 @@ window.RetroLife.app.worlds = function (ctx) {
     { key: "quantum", title: "QUANTUM", words: "One electron on a line: its wave, tunnelling and a measurement." },
     { key: "waves", title: "WAVES", words: "Waves on water from a rule of whole numbers: rings, slits, a mirror, a box." },
     { key: "hooft", title: "'T HOOFT", words: "A sheet of cogwheels that can always be turned back, and what it has to do with quantum mechanics." },
-    { key: "pull", title: "PARTICLE WAVES", words: "One wave that makes a pull and is held together by it, in lumps that go round each other." },
+    { key: "pull", title: "WAVE LUMPS", words: "One wave that makes a pull and is held together by it, in lumps that go round each other." },
   ];
   /** @type {{ world: string, page: HTMLElement }[]} */
   let order = [];  // the pages after the contents (page 0), chapter after chapter
@@ -53002,7 +53021,7 @@ window.RetroLife.app.quantum = function (ctx) {
 
 </script>
 <script id="script-app-bricks">
-// the picture of the worlds of the triangle grid (WAVES, app-waves.js; PARTICLE WAVES, app-pull.js): every cell a brick
+// the picture of the worlds of the triangle grid (WAVES, app-waves.js; WAVE LUMPS, app-pull.js): every cell a brick
 // of whole pixels, every odd row shifted by half a brick, painted from a colour per cell; and the hand on it
 //
 // The camera stands still unless zoomed: the wheel and two fingers zoom by steps (1x, 2x, 4x, 8x, jumps only,
@@ -53489,7 +53508,7 @@ window.RetroLife.app.waves = function (ctx) {
     showRow();
   }
 
-  // ---- the picture: the bricks, the zoom and the hand are app-bricks.js, shared with PARTICLE WAVES; a new map chosen
+  // ---- the picture: the bricks, the zoom and the hand are app-bricks.js, shared with WAVE LUMPS; a new map chosen
   // starts at the whole map, RESTART keeps the zoom
 
   // (up and down of the worlds too: on a phone they stand above the group of time, at the right)
@@ -56481,7 +56500,7 @@ window.RetroLife.app.cogsGraph = function (ctx) {
 
 </script>
 <script id="script-app-pull">
-// the world PARTICLE WAVES (level 5, PHYSICS; its key is "pull"): one wave that makes a pull and is held together by it
+// the world WAVE LUMPS (level 5, PHYSICS; its key is "pull"): one wave that makes a pull and is held together by it
 // (pull.js) on the map; its second screen, CELLS, is app-pullcells.js's. The world of cells waits untouched beside it, as under the other worlds of level 5
 //
 // The cells are the bricks of WAVES (app-bricks.js: the picture, the zoom, the hand; the camera stands still). Drawn is
@@ -56857,7 +56876,7 @@ window.RetroLife.app.pull = function (ctx) {
 
 </script>
 <script id="script-app-pullcells">
-// CELLS, the second screen of the world PARTICLE WAVES (level 5; app-pull.js): its automaton itself, cell by cell
+// CELLS, the second screen of the world WAVE LUMPS (level 5; app-pull.js): its automaton itself, cell by cell
 //
 // ARROWS: a piece of the running map round the cell last tapped (else round the one that gives the most): every cell a disc with
 // its arrow, the disc the yellower the stronger its pull. The arrows really turn here, slowly (logic.SPEED_DEFAULTS).
@@ -57241,7 +57260,7 @@ window.RetroLife.app.pullCells = function (ctx) {
 
 </script>
 <script id="script-app-pullhow">
-// HOW IT WORKS of the world PARTICLE WAVES (level 5, PHYSICS): one step of its rule at one cell, in its five parts, a press each:
+// HOW IT WORKS of the world WAVE LUMPS (level 5, PHYSICS): one step of its rule at one cell, in its five parts, a press each:
 // add up, take off, give, turn, the pull goes on. A sheet as the menu (#pull-how), opened by its button on CELLS, from What
 // this is and from the World Explanations. The cell is the one framed where it was opened, as it stood then, or the example of the
 // World Explanations: the cell in the very middle of One lump in the first step. Nothing moves by itself: the two arrows, a
@@ -61014,7 +61033,7 @@ window.RetroLife.app.draw = function (ctx) {
       // ('T HOOFT: a step of its cogs, on the map or on COGS; it never ends)
       const hooft = ctx.hooftOn();
       const cogs = ctx.cogsOn();
-      // (PARTICLE WAVES: a step of its wave and its pull; where the run has ended the play stops, and says why)
+      // (WAVE LUMPS: a step of its wave and its pull; where the run has ended the play stops, and says why)
       const pull = ctx.pullOn();
       while (state.playing && done < steps && (page !== null || done === 0 || performance.now() - begin < FRAME_BUDGET)) {
         if (pull) {
@@ -61228,7 +61247,7 @@ window.RetroLife.app.draw = function (ctx) {
     // (and COGS, the second screen of 'T HOOFT)
     const cogs = ctx.cogsOn() ? "1" : "0";
     if (document.body.dataset.cogs !== cogs) document.body.dataset.cogs = cogs;
-    // (and CELLS, that of PARTICLE WAVES)
+    // (and CELLS, that of WAVE LUMPS)
     const cells = ctx.pullCellsOn() ? "1" : "0";
     if (document.body.dataset.pullCells !== cells) document.body.dataset.pullCells = cells;
     // (and INSIGHT, the third screen of the mode WOLFRAM)
@@ -61268,7 +61287,7 @@ window.RetroLife.app.draw = function (ctx) {
       showMood();
       return;
     }
-    // the world PARTICLE WAVES: its wave on the map (app-pull.js) or CELLS (app-pullcells.js), the world of cells waits
+    // the world WAVE LUMPS: its wave on the map (app-pull.js) or CELLS (app-pullcells.js), the world of cells waits
     if (ctx.pullOn()) {
       for (const key of ["blocks", "cube", "plain", "line", "linesurface"]) document.body.dataset[key] = "0";
       const off = logic.levelOff(5, "pull", state.view);
@@ -61279,7 +61298,7 @@ window.RetroLife.app.draw = function (ctx) {
       const took = off ? 0 : state.view === "organism" ? ctx.drawPullCells() : ctx.drawPull();
       document.body.dataset.drawMs = took.toFixed(2);
       ctx.showTime();
-      ctx.showRuleKey();  // (none under PARTICLE WAVES: it hides itself)
+      ctx.showRuleKey();  // (none under WAVE LUMPS: it hides itself)
       showMood();
       return;
     }
@@ -61556,7 +61575,7 @@ window.RetroLife.app.world = function (ctx) {
 
   // One step of the world of level 5 shown; false where none is.
   function stepPhysics() {
-    if (ctx.pullOn()) {  // (PARTICLE WAVES: one step; none where the run has ended)
+    if (ctx.pullOn()) {  // (WAVE LUMPS: one step; none where the run has ended)
       if (!ctx.pullStep() || ctx.pullEnded()) hint(ctx.pullStopWords(), 6400);  // (said on arriving, and at every press there)
       requestDraw();
       return true;
@@ -61619,7 +61638,7 @@ window.RetroLife.app.world = function (ctx) {
   function goBack() {
     if (state.big) return;  // a big map keeps no generation before
     pause();
-    if (ctx.pullOn()) {  // (PARTICLE WAVES: back exactly, by the rule)
+    if (ctx.pullOn()) {  // (WAVE LUMPS: back exactly, by the rule)
       if (!ctx.pullBack()) hint("This is the start of the map: step 0");
       return;
     }
@@ -61675,7 +61694,7 @@ window.RetroLife.app.world = function (ctx) {
     if (ctx.wavesOn()) return ctx.wavesReset();  // (WAVES: the map's start, step 0)
     if (ctx.cogsOn()) return ctx.cogsReset();  // (COGS: the start chosen)
     if (ctx.hooftOn()) return ctx.hooftReset();  // ('T HOOFT: the map's start, step 0)
-    if (ctx.pullOn()) return ctx.pullReset();  // (PARTICLE WAVES: the map's start, step 0)
+    if (ctx.pullOn()) return ctx.pullReset();  // (WAVE LUMPS: the map's start, step 0)
     life.reset(state.world);
     // (1D AUTOMATA, RESTART or the key Backspace: said, so that a hint of the end it replaces does not
     // stay)
@@ -61741,7 +61760,7 @@ window.RetroLife.app.world = function (ctx) {
     if (ctx.quantumOn()) return true;  // (and Quantum, but for a wave broken by EULER, which stops itself)
     if (ctx.wavesOn()) return true;  // (and WAVES, but for a map with an open edge at its stop, which stops itself)
     if (ctx.hooftOn()) return true;  // ('T HOOFT runs on and on)
-    if (ctx.pullOn()) return true;  // (and PARTICLE WAVES, but for a run that has ended, which stops itself)
+    if (ctx.pullOn()) return true;  // (and WAVE LUMPS, but for a run that has ended, which stops itself)
     if (ctx.universeOn()) {
       const time = ctx.universeTime();
       return time !== null && logic.universeCanRun(time.step, time.steps);
@@ -61864,7 +61883,7 @@ window.RetroLife.app.world = function (ctx) {
       quantum: ctx.quantumTime(),  // (Quantum: its run)
       waves: ctx.beadsOn() ? ctx.beadsTime() : ctx.tokensOn() ? ctx.tokensTime() : ctx.wavesTime(),  // (WAVES: its run; on its third screen the steps shown)
       hooft: ctx.cogsOn() ? ctx.cogsTime() : ctx.hooftTime(),  // ('T HOOFT: its run, or that of COGS)
-      pull: ctx.pullTime(),  // (PARTICLE WAVES: its run)
+      pull: ctx.pullTime(),  // (WAVE LUMPS: its run)
       // (the row of the world shown: slower and faster greyed out at its ends; on NORMAL and PLAIN of 1D
       // AUTOMATA's GRAPH 1/s alone, and its title says why)
       row: state.big ? undefined : row,
@@ -62883,7 +62902,7 @@ window.RetroLife.app.screens = function (ctx) {
     }
     if (ctx.universeOn() && key !== state.view) ctx.pause();  // (a universe plays on its map, a page of INSIGHT there)
     if (ctx.hooftOn() && key !== state.view) ctx.pause();  // ('T HOOFT: its map and COGS likewise)
-    if (ctx.pullOn() && key !== state.view) ctx.pause();  // (and PARTICLE WAVES: CELLS plays the map's run, slowly)
+    if (ctx.pullOn() && key !== state.view) ctx.pause();  // (and WAVE LUMPS: CELLS plays the map's run, slowly)
     if (ctx.wavesOn() && key !== state.view) ctx.pause();  // (WAVES: its map and TOKENS each play at their own pace, from a stand)
     if (key !== state.view) state.visit++;  // another screen: the menu opens at its top (logic.menuScroll)
     // GRAPH RULES shows the rules, not the world: a world that plays stops on the way in, and the
@@ -62896,7 +62915,7 @@ window.RetroLife.app.screens = function (ctx) {
     if (leaving) ctx.leaveRules();
     state.view = key;
     state.owed = 0;  // the screens play at their own pace
-    if (ctx.pullOn()) ctx.takeWorldSpeed();  // (CELLS of PARTICLE WAVES at a speed of its own)
+    if (ctx.pullOn()) ctx.takeWorldSpeed();  // (CELLS of WAVE LUMPS at a speed of its own)
     document.body.dataset.view = key;
     ctx.showSplit();  // (a desktop: the map and the surfaces split, the other screens not)
     showViewName();
@@ -62934,7 +62953,7 @@ window.RetroLife.app.screens = function (ctx) {
     $("next").disabled = at === VIEWS.length - 1;
     if (state.learn || state.big) return;
     if (ctx.wavesOn() || ctx.hooftOn() || ctx.pullOn()) {  // (right goes from the map to TOKENS, COGS or CELLS, from the first two to GRAPH RULES)
-      const world = ctx.pullOn() ? "PARTICLE WAVES" : ctx.hooftOn() ? "'T HOOFT" : "WAVES";
+      const world = ctx.pullOn() ? "WAVE LUMPS" : ctx.hooftOn() ? "'T HOOFT" : "WAVES";
       const own = logic.worldViews(VIEWS, worldShown());
       const after = own[own.findIndex((entry) => entry.key === state.view) + 1];
       const last = !after;
@@ -63274,7 +63293,7 @@ window.RetroLife.app.screens = function (ctx) {
     // a world the level does not have is not taken (its button is hidden, showLevel)
     if (!state.learn && !logic.levelWorlds(state.level).includes(rule)) {
       // (the Wolfram universes too)
-      // (the level that opens it: Gravity, Quantum, WAVES, 'T HOOFT and PARTICLE WAVES at level 5, the others at 3)
+      // (the level that opens it: Gravity, Quantum, WAVES, 'T HOOFT and WAVE LUMPS at level 5, the others at 3)
       const opens = logic.LEVELS.find((level) => logic.levelWorlds(level).includes(rule)) ?? 3;
       hint("Level " + state.level + ", " + logic.LEVEL_WORDS[state.level].name + ", does not have this world: it opens at level " + opens + ", " + logic.LEVEL_WORDS[opens].name + " (the menu, SETTINGS, LEVEL).", 6400);
       return false;
@@ -63292,7 +63311,7 @@ window.RetroLife.app.screens = function (ctx) {
     if (rule === "waves") return ctx.enterWaves();
     // 'T HOOFT (level 5): the sheet of cogwheels, likewise
     if (rule === "hooft") return ctx.enterHooft();
-    // and the last button, PARTICLE WAVES (level 5): the wave that makes a pull, likewise
+    // and the last button, WAVE LUMPS (level 5): the wave that makes a pull, likewise
     if (rule === "pull") return ctx.enterPull();
     if (state.learn || state.big || !life.RULES.includes(rule)) return false;
     // a rule of cells leaves the mode: the world waited untouched, and the rule applies to it as ever;
@@ -64599,7 +64618,7 @@ window.RetroLife.app.sheets = function (ctx) {
     $("formations").hidden = true;
     $("maps").hidden = true;
     $("waves-how").hidden = true;  // (HOW IT WORKS of WAVES)
-    $("pull-how").hidden = true;  // (and of PARTICLE WAVES)
+    $("pull-how").hidden = true;  // (and of WAVE LUMPS)
     $("book").hidden = true;
     $("worlds").hidden = true;  // (the World Explanations)
     $("explanation").hidden = true;
@@ -64934,7 +64953,7 @@ window.RetroLife.app.sheets = function (ctx) {
       /** @type {HTMLElement} */ (element.querySelector("small")).textContent = entry.note;
       $("map-list").appendChild(element);
     }
-    // the maps of PARTICLE WAVES: each with what its wave does in a word
+    // the maps of WAVE LUMPS: each with what its wave does in a word
     for (const entry of data.pullMaps) {
       const element = button("map", '<span class="title"></span><span class="side"></span><small></small>');
       element.dataset.key = entry.key;
@@ -65064,8 +65083,8 @@ window.RetroLife.app.sheets = function (ctx) {
                 // ("cogRight", "cogLeft", "cogOn": a cog of 'T HOOFT as its map draws it, with ":<n>" n % of the way
                 // from the ground; the marks and the pictures of its World Explanations, tests/write_hooft_figures.py)
                 : name.startsWith("cog") ? cogPaint(theme, name)
-                  // ("pullInk": the colour of the pull of PARTICLE WAVES, with ":<n>" n % of the way from the ground)
-                  // ("way:<quarter turns>", with ":<n>" n % strong: an arrow of PARTICLE WAVES that points so far round from the right)
+                  // ("pullInk": the colour of the pull of WAVE LUMPS, with ":<n>" n % of the way from the ground)
+                  // ("way:<quarter turns>", with ":<n>" n % strong: an arrow of WAVE LUMPS that points so far round from the right)
                   : name.startsWith("way:") ? "rgb(" + logic.pullWayColour(theme, Number(name.split(":")[1]), Number(name.split(":")[2] ?? "100") / 100).join(",") + ")"
                   : name.startsWith("pullInk") ? inkPaint(theme, logic.pullInk(theme), name)
                   : /** @type {string} */ (theme[/** @type {keyof Theme} */ (name)]));
@@ -65190,7 +65209,7 @@ window.RetroLife.app.buttons = function (ctx) {
         const element = /** @type {HTMLElement} */ (event.target).closest("button");
         if (!element) return;
         ctx.closeSheets();
-        // a map of PARTICLE WAVES: it opens at step 0 and plays
+        // a map of WAVE LUMPS: it opens at step 0 and plays
         if (element.dataset.mapRule === "pull") {
           ctx.choosePull(/** @type {string} */ (element.dataset.key));
           return;
@@ -65736,7 +65755,7 @@ window.RetroLife.app.probe = function (ctx) {
         openInsightWalk: ctx.openInsightWalk, stepInsightWalk: ctx.stepInsightWalk, answerInsight: ctx.answerInsight,
         hooftView: ctx.hooftView, cogsView: ctx.cogsView, enterHooft: ctx.enterHooft, leaveHooft: ctx.leaveHooft, hooftOn: ctx.hooftOn, hooftTime: ctx.hooftTime,
         chooseHooft: ctx.chooseHooft, hooftRead: ctx.hooftRead, setCogsStart: ctx.setCogsStart, setCogsState: ctx.setCogsState, chooseLevel: ctx.chooseLevel, chooseCog: ctx.chooseCog, setCogsShows: ctx.setCogsShows, zoomCogsGraph: ctx.zoomCogsGraph,
-        // the world PARTICLE WAVES: what it drew last and what that is made of, in and out, its run, what it draws, a tap
+        // the world WAVE LUMPS: what it drew last and what that is made of, in and out, its run, what it draws, a tap
         pullView: ctx.pullView, pullSheets: ctx.pullSheets, enterPull: ctx.enterPull, leavePull: ctx.leavePull, pullOn: ctx.pullOn, pullTime: ctx.pullTime,
         choosePull: ctx.choosePull, setPullShown: ctx.setPullShown, pullRead: ctx.pullRead, pullStep: ctx.pullStep, pullBack: ctx.pullBack,
         pullCellsView: ctx.pullCellsView, setPullCells: ctx.setPullCells, choosePullCell: ctx.choosePullCell, pullHowView: ctx.pullHowView,
@@ -66123,7 +66142,7 @@ window.RetroLife.app.probe = function (ctx) {
     wavesThird: "tokens",  // the view of WAVES' third screen (logic.WAVES_THIRD; saved with its ways)
     waves: null,         // set while the world WAVES is shown (app-waves.js, level 5)
     hooft: null,         // set while the world 'T HOOFT is shown (app-hooft.js, level 5)
-    pull: null,          // set while the world PARTICLE WAVES is shown (app-pull.js, level 5)
+    pull: null,          // set while the world WAVE LUMPS is shown (app-pull.js, level 5)
     level: 1,            // the level, 1 LIFE to 5 PHYSICS (set from the address or the saved preferences below)
     readOnly: false,     // READ ONLY: no tap on a picture changes a cell (saved)
     surfaces: true,      // SURFACES: the second screen is shown (saved)
@@ -66268,7 +66287,7 @@ window.RetroLife.app.probe = function (ctx) {
   // (and the world 'T HOOFT: the map last shown, at step 0)
   const hooft = ctx.logic.levelWorlds(state.level).includes("hooft") && (linkedWorld === "hooft" || (linkedWorld === null && !universe && !gravity && !quantum && !waves && prefs.hooft !== null));
   if (hooft) ctx.enterHooft(prefs.hooft ?? undefined, true);
-  // (and the world PARTICLE WAVES: the map last shown, at step 0)
+  // (and the world WAVE LUMPS: the map last shown, at step 0)
   const pull = ctx.logic.levelWorlds(state.level).includes("pull") && (linkedWorld === "pull" || (linkedWorld === null && !universe && !gravity && !quantum && !waves && !hooft && prefs.pull !== null));
   if (pull) ctx.enterPull(prefs.pull ?? undefined, true);
   // (a world a link asks for that the level does not have: said, and the world kept opens)
@@ -66287,7 +66306,7 @@ window.RetroLife.app.probe = function (ctx) {
     ctx.leaveQuantum();  // (and the world Quantum)
     ctx.leaveWaves();  // (and the world WAVES)
     ctx.leaveHooft();  // (and the world 'T HOOFT)
-    ctx.leavePull();  // (and the world PARTICLE WAVES)
+    ctx.leavePull();  // (and the world WAVE LUMPS)
     ctx.startLearning(linked >= 0 ? linked : undefined);
   }
   // a link straight into the RPG: retro_life.html#rpg (BACK TO GAME OF LIFE then shows the
