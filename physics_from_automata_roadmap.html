@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics from automata: the roadmap</title>
+<style>
+:root { --paper:#f3f0e8; --panel:#ebe6da; --card:#f8f5ec; --line:#cfc8b8; --ink:#2b2f33; --soft:#5f6468; --dark:#232a31;
+  --warn:#8a4b2a; --good:#3f6b3a; --link:#2f5d6b; --amber:#c25a2c; --blue:#2b78a8; color-scheme:light; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0 auto; max-width:1040px; padding:24px 20px 64px; background:var(--paper); color:var(--ink);
+  font:16px/1.55 system-ui, sans-serif; }
+h1 { font-size:2rem; line-height:1.15; margin:.2em 0 .4em; text-wrap:balance; }
+h2 { font-size:1.45rem; line-height:1.2; margin:2.4em 0 .5em; padding-top:.7em; border-top:2px solid var(--line); text-wrap:balance; }
+h3 { font-size:1.08rem; line-height:1.3; margin:0 0 .35em; }
+p, li { max-width:70ch; }
+p { margin:.55em 0; }
+ul, ol { padding-left:1.3em; margin:.5em 0; }
+li { margin:.35em 0; }
+a { color:var(--link); }
+a:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+svg, img { max-width:100%; height:auto; display:block; }
+.soft { color:var(--soft); }
+.note { color:var(--soft); font-size:.92rem; }
+nav { font-size:.95rem; margin:1em 0; }
+nav a { display:inline-block; margin:0 .9em .35em 0; padding:.2em 0; }
+.box { background:var(--panel); border-left:6px solid var(--warn); padding:.8em 1.1em; }
+.box.good { border-left-color:var(--good); }
+.box.next { border-left-color:var(--blue); }
+.box h2, .box h3 { border:0; padding:0; margin:0 0 .3em; font-size:1.15rem; }
+.short { display:grid; gap:14px; }
+.short > .next { grid-column:1 / -1; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.94rem; }
+th, td { text-align:left; vertical-align:top; padding:.5em .7em .5em 0; border-bottom:1px solid var(--line); }
+thead th { font-size:.85rem; color:var(--soft); font-weight:600; }
+tbody th { font-weight:600; }
+.chip { display:inline-block; white-space:nowrap; font-size:.85rem; font-weight:600; }
+.chip::before { content:""; display:inline-block; width:.8em; height:.8em; margin-right:.4em; border:2px solid currentColor;
+  border-radius:50%; vertical-align:-.08em; }
+.works { color:var(--good); } .works::before { background:currentColor; }
+.partly { color:#8a5a00; } .partly::before { background:linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.first { color:var(--blue); } .first::before { border-style:dashed; }
+.none { color:var(--warn); }
+.rung { display:grid; gap:6px 22px; padding:18px 0; border-bottom:1px solid var(--line); }
+.rung .draw { max-width:190px; }
+.rung .shot { max-width:330px; }
+.shot p { margin:.4em 0 0; font-size:.86rem; line-height:1.4; color:var(--soft); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pair p { margin:.2em 0 0; }
+.three { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.three p { margin:.2em 0 0; font-size:.82rem; color:var(--soft); }
+.wide-pair { max-width:760px; }
+.wide-pair img { width:100%; }
+.crop img { width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 100%; }
+.crop.top img { object-position:50% 0; }
+.crop.mid img { object-position:50% 50%; }
+.pixels { image-rendering:pixelated; width:100%; }
+.add { font-size:.92rem; margin:0 0 .4em; color:var(--warn); }
+pre { background:var(--dark); color:#f3efe2; padding:.8em 1em; overflow-x:auto; font:14px/1.5 ui-monospace, Consolas, monospace; }
+.numbers { width:auto; font-variant-numeric:tabular-nums; }
+.numbers td, .numbers th { text-align:right; padding:.3em .8em; }
+.numbers tbody th { text-align:left; padding-left:0; }
+.cards { display:grid; gap:14px; margin:1em 0; }
+.card { background:var(--card); border:1px solid var(--line); padding:14px 16px; }
+.card p { font-size:.95rem; }
+.card figure { margin:.6em 0; }
+.card figcaption, figure figcaption { font-size:.86rem; line-height:1.4; color:var(--soft); margin-top:.4em; max-width:70ch; }
+.card .square { max-width:210px; }
+figure { margin:1.2em 0; }
+.size { font-weight:400; color:var(--soft); font-size:.92rem; }
+.terms { display:grid; grid-template-columns:8.5em 1fr; gap:.3em .8em; margin:1em 0 0; font-size:.95rem; }
+.terms dt { font-weight:600; }
+.terms dd { margin:0; max-width:66ch; }
+@media (min-width:760px) {
+  .short { grid-template-columns:1fr 1fr; }
+  .rung { grid-template-columns:170px 1fr 300px; align-items:start; }
+  .cards { grid-template-columns:1fr 1fr; }
+  .cards.trio { grid-template-columns:repeat(3, 1fr); }
+  .cards.flow { display:block; columns:2; column-gap:14px; }
+  .flow .card { break-inside:avoid; margin:0 0 14px; }
+}
+@media (max-width:759px) {
+  table.stack, .stack tbody, .stack tr, .stack th, .stack td { display:block; width:100%; }
+  .stack thead { display:none; }
+  .stack tr { border-bottom:1px solid var(--line); padding:.6em 0; }
+  .stack th, .stack td { border:0; padding:.1em 0; }
+  .stack td[data-label]::before { content:attr(data-label) ": "; color:var(--soft); }
+  .rung .draw { max-width:150px; }
+  .terms { grid-template-columns:6.5em 1fr; }
+  .numbers { font-size:.82rem; }
+  .numbers td, .numbers th { padding:.3em .32em; }
+  pre { font-size:12px; padding:.7em .8em; }
+    }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<style>
+.roads { display:grid; grid-template-columns:1fr 1fr; gap:0 34px; margin-top:1em; }
+.roads h3 { font-size:1.2rem; margin:.4em 0 .2em; }
+.road { list-style:none; margin:1em 0 0; padding:0; }
+.road li { position:relative; margin:0; padding:0 0 1.5em 2.3em; }
+.road li::before { content:""; position:absolute; left:.55em; top:.3em; bottom:-.3em; width:4px; background:var(--line); }
+.road li:last-child::before { display:none; }
+.road li::after { content:""; position:absolute; left:.1em; top:.22em; width:1.02em; height:1.02em; border-radius:50%; background:var(--paper);
+  border:3px solid var(--soft); }
+.road li.now::after { background:var(--amber); border-color:var(--amber); }
+.road li.done::after { background:var(--good); border-color:var(--good); }
+.road li.far::after { border-style:dashed; }
+.road h4 { margin:0 0 .15em; font-size:1.05rem; line-height:1.35; }
+.road p { margin:.3em 0; font-size:.96rem; }
+.state { color:var(--soft); font-size:.88rem; font-weight:600; }
+.now .state { color:var(--amber); }
+.done .state { color:var(--good); }
+.meet { background:var(--panel); border-left:6px solid var(--blue); padding:.8em 1.1em; }
+@media (max-width:760px) { .roads { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="note"><a href="physics_from_automata.html">Physics from automata: where we stand</a> is the page with the results. This page is the plan that follows from it.</p>
+  <h1>Physics from automata: the roadmap</h1>
+  <p>Two roads, cut into small packets of work. Every packet ends with something one can keep, even if the next one is never done.</p>
+</header>
+
+<section class="short" aria-label="In short">
+  <div class="box">
+    <h2>The limits, first</h2>
+    <ul>
+      <li><b>This is a plan. No packet has been started</b> (2026-12-26).</li>
+      <li><b>Road 1 ends at two particles.</b> Every further one makes the grid hundreds of times larger, so real matter is out of reach.</li>
+      <li><b>Road 2 imitates Newton's gravity</b>, which we put into the rule. Its last two packets may end with “no”.</li>
+      <li>Neither road explains why nature is as it is.</li>
+    </ul>
+  </div>
+  <div class="box good">
+    <h2>What we would have</h2>
+    <ul>
+      <li><b>Road 1:</b> a particle one can throw, an object made of two parts, and a detector that changes what it looks at. All by one small rule, to play with.</li>
+      <li><b>Road 2:</b> matter and its gravity in a graph alone, with almost no arithmetic; perhaps on a graph that is no grid.</li>
+      <li>A “no” counts as a result too, if we can say why.</li>
+    </ul>
+  </div>
+</section>
+
+<h2>The two roads</h2>
+<p>Both start from the same place: the wave rule in whole numbers, and its version without arithmetic on strings of beads. The filled dots can start now.</p>
+<div class="roads">
+  <section aria-labelledby="one">
+    <h3 id="one">Road 1: quantum particles</h3>
+    <p class="note">The main road. Most pieces exist, and the textbook says what is right.</p>
+    <ol class="road">
+      <li class="now"><h4>1.1 The test against the textbook</h4>
+        <span class="state">Small. Can start now</span>
+        <p>One particle in slopes, bowls and walls that we draw. Then two that hold together: we push one and see whether the other comes along. An ordinary
+        solver runs beside both. No game yet.</p>
+        <p><b>Done when</b> the particle is within 2 to 3&nbsp;% of the textbook, and the middle of the pair goes on at half the speed, within 3&nbsp;%.
+        <b>Stop if</b> the error does not shrink with longer waves.</p></li>
+      <li><h4>1.2 One particle to play with</h4>
+        <span class="state">Large. Waits for 1.1</span>
+        <p>A new world in the game Retro Life: throw it, let it circle, send it through two slits, look where it is.</p>
+        <p><b>Done when</b> it has been played and liked.</p></li>
+      <li><h4>1.3 A detector</h4>
+        <span class="state">Medium. Waits for 1.1</span>
+        <p>The second particle becomes a pointer. Two packets cross and make stripes; one of them kicks the pointer as it passes.</p>
+        <p><b>Done when</b> the stripes fade just as far as the pointer tells which packet it was. This would be our first measurement that changes the wave.</p></li>
+      <li><h4>1.4 Two particles to play with</h4>
+        <span class="state">Medium. Waits for 1.2</span>
+        <p>Push one, and it takes the other along. Two that pass or bounce. The detector, if 1.3 worked.</p>
+        <p><b>Stop if</b> a player cannot understand the picture.</p></li>
+      <li class="now"><h4>1.5 A mass without arithmetic</h4>
+        <span class="state">Medium. Can start now</span>
+        <p>Mass is a link that ends in a mirror. Can the five bead rules carry that link?</p>
+        <p><b>Done when</b> the beads give the same numbers as the number rule, in every order we try.</p></li>
+    </ol>
+  </section>
+  <section aria-labelledby="other">
+    <h3 id="other">Road 2: matter in a graph</h3>
+    <p class="note">Nearer to Stephen Wolfram's idea, and riskier. It builds on the motes, our grains of matter.</p>
+    <ol class="road">
+      <li class="now"><h4>2.1 Why do two heaps close in?</h4>
+        <span class="state">Small. Can start now</span>
+        <p>Two circling heaps of motes merge two to three times sooner than under Newton's law. We change one suspect at a time.</p>
+        <p><b>Done when</b> the cause has a name: without it they last as long as under Newton's law.</p></li>
+      <li><h4>2.2 A cheaper sea</h4>
+        <span class="state">Medium. Can wait</span>
+        <p>More than nine in ten changes of the graph only carry the still sea around the motes. Store only what differs.</p>
+        <p><b>Done when</b> the same numbers come out with a third of the changes.</p></li>
+      <li><h4>2.3 The graph plays two bodies</h4>
+        <span class="state">Medium. Better after 2.1 and 2.2</span>
+        <p>So far the graph itself has played a planet round a fixed star. Now two free heaps round each other.</p>
+        <p><b>Done when</b> one whole round has no number wrong.</p></li>
+      <li class="far"><h4>2.4 Motes without compass directions</h4>
+        <span class="state">Large. May end with “no”</span>
+        <p>“Straight on” becomes a matter of links, in place of “east”. Then motes could live on an uneven graph, or on a sheet that a rule has knitted.</p>
+        <p><b>Done when</b> a mote coasts straight on an uneven graph, seen from afar.</p></li>
+      <li class="far"><h4>2.5 Gravity as shape</h4>
+        <span class="state">Large. A long shot</span>
+        <p>A rule that makes events rarer near matter. Then things might fall with no pull at all, only because of how the graph is made.</p>
+        <p><b>One round</b>, then we decide.</p></li>
+    </ol>
+  </section>
+</div>
+<div class="meet"><p><b>Where they meet.</b> Packet 1.5 serves both roads: the sea of the motes is made of the same beads. If 1.5 and 2.4 both work, a graph with a quantum
+particle and a mass in it is the next question.</p></div>
+
+<h2>One after the other, or side by side?</h2>
+<p>Side by side, for research: 1.1 and 2.1 do not touch each other. One after the other, for the game: two people (or two AI agents) changing the same game at once
+get into each other's way. So the order we suggest:</p>
+<div class="scroll"><table>
+  <thead><tr><th>Turn</th><th>Road 1</th><th>Beside it</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">First</th><td>1.1 the test</td><td>2.1 why heaps close in</td></tr>
+    <tr><th scope="row">Then</th><td>1.2 the game</td><td>1.3 the detector, or 1.5 beads</td></tr>
+    <tr><th scope="row">Then</th><td>1.4 two particles in the game</td><td>2.2, then 2.3</td></tr>
+    <tr><th scope="row">Open</th><td>decide again</td><td>2.4 and 2.5</td></tr>
+  </tbody>
+</table></div>
+
+<h2>How we keep ourselves honest</h2>
+<ul>
+  <li>What counts as success is written down before the first run.</li>
+  <li>Every run has a control: the same start without the thing we want to show.</li>
+  <li>If 1.1 fails, road 1 stops there and we say why.</li>
+</ul>
+
+<h2>Not on a road yet</h2>
+<ul>
+  <li><b>Two of the same kind</b>, which nobody can tell apart: why matter needs room.</li>
+  <li><b>A light particle that holds to a heavy one that can move</b>: the smallest atom.</li>
+  <li><b>Spin</b>, by a wave in two parts.</li>
+  <li><b>A light wave lump round a heavy, fixed mass:</b> may tell why two wave lumps merge.</li>
+  <li><b>Strings that coast</b> at a speed set by their shape (Bastien Chopard, 1990): inertia that is not written into a cell.</li>
+  <li><b>Mass on the grown sheet:</b> it would join two of our best results.</li>
+  <li><b>A search for a rule that makes space and movers</b>, with “does a wave live on it?” as the filter.</li>
+</ul>
+<p class="note">Small, medium and large compare the packets with each other. Written 2026-12-26 with an AI agent; no physicist has checked it.</p>
+</body>
+</html>
