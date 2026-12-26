@@ -69,10 +69,6 @@ pre { background:var(--dark); color:#f3efe2; padding:.8em 1em; overflow-x:auto; 
 .card figcaption, figure figcaption { font-size:.86rem; line-height:1.4; color:var(--soft); margin-top:.4em; max-width:70ch; }
 .card .square { max-width:210px; }
 figure { margin:1.2em 0; }
-.step { background:var(--card); border:1px solid var(--line); padding:14px 16px; margin:12px 0; }
-.step dl { display:grid; grid-template-columns:7.5em 1fr; gap:.25em .8em; margin:.5em 0 0; font-size:.95rem; }
-.step dt { color:var(--soft); }
-.step dd { margin:0; max-width:64ch; }
 .size { font-weight:400; color:var(--soft); font-size:.92rem; }
 .terms { display:grid; grid-template-columns:8.5em 1fr; gap:.3em .8em; margin:1em 0 0; font-size:.95rem; }
 .terms dt { font-weight:600; }
@@ -96,9 +92,7 @@ figure { margin:1.2em 0; }
   .numbers { font-size:.82rem; }
   .numbers td, .numbers th { padding:.3em .32em; }
   pre { font-size:12px; padding:.7em .8em; }
-  .step dl { grid-template-columns:1fr; gap:0; }
-  .step dt { margin-top:.4em; }
-}
+    }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
@@ -111,7 +105,7 @@ figure { margin:1.2em 0; }
   <nav aria-label="On this page">
     <a href="#board">What works</a><a href="#how">How it works</a><a href="#others">Other systems</a>
     <a href="#failed">What failed</a><a href="#missing">What is missing</a><a href="#next">Where to go</a>
-    <a href="#read">Play and read</a>
+    <a href="#read">Play and read</a><a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_roadmap.html">The roadmap</a>
   </nav>
 </header>
 
@@ -137,14 +131,14 @@ figure { margin:1.2em 0; }
       <li><b>Waves with no arithmetic at all</b>: five rewriting rules on strings of beads.</li>
       <li><b>New: gravity and inertia as thirteen graph rules.</b> A body, its speed and its place are all in the graph, and things fall in
       Newton's time within 1.5&nbsp;%.</li>
-      <li><b>New, first looks at quantum waves:</b> a wave leaks through a wall. Two particles that attract each other move as one: push one, and the other
+      <li><b>New, first looks at quantum waves:</b> a wave leaks through a wall. Two particles that attract each other stay together: push one, and the other
       comes along.</li>
     </ul>
   </div>
   <div class="box next">
     <h2>What I would do next</h2>
     <p><b>Quantum waves:</b> first one particle, held against the textbook. Then two that hold together and move as one thing. Then one of the two as a
-    detector. With two, quantum physics stops being an ordinary wave. <b>For gravity</b>: find out why two circling bodies close in. <a href="#next">All steps</a></p>
+    detector. With two, quantum physics stops being an ordinary wave. <b>For gravity</b>: find out why two circling bodies close in. <a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_roadmap.html">The roadmap</a></p>
   </div>
 </section>
 
@@ -311,8 +305,9 @@ for each link:
       feel each other. After they meet, 77&nbsp;% of the wave has passed and 23&nbsp;% has bounced. Balls could do that too. But here “passed” and “bounced”
       are both still in one wave, and no wave for each particle alone describes it. That is what <b>entangled</b> means.</p>
       <p>With a <i>lighter</i> mirror there, the two attract each other. We pushed only one of them. Without the attraction it went
-      19 cells and left the other behind. With it, both went 11: they move as one
-      heavier thing. This is our smallest object made of parts.</p>
+      19 cells and left the other behind. With it, the other came
+      along: after 300 steps both had gone about 11. On the way they rock like two balls on a spring, now one ahead, now the other, by up to
+      2 cells. This is our smallest object made of parts.</p>
       <p>The price is the size: 240 places need 240 × 240 cells, and a third particle 240 times more.</p>
     </div>
     <div class="shot"><div class="pair">
@@ -480,48 +475,16 @@ for each link:
     </tbody>
   </table></div>
   <p>Both grow from one root: the sea of the motes is the wave rule of step 1.</p>
-  <p class="note">Small, medium and large compare the steps with each other.</p>
-
-  <h3 style="margin-top:1.4em">Quantum waves</h3>
-  <div class="step"><h3>Q1. One particle, held against the textbook <span class="size">(small, start here)</span></h3>
-    <p>The rule as it is, with walls and slopes that we draw: a thrown packet, a bowl, round a centre, walls from steep to gentle. An ordinary solver runs
-    beside it.</p>
-    <dl><dt>Success</dt><dd>Within 3&nbsp;% for slow packets and gentle walls, and closer still with longer waves.</dd>
-    <dt>Watch</dt><dd>With slower clocks in the world, which sum is the chance? It must stay the same in every step.</dd>
-    <dt>Stop if</dt><dd>the error does not shrink with longer waves.</dd></dl></div>
-  <div class="step"><h3>Q2. Two particles that hold together <span class="size">(medium)</span></h3>
-    <p>Turn the first look of step 7 into a proper measurement: gentler valleys, several pushes, a pair that falls.</p>
-    <dl><dt>Success</dt><dd>Push one of the two, and both go on at half the speed, within 3&nbsp;%. (Pushing both shows nothing: they go equally far without any attraction.)</dd>
-    <dt>Stop at</dt><dd>two on a line. Two in a plane hardly fit, and nothing made of many particles ever will.</dd></dl></div>
-  <div class="step"><h3>Q3. A detector <span class="size">(medium)</span></h3>
-    <p>Let the second “particle” be the pointer of a detector. Two packets cross and make stripes, and one of them kicks the pointer as it passes. No new rule is
-    needed.</p>
-    <dl><dt>Success</dt><dd>The stripes fade just as far as the pointer tells which packet it was. This would be our first measurement that changes the wave, and
-    a truly quantum effect.</dd></dl></div>
-
-  <h3 style="margin-top:1.4em">Inertia and gravity</h3>
-  <div class="step"><h3>G1. Why do two heaps of motes close in? <span class="size">(small, start here)</span></h3>
-    <p>Under Newton's law the same loose heaps close in too, but two to three times slower. Two suspects: the grid pulls up to 14&nbsp;% too strongly close to a heap, and motes
-    get lost from their heaps. Change one at a time, always with Newton's law beside it.</p>
-    <dl><dt>Success</dt><dd>The heaps last as long as under Newton's law, or we can name the cause.</dd></dl></div>
-  <div class="step"><h3>G2. The graph plays two free bodies <span class="size">(medium)</span></h3>
-    <p>The graph has played a planet round a fixed star, and two heaps that fall together. For two that go round each other it needs the better rim as rules too.</p>
-    <dl><dt>Success</dt><dd>One round, every number the same as in the number rule.</dd></dl></div>
-  <div class="step"><h3>G3. Motes without named directions <span class="size">(large)</span></h3>
-    <p>Let “straight on” be a property of the graph, from link to link, not a name such as “east”. Then motes could live on a crooked graph, and the shape of the
-    graph would bend their way. That is the road to gravity as shape.</p>
-    <dl><dt>Success</dt><dd>A mote coasts on an uneven graph as straight as on a grid, seen from afar.</dd></dl></div>
-
-  <h3 style="margin-top:1.4em">Later, or long shots</h3>
+  <h3 style="margin-top:1.4em">The first steps</h3>
   <ul>
-    <li><b>Through a wall without arithmetic</b>, by rewriting rules alone. Our larger rule set (54 rules) already knows the mirror, on tiny graphs; whether the five bead
-    rules can learn it is open.</li>
-    <li><b>A light wave lump round a heavy, fixed mass:</b> may tell why two wave lumps merge.</li>
-    <li><b>Strings that coast</b> at a speed set by their shape (Bastien Chopard, 1990): inertia that is not written into a cell.</li>
-    <li><b>Mass on the grown sheet:</b> it would join two of our best results.</li>
-    <li><b>A search for a rule that makes space and movers</b>, with “does a wave live on it?” as the filter.</li>
-    <li><b>Spin</b>, by a wave in two parts.</li>
+    <li><b>One particle, held against the textbook</b>: a thrown packet, a bowl, round a centre. Then <b>two that hold together</b>: push one, and their middle
+    should go on at half the speed, within 3&nbsp;%. (Pushing both shows nothing: they go equally far without any attraction.)</li>
+    <li><b>Why do two heaps of motes close in?</b> Two suspects: the grid pulls up to 14&nbsp;% too strongly close to a heap, and motes get lost from their
+    heaps. Change one at a time, always with Newton's law beside it.</li>
+    <li>Then a particle to play with, a detector that makes stripes fade, and motes on a graph that is no grid.</li>
   </ul>
+  <p><b><a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_roadmap.html">The roadmap</a></b> has two roads with ten packets: what each one does, when it is done, when to stop,
+  and what can run side by side.</p>
 </section>
 
 <section id="read" aria-labelledby="read-title">
