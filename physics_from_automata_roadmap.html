@@ -167,8 +167,8 @@ figure { margin:1.2em 0; }
 <div class="lines">
   <section><h3>The whole world in graph rules</h3>
     <ol class="steps">
-      <li class="busy"><a href="#p3.2">3.2 A slope without arithmetic</a><span class="state">in progress</span><span class="needs">Needs first: 1.5 ✓, 3.1 ✓</span></li>
-      <li class="waits"><a href="#p3.3">3.3 The whole world in graph rules</a><span class="state">waits</span><span class="needs">Needs first: 3.2</span></li>
+      <li class="done"><a href="#p3.2">3.2 A slope without arithmetic</a><span class="state">done</span><span class="needs">Needs first: 1.5 ✓, 3.1 ✓</span></li>
+      <li class="now"><a href="#p3.3">3.3 The whole world in graph rules</a><span class="state">can start</span><span class="needs">Needs first: 3.2 ✓</span></li>
       <li class="open"><b>Then we decide:</b> a fall that one can see (needs a much faster program), or a particle that pulls back on the motes.</li>
     </ol></section>
   <section><h3>Gravity from the shape of the graph</h3>
@@ -195,9 +195,9 @@ figure { margin:1.2em 0; }
       <li class="busy"><a href="#pG2">G2 The newest graph rules</a><span class="state">in progress</span><span class="needs">Needs first: 2.3 ✓, 2.4 ✓</span></li>
     </ol></section>
 </div>
-<p><b>Done so far:</b> 1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, G1.</p>
+<p><b>Done so far:</b> 1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, G1.</p>
 <p><b>Side by side:</b> research lines can run at the same time. For the game, two at once at most: the second to finish has to take in what the first has changed and check everything again.</p>
-<p><b>If only one at a time,</b> we suggest 3.2, then 2.4b, 2.5 and 3.3, then 4.1 and what follows it. Of the first four only 2.5 looks for gravity without a pull that we put in, so it matters most, also if it fails.</p>
+<p><b>If only one at a time,</b> we suggest 2.4b, then 2.5 and 3.3, then 4.1 and what follows it. Of the first three only 2.5 looks for gravity without a pull that we put in, so it matters most, also if it fails.</p>
 <p><b>The dots,</b> here and below: green is done, full orange is in progress, an orange ring can start now, a grey ring waits.</p>
 
 <h2>The two roads</h2>
@@ -288,7 +288,7 @@ figure { margin:1.2em 0; }
   </section>
 </div>
 <h2>Where the roads meet</h2>
-<p>Until now the roads ran in two worlds: a quantum particle in a slope that we draw, and matter with no quantum particle near it. 3.1 has brought them together, in numbers. 3.2 and 3.3 would play the same rules with a graph alone, on tiny graphs and with no arithmetic.</p>
+<p>Until now the roads ran in two worlds: a quantum particle in a slope that we draw, and matter with no quantum particle near it. 3.1 has brought them together, in numbers. 3.2 lets the particle fall with a graph alone, on tiny graphs and with no arithmetic, in a slope that we draw. 3.3 would play all of it that way.</p>
 <ol class="road">
   <li class="done"><h4 id="p3.1">3.1 A quantum particle falls towards motes</h4>
     <span class="state">Done: it falls, and stays whole</span>
@@ -298,15 +298,16 @@ figure { margin:1.2em 0; }
     heavy and light fall nearly alike, but never quite, and each cell has to be told its usual level of the sea. The sea wobbles, so it takes many motes: with one or two the particle was shaken off its way, or to pieces.</p>
     <p><b>What came out:</b> each cell adds up how far its sea was off, turn by turn, and the sum is the slope of Newton's pull on a plane. We had no number to fit. In all 18 judged falls the particle goes the same way as in that slope drawn by us, to about 2&nbsp;%
     or better. With the link switched off it stays where it is. And a cell may count its clock in whole teeth of a wheel, so the next step may do without multiplying.</p></li>
-  <li class="busy"><h4 id="p3.2">3.2 A slope without arithmetic</h4>
-    <span class="state">In progress since 2026-12-27. Medium</span>
-    <p>On strings of beads a wave can run and have a mass, but it cannot fall yet: for a slope the numbers are still multiplied. Here graph rules alone are to do it, by slower clocks. Each cell counts its push round a wheel, and each full round
-    gives the wave one bead. Where the motes' sum is lower, the wheel gets one tooth more. Nothing is multiplied.</p>
-    <p><b>The limits:</b> in graph rules this is an idea, not tried. The worlds stay tiny, and so few beads make a rough wave: it would show that no arithmetic is needed, not a better particle. An ordinary program still lays out the start.</p>
-    <p><b>Done when</b> the graph gives the same whole numbers as the rule for a particle in a slope, on tiny graphs in every order.</p>
-    <p><b>Stop if</b> it takes so many rules or beads that not even a tiny graph can play it.</p></li>
-  <li class="far"><h4 id="p3.3">3.3 The whole world in graph rules</h4>
-    <span class="state">Medium. Waits for 3.2. May end with “no”</span>
+  <li class="done"><h4 id="p3.2">3.2 A slope without arithmetic</h4>
+    <span class="state">Done: a particle falls by seven graph rules</span>
+    <p>Each cell counts its push round a wheel of teeth: a hand walks along the beads, the wheel turns by a tooth for each, and at two places of the wheel the wave gets a bead. Where the wheels have more teeth the clock runs slower, and the particle
+    falls to that side. Nothing is multiplied.</p>
+    <p><b>The limits:</b> the slope is drawn by us; the motes do not make it yet. The worlds are tiny: every order was followed to its end for one to three cells. So few beads make a rough wave: the small packet fell 4.33 cells where fine numbers give 4.79. A quantum
+    particle has two such waves, and we read them together.</p>
+    <p><b>What came out:</b> no number differs from the rule in numbers, in any order we tried, and the same rules run it back. Teeth may also come and go while it runs; that takes ten rules. One warning for 3.3: teeth that change in the beat of the
+    wave make it grow.</p></li>
+  <li class="now"><h4 id="p3.3">3.3 The whole world in graph rules</h4>
+    <span class="state">Medium. Can start. May end with “no”</span>
     <p>All parts of 3.1 together, made of graph rules only: the sea, the motes, the slope they make, and the particle's wave on it. On a tiny graph, for a few turns. Beads are moved, paired and passed on; nothing is calculated.</p>
     <p><b>The limits:</b> no fall that one can see. A real fall needs more than a thousand cells with hundreds of beads each, for some 800 steps. By a rough count that is over a hundred times the work of 2.3: days, not hours. It would need a much
     faster program first. The usual level of the sea is still told to every cell. Two particles and the detector are not in it.</p>
