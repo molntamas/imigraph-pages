@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automata: findings, on one page</title>
+<style>
+:root { --paper:#f3f0e8; --panel:#ebe6da; --card:#f8f5ec; --line:#cfc8b8; --ink:#2b2f33; --soft:#5f6468; --dark:#232a31;
+  --warn:#8a4b2a; --good:#3f6b3a; --link:#2f5d6b; --amber:#c25a2c; --blue:#2b78a8; color-scheme:light; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0 auto; max-width:1040px; padding:24px 20px 64px; background:var(--paper); color:var(--ink);
+  font:16px/1.55 system-ui, sans-serif; }
+h1 { font-size:2rem; line-height:1.15; margin:.2em 0 .4em; text-wrap:balance; }
+h2 { font-size:1.45rem; line-height:1.2; margin:2.4em 0 .5em; padding-top:.7em; border-top:2px solid var(--line); text-wrap:balance; }
+h3 { font-size:1.08rem; line-height:1.3; margin:0 0 .35em; }
+p, li { max-width:70ch; }
+p { margin:.55em 0; }
+ul, ol { padding-left:1.3em; margin:.5em 0; }
+li { margin:.35em 0; }
+a { color:var(--link); }
+a:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+svg, img { max-width:100%; height:auto; display:block; }
+.soft { color:var(--soft); }
+.note { color:var(--soft); font-size:.92rem; }
+nav { font-size:.95rem; margin:1em 0; }
+nav a { display:inline-block; margin:0 .9em .35em 0; padding:.2em 0; }
+.box { background:var(--panel); border-left:6px solid var(--warn); padding:.8em 1.1em; }
+.box.good { border-left-color:var(--good); }
+.box.next { border-left-color:var(--blue); }
+.box h2, .box h3 { border:0; padding:0; margin:0 0 .3em; font-size:1.15rem; }
+.short { display:grid; gap:14px; }
+.short > .next { grid-column:1 / -1; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:.94rem; }
+th, td { text-align:left; vertical-align:top; padding:.5em .7em .5em 0; border-bottom:1px solid var(--line); }
+thead th { font-size:.85rem; color:var(--soft); font-weight:600; }
+tbody th { font-weight:600; }
+.chip { display:inline-block; white-space:nowrap; font-size:.85rem; font-weight:600; }
+.chip::before { content:""; display:inline-block; width:.8em; height:.8em; margin-right:.4em; border:2px solid currentColor;
+  border-radius:50%; vertical-align:-.08em; }
+.works { color:var(--good); } .works::before { background:currentColor; }
+.partly { color:#8a5a00; } .partly::before { background:linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.first { color:var(--blue); } .first::before { border-style:dashed; }
+.none { color:var(--warn); }
+.rung { display:grid; gap:6px 22px; padding:18px 0; border-bottom:1px solid var(--line); }
+.rung .draw { max-width:190px; }
+.rung .shot { max-width:330px; }
+.shot p { margin:.4em 0 0; font-size:.86rem; line-height:1.4; color:var(--soft); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pair p { margin:.2em 0 0; }
+.three { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.three p { margin:.2em 0 0; font-size:.82rem; color:var(--soft); }
+.wide-pair { max-width:760px; }
+.wide-pair img { width:100%; }
+.crop img { width:100%; aspect-ratio:3/2; object-fit:cover; object-position:50% 100%; }
+.crop.top img { object-position:50% 0; }
+.crop.mid img { object-position:50% 50%; }
+.pixels { image-rendering:pixelated; width:100%; }
+.add { font-size:.92rem; margin:0 0 .4em; color:var(--warn); }
+pre { background:var(--dark); color:#f3efe2; padding:.8em 1em; overflow-x:auto; font:14px/1.5 ui-monospace, Consolas, monospace; }
+.numbers { width:auto; font-variant-numeric:tabular-nums; }
+.numbers td, .numbers th { text-align:right; padding:.3em .8em; }
+.numbers tbody th { text-align:left; padding-left:0; }
+.cards { display:grid; gap:14px; margin:1em 0; }
+.card { background:var(--card); border:1px solid var(--line); padding:14px 16px; }
+.card p { font-size:.95rem; }
+.card figure { margin:.6em 0; }
+.card figcaption, figure figcaption { font-size:.86rem; line-height:1.4; color:var(--soft); margin-top:.4em; max-width:70ch; }
+.card .square { max-width:210px; }
+figure { margin:1.2em 0; }
+.size { font-weight:400; color:var(--soft); font-size:.92rem; }
+.terms { display:grid; grid-template-columns:8.5em 1fr; gap:.3em .8em; margin:1em 0 0; font-size:.95rem; }
+.terms dt { font-weight:600; }
+.terms dd { margin:0; max-width:66ch; }
+@media (min-width:760px) {
+  .short { grid-template-columns:1fr 1fr; }
+  .rung { grid-template-columns:170px 1fr 300px; align-items:start; }
+  .cards { grid-template-columns:1fr 1fr; }
+  .cards.trio { grid-template-columns:repeat(3, 1fr); }
+  .cards.flow { display:block; columns:2; column-gap:14px; }
+  .flow .card { break-inside:avoid; margin:0 0 14px; }
+}
+@media (max-width:759px) {
+  table.stack, .stack tbody, .stack tr, .stack th, .stack td { display:block; width:100%; }
+  .stack thead { display:none; }
+  .stack tr { border-bottom:1px solid var(--line); padding:.6em 0; }
+  .stack th, .stack td { border:0; padding:.1em 0; }
+  .stack td[data-label]::before { content:attr(data-label) ": "; color:var(--soft); }
+  .rung .draw { max-width:150px; }
+  .terms { grid-template-columns:6.5em 1fr; }
+  .numbers { font-size:.82rem; }
+  .numbers td, .numbers th { padding:.3em .32em; }
+  pre { font-size:12px; padding:.7em .8em; }
+    }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+<style>
+body { max-width:760px; }
+.lead { font-size:1.08rem; }
+.math { overflow-x:auto; overflow-y:hidden; margin:.7em 0; padding:.2em 0; }
+math { font-size:1.12em; }
+.math math { display:block math; text-align:left; }
+.eq { display:grid; grid-template-columns:1fr auto; gap:1em; align-items:center; }
+.eq > span { color:var(--soft); font-size:.92rem; }
+svg.chart { width:100%; max-width:470px; }
+figure { background:var(--card); border:1px solid var(--line); padding:12px 14px; max-width:500px; }
+.data { font-variant-numeric:tabular-nums; }
+.data td, .data thead th:not(:first-child) { text-align:right; padding-left:.6em; white-space:nowrap; }
+.data tbody th { font-weight:400; }
+i { font-family:"STIX Two Math", "Cambria Math", Georgia, serif; }
+details { margin:1em 0; }
+summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
+.ask li { margin:.7em 0; }
+.refs { font-size:.92rem; }
+.refs li { margin:.25em 0; overflow-wrap:anywhere; }
+@media (max-width:480px) { figure { padding:10px 8px; } .data { font-size:.86rem; } .eq { gap:.4em; } math { font-size:1em; } }
+@media print {
+  :root { --paper:#fff; --panel:#fff; --card:#fff; }
+  @page { size:A4; margin:13mm 15mm; }
+  body { max-width:none; padding:0; font-size:9.6pt; line-height:1.36; }
+  h1 { font-size:17pt; margin:.1em 0 .3em; }
+  .box { padding:.3em 1em; margin:.5em 0; }
+  li, p { margin-top:.25em; margin-bottom:.25em; }
+  nav { display:none; }
+  h2 { font-size:12pt; margin:.7em 0 .2em; }
+  h2, h3 { break-after:avoid; }
+  figure, table, .box, .math { break-inside:avoid; }
+  .box { border:1px solid var(--line); border-left:6px solid var(--soft); }
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="note">27 December 2026. The full text: <a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_for_physicists.html">Physics from automata: findings for physicists</a>.</p>
+  <h1>Physics from automata, on one page</h1>
+  <p class="lead">A local rule on whole numbers carries a charged Klein–Gordon wave and, in a closed world, runs back exactly, bit for bit. A second rule lets counters attract each other as 1/<i>r</i> in the plane. No physicist has checked this yet. <b>Would you look at one part of it?</b></p>
+</header>
+
+<div class="box">
+  <h2>The limits, first</h2>
+  <ul>
+    <li><b>No new law, no prediction.</b> Mass, potential and attraction are put in by us. Without rounding, the wave rule is a known finite-difference scheme.</li>
+    <li><b>No collapse</b> and no single outcomes. The attraction is a static force law, not general relativity.</li>
+    <li><b>Made with AI agents</b> and checked by other agents, for a developer who is no physicist. Most numbers are one run each.</li>
+  </ul>
+</div>
+
+<div class="box good">
+  <h2>What stands</h2>
+  <ul>
+    <li><b>The wave.</b> 26 comparisons with the Schrödinger equation, all within the 2 to 3&nbsp;% set beforehand at the largest of three sizes. A consistent scheme has to pass this. The runs are in floating point; integers, run at the smallest size, moved the errors by less than 0.002 points. High barriers follow the Klein–Gordon equation to 5&nbsp;%.</li>
+    <li><b>The attraction.</b> Space is an even “sea” of units that move by the same rule. A mote swallows one unit a link and is pushed by what arrives. In effect this is a massless scalar field. In the plane, flux and fall times are within about 2&nbsp;% of the foretold, with nothing fitted. Lasting orbits need an open rim, so they do not run back.</li>
+    <li><b>Both together.</b> A wave packet falls in the motes’ field as in the same logarithmic potential drawn by us, to 2.2&nbsp;% or better in 54 falls beside one heap. How the field acts on the wave is put in by us; the motes are held, and the packet does not act back.</li>
+    <li><b>No arithmetic.</b> On tiny graphs the wave, its mass, a slope that we draw and the attraction also run as rewriting rules without a clock. In every order searched or sampled the integers were the same. The slope there is one of slower clocks, not the phase used in the comparisons above.</li>
+    <li><b>A failure explained.</b> Two clumps in orbit merge after 7 to 14 periods, because a mote reads the force once per cell. Newton’s law read that way does the same.</li>
+  </ul>
+</div>
+
+<h2>Check it yourself</h2>
+<p>The full text has two short Python programs, one for each rule. They need numpy only, run in seconds, print the numbers beside the foretold ones, and go back to the starting integers.</p>
+
+<h2>One question, by your field</h2>
+<ul class="ask">
+  <li><b>Quantum walks, quantum cellular automata:</b> which earlier work has an exactly reversible whole-number Klein–Gordon rule, or graph rewriting that plays a wave with mass and gives the same numbers in every order? We know Elze’s automata and the work of Arrighi, Costes, Dowek and Maignan. (Sections 1, 4 and 9.)</li>
+  <li><b>Computational physics:</b> is the wave rule more than a finite-difference scheme with careful rounding? Which test would you ask for first? (Sections 1 and 2.)</li>
+  <li><b>Particle simulation:</b> is our reason for the merging right, and is there a local cure for the self-force on an irregular lattice? (Sections 5 and 7.)</li>
+</ul>
+<p><b>If you have five minutes only:</b> tell us the first thing that is wrong.</p>
+</body>
+</html>
