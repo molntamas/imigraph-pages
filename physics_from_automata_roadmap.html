@@ -104,13 +104,14 @@ figure { margin:1.2em 0; }
 .road li:last-child::before { display:none; }
 .road li::after { content:""; position:absolute; left:.1em; top:.22em; width:1.02em; height:1.02em; border-radius:50%; background:var(--paper);
   border:3px solid var(--soft); }
-.road li.now::after { background:var(--amber); border-color:var(--amber); }
+.road li.now::after { border-color:var(--amber); }
+.road li.busy::after { background:var(--amber); border-color:var(--amber); }
 .road li.done::after { background:var(--good); border-color:var(--good); }
 .road li.far::after { border-style:dashed; }
 .road h4 { margin:0 0 .15em; font-size:1.05rem; line-height:1.35; }
 .road p { margin:.3em 0; font-size:.96rem; }
 .state { color:var(--soft); font-size:.88rem; font-weight:600; }
-.now .state { color:var(--amber); }
+.now .state, .busy .state { color:var(--amber); }
 .done .state { color:var(--good); }
 .meet { background:var(--panel); border-left:6px solid var(--blue); padding:.8em 1.1em; }
 @media (max-width:760px) { .roads { grid-template-columns:1fr; } }
@@ -127,7 +128,7 @@ figure { margin:1.2em 0; }
   <div class="box">
     <h2>The limits, first</h2>
     <ul>
-      <li><b>This is a plan.</b> Six packets of ten are done: 1.1, 1.3, 1.5, 2.1, 2.2 and 2.3, on 2026-12-26 and 27.</li>
+      <li><b>This is a plan.</b> Only the packets with a green dot are done.</li>
       <li><b>Road 1 ends at two particles.</b> Every further one makes the grid hundreds of times larger, so real matter is out of reach.</li>
       <li><b>Road 2 imitates Newton's gravity</b>, which we put into the rule. Its last two packets may end with “no”.</li>
       <li>Neither road explains why nature is as it is.</li>
@@ -144,7 +145,7 @@ figure { margin:1.2em 0; }
 </section>
 
 <h2>The two roads</h2>
-<p>Both start from the same place: the wave rule in whole numbers, and its version without arithmetic on strings of beads. The orange dots can start now, the green ones are done.</p>
+<p>Both start from the same place: the wave rule in whole numbers, and its version without arithmetic on strings of beads. <b>The dots:</b> green is done, full orange is in progress, an orange ring can start now, a grey ring waits.</p>
 <div class="roads">
   <section aria-labelledby="one">
     <h3 id="one">Road 1: quantum particles</h3>
@@ -157,8 +158,8 @@ figure { margin:1.2em 0; }
         thin hills. The errors add up: in a bowl the packet's shape is off by more than we allow from the second swing on.</p>
         <p><b>What came out:</b> with the longest waves we tried, all 26 numbers are within 2 to 3&nbsp;% of the textbook, 23 of them within 1&nbsp;%. Push one of the two and both go; pull at one, and they fall
         half as far as one alone. We know where the rest of the error comes from.</p></li>
-      <li class="now"><h4>1.2 One particle to play with</h4>
-        <span class="state">Large. Can start; its name is to be chosen</span>
+      <li class="busy"><h4>1.2 One particle to play with</h4>
+        <span class="state">In progress since 2026-12-26: played and liked, the last checks are running</span>
         <p>A new world in the game Retro Life: throw it, let it circle, send it through two slits, look where it is.</p>
         <p><b>Done when</b> it has been played and liked.</p></li>
       <li class="done"><h4>1.3 A detector</h4>
@@ -205,8 +206,8 @@ figure { margin:1.2em 0; }
         Nothing about gravity is new.</p>
         <p><b>What came out:</b> graph rules alone carry both heaps once round, and none of 943,315 compared turns of cells is different from the numbers. The edge of the world, which has to keep the sea at its level, is made of graph rules now as well: eight of them.
         They keep the pair from drifting to the edge, but not from closing in.</p></li>
-      <li class="far"><h4>2.4 Motes without compass directions</h4>
-        <span class="state">Large. May end with “no”</span>
+      <li class="busy"><h4>2.4 Motes without compass directions</h4>
+        <span class="state">In progress since 2026-12-27. Large. May end with “no”</span>
         <p>“Straight on” becomes a matter of links, in place of “east”. Then motes could live on an uneven graph, or on a sheet that a rule has knitted.</p>
         <p><b>Done when</b> a mote coasts straight on an uneven graph, seen from afar.</p></li>
       <li class="far"><h4>2.5 Gravity as shape</h4>
@@ -219,16 +220,30 @@ figure { margin:1.2em 0; }
 <div class="meet"><p><b>Where they meet.</b> Packet 1.5 was to serve both roads, because the sea of the motes is made of beads too. It has worked for the plain rule. But the motes' sea follows a slightly different
 rule, and there the mirror would not work as it stands. If that can be mended, and 2.4 works, a graph with a quantum particle and a mote in it is the next question.</p></div>
 
+<h2>In the game, beside the roads</h2>
+<p>In <a href="https://molntamas.github.io/imigraph-pages/retro_life.html">Retro Life</a> one can play what the roads have found. These two packets bring the motes there up to date. They find out nothing new about nature.</p>
+<ol class="road">
+  <li class="now"><h4>G1 How a cell of the motes works</h4>
+    <span class="state">Medium. Can start</span>
+    <p>The map shows where the motes are. A new screen shows what one cell does in one turn: what comes in, what goes out, how a mote is pushed, and when it hops to the next cell.</p>
+    <p><b>Done when</b> it has been played, and one turn can be followed on a phone.</p></li>
+  <li><h4>G2 The newest graph rules</h4>
+    <span class="state">Medium. Waits for 2.4, which may change them once more</span>
+    <p>In the game's small graph a mote gets round its star once, then the sea runs out. In a first try outside the game, the newest rules carried it round some ten times.</p>
+    <p><b>The limits:</b> twenty-four rules to explain in place of thirteen. The start has to be chosen well, and in the end the mote is lost over the edge all the same.</p>
+    <p><b>Stop if</b> the picture is less clear than today's.</p></li>
+</ol>
+
 <h2>One after the other, or side by side?</h2>
-<p>Side by side, for research: each packet asks a question of its own. One after the other, for the game: two people (or two AI agents) changing the same game at once
-get into each other's way. So the order we suggest:</p>
+<p>Side by side, for research: each packet asks a question of its own. For the game, two at once at most: the second to finish
+has to take in what the first has changed and check everything again. The order we suggest:</p>
 <div class="scroll"><table>
   <thead><tr><th>Turn</th><th>Road 1</th><th>Beside it</th></tr></thead>
   <tbody>
     <tr><th scope="row">First</th><td>1.1 the test (done)</td><td>2.1 why heaps close in (done)</td></tr>
     <tr><th scope="row">Then</th><td>1.3 the detector (done)</td><td>1.2 the game; 1.5 beads (done)</td></tr>
     <tr><th scope="row">Then</th><td>1.4 two particles in the game</td><td>2.2 and 2.3 (done)</td></tr>
-    <tr><th scope="row">Open</th><td>decide again</td><td>2.4 and 2.5</td></tr>
+    <tr><th scope="row">Open</th><td>decide again</td><td>2.4, then 2.5; in the game G1, then G2</td></tr>
   </tbody>
 </table></div>
 
