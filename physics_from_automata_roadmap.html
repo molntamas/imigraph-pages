@@ -114,6 +114,24 @@ figure { margin:1.2em 0; }
 .now .state, .busy .state { color:var(--amber); }
 .done .state { color:var(--good); }
 .meet { background:var(--panel); border-left:6px solid var(--blue); padding:.8em 1.1em; }
+.lines section { margin:1.1em 0 0; }
+.lines h3 { font-size:1.05rem; margin:0 0 .4em; }
+.steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:0 34px; }
+.steps li { position:relative; margin:0; padding:.6em .8em .65em; background:var(--panel); border-left:5px solid var(--line); font-size:.93rem; line-height:1.4; }
+.steps li.busy, .steps li.now { border-left-color:var(--amber); }
+.steps li.done { border-left-color:var(--good); }
+.steps li.open { background:none; border-left-style:dashed; color:var(--soft); }
+.steps li + li::before { content:"→"; position:absolute; left:-31px; top:50%; transform:translateY(-50%); color:var(--soft); font-size:1.25rem; }
+.steps.beside li + li::before { content:none; }
+.steps a { display:block; font-weight:600; }
+.steps .state::before { content:""; display:inline-block; width:.62em; height:.62em; margin-right:.4em; border-radius:50%; border:2px solid var(--soft); vertical-align:-.03em; }
+.steps .now .state::before { border-color:var(--amber); }
+.steps .busy .state::before { background:var(--amber); border-color:var(--amber); }
+.steps .done .state::before { background:var(--good); border-color:var(--good); }
+.needs { display:block; font-size:.88rem; color:var(--soft); }
+.road h4 { scroll-margin-top:1em; }
+@media (max-width:760px) { .steps { grid-template-columns:1fr; gap:30px 0; } .steps.beside { gap:12px 0; }
+  .steps li + li::before { content:"↓"; left:1.2em; top:-15px; } }
 @media (max-width:760px) { .roads { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -144,39 +162,65 @@ figure { margin:1.2em 0; }
   </div>
 </section>
 
+<h2 id="order">What comes when, and what it needs first</h2>
+<p><b>The numbers are names, not an order.</b> Each row is a line of work of its own. Read it from left to right, on a phone from top to bottom. The rows do not wait for each other. A tick means that this need is met.</p>
+<div class="lines">
+  <section><h3>The whole world in graph rules</h3>
+    <ol class="steps">
+      <li class="busy"><a href="#p3.2">3.2 A slope without arithmetic</a><span class="state">in progress</span><span class="needs">Needs first: 1.5 ✓, 3.1 ✓</span></li>
+      <li class="waits"><a href="#p3.3">3.3 The whole world in graph rules</a><span class="state">waits</span><span class="needs">Needs first: 3.2</span></li>
+      <li class="open"><b>Then we decide:</b> a fall that one can see (needs a much faster program), or a particle that pulls back on the motes.</li>
+    </ol></section>
+  <section><h3>Gravity from the shape of the graph</h3>
+    <ol class="steps">
+      <li class="now"><a href="#p2.4b">2.4b A mote that stays at rest</a><span class="state">can start</span><span class="needs">Needs first: 2.4 ✓</span></li>
+      <li class="now"><a href="#p2.5">2.5 Gravity as shape</a><span class="state">can start</span><span class="needs">Needs first: 2.4 ✓</span><span class="needs">Better after: 2.4b</span></li>
+      <li class="open"><b>Then we decide:</b> one round only. A “no” with its reason ends this line.</li>
+    </ol></section>
+  <section><h3>The game: these two do not wait for each other</h3>
+    <ol class="steps beside">
+      <li class="busy"><a href="#p1.4">1.4 Two particles to play with</a><span class="state">in progress</span><span class="needs">Needs first: 1.1 ✓, 1.2 ✓</span></li>
+      <li class="busy"><a href="#pG2">G2 The newest graph rules</a><span class="state">in progress</span><span class="needs">Needs first: 2.3 ✓, 2.4 ✓</span></li>
+    </ol></section>
+</div>
+<p><b>Done so far:</b> 1.1, 1.2, 1.3, 1.5, 2.1, 2.2, 2.3, 2.4, 3.1, G1.</p>
+<p><b>Side by side:</b> research lines can run at the same time. For the game, two at once at most: the second to finish has to take in what the first has changed and check everything again.</p>
+<p><b>If only one at a time,</b> we suggest 3.2, then 2.4b, 2.5 and 3.3. Of these only 2.5 looks for gravity without a pull that we put in, so it matters most, also if it fails.</p>
+<p><b>The dots,</b> here and below: green is done, full orange is in progress, an orange ring can start now, a grey ring waits.</p>
+
 <h2>The two roads</h2>
-<p>Both start from the same place: the wave rule in whole numbers, and its version without arithmetic on strings of beads. <b>The dots:</b> green is done, full orange is in progress, an orange ring can start now, a grey ring waits.</p>
+<p>Both start from the same place: the wave rule in whole numbers, and its version without arithmetic on strings of beads.</p>
 <div class="roads">
   <section aria-labelledby="one">
     <h3 id="one">Road 1: quantum particles</h3>
     <p class="note">The main road. Most pieces exist, and the textbook says what is right.</p>
     <ol class="road">
-      <li class="done"><h4>1.1 The test against the textbook</h4>
+      <li class="done"><h4 id="p1.1">1.1 The test against the textbook</h4>
         <span class="state">Done: passed with limits (one particle), passed (two)</span>
         <p>One particle in slopes, bowls and walls that we draw, and two that hold together, with an ordinary solver beside them.</p>
         <p><b>The limits:</b> the slopes, the mass and the bond are put in by us. It is right only for slow, long waves, and where a wave leaks through a hill only for low,
         thin hills. The errors add up: in a bowl the packet's shape is off by more than we allow from the second swing on.</p>
         <p><b>What came out:</b> with the longest waves we tried, all 26 numbers are within 2 to 3&nbsp;% of the textbook, 23 of them within 1&nbsp;%. Push one of the two and both go; pull at one, and they fall
         half as far as one alone. We know where the rest of the error comes from.</p></li>
-      <li class="done"><h4>1.2 One particle to play with</h4>
+      <li class="done"><h4 id="p1.2">1.2 One particle to play with</h4>
         <span class="state">Done: a new world in the game Retro Life, called ONE PARTICLE</span>
         <p>Throw it, set a light one beside a heavy one, let it go round a centre, send it through two slits or against a hill, look where it is.</p>
         <p><b>The limits:</b> the rule with its mass, the slopes and the start are put in by us, and where a look finds the particle is drawn by chance by the game. A phone has room for a small world only: once a cloud has met the walls, up to a quarter
         of it lies in other places than the textbook puts it.</p>
         <p><b>What came out:</b> all six scenes work at the size of a phone. The dark stripes behind the two slits are within 1&nbsp;% of their place. The middle of a thrown cloud stays within a third of a cell of the way Newton gives a ball, though no cell
         knows of a ball. Every map runs back to the very same numbers.</p></li>
-      <li class="done"><h4>1.3 A detector</h4>
+      <li class="done"><h4 id="p1.3">1.3 A detector</h4>
         <span class="state">Done: passed with limits</span>
         <p>The second particle becomes a pointer. Two packets cross and make stripes; one of them kicks the pointer as it passes.</p>
         <p><b>The limits:</b> the pointer and the slope that kicks it are put in by us. It shows why the stripes go, not why one looks and finds one result. They fade exactly as far as the pointer tells only if the
         pointer starts as clean as it can; an untidy one tells less. Nothing in it is new to physics.</p>
         <p><b>What came out:</b> our first measurement that changes the wave. At five kicks the stripes fade as far as the kick changes the pointer, from all of them down to 11&nbsp;%, within 2.5&nbsp;% of the textbook. Take the kick back in time,
         and 97&nbsp;% of the stripes are there in place of 25.</p></li>
-      <li class="busy"><h4>1.4 Two particles to play with</h4>
+      <li class="busy"><h4 id="p1.4">1.4 Two particles to play with</h4>
         <span class="state">In progress since 2026-12-27. Medium</span>
         <p>Push one, and it takes the other along. Two that pass or bounce. A detector, now that 1.3 has worked.</p>
         <p><b>Stop if</b> a player cannot understand the picture.</p></li>
-      <li class="done"><h4>1.5 A mass without arithmetic</h4>
+      <li class="done"><h4 id="p1.5">1.5 A mass without arithmetic</h4>
         <span class="state">Done: yes, with three new rules for our main grid</span>
         <p>Mass is a link that ends in a mirror. Can the five bead rules carry that link?</p>
         <p><b>The limits:</b> we put the mass in by hand. The worlds are tiny, up to eight cells. It takes 1.5 to 3.7 times as many changes as our older, larger set of rules. And the five rules alone do it only where a cell has six
@@ -189,44 +233,52 @@ figure { margin:1.2em 0; }
     <h3 id="other">Road 2: matter in a graph</h3>
     <p class="note">Nearer to Stephen Wolfram's idea, and riskier. It builds on the motes, our grains of matter.</p>
     <ol class="road">
-      <li class="done"><h4>2.1 Why do two heaps close in?</h4>
+      <li class="done"><h4 id="p2.1">2.1 Why do two heaps close in?</h4>
         <span class="state">Done: the cause has a name</span>
         <p>Two circling heaps of motes merge two to three times sooner than under Newton's law. We changed one suspect at a time.</p>
         <p><b>The limits:</b> the rule is not mended. Two cures work in numbers, but in the graph they would cost at least four times as many changes. So we keep the simple rule. Under Newton's law such heaps close in too, only later.</p>
         <p><b>What came out:</b> the pull knows in which cell a mote is, but not where in the cell. So it jumps at every border. The jumps warm the heaps, they swell and
         merge. Give Newton's law this one fault, and it does the same. Tell the motes their place, or make them five cells wide, and they last as long as under Newton's law.</p></li>
-      <li class="done"><h4>2.2 A cheaper sea</h4>
+      <li class="done"><h4 id="p2.2">2.2 A cheaper sea</h4>
         <span class="state">Done: a sixth of the changes</span>
         <p>More than nine in ten changes of the graph only carried the still sea around the motes. Now the strings hold only what differs from it.</p>
         <p><b>The limits:</b> the clock gains less: half the time. Only the sea got cheaper. With many motes, or slow ones, turning their rings costs the most, and a planet that lasts would still need about a hundred million changes. It takes
         sixteen rules in place of thirteen.</p>
         <p><b>What came out:</b> a planet's round takes 65,080 changes in place of 392,004, and no number is different, in every order we tried. A cell with nothing to do passes nothing on, for one change a turn.
         There are beads for “more than the sea” and for “less”, and they cancel when they meet.</p></li>
-      <li class="done"><h4>2.3 The graph plays two bodies</h4>
+      <li class="done"><h4 id="p2.3">2.3 The graph plays two bodies</h4>
         <span class="state">Done: once round, no number wrong</span>
         <p>Before, the graph had played a planet round a fixed star. Now two free heaps go round each other, and nothing is held in place.</p>
         <p><b>The limits:</b> one round each of two starts that we chose because they last. In the numbers, too, such a small pair is over after about one to four rounds. Eight motes on 33 by 33 cells keep the computer busy for over an hour.
         Nothing about gravity is new.</p>
         <p><b>What came out:</b> graph rules alone carry both heaps once round, and none of 943,315 compared turns of cells is different from the numbers. The edge of the world, which has to keep the sea at its level, is made of graph rules now as well: eight of them.
         They keep the pair from drifting to the edge, but not from closing in.</p></li>
-      <li class="done"><h4>2.4 Motes without compass directions</h4>
+      <li class="done"><h4 id="p2.4">2.4 Motes without compass directions</h4>
         <span class="state">Done: straight on, yes; standing still, no</span>
         <p>“Straight on” is now a matter of links, in place of “east”: in by one link, out by the one nearest to opposite. So motes can travel on an uneven graph, also on a sheet that a rule has knitted.</p>
         <p><b>The limits:</b> on an uneven graph no single mote stays at rest. The dent it makes in the sea is lopsided there, and slowly pushes it off. And the graph has to settle first: the cells agree with their neighbours how wide the
         corners between their links are. Without that a mote soon loses its way. Flat graphs only, and only heavy motes keep their speed.</p>
         <p><b>What came out:</b> on the even grid not one of 315 million numbers changes. On three kinds of uneven graph, one of them knitted by a rule, a mote goes straight, seen from afar, and a star that is held fast pulls it as it should.
         Graph rules alone play it on tiny pieces, with no turn wrong.</p></li>
-      <li class="far"><h4>2.5 Gravity as shape</h4>
-        <span class="state">Large. A long shot. Can start, but better once a mote at rest stays where it is (2.4)</span>
+      <li class="now"><h4 id="p2.4b">2.4b A mote that stays at rest</h4>
+        <span class="state">Small. Can start</span>
+        <p>On an uneven graph a mote at rest creeps away: its own dent in the sea is lopsided there and pushes it. 2.5 looks for a small fall, and could not tell the two apart. Three ways to try. What we watch makes no dent at all. Or each link
+        of a cell knows how much of a mote's own dent comes in by it, and the mote leaves that out. Or a mote knows its own beads by a mark.</p>
+        <p><b>From a first look:</b> the push comes from close by. A cell that looks 6 to 13 links far knows it to 1 or 2&nbsp;%, and that should be good enough.</p>
+        <p><b>The limits:</b> no way has been run yet. A thing that makes no dent does not pull others either, so the first way is a makeshift for 2.5, not a cure.</p>
+        <p><b>Done when</b> nine of ten motes at rest are still within three links of their start after 16,000 turns (today 1 of 96), and motes still go straight and fall as before.</p>
+        <p><b>Stop if</b> no way works that looks only at cells nearby. Then 2.5 runs with things that make no dent.</p></li>
+      <li class="far"><h4 id="p2.5">2.5 Gravity as shape</h4>
+        <span class="state">Large. A long shot. Can start, but better after 2.4b</span>
         <p>A rule that makes events rarer near matter. Then things might fall with no pull at all, only because of how the graph is made.</p>
         <p><b>One round</b>, then we decide.</p></li>
     </ol>
   </section>
 </div>
 <h2>Where the roads meet</h2>
-<p>Until now the roads ran in two worlds: a quantum particle in a slope that we draw, and matter with no quantum particle near it. 3.1 has brought them together, in numbers. 3.2 and 3.3 would play the same fall with graph rules alone, with no arithmetic.</p>
+<p>Until now the roads ran in two worlds: a quantum particle in a slope that we draw, and matter with no quantum particle near it. 3.1 has brought them together, in numbers. 3.2 and 3.3 would play the same rules with a graph alone, on tiny graphs and with no arithmetic.</p>
 <ol class="road">
-  <li class="done"><h4>3.1 A quantum particle falls towards motes</h4>
+  <li class="done"><h4 id="p3.1">3.1 A quantum particle falls towards motes</h4>
     <span class="state">Done: it falls, and stays whole</span>
     <p>A heap of motes is held in place, and a particle with a mass is laid beside it. Two waves share one world: the sea, which carries the pull of the motes, and the particle's own. The motes make the slope down which the
     particle falls. In numbers, not yet in graph rules.</p>
@@ -234,48 +286,36 @@ figure { margin:1.2em 0; }
     heavy and light fall nearly alike, but never quite, and each cell has to be told its usual level of the sea. The sea wobbles, so it takes many motes: with one or two the particle was shaken off its way, or to pieces.</p>
     <p><b>What came out:</b> each cell adds up how far its sea was off, turn by turn, and the sum is the slope of Newton's pull on a plane. We had no number to fit. In all 18 judged falls the particle goes the same way as in that slope drawn by us, to about 2&nbsp;%
     or better. With the link switched off it stays where it is. And a cell may count its clock in whole teeth of a wheel, so the next step may do without multiplying.</p></li>
-  <li class="busy"><h4>3.2 A slope without arithmetic</h4>
+  <li class="busy"><h4 id="p3.2">3.2 A slope without arithmetic</h4>
     <span class="state">In progress since 2026-12-27. Medium</span>
     <p>On strings of beads a wave can run and have a mass, but it cannot fall yet: for a slope the numbers are still multiplied. Here graph rules alone are to do it, by slower clocks. Each cell counts its push round a wheel, and each full round
     gives the wave one bead. Where the motes' sum is lower, the wheel gets one tooth more. Nothing is multiplied.</p>
     <p><b>The limits:</b> in graph rules this is an idea, not tried. The worlds stay tiny, and so few beads make a rough wave: it would show that no arithmetic is needed, not a better particle. An ordinary program still lays out the start.</p>
     <p><b>Done when</b> the graph gives the same whole numbers as the rule for a particle in a slope, on tiny graphs in every order.</p>
     <p><b>Stop if</b> it takes so many rules or beads that not even a tiny graph can play it.</p></li>
-  <li class="far"><h4>3.3 The whole world in graph rules</h4>
-    <span class="state">Large. Waits for 3.2. May end with “no”</span>
-    <p>The world of 3.1 once more, made of graph rules only: the sea, the motes, the slope they make, and the particle that falls in it. Beads are moved, paired and passed on; nothing is calculated.</p>
-    <p><b>The limits:</b> one small world for a short time, and hours of computing. Two particles and the detector are not in it: they would need the same rules on a very much larger graph.</p>
-    <p><b>Done when</b> one fall is played and no number differs from 3.1.</p></li>
+  <li class="far"><h4 id="p3.3">3.3 The whole world in graph rules</h4>
+    <span class="state">Medium. Waits for 3.2. May end with “no”</span>
+    <p>All parts of 3.1 together, made of graph rules only: the sea, the motes, the slope they make, and the particle's wave on it. On a tiny graph, for a few turns. Beads are moved, paired and passed on; nothing is calculated.</p>
+    <p><b>The limits:</b> no fall that one can see. A real fall needs more than a thousand cells with hundreds of beads each, for some 800 steps. By a rough count that is over a hundred times the work of 2.3: days, not hours. It would need a much
+    faster program first. The usual level of the sea is still told to every cell. Two particles and the detector are not in it.</p>
+    <p><b>Done when</b> no number differs from the numbers of 3.1's rule on the same tiny graph, in every order we can search.</p>
+    <p><b>Stop if</b> even the tiny graph needs more than some 20 million changes (two hours).</p></li>
 </ol>
 
 <h2>In the game, beside the roads</h2>
 <p>In <a href="https://molntamas.github.io/imigraph-pages/retro_life.html">Retro Life</a> one can play what the roads have found. These two packets bring the motes there up to date. They find out nothing new about nature.</p>
 <ol class="road">
-  <li class="done"><h4>G1 How a cell of the motes works</h4>
+  <li class="done"><h4 id="pG1">G1 How a cell of the motes works</h4>
     <span class="state">Done: a new screen, CA, in Gravity made of MOTES</span>
     <p>The map shows where the motes are. A new screen shows what one cell does in one turn: what comes in, what goes out, how a mote is pushed, and when it hops to the next cell.</p>
     <p><b>The limits:</b> a single turn hardly shows the pull, and one sees five cells side by side, not the star.</p>
     <p><b>What came out:</b> the whole rule can be followed by hand, with the numbers of the map itself. Over twenty turns the push went towards the star 30 times in 30.</p></li>
-  <li class="busy"><h4>G2 The newest graph rules</h4>
+  <li class="busy"><h4 id="pG2">G2 The newest graph rules</h4>
     <span class="state">In progress since 2026-12-27. Medium</span>
     <p>In the game's small graph a mote gets round its star once, then the sea runs out. In a first try outside the game, the newest rules carried it round some ten times.</p>
     <p><b>The limits:</b> twenty-four rules to explain in place of thirteen. The start has to be chosen well, and in the end the mote is lost over the edge all the same.</p>
     <p><b>Stop if</b> the picture is less clear than today's.</p></li>
 </ol>
-
-<h2>One after the other, or side by side?</h2>
-<p>Side by side, for research: each packet asks a question of its own. For the game, two at once at most: the second to finish
-has to take in what the first has changed and check everything again. The order we suggest:</p>
-<div class="scroll"><table>
-  <thead><tr><th>Turn</th><th>Road 1</th><th>Beside it</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">First</th><td>1.1 the test (done)</td><td>2.1 why heaps close in (done)</td></tr>
-    <tr><th scope="row">Then</th><td>1.3 the detector (done)</td><td>1.2 the game and 1.5 beads (done)</td></tr>
-    <tr><th scope="row">Then</th><td>1.4 two particles in the game</td><td>2.2, 2.3 and 2.4 (done)</td></tr>
-    <tr><th scope="row">Open</th><td>3.1, where the roads meet (done), then 3.2 the slope in graph rules</td><td>2.5; in the game G1 (done), then G2</td></tr>
-    <tr><th scope="row">After it</th><td>3.3 the whole world in graph rules</td><td></td></tr>
-  </tbody>
-</table></div>
 
 <h2>How we keep ourselves honest</h2>
 <ul>

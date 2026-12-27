@@ -133,7 +133,7 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
   <p class="lead">How much of physics can a local, exactly reversible rule on whole numbers reproduce, and how much has to be put in by hand?
   Two rules work so far. One carries a charged Klein–Gordon wave whose slow limit agrees with the Schrödinger equation in 26 comparisons.
   In the other, counters that swallow a flux attract each other as 1/<i>r</i> in the plane; in space the flux falls as 1/<i>r</i>².
-  On tiny graphs the wave, its mass and the attraction also run as rewriting rules, with no arithmetic at all. Neither rule is new physics, and the two are not joined yet.</p>
+  On tiny graphs the wave, its mass and the attraction also run as rewriting rules, with no arithmetic at all. A wave packet also falls in the field of the counters, by a coupling that we put in. None of this is new physics.</p>
 </header>
 
 <section class="short" aria-label="In short">
@@ -143,6 +143,7 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
       <li><b>No new law, no prediction.</b> Mass, potential, detector and attraction are put in by us. Without rounding, the wave rule is a textbook finite-difference scheme.</li>
       <li><b>Quantum: the wave only.</b> No collapse and no single outcomes; reading the conserved density as a chance is our choice. Two particles are one wave on pairs of places, which is right for slow waves only and costs more with every particle.</li>
       <li><b>Gravity: a static force law, not general relativity.</b> All falling bodies are made of the same unit, so equal fall is built in. Two free clumps merge after 7 to 14 orbital periods, through a grid error.</li>
+      <li><b>The two rules are joined one way only.</b> How the motes’ field acts on the wave is put in by us, and the wave does not act back.</li>
       <li><b>The grid is a preferred frame.</b> The waves are isotropic and relativistic only when they are long. The motes are Newtonian particles, with no speed limit.</li>
       <li><b>Not reviewed.</b> Rules, runs and this text were made with AI agents and checked by other agents. No physicist has checked them. Most numbers are one run each.</li>
     </ul>
@@ -155,6 +156,7 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
       <li><b>High barriers are relativistic, not wrong.</b> Up to 215&nbsp;% off the Schrödinger equation, the transmission is within 5&nbsp;% of the Klein–Gordon equation.</li>
       <li><b>A which-way detector made by the same rule</b> trades fringes against knowledge along <i>V</i>² + <i>D</i>² = 1 when the pointer starts in a pure state, and the fringes return when the record is undone.</li>
       <li><b>An attraction with no fitted constant</b>: in the plane, flux and fall times are within about 2&nbsp;% of the value worked out from the rule. In space the flux is within 6&nbsp;%.</li>
+      <li><b>A quantum packet falls in the field that the motes make</b>, along the path in an ideal logarithmic potential to 2.2&nbsp;% or better in 18 runs. The strength of the potential follows from the rule.</li>
       <li><b>The same integers with no arithmetic</b>: string rewriting without a clock gave no differing number, in every order tried. The potential is not among what was rewritten.</li>
       <li><b>A failure explained</b>: why the clumps merge.</li>
     </ul>
@@ -170,6 +172,7 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
     <tr><th scope="row">Potential</th><td data-label="Put in">a turn of the phase by <i>V</i> each step</td><td data-label="Comes out">Newtonian motion of packets, tunnelling, bound states</td><td data-label="Known">yes, without rounding</td></tr>
     <tr><th scope="row">Detector</th><td data-label="Put in">a second particle, pushed by the first on one of its two ways</td><td data-label="Comes out">lost and restored fringes, in the textbook’s amounts</td><td data-label="Known">the physics, yes</td></tr>
     <tr><th scope="row">Attraction</th><td data-label="Put in">a mote swallows one unit a link and is pushed by the flux that arrives</td><td data-label="Comes out">1/<i>r</i> pull, inertia and orbits in the plane; 1/<i>r</i>² flux in space</td><td data-label="Known">a sink flow; in effect a massless scalar field</td></tr>
+    <tr><th scope="row">Packet and motes</th><td data-label="Put in">each cell sums up how far the sea is off; the sum turns the phase or slows the clock</td><td data-label="Comes out">fall as in a drawn logarithmic potential; light and heavy nearly alike by slower clocks</td><td data-label="Known">we have not searched yet</td></tr>
     <tr><th scope="row">No arithmetic</th><td data-label="Put in">numbers as strings of beads, a few rewriting rules</td><td data-label="Comes out">the same integers in every order searched or sampled</td><td data-label="Known">not found in print by us</td></tr>
   </tbody>
 </table>
@@ -335,8 +338,8 @@ print(&quot;back to the last whole number:&quot;, same)</pre>
 <p>The same wave rule without mass, with the remainder kept in the cell, fills space with an even “sea”. A <b>mote</b> of matter does three things: it swallows one unit from every outgoing link each turn; for each axis it adds to a counter <i>p</i> the difference between what arrives from behind and from ahead; and it moves by <i>p</i>/<i>K</i> along one axis, the axes taking turns. In <i>D</i> dimensions its velocity is therefore <i>p</i>/(<i>DK</i>), and it swallows 2<i>D</i> units a turn.</p>
 <p>For long waves the sea has a density ρ and a flux <b>J</b> with ∂<sub>t</sub>ρ + ∇·<b>J</b> = −σ and ∂<sub>t</sub><b>J</b> = −<i>c</i>²∇ρ, where σ is what the motes swallow. Hence, in our reading,</p>
 <div class="eq"><div class="math"><math display="block"><mi>𝐉</mi><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup><mo>∇</mo><mi>φ</mi><mo>,</mo><mspace width="1em"/><msubsup><mo>∂</mo><mi>t</mi><mn>2</mn></msubsup><mi>φ</mi><mo>−</mo><msup><mi>c</mi><mn>2</mn></msup><msup><mo>∇</mo><mn>2</mn></msup><mi>φ</mi><mo>=</mo><mi>σ</mi><mo>,</mo><mspace width="1em"/><mover><mi>p</mi><mo>˙</mo></mover><mo>=</mo><mi>𝐉</mi></math></div><span>(4)</span></div>
-<p>So it is <b>a massless scalar field with a fixed charge for each mote</b>, and not a new kind of gravity. It is not Le Sage’s shadow gravity either: the field is linear, nothing casts a shadow, and the push does not depend on the mote’s speed. No drag was seen. The motes themselves are Newtonian particles in the grid’s frame, at about 0.04 <i>c</i> in the runs with clumps. Nothing here conserves energy or momentum exactly, since the push is not taken out of the sea. Around <i>M</i> motes at rest on the square and the cubic grid the acceleration <i>g</i> = <b>J</b>/(<i>DK</i>) is, with nothing fitted,</p>
-<div class="eq"><div class="math"><math display="block"><msub><mi>g</mi><mtext>plane</mtext></msub><mo>=</mo><mfrac><mi>M</mi><mrow><mi>π</mi><mi>K</mi><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mi>g</mi><mtext>space</mtext></msub><mo>=</mo><mfrac><mi>M</mi><mrow><mn>2</mn><mi>π</mi><mi>K</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></math></div><span>(5)</span></div>
+<p>So it is <b>a massless scalar field with a fixed charge for each mote</b>, and not a new kind of gravity. It is not Le Sage’s shadow gravity either: the field is linear, nothing casts a shadow, and the push does not depend on the mote’s speed. No drag was seen. The motes themselves are Newtonian particles in the grid’s frame, at about 0.04 <i>c</i> in the runs with clumps. Nothing here conserves energy or momentum exactly, since the push is not taken out of the sea. Around <i>m</i> motes at rest on the square and the cubic grid the acceleration <i>g</i> = <b>J</b>/(<i>DK</i>) is, with nothing fitted,</p>
+<div class="eq"><div class="math"><math display="block"><msub><mi>g</mi><mtext>plane</mtext></msub><mo>=</mo><mfrac><mi>m</mi><mrow><mi>π</mi><mi>K</mi><mi>r</mi></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><msub><mi>g</mi><mtext>space</mtext></msub><mo>=</mo><mfrac><mi>m</mi><mrow><mn>2</mn><mi>π</mi><mi>K</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac></math></div><span>(5)</span></div>
 <table class="stack">
   <thead><tr><th>Test</th><th>Measured over predicted</th></tr></thead>
   <tbody>
@@ -358,24 +361,55 @@ print(&quot;back to the last whole number:&quot;, same)</pre>
 </figure>
 <p>A mote feels the same force anywhere in its cell. A force that is constant in each cell is no longer the gradient of a potential, so energy is not conserved: the clumps heat up, swell and merge. Newton’s law with the force read that way does the same with no automaton at all. This is the known fault of the “nearest grid point” scheme in particle-mesh codes. A mote that knows its place in the cell largely cures it, at the price of more arithmetic.</p>
 
-<h2>6. Without a regular grid</h2>
+<h2>6. A wave packet falls in the motes’ field</h2>
+<p>Here the two rules share one world. <b>The limits first:</b> how the field acts on the wave is put in by us, and the packet does not act back on the motes, which are held in place. Tested were falls of 10 to 13 cells from rest, let go 30, 40 and 50 cells from 28 motes.</p>
+<p>The settled sea is level, so a packet finds no potential in it. But let every cell add up, step by step, how far its share is off that of an even sea, less the motes it holds. By equation (4) ∂<sub>t</sub><i>φ</i> is minus the deviation of the density. So this sum <i>S</i> is −<i>φ</i> up to a constant factor, <b>the same potential whose gradient pushes the motes</b>. Around <i>m</i> motes on the triangular grid, with nothing fitted,</p>
+<div class="eq"><div class="math"><math display="block"><mi>S</mi><mo>=</mo><mfrac><mrow><msqrt><mn>3</mn></msqrt><mi>m</mi></mrow><mi>π</mi></mfrac><mi>ln</mi><mspace width=".17em"/><mi>r</mi><mo>+</mo><mtext>const</mtext></math></div><span>(6)</span></div>
+<p>Between 5 and 50 cells the measured strength is 0.03&nbsp;% off (0.09&nbsp;% on squares). We tried two couplings.</p>
+<ul>
+  <li><b>As a phase,</b> <i>V</i> = <i>εS</i> in equation (2). The force does not depend on the mass, so it acts like an electric field: a packet of 1.95 times the mass falls 0.51 to 0.53 times as far.</li>
+  <li><b>As slower clocks:</b> a cell gets one more link to itself for every 20 units that <i>S</i> is lower. For long waves <i>ω</i><sub>0</sub> and <i>c</i> both go as <i>N</i><sup>−1/2</sup>, as in a metric with a lapse only, <i>α</i>² ∝ 1/<i>N</i>. The acceleration is 3∇<i>N</i>/(<i>N</i>(2<i>N</i> − <i>b</i>)), so the mass enters only through <i>b</i>/2<i>N</i>. The same two masses fall alike to 7 or 8&nbsp;% (foretold 5.4&nbsp;%).</li>
+</ul>
+<div class="scroll"><table class="data">
+  <thead><tr><th>Let go at</th><th>falls, drawn</th><th>by the motes</th><th>off, %</th></tr></thead>
+  <tbody>
+<tr><th scope="row" style="white-space:nowrap">phase, 30</th><td>11.54</td><td>11.45–11.68</td><td>1.2</td></tr>
+<tr><th scope="row" style="white-space:nowrap">phase, 40</th><td>12.13</td><td>11.94–12.26</td><td>1.7</td></tr>
+<tr><th scope="row" style="white-space:nowrap">phase, 50</th><td>11.51</td><td>11.29–11.61</td><td>2.2</td></tr>
+<tr><th scope="row" style="white-space:nowrap">light, 30</th><td>10.54</td><td>10.51–10.55</td><td>0.3</td></tr>
+<tr><th scope="row" style="white-space:nowrap">light, 40</th><td>11.41</td><td>11.38–11.44</td><td>0.3</td></tr>
+<tr><th scope="row" style="white-space:nowrap">light, 50</th><td>12.01</td><td>12.00–12.05</td><td>0.6</td></tr>
+<tr><th scope="row" style="white-space:nowrap">heavy, 30</th><td>11.17</td><td>11.22–11.29</td><td>1.1</td></tr>
+<tr><th scope="row" style="white-space:nowrap">heavy, 40</th><td>12.21</td><td>12.29–12.39</td><td>1.4</td></tr>
+<tr><th scope="row" style="white-space:nowrap">heavy, 50</th><td>12.85</td><td>12.96–13.03</td><td>1.4</td></tr>
+  </tbody>
+</table></div>
+<p class="note">All in cells. “Phase”: the first coupling; “light” and “heavy”: the second. “Drawn”: the same packet in (6), laid by us. By the motes: six directions. Off: the largest distance between the two paths over the length of the fall. With the phase the packets are also 1.1 to 3.9&nbsp;% off the Schrödinger equation, mostly by the rule’s own dispersion.</p>
+<ul>
+  <li><b>The noise averages out, if there are enough motes.</b> In one cell <i>S</i> fluctuates by 12 units from step to step, as much as it changes across the packet. A packet covers more than a thousand cells, which leaves 2 to 4&nbsp;% of the force. With one or two motes every coupling we tried threw the packet off its path or destroyed it. The clocks stand less noise than the phase.</li>
+  <li><b>The potential has no natural zero in the plane.</b> After a source is switched on it sinks as ln <i>t</i> for ever. The phase does not mind. The clocks do: each cell must be told a reference level, and where the rim did not hold it, the packet went 9.6&nbsp;% off. In space the potential should settle to 1/<i>r</i>. A calculation on the cubic grid without rounding shows that; no packet has fallen there yet.</li>
+  <li><b>Clocks that change in time mix positive and negative frequencies.</b> Up to 1.4&nbsp;% of the density became negative.</li>
+  <li><b>It runs back.</b> In a closed world the sea, the motes, the sum and the packet all returned bit for bit after 300 steps, with either coupling.</li>
+</ul>
+
+<h2>7. Without a regular grid</h2>
 <ul>
   <li><b>Space grown by a rule.</b> The rewriting rule <span style="white-space:nowrap">{{1,1,2},{2,3,4}}</span> → <span style="white-space:nowrap">{{5,5,4},{1,5,4},{2,5,3}}</span> knits a sheet that reads as flat and two-dimensional over 240 links. On a sheet of a million nodes a ring wave loses as little as on a square grid, from every start whose surroundings are clean. It dies near the one flawed place where growth began: over the first 60 links 86&nbsp;% of all starts carry it, and in the end every ring gets there.</li>
   <li><b>Straight on without directions.</b> A mote leaves by the link nearest to opposite. That holds a line on uneven flat graphs only after neighbouring cells have agreed on the angles between their links, by the equation of circle packings: 95 to 100&nbsp;% then keep within 15° over the next 80 hops, against 8 to 26&nbsp;% without.</li>
   <li><b>Where it fails.</b> On an uneven graph no mote stays at rest. Its own field is lopsided there and pushes it, much as a charge is pushed by its own field on a lattice. Exact reversal is lost there too.</li>
 </ul>
 
-<h2>7. What we would ask you</h2>
+<h2>8. What we would ask you</h2>
 <ol class="ask">
   <li><b>What is already known?</b> The scatter is that of transmission-line matrices, and the exact reversal is Fredkin’s. We did not find in print an integer Klein–Gordon rule with a potential built this way, nor graph rewriting that plays a wave with mass and gives the same integers in every order. Our search was not thorough.</li>
-  <li><b>How should the two rules be joined?</b> Next a quantum packet is to fall in the motes’ field. As a phase, equation (2), the field acts like an electric one, and heavier packets fall more slowly. As slower clocks (more links back to the cell) it acts like a metric with a lapse only: slow packets fall as light bends, apart from a finite-step excess (2 to 16&nbsp;% measured) that vanishes for small <i>ω</i><sub>0</sub>, and light bends by half of Einstein’s amount. Which local rule would add the spatial half?</li>
+  <li><b>How should the two rules be joined?</b> Of the couplings in section 6 the slower clocks are nearer to gravity: heavy and light packets fall alike but for a finite-step excess that vanishes for small <i>ω</i><sub>0</sub>. But light bends by half of Einstein’s amount, and in the plane every cell needs a reference level. Which local rule would add the spatial half, and which could do without the level?</li>
   <li><b>What should the field couple to?</b> The motes’ charge is a count. A scalar field coupled to energy would be Nordström’s theory, in which light does not bend. What is the simplest local rule beyond that, in which equal fall is a result and not an assumption?</li>
   <li><b>Is there a local cure for the self-force</b> on an irregular lattice?</li>
   <li><b>Which test would you ask for first</b> to show that this is only a discretisation? We would rather fail it early.</li>
 </ol>
-<p><b>Next on the roadmap:</b> the packet falling towards motes (question 2); then the same with rewriting rules alone, the potential included; and one attempt at falling with no force at all, only through a graph on which events are rarer near matter.</p>
+<p><b>Next on the roadmap:</b> a potential made of rewriting rules (begun), then all parts of section 6 together on a tiny graph, with no arithmetic; and one attempt at falling with no force at all, only through a graph on which events are rarer near matter.</p>
 
-<h2>8. Sources, and how this was made</h2>
+<h2>9. Sources, and how this was made</h2>
 <p>The direction and the questions come from a developer who is no physicist. AI agents wrote the rules, runs and text; other agents re-measured the main results with programs of their own, traced the numbers of this page and read it as sceptics. We read some of the works below only in part or in summary. Criteria for the main tests were written down before the runs, but nobody was blind to them. Results with pictures: <a href="https://molntamas.github.io/imigraph-pages/waves_with_mass.html">the wave rule with a mass</a>, <a href="https://molntamas.github.io/imigraph-pages/waves_with_slower_clocks.html">with slower clocks</a>, <a href="https://molntamas.github.io/imigraph-pages/waves_on_a_grown_sheet.html">on a grown sheet</a>, <a href="https://molntamas.github.io/imigraph-pages/waves_on_strings_of_beads.html">on strings of beads</a>; the motes are in the <a href="https://molntamas.github.io/imigraph-pages/physics_from_automata.html">overview</a>. The code and the full measurement logs are not public.</p>
 <p>Closest earlier work that we know of:</p>
 <ul class="refs">
