@@ -177,15 +177,19 @@ figure { margin:1.2em 0; }
       <li class="busy"><a href="#p2.5">2.5 Gravity as shape</a><span class="state">in progress</span><span class="needs">Needs first: 2.4 ✓</span><span class="needs">Better after: 2.4b ✓</span></li>
       <li class="open"><b>Then we decide:</b> one round only. A “no” with its reason ends this line.</li>
     </ol></section>
+  <section><h3>Before space: do fewer parts do?</h3>
+    <ol class="steps">
+      <li class="waits"><a href="#p3.4">3.4 The same with less</a><span class="state">waits</span><span class="needs">Needs first: 3.3</span></li>
+    </ol></section>
   <section><h3>Then into space (3D): gravity and the particle again</h3>
     <ol class="steps">
-      <li class="waits"><a href="#p4.1">4.1 Motes in space</a><span class="state">waits</span><span class="needs">Needs first: 3.3, 2.5</span></li>
+      <li class="waits"><a href="#p4.1">4.1 Motes in space</a><span class="state">waits</span><span class="needs">Needs first: 3.3, 2.5, 3.4</span></li>
       <li class="waits"><a href="#p4.2">4.2 A quantum particle falls in space</a><span class="state">waits</span><span class="needs">Needs first: 4.1</span></li>
       <li class="waits"><a href="#p4.3">4.3 An atom held by motes</a><span class="state">waits</span><span class="needs">Needs first: 4.2</span></li>
     </ol></section>
   <section><h3>Then into space (3D): the graph again</h3>
     <ol class="steps">
-      <li class="waits"><a href="#p4.4">4.4 A small cube in graph rules</a><span class="state">waits</span><span class="needs">Needs first: 3.3</span><span class="needs">Better after: 4.1</span></li>
+      <li class="waits"><a href="#p4.4">4.4 A small cube in graph rules</a><span class="state">waits</span><span class="needs">Needs first: 3.4</span><span class="needs">Better after: 4.1</span></li>
       <li class="waits"><a href="#p4.5">4.5 Straight on in an uneven space</a><span class="state">waits</span><span class="needs">Needs first: 2.4b ✓, 2.5</span></li>
       <li class="waits"><a href="#p4.6">4.6 Gravity as shape, in space</a><span class="state">waits</span><span class="needs">Needs first: 2.5, 4.1</span><span class="needs">Better after: 4.5</span></li>
     </ol></section>
@@ -197,7 +201,7 @@ figure { margin:1.2em 0; }
 </div>
 <p><b>Done so far:</b> 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.4b, 3.1, 3.2, G1.</p>
 <p><b>Side by side:</b> research lines can run at the same time. For the game, two at once at most: the second to finish has to take in what the first has changed and check everything again.</p>
-<p><b>If only one at a time,</b> we suggest 2.5 and 3.3, then 4.1 and what follows it. Of the first two only 2.5 looks for gravity without a pull that we put in, so it matters most, also if it fails.</p>
+<p><b>If only one at a time,</b> we suggest 2.5 and 3.3, then 3.4, then 4.1 and what follows it. Of the first two only 2.5 looks for gravity without a pull that we put in, so it matters most, also if it fails.</p>
 <p><b>The dots,</b> here and below: green is done, full orange is in progress, an orange ring can start now, a grey ring waits.</p>
 
 <h2>The two roads</h2>
@@ -317,6 +321,19 @@ figure { margin:1.2em 0; }
     <p><b>Stop if</b> even the tiny graph needs more than some 20 million changes (two hours).</p></li>
 </ol>
 
+<h2>Before we go into space: the same with less</h2>
+<p>By now many parts play together, and each was built when it was needed. In space everything will stand on them. So first we look whether fewer parts would do.</p>
+<ol class="road">
+  <li><h4 id="p3.4">3.4 The same with less</h4>
+    <span class="state">Medium. Waits for 3.3</span>
+    <p>Do we get the same world from a simpler system? Three ideas, one try each. <b>One wave for two things:</b> today a cell keeps the sea of the motes and, beside it, a sum of what the sea has gained and lost there. One plain wave might do for both. <b>One set of graph rules</b> for the sea and for the particle's wave,
+    which follow nearly the same rule. <b>One way to count round a ring:</b> we have built that four times.</p>
+    <p><b>The limits:</b> simpler and faster can pull apart. One wave needs fewer numbers in a cell, but as a graph many more beads. It may also turn out that the system is about as simple as it gets. Nothing is replaced before we have decided it.</p>
+    <p><b>From a first look:</b> as long as nothing is rounded, the one wave and today's sea with its sum are the same, on squares, on triangles and in a cube. In whole numbers they differ by a few beads in a cell.</p>
+    <p><b>Done when</b> the one wave has passed our main tests, or one of the two ideas for the graph saves a quarter of the rules, with no number different; or when we can say for each idea why it does not pay.</p>
+    <p><b>Stop if</b> an idea fails its first test and one attempt to mend it. Three ideas, not more.</p></li>
+</ol>
+
 <h2>Then into space</h2>
 <p>All packets above play on a flat sheet. Our world has three directions, and that changes some answers, above all for gravity. When the flat packets are done, these topics are looked at again:</p>
 <div class="scroll"><table>
@@ -351,8 +368,8 @@ figure { margin:1.2em 0; }
     <p><b>The limits:</b> the centre is held in place, and the link is put in by us. So this checks that the two rules fit together; it is no new find.</p>
     <p><b>Done when</b> the first two levels and the size of the cloud fit the textbook to 5&nbsp;%.</p></li>
   <li><h4 id="p4.4">4.4 A small cube in graph rules</h4>
-    <span class="state">Small. Waits for 3.3</span>
-    <p>For a graph, space is only another way to link the cells. We link them as a cube and play the rules of 3.3 on it.</p>
+    <span class="state">Small. Waits for 3.4</span>
+    <p>For a graph, space is only another way to link the cells. We link them as a cube and play the rules of 3.3 on it, or simpler ones if 3.4 finds them.</p>
     <p><b>Done when</b> no number differs from the rule in numbers, in every order we can search.</p></li>
   <li class="far"><h4 id="p4.5">4.5 Straight on in an uneven space</h4>
     <span class="state">Large. Waits for 2.5. May end with “no”</span>
