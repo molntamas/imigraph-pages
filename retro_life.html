@@ -34474,9 +34474,10 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     { key: "facts", name: "FACTS", says: "Its space, its cells, its rule, who made it.", words: true },
     { key: "maps", name: "MAPS", says: "The maps of the world, by name.", words: true },
   ]);
-  // The columns shown at first: PLAIN is GRAPH once more, INSIGHT has one world.
+  // The columns shown at first: PLAIN is GRAPH once more, INSIGHT has one world, and the surfaces are left out as the
+  // developer asked (2026-12-26): a surface is shown when it is asked for, by its column or its filter.
   /** @type {Logic["EXPLORER_FIRST"]} */
-  const EXPLORER_FIRST = Object.freeze(["map", "surface", "ca", "graph", "causal", "rules"]);
+  const EXPLORER_FIRST = Object.freeze(["map", "ca", "graph", "causal", "rules"]);
 
   // The filters. `many`: a world can have several of the group, and all that are on must hold; else
   // one of those that are on is enough. The first stands in sight, the others under MORE FILTERS.
@@ -34742,19 +34743,43 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["EXPLORER_SPLIT"]} */
   const EXPLORER_SPLIT = Object.freeze(["(min-width: 1000px) and (min-height: 600px)", "(orientation: landscape) and (min-width: 700px) and (max-height: 599px)"]);
 
-  // What the browser kept of it: the way (LIST at first), the columns and the size of the pictures. A
+  // What the browser kept of it: the way (LIST at first), the size of the pictures and the columns, `picked`. A
   // column there is none of is left out.
   /** @type {Logic["explorerAtStart"]} */
   function explorerAtStart(stored) {
     const kept = logic.keptObject(stored) ?? {};
-    const { way, columns, size } = kept;
-    const known = Array.isArray(columns) ? EXPLORER_COLUMNS.map((column) => column.key).filter((key) => /** @type {unknown[]} */ (columns).includes(key)) : null;
+    const { way, picked, size } = kept;
+    const known = Array.isArray(picked) ? EXPLORER_COLUMNS.map((column) => column.key).filter((key) => /** @type {unknown[]} */ (picked).includes(key)) : null;
     return {
       way: typeof way === "string" && EXPLORER_WAYS.includes(way) ? way : "list",
       columns: known ?? [...EXPLORER_FIRST],
       size: typeof size === "string" && EXPLORER_SIZES.includes(size) ? size : "m",
     };
   }
+
+  // What the browser is to keep. The columns only where somebody picked them (`picked`, else null): so another choice of
+  // the first ones here reaches everyone who never touched them. (Until 2026-12-26 all were kept, as `columns`, no longer read.)
+  /** @type {Logic["explorerKeep"]} */
+  function explorerKeep({ way, columns, size }) {
+    const asAtFirst = columns.length === EXPLORER_FIRST.length && EXPLORER_FIRST.every((key) => columns.includes(key));
+    return { way, size, picked: asAtFirst ? null : columns };
+  }
+
+  // The columns the grid shows, in their order: those put on, and every kind of screen filtered for.
+  /** @type {Logic["explorerShown"]} */
+  const explorerShown = (columns, on) => EXPLORER_COLUMNS.map((column) => column.key).filter((key) => columns.includes(key) || (on.has ?? []).includes(key));
+
+  // A column put on, or taken away: with it the filter that shows it.
+  /** @type {Logic["explorerColumn"]} */
+  function explorerColumn(columns, on, key) {
+    if (!explorerShown(columns, on).includes(key)) return { columns: [...columns, key], on };
+    return { columns: columns.filter((other) => other !== key), on: (on.has ?? []).includes(key) ? explorerTurn(on, "has", key) : on };
+  }
+
+  // The screens a card of the list names: all the world has, a surface only when it is asked for.
+  /** @type {Logic["explorerCard"]} */
+  const explorerCard = (key, columns, on) => EXPLORER_KINDS.map((kind) => kind.key)
+    .filter((kind) => Object.hasOwn(rowOf(key).screens, kind) && (kind !== "surface" || explorerShown(columns, on).includes(kind)));
 
   // The picture of a card of the list: the screen filtered for last that the world has, else its map.
   /** @type {Logic["explorerFace"]} */
@@ -34853,7 +34878,88 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
     EXPLORER_KINDS, EXPLORER_COLUMNS, EXPLORER_FIRST, EXPLORER_FILTERS, EXPLORER_WORLDS, EXPLORER_WAYS, EXPLORER_SIZES, EXPLORER_SPLIT,
     explorerName, explorerLevel, explorerFacts, explorerSearch, explorerHolds, explorerTurn, explorerCount, explorerChosen, explorerWithout,
-    explorerAtStart, explorerFace, explorerStill, explorerGrid, explorerHead, explorerMove, explorerKey, explorerLocked, explorerOff,
+    explorerAtStart, explorerKeep, explorerShown, explorerColumn, explorerCard, explorerFace, explorerStill, explorerGrid, explorerHead, explorerMove, explorerKey, explorerLocked, explorerOff,
+  }));
+})(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
+
+</script>
+<script id="script-logic-places">
+// The page's decisions that need no page: the way back of the browser (a phone's back button, a swipe
+// from the edge, the browser's own arrow): which places it goes through (app-places.js).
+//
+// A PLACE is what is open: a world, the kind of screen of it, and the windows over them. Each place one
+// comes to is an entry of the browser's history, so the way back leads through them one by one. A window
+// closed is gone from it, but for the World Explorer one went somewhere from: the way back leads there again.
+(function (root) {
+  "use strict";
+  root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
+  const logic = (root.RetroLife.logic = root.RetroLife.logic || /** @type {Logic} */ ({}));
+
+  const screensOf = (/** @type {string} */ key) => logic.EXPLORER_WORLDS.find((world) => world.key === key)?.screens ?? {};
+
+  // The kind of screen (a key of EXPLORER_KINDS) that shows `shows` of a view of a world, by the table of the
+  // World Explorer. `shows` null where the screen has nothing to choose. (NORMAL and NUMBERS are both CA.)
+  /** @type {Logic["placeKind"]} */
+  function placeKind(key, view, shows) {
+    const own = Object.entries(screensOf(key)).filter(([, goes]) => goes.view === view);
+    const [kind, goes] = own.find(([, one]) => one.shows === shows) ?? own[0] ?? [view, { view }];
+    return { kind, shows: goes.shows === undefined ? null : shows };
+  }
+
+  const sameScreen = (/** @type {Place} */ a, /** @type {Place} */ b) => a.world === b.world && a.kind === b.kind;
+  /** @type {Logic["placeSame"]} */
+  const placeSame = (a, b) => sameScreen(a, b) && a.windows.join(" ") === b.windows.join(" ");
+
+  // What becomes of the history now that `now` is open: `here` is its entry shown (null: the entry the page was
+  // opened with, before the first touch), `went` that somebody went somewhere from the World Explorer (to the
+  // screen that lies under it, perhaps: then nothing else tells it from closing the explorer).
+  // A window closed, with nothing else changed, leaves its entry as a TWIN of the one under it, for a page can only
+  // go back a moment later, in the way of a reload. The next place takes the twin's room, and the way back
+  // passes over it (app-places.js: no press is for nothing), so twins never pile up.
+  /** @type {Logic["placeSteps"]} */
+  function placeSteps(here, now, went) {
+    if (!here) return [{ does: "push", entry: { retroLife: true, at: 1, place: now, before: null } }];
+    const was = here.place, { before } = here, screen = sameScreen(was, now), explored = was.windows.includes("explorer") && (went || !screen);
+    const instead = (/** @type {Place} */ place) => /** @type {PlaceStep} */ ({ does: "replace", entry: { ...here, place } });
+    const onto = (/** @type {Place} */ place) => /** @type {PlaceStep} */ ({ does: "push", entry: { retroLife: true, at: here.at + 1, place: now, before: place } });
+    if (placeSame(was, now) && !explored) return was.shows === now.shows ? [] : [instead(now)];
+    // another screen, a window opened over what is open, or a place gone to from the explorer: one entry more
+    const opened = screen && now.windows.length > was.windows.length && was.windows.every((name, k) => now.windows[k] === name);
+    const twin = before !== null && placeSame(before, was) && before.shows === was.shows;
+    if (!was.windows.length || opened || explored) return [twin ? instead(now) : onto(was)];
+    // windows closed: their entry becomes what is open now (a world chosen in the menu), and what is still open
+    // lies over that, unless the entry under it has the same screen already
+    const bare = { ...now, windows: [] };
+    if (!now.windows.length || (before && (placeSame(before, bare) || placeSame(before, now)))) return [instead(now)];
+    return [instead(bare), onto(bare)];
+  }
+
+  // Whether the way back may change the screen to that of a place: not to one the level has no more, nor to a
+  // surface while SURFACES is off.
+  /** @type {Logic["placeOpens"]} */
+  const placeOpens = (place, level, surfaces) => logic.explorerLocked(place.world, place.kind, level) === null && (surfaces || place.kind !== "surface");
+
+  /** @param {unknown} value @returns {Place | null} */
+  function placeOf(value) {
+    const { world, kind, view, shows, windows } = logic.keptObject(value) ?? {};
+    if (typeof world !== "string" || typeof kind !== "string" || !Array.isArray(windows)) return null;
+    const goes = screensOf(world)[kind];
+    if (!goes || goes.view !== view) return null;
+    return { world, kind, view: goes.view, shows: typeof shows === "string" ? shows : null, windows: windows.filter((name) => typeof name === "string") };
+  }
+
+  // An entry as the browser gives it back, or null: not one of the game's, or of a game with other screens (the
+  // history outlasts a reload, and so a new version of the page).
+  /** @type {Logic["placeEntry"]} */
+  function placeEntry(value) {
+    const { retroLife, at, place, before } = logic.keptObject(value) ?? {};
+    const known = placeOf(place);
+    if (retroLife !== true || typeof at !== "number" || !known) return null;
+    return { retroLife, at, place: known, before: placeOf(before) };
+  }
+
+  Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
+    placeKind, placeSame, placeSteps, placeOpens, placeEntry,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -46374,6 +46480,7 @@ window.RetroLife.app.explorer = function (ctx) {
   const icon = (/** @type {string} */ name) => '<span class="icon">' + pixel.icon(name) + "</span>";
   const column = (/** @type {string} */ key) => /** @type {ExplorerColumn} */ (COLUMNS.find((entry) => entry.key === key));
   const worldOf = (/** @type {string} */ key) => /** @type {ExplorerWorld} */ (logic.EXPLORER_WORLDS.find((world) => world.key === key));
+  const shown = () => logic.explorerShown(kept.columns, on);
 
   // ---- the pictures
 
@@ -46439,9 +46546,9 @@ window.RetroLife.app.explorer = function (ctx) {
     $("explorer-bar").innerHTML = '<div class="found" role="status">' + letters(found.length + " OF " + logic.EXPLORER_WORLDS.length + " WORLDS") + "</div>" + grid +
       (picked ? '<div class="group picked">' + picked + '<button type="button" class="chip" data-does="clear">' + letters("CLEAR ALL") + "</button></div>" : "");
     $("explorer-columns").hidden = !(kept.way === "grid" && choosing);
-    $("explorer-columns").innerHTML = COLUMNS.map((one) => '<button type="button" class="chip lamp" data-column="' + one.key + '" aria-pressed="' + kept.columns.includes(one.key) + '" title="' + one.says + '">' + letters(one.name) + "</button>").join("") +
+    $("explorer-columns").innerHTML = COLUMNS.map((one) => '<button type="button" class="chip lamp" data-column="' + one.key + '" aria-pressed="' + shown().includes(one.key) + '" title="' + one.says + '">' + letters(one.name) + "</button>").join("") +
       '<button type="button" class="chip" data-does="first">' + letters("AS AT FIRST") + "</button>";
-    const slipped = query && found.length > 0 && found[0].slips > 0, said = !slipped && kept.way === "grid" && kept.columns.includes(saying) ? column(saying) : null;
+    const slipped = query && found.length > 0 && found[0].slips > 0, said = !slipped && kept.way === "grid" && shown().includes(saying) ? column(saying) : null;
     $("explorer-says").hidden = !slipped && !said;
     $("explorer-says").innerHTML = slipped ? "Nothing is called <b>" + escaped(query.trim()) + "</b>. The nearest:" : said ? "<b>" + said.name + "</b>: " + said.says : "";
   }
@@ -46449,13 +46556,12 @@ window.RetroLife.app.explorer = function (ctx) {
   // ---- the worlds
 
   // LIST: a card each: the screen filtered for last (else the map), what the world is, a button for
-  // every screen it has and for every map the search found.
+  // every screen it has (a surface when asked for: logic.explorerCard) and for every map the search found.
   /** @param {ExplorerFound[]} found */
   function listOf(found) {
     const wanted = on.has ?? [];
     const cards = found.map(({ key, maps }) => {
-      const world = worldOf(key);
-      const screens = logic.EXPLORER_KINDS.filter((kind) => world.screens[kind.key]).map((kind) => '<button type="button" class="go' + (wanted.includes(kind.key) ? " met" : "") + '" data-open="' + key + " " + kind.key + '" title="' + kind.says + '">' + letters(kind.name) + "</button>").join("");
+      const screens = logic.explorerCard(key, kept.columns, on).map(column).map((kind) => '<button type="button" class="go' + (wanted.includes(kind.key) ? " met" : "") + '" data-open="' + key + " " + kind.key + '" title="' + kind.says + '">' + letters(kind.name) + "</button>").join("");
       const hits = maps.slice(0, 4).map((map) => '<button type="button" class="go met" data-open="' + key + ' map" data-map="' + escaped(map.key) + '"><span class="words">Map: ' + escaped(map.title) + "</span></button>").join("") +
         (maps.length > 4 ? '<span class="count">and ' + (maps.length - 4) + " more maps</span>" : "");
       return '<li class="world">' + picture(key, logic.explorerFace(key, on)) + '<div class="text"><div class="head">' + letters(logic.explorerName(key)) + "</div><p>" + escaped(logic.WORLD_SAYS[key]) + '</p><p class="facts">' + escaped(logic.explorerFacts(key)) + " " +
@@ -46482,7 +46588,7 @@ window.RetroLife.app.explorer = function (ctx) {
   // GRID: a row each, a kind of screen a column.
   /** @param {ExplorerFound[]} found */
   function gridOf(found) {
-    const out = $("explorer-out"), columns = COLUMNS.filter((one) => kept.columns.includes(one.key)), words = columns.filter((one) => one.words).length;
+    const out = $("explorer-out"), columns = shown().map(column), words = columns.filter((one) => one.words).length;
     const plan = logic.explorerGrid({ wide: out.clientWidth, high: out.clientHeight, ratio: window.devicePixelRatio || 1, size: kept.size, rows: found.length, pictures: columns.length - words, words });
     out.dataset.size = kept.size;
     out.dataset.roomy = plan.roomy ? "1" : "0";
@@ -46601,6 +46707,25 @@ window.RetroLife.app.explorer = function (ctx) {
     }
   }
 
+  // Into a world, unless it is the one shown.
+  /** @param {string} key */
+  function enter(key) {
+    const world = logic.worldOf(key);
+    if (logic.worldOf(ctx.worldShown()) !== world) ctx.setRule(world);
+    if (world === "gravity") ctx.setGravityWay(key === "motes" ? "motes" : "newton");
+  }
+  // To a screen of the world shown, and to what it shows.
+  /** @param {string} key @param {{ view: string, shows?: string | null }} goes */
+  function turnTo(key, goes) {
+    if (state.view !== goes.view) ctx.setView(goes.view);
+    if (goes.shows) setShown(key, goes.shows);
+  }
+  /** @type {ExplorerPart["goToScreen"]} */
+  function goToScreen(key, goes) {
+    enter(key);
+    turnTo(key, goes);
+  }
+
   /** @type {ExplorerPart["exploreTo"]} */
   function exploreTo(key, kind, map) {
     const shut = logic.explorerLocked(key, kind, state.level);
@@ -46609,22 +46734,21 @@ window.RetroLife.app.explorer = function (ctx) {
       if (explorerOpen()) show();
       return;
     }
-    const goes = worldOf(key).screens[kind], world = logic.worldOf(key);
+    const goes = worldOf(key).screens[kind];
     ctx.closeSheets();  // (the world left keeps whether it ran)
     if (state.big) ctx.leaveBig();
-    if (logic.worldOf(ctx.worldShown()) !== world) ctx.setRule(world);
-    if (world === "gravity") ctx.setGravityWay(key === "motes" ? "motes" : "newton");
+    enter(key);
     if (map) ctx.openMap(key, map);
     // (SURFACES switched off in the menu: a surface asked for by its picture switches it on)
     if (goes.view === "donut" && !state.surfaces) ctx.setSurfaces(true);
-    if (state.view !== goes.view) ctx.setView(goes.view);
-    if (goes.shows) setShown(key, goes.shows);
+    turnTo(key, goes);
     // (1D AUTOMATA opens as a pyramid, which no surface holds: a row of fixed width, as the card's button)
     if (key === "line" && goes.view === "donut") {
       const { rule, edge, gluing, lineRule, lineCard } = ctx.graphArgs();
       const go = logic.offAction(rule, edge, goes.view, gluing, false, lineRule, lineCard);
       if (go && go.act === "lineShape") ctx.setLineShape(go.shape);
     }
+    ctx.wentTo();  // (the browser's way back leads to the explorer again: app-places.js)
     savePrefs();
   }
 
@@ -46671,8 +46795,9 @@ window.RetroLife.app.explorer = function (ctx) {
       top = true;
     } else if (pressed.size) kept.size = pressed.size;
     else if (pressed.column) {
-      const one = pressed.column;
-      kept.columns = kept.columns.includes(one) ? kept.columns.filter((other) => other !== one) : [...kept.columns, one];
+      const next = logic.explorerColumn(kept.columns, on, pressed.column);
+      kept.columns = next.columns;
+      on = next.on;
     } else if (pressed.says) saying = saying === pressed.says ? "" : pressed.says;
     else return;
     show(top);
@@ -46704,10 +46829,11 @@ window.RetroLife.app.explorer = function (ctx) {
     closeExplorer,
     explorerPress,
     exploreTo,
+    goToScreen,
     /** @type {ExplorerPart["takeExplorerPrefs"]} */
     takeExplorerPrefs: (stored) => { kept = logic.explorerAtStart(stored); },
     /** @type {ExplorerPart["explorerPrefs"]} */
-    explorerPrefs: () => kept,
+    explorerPrefs: () => logic.explorerKeep(kept),
     /** @type {ExplorerPart["explorerState"]} */
     explorerState: () => ({ ...kept, query, on }),
     init() {
@@ -66226,6 +66352,7 @@ window.RetroLife.app.screens = function (ctx) {
 
   // The view the third screen shows, or would show under the world shown: "normal" the first of a world of cells, the
   // others by their own switches ("tokens", "wheels", "arrows" ... "graph", "plain", "causal").
+  /** @type {ScreensPart["thirdMode"]} */
   const thirdMode = () => (ctx.pullOn() ? ctx.pullCellsShown() : ctx.hooftOn() ? ctx.cogsShows() : ctx.wavesOn() ? state.wavesThird : ctx.motesOn() ? ctx.motesThird()
     : worldShown() === "line" && state.lineCausal ? "causal" : state.mode);
 
@@ -66887,6 +67014,7 @@ window.RetroLife.app.screens = function (ctx) {
     showRule,
     showViewName,
     showThirdName,
+    thirdMode,
     stepForm,
     stepWorld,
     nextEdge,
@@ -68410,7 +68538,15 @@ window.RetroLife.app.buttons = function (ctx) {
     ctx.play();
   }
 
+  // The close-up of an event of CAUSAL (1D AUTOMATA, a universe) or of a cell of WATER WAVES.
+  /** @type {ButtonsPart["closeUpOpen"]} */
+  const closeUpOpen = () => (ctx.lineChangeOpen() && ctx.lineCausalOn()) || (ctx.universeChangeOpen() && state.view === "map") || ctx.wavesCellOpen();
+  /** @type {ButtonsPart["closeCloseUp"]} */
+  const closeCloseUp = () => (ctx.wavesCellOpen() ? ctx.openWavesCell(false) : ctx.universeChangeOpen() ? ctx.closeUniverseChange() : ctx.closeLineChange());
+
   return {
+    closeUpOpen,
+    closeCloseUp,
     openRpg,
     leftRpg,
     playingNow,
@@ -68584,7 +68720,7 @@ window.RetroLife.app.buttons = function (ctx) {
           formationsOpen: !$("formations").hidden, onButton: Boolean(target.closest && target.closest("button")),
           view: state.view, views: VIEWS.length, universe: ctx.universeOn(), shift: event.shiftKey, alone: state.alone,
           inText, world: ctx.pullOn() ? "pull" : ctx.hooftOn() ? "hooft" : ctx.wavesOn() ? "waves" : ctx.quantumOn() ? "quantum" : ctx.gravityOn() ? ctx.gravityWorld() : ctx.universeOn() ? "wolfram" : state.world.rule, fullscreen: ctx.canFullscreen(),
-          closeUp: (ctx.lineChangeOpen() && ctx.lineCausalOn()) || (ctx.universeChangeOpen() && state.view === "map") || ctx.wavesCellOpen(),
+          closeUp: closeUpOpen(),
           wavesHow: !$("waves-how").hidden || !$("pull-how").hidden,
           info: ctx.infoOpen(),
         });
@@ -68645,7 +68781,7 @@ window.RetroLife.app.buttons = function (ctx) {
             // Shift+F: the browser's full screen, in and out
             "toggle-fullscreen": () => ctx.toggleFullscreen(),
             // CAUSAL's close-up of a change (1D AUTOMATA), a change opened (WOLFRAM): Esc closes it first
-            "close-change": () => (ctx.wavesCellOpen() ? ctx.openWavesCell(false) : ctx.universeChangeOpen() ? ctx.closeUniverseChange() : ctx.closeLineChange()),  // (and the close-up of a cell of WATER WAVES)
+            "close-change": closeCloseUp,
             "waves-how": () => ($("pull-how").hidden ? ctx.stepWavesHow(argument) : ctx.stepPullHow(argument)),
           };
           acts[what]();
@@ -68659,7 +68795,7 @@ window.RetroLife.app.buttons = function (ctx) {
 
 </script>
 <script id="script-app-browser">
-// the browser around the page: its size, full screen, the way back, the icon of the tab
+// the browser around the page: its size, full screen, the icon of the tab (its way back: app-places.js)
 //
 // A section of the page (see app.js): window.RetroLife.app.browser(ctx) makes its functions and
 // returns the ones other sections call; `init` binds its events once all sections exist.
@@ -68764,21 +68900,6 @@ window.RetroLife.app.browser = function (ctx) {
     }
   }
 
-  // The way back of the browser (its button, a swipe from the edge) lands first on an
-  // entry of the game's own and says so; done once more, it leaves. The entry is made at
-  // a touch or a key, not on its own (browsers skip entries a page made without one), and
-  // made again at the next touch after it was used.
-  let guarded = false;
-  function guardLeaving() {
-    if (guarded) return;
-    try {
-      history.pushState({ retroLife: true }, "");
-      guarded = true;
-    } catch {
-      // a page opened from a file may not keep entries of its own in some browsers
-    }
-  }
-
   // ---- the icon of the page in the browser's tab: the face of a young cell (red) or of
   // an old one (blue), in the colours of Yoru, the look the game opens with, chosen anew
   // at every opening. Drawn from the tables of pixel.js and given as data: nothing is
@@ -68864,14 +68985,141 @@ window.RetroLife.app.browser = function (ctx) {
       $("fullscreen").addEventListener("click", toggleFullscreen);
       document.addEventListener("fullscreenchange", showFullscreen);
       document.addEventListener("webkitfullscreenchange", showFullscreen);
+    },
+  };
+};
 
-      window.addEventListener("pointerdown", guardLeaving, true);
-      window.addEventListener("keydown", guardLeaving, true);
-      window.addEventListener("popstate", () => {
-        if (!guarded) return;
-        guarded = false;
-        hint("Back once more leaves the game.", 3200);
-      });
+</script>
+<script id="script-app-places">
+// the way back of the browser: a phone's back button, a swipe from the edge, the browser's own arrow
+//
+// It leads to the place one had open before: the screen before, the World Explorer one went somewhere from, or
+// (a window being open) to what lies under the window. Each place one comes to is an entry of the browser's
+// history, made after the touch or the key that led there: browsers skip entries a page makes without one, so
+// none is made on the way back. What a place is and which entries there are: logic-places.js.
+// It goes through screens, worlds and windows, never through what happened in a world: the cells, the map and
+// the time stay as they are. Under the first place lies the entry the page was opened with; there the game
+// stays and says that once more leaves it.
+//
+// A section of the page (see app.js): window.RetroLife.app.places(ctx) makes its functions and
+// returns the ones other sections call; `init` binds its events once all sections exist.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.places = function (ctx) {
+  const { $, hint, logic, rpgGame, state } = ctx;
+  // the entry of the history that is shown, null at the one the page was opened with (kept by the browser over a reload)
+  let here = logic.placeEntry(history.state);
+  let went = false;  // somebody went somewhere from the World Explorer (wentTo)
+
+  // ---- what is open
+
+  const SHEETS = ["settings", "formations", "maps", "waves-how", "pull-how", "book", "worlds", "explanation"];
+  // The windows, from the bottom up, each with whether it is open and what closes it. The lessons and the RPG
+  // are windows too: they lie over the game, which waits. (INFO in a desktop's column is no window: it stays there.)
+  /** @type {[string, () => boolean, () => void][]} */
+  const WINDOWS = [
+    ["learn", () => Boolean(state.learn), () => ctx.askLeave()],
+    ["rpg", () => rpgGame.isOpen(), () => { rpgGame.close(); ctx.leftRpg(); }],
+    ["big", () => Boolean(state.big), () => ctx.leaveBig()],
+    ["info", () => ctx.infoOpen() && document.body.dataset.split !== "1", () => ctx.setInfo(false)],
+    ["change", () => ctx.closeUpOpen(), () => ctx.closeCloseUp()],
+    ["alone", () => state.alone, () => ctx.setAlone(false)],
+    ["sheet", () => SHEETS.some((id) => !$(id).hidden), () => ctx.closeSheets()],
+    ["ask", () => !$("leave-ask").hidden, () => ctx.closeSheets()],
+    ["explorer", () => ctx.explorerOpen(), () => ctx.closeSheets()],
+  ];
+
+  /** @type {PlacesPart["placeNow"]} */
+  function placeNow() {
+    const windows = WINDOWS.filter(([, open]) => open()).map(([name]) => name);
+    // (a lesson has a world of its own: the place under it is the one it was opened from)
+    if (state.learn) return { ...(here ? here.place : { world: "life", kind: "map", view: "map", shows: null }), windows };
+    const world = ctx.worldShown(), third = state.view === "organism" ? ctx.thirdMode() : ctx.universeOn() && ctx.universeCausalOn() ? "causal" : "state";
+    return { world, view: state.view, ...logic.placeKind(world, state.view, third), windows };
+  }
+
+  // ---- the history
+
+  // The address of a place: the link into the tutorial and into the RPG, else the page's. Each entry has its own from the
+  // start, so that a reload opens what the entry says (the RPG, opened, writes its address into the entry shown then).
+  /** @param {Place} place */
+  const hashOf = ({ windows }) => (windows.includes("learn") ? "#learn" : windows.includes("rpg") ? "#rpg" : "");
+  /** @param {Place} place */
+  const addressOf = (place) => location.href.split("#")[0] + hashOf(place);
+
+  // What is open now, put into the history if it is another place (logic.placeSteps).
+  function note() {
+    const steps = logic.placeSteps(here, placeNow(), went);
+    went = false;
+    try {
+      for (const step of steps) {
+        const { entry } = step, address = addressOf(entry.place);
+        if (step.does === "replace") history.replaceState(entry, "", address);
+        else {
+          if (here) history.replaceState(here, "", addressOf(here.place));
+          history.pushState(entry, "", address);
+        }
+        here = entry;
+      }
+    } catch {
+      // a page opened from a file may not keep entries of its own in some browsers (and some take only so
+      // many in a while): the way back then goes to the last one there is
+    }
+  }
+  // (after the press has done all it does)
+  const noteSoon = () => void setTimeout(note, 0);
+
+  /** @type {PlacesPart["wentTo"]} */
+  function wentTo() {
+    went = true;
+    noteSoon();
+  }
+
+  // To a place of before, as near as can be: a window that is closed stays closed, but for the World Explorer.
+  /** @param {Place} place */
+  function goTo(place) {
+    for (const [name, open, close] of [...WINDOWS].reverse()) {
+      if (!open() || place.windows.includes(name)) continue;
+      close();
+      // (the lessons ask before they are left; back once more answers with STAY)
+      if (name === "ask" || name === "learn") return;
+    }
+    const now = placeNow();
+    const other = now.world !== place.world || now.kind !== place.kind || now.shows !== place.shows;
+    if (other && !state.learn && !state.big && logic.placeOpens(place, state.level, state.surfaces)) ctx.goToScreen(place.world, place);
+    if (place.windows.includes("explorer") && !ctx.explorerOpen() && logic.explorerOff(state.level) === null) ctx.openExplorer();
+    ctx.savePrefs();
+  }
+
+  // The browser has gone to another entry, back or on.
+  /** @param {PopStateEvent} event */
+  function landed(event) {
+    const from = here, was = placeNow();
+    here = logic.placeEntry(event.state);
+    if (!here) {
+      // the entry the page was opened with: what still lies over the game is closed, the screen stays
+      if (was.windows.length) goTo({ ...was, windows: [] });
+      if (from) hint("Back once more leaves the game.", 3200);
+      return ctx.setAddress(hashOf(placeNow()));
+    }
+    const to = here;
+    goTo(to.place);
+    here = { ...to, place: placeNow() };
+    history.replaceState(here, "", addressOf(here.place));
+    // (nothing changed: the entry of a window closed before, or a screen that is not there any more. No press is for nothing)
+    if (from && to.at < from.at && logic.placeSame(was, here.place)) history.back();
+  }
+
+  return {
+    placeNow,
+    wentTo,
+    init() {
+      // before a touch or a key does anything: the first entry of the game's own (and a place that came by itself).
+      // (a click has no pointer before it where a screen reader presses)
+      for (const name of ["pointerdown", "keydown", "click"]) window.addEventListener(name, note, true);
+      for (const name of ["pointerup", "keydown", "click"]) window.addEventListener(name, noteSoon, true);
+      window.addEventListener("popstate", landed);
     },
   };
 };
@@ -69165,7 +69413,7 @@ window.RetroLife.app.probe = function (ctx) {
         sunPhase: ctx.sunPhase,
         // the switches after LEVEL: the picture alone (and how long its X stays), READ ONLY, SURFACES
         // the World Explorer: opened, what it shows, a screen gone to; the world shown
-        openExplorer: ctx.openExplorer, explorerState: ctx.explorerState, exploreTo: ctx.exploreTo, worldShown: ctx.worldShown,
+        placeNow: ctx.placeNow, openExplorer: ctx.openExplorer, explorerState: ctx.explorerState, exploreTo: ctx.exploreTo, worldShown: ctx.worldShown,
         setAlone: ctx.setAlone, alone: () => state.alone, setAlonePause: ctx.setAlonePause,
         setReadOnly: ctx.setReadOnly, readOnly: () => state.readOnly, setSurfaces: ctx.setSurfaces, surfaces: () => state.surfaces,
         // the rule: the setting; setRule takes it on the cells shown (ruleOnCells), switchWorld as the
@@ -69403,7 +69651,7 @@ window.RetroLife.app.probe = function (ctx) {
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
     "basics", "info", "bigmode", "camera", "organism", "book", "worlds", "explorer", "rings", "blockgraph", "cube", "line", "lineRun", "lineGraph", "lineCausal", "lineCausalDraw", "lineSurface", "ruleKey", "universe", "gravity", "motes", "quantum", "bricks", "waves", "waveTokens", "graphHand", "beadGraph", "moteGraph", "waveHow", "hooft", "hooftCogs", "cogsGraph", "pull", "pullCells", "pullHow", "insightDraw", "insight", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
-    "screens", "wires", "stamps", "touch", "sheets", "buttons", "browser", "probe",
+    "screens", "wires", "stamps", "touch", "sheets", "buttons", "browser", "places", "probe",
   ];
   const binders = [];
   for (const name of SECTIONS) {
