@@ -196,7 +196,7 @@ figure { margin:1.2em 0; }
   <section><h3>Proofs: what holds for every world</h3>
     <ol class="steps beside">
       <li class="done"><a href="#pL1">L1 Clocks that cannot shake the wave</a><span class="state">done</span><span class="needs">Needs first: 3.3 ✓</span><span class="needs">Better after: 3.4</span></li>
-      <li class="waits"><a href="#pL2">L2 The new graph rules in every order</a><span class="state">waits</span><span class="needs">Needs first: 3.4, R4 ✓</span></li>
+      <li class="busy"><a href="#pL2">L2 The new graph rules in every order</a><span class="state">in progress</span><span class="needs">Needs first: 3.4, R4 ✓</span></li>
       <li class="done"><a href="#pL3">L3 When does a sea stay calm?</a><span class="state">done</span><span class="needs">Needs first: 3.3 ✓</span><span class="needs">Better after: 3.4</span></li>
       <li class="waits"><a href="#pL4">L4 What one gains the other loses</a><span class="state">waits</span><span class="needs">Needs first: R2, R3</span></li>
       <li class="done"><a href="#pL5">L5 Heavy and light, and the fair pull</a><span class="state">done</span><span class="needs">Needs first: 2.5 ✓</span></li>
@@ -364,7 +364,7 @@ figure { margin:1.2em 0; }
     <p>Do we get the same world from a simpler system? Two sessions had one proposal each. We build on the better one: <b>sea and particle are one and the same kind of wave</b>, and one sentence is the rule for both.</p>
     <p><b>The limits:</b> numbers only, there are no graph rules yet. Rounding still makes small waves grow slowly: a packet 300 high has twice its start after 5,000 turns, on a larger sheet 11 times. A closed world warms up, and a slow mote gets faster in it; numbers 16 times finer stop most of that.
     A light, quick mote still feels the grid. How far each of the two particles falls was set by us, not foretold.</p>
-    <p><b>What came out:</b> a cell keeps 4 numbers instead of 12. Of 593 small worlds not one shakes its own wave up, where 174 of 600 did, and longer lines hold too. The way there: a slow clock slows both steps of the particle, not one, and neighbours never turn at the same moment.
+    <p><b>What came out:</b> a cell keeps 4 numbers instead of 12. With nothing rounded not one of 593 small worlds shakes its own wave up, where 174 of 600 did, and longer lines hold too. In small whole numbers rounding still does it, in 2 or 3 of a hundred. The way there: a slow clock slows both steps of the particle, not one, and neighbours never turn at the same moment.
     Both particles fall as in 3.1, to 5&nbsp;%. Everything still runs back exactly. Nothing is replaced before we have decided it.</p>
     <p><b>Done when</b> graph rules play the new system with no number different, and with fewer rules than today's 36.</p></li>
 </ol>
@@ -417,8 +417,8 @@ figure { margin:1.2em 0; }
     <p>R6 has shown how risky it is to trust samples: a cure passed 600 small worlds and failed in longer lines. In the simpler system of 3.4 the clocks should not be able to shake the wave at all, as long as nothing is rounded.</p>
     <p><b>The limits:</b> real runs do round, and rounding makes a wave grow slowly. Of that the proof says nothing.</p>
     <p><b>What came out:</b> Lean accepts it for every net and every time: whatever the clocks do, the whole of the wave stays the same, and no push ever passes a bound that the start sets. Only one way to count the second step does this, and it is ours. In whole numbers the closed world runs back exactly, motes and all.</p></li>
-  <li><h4 id="pL2">L2 The new graph rules in every order</h4>
-    <span class="state">Medium to large. Waits for the graph rules of 3.4</span>
+  <li class="busy"><h4 id="pL2">L2 The new graph rules in every order</h4>
+    <span class="state">In progress since 2026-12-28. Medium to large</span>
     <p>R4 proved it of rows of beads and of the old rules. This time it should hold for the graph itself: the same numbers in every order, and no cell gets stuck.</p>
     <p><b>Done when</b> Lean accepts both for any net and size.</p></li>
   <li class="done"><h4 id="pL3">L3 When does a sea stay calm?</h4>
