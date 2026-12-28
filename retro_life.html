@@ -781,37 +781,52 @@ body:is([data-tokens="1"], [data-beads="1"], [data-motes-graph="1"], [data-motes
 body[data-insight="1"] #organism-ways, body:not([data-cogs="1"]) #cogs-views, body:not([data-pull-cells="1"]) #pull-views, body:not(:is([data-tokens="1"], [data-beads="1"])) #waves-views, body:not(:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"])) #motes-views, body:not(:is([data-motes-graph="1"], [data-motes-map="1"])) #motes-where { display: none !important; }
 body:is([data-cogs="1"], [data-pull-cells="1"], [data-tokens="1"], [data-beads="1"], [data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #line-views { display: none !important; }
 body[data-cogs="1"]:is([data-cogs-shows="graph"], [data-cogs-shows="plain"]) #hooft-cogs { cursor: grab; }
-/* CA of Gravity made of MOTES (app-motecells.js; data-motes-cells): nothing plays there. The large button of the bar is one turn (its icon
-   says so), and the group of time has NEXT HOP in the place of one step and the speed. HOW? is on CA alone. The graph of its whole map
-   (app-motemap.js; data-motes-map) plays: NEXT HOP stands beside one step and the speed */
-#motes-hop, #motes-round, #play .icon-step, body:not([data-motes-cells="1"]) #motes-views .open-motes-how { display: none; }
+/* Gravity made of MOTES, its third screen: NEXT HOP (of the small world +1 ROUND) stands in the group of time, between one step and the
+   speed. HOW? is on CA alone (app-motecells.js; data-motes-cells) */
+#motes-hop, #motes-round, body:not([data-motes-cells="1"]) #motes-views .open-motes-how { display: none; }
 body:is([data-motes-cells="1"], [data-motes-map="1"]) #time #motes-hop, body[data-motes-graph="1"] #time #motes-round { display: grid; width: auto; padding: 0 12px; }
 body #time :is(#motes-hop, #motes-round) .px { height: 14px; }
-/* (a phone held upright: the button small, and the group within the screen) */
+/* (a phone held upright: the buttons small, and the group within the screen) */
 @media (max-width: 480px) {
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time { gap: 4px; padding: 5px 6px; left: 6px; max-width: calc(100% - 12px); box-sizing: border-box; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time button { flex: 0 1 44px; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time :is(#motes-round, #motes-hop) { flex: none; padding: 0 5px; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time :is(#motes-round, #motes-hop) .px { height: 10px; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time .speed { gap: 4px; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time #speed { min-width: 0; width: 40px; }
-  body[data-motes-map="1"] #time #speed { width: 56px; }  /* (up to 240/s) */
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time { gap: 4px; padding: 5px 6px; left: 6px; max-width: calc(100% - 12px); box-sizing: border-box; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time button { flex: 0 1 44px; min-width: 0; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time :is(#motes-round, #motes-hop) { flex: none; padding: 0 5px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time :is(#motes-round, #motes-hop) .px { height: 10px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time .speed { gap: 4px; flex: 0 1 auto; min-width: 0; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time #speed { min-width: 0; width: 40px; }
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time #speed { width: 56px; }  /* (up to 240/s) */
 }
-body[data-motes-cells="1"] :is(#time #step, #time .speed, #play .icon-play, #play .icon-pause) { display: none; }
-body[data-motes-cells="1"] #play .icon-step { display: block; }
-/* (the narrowest phones: all four buttons alike, or two of them were too thin for a finger) */
-@media (max-width: 340px) {
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time :is(#back, #restart, #step, #slower, #faster) { flex: 0 0 35px; width: 35px; min-width: 0; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time #speed { width: 42px; }
-  body:is([data-motes-graph="1"], [data-motes-map="1"]) #time #speed .px { height: 10px; }
+/* (with one back beside them: closer, all five alike) */
+@media (max-width: 409px) {
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time { gap: 3px; padding: 5px 4px; }
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time .speed { gap: 3px; }
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time :is(#back, #restart, #step, #slower, #faster) { flex: 0 0 auto; width: calc((100vw - 172px) / 5); }
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time #speed { width: 44px; }
+  body:is([data-motes-cells="1"], [data-motes-map="1"]) #time #speed .px { height: 10px; }
 }
-/* (in the column of a desktop the group is as wide as the column, no wider: it lay on the picture) */
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"][data-restart="1"][data-view] #time { gap: 3px; padding: 7px 5px; }
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"] #time button { width: 44px; }
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"] #time :is(#motes-hop, #motes-round) { width: auto; padding: 0 5px; }
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"] #time :is(#motes-hop, #motes-round, #speed) .px { height: 11px; }
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"] #time .speed { gap: 3px; }
-body:is([data-motes-graph="1"], [data-motes-map="1"])[data-split="1"] #time #speed { min-width: 0; width: 50px; }
+/* (the narrowest phones, without one back: all four alike, or two of them were too thin for a finger) */
+@media (max-width: 349px) {
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time :is(#back, #restart, #step, #slower, #faster) { flex: 0 0 35px; width: 35px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time #speed { width: 42px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time #speed .px { height: 10px; }
+}
+/* (a phone held sideways: the speed under the buttons, so that the width is left to the picture) */
+@media (min-width: 481px) and (max-height: 479px) {
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]):not([data-split="1"]) #time { flex-wrap: wrap; max-width: 262px; box-sizing: border-box; row-gap: 4px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]):not([data-split="1"]) #time :is(#motes-round, #motes-hop) { padding: 0 5px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]):not([data-split="1"]) #time :is(#motes-round, #motes-hop) .px { height: 10px; }
+}
+/* (in the column of a desktop the group is as wide as the column, no wider: it lay on the picture; on a tablet the row of views has room beside it) */
+body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"])[data-split="1"][data-restart="1"][data-view] #time { gap: 3px; padding: 7px 5px; }
+@media (min-width: 700px) and (min-height: 480px) {
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time { gap: 3px; padding: 7px 5px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time .time-name { display: none; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time button { width: 44px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time :is(#motes-hop, #motes-round) { width: auto; padding: 0 5px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time :is(#motes-hop, #motes-round, #speed) .px { height: 11px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time .speed { gap: 3px; }
+  body:is([data-motes-graph="1"], [data-motes-map="1"], [data-motes-cells="1"]) #time #speed { min-width: 0; width: 50px; }
+}
 /* (the second number of the card on a line of its own: standing and playing it says two things of different length, and the map must not move) */
 body[data-motes-map="1"]:not([data-split="1"]) #hud-alive { flex-basis: 100%; }
 /* (of which world the graph is: beside the row of views on a phone in short words, on a desktop under it) */
@@ -2202,9 +2217,9 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <!-- GRAPH, the third screen of Gravity made of MOTES, and its view PLAIN: the motes' whole rule as a graph, of the whole map
          (app-motemap.js) or on a small world (app-motegraph.js); their words in the box below as well -->
     <canvas id="motes-graph" aria-label="The motes' whole rule as a graph, of the whole map, worked out from its numbers, or on a small world of 5 by 5 cells, played by the rules: every cell a node with four doors, between neighbours two strings, on them the beads that are more or less than the still sea, and the motes with their rings. Tap a cell to choose it; drag to move, two fingers or the wheel zoom, 0 shows all of it."></canvas>
-    <!-- CA, its first view (app-motecells.js): the map, whole or close up cell by cell, one turn a press; its words, in the desktop's
+    <!-- CA, its first view (app-motecells.js): the map, whole or close up cell by cell; its words, in the desktop's
          column -->
-    <canvas id="motes-cells" aria-label="CA: the map, one turn a press; closer up at every side of a cell how many beads came in there, more or less than in the still sea; the framed cell large, with what comes in and what goes out, and the two rings of its free mote. The wheel or two fingers zoom, a drag moves the picture, a tap frames a cell."></canvas>
+    <canvas id="motes-cells" aria-label="CA: the map, turn by turn; closer up at every side of a cell how many beads came in there, more or less than in the still sea; the framed cell large, with what comes in and what goes out, and the two rings of its free mote. The wheel or two fingers zoom, a drag moves the picture, a tap frames a cell."></canvas>
     <div id="motes-cells-read" title="The framed cell and its mote in this turn, and what to look for" aria-live="off"><p id="motes-cells-words"></p></div>
     <!-- (the words of the small step; on a desktop in the column kept to the room above the group of time
          and scrolled inside itself where longer: app-wavetokens.js, logic.tokensWordsRoom) -->
@@ -2612,7 +2627,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
 
   <footer id="bar">
     <button type="button" id="prev" title="The screen to the left (left arrow key)" aria-label="The screen to the left" data-icon="left"></button>
-    <button type="button" id="play" class="primary" title="Start and stop (Space)" aria-label="Start" aria-pressed="false"><span class="icon-play" data-icon="play"></span><span class="icon-pause" data-icon="pause"></span><span class="icon-step" data-icon="step"></span></button>
+    <button type="button" id="play" class="primary" title="Start and stop (Space)" aria-label="Start" aria-pressed="false"><span class="icon-play" data-icon="play"></span><span class="icon-pause" data-icon="pause"></span></button>
     <button type="button" id="add" title="Add a formation (key A)" aria-label="Add a formation" aria-haspopup="dialog" data-icon="add"></button>
     <!-- the maps, where the menu's button was: the panel of the maps, #maps -->
     <button type="button" id="maps-button" title="The maps: ready worlds to open, and under Conway's Life the big maps (in the mode WOLFRAM the universes; key N, and J the next map)" aria-label="Maps" aria-haspopup="dialog" data-icon="map"></button>
@@ -5284,7 +5299,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         <div class="book-page">
           <div class="group" data-px="GRAVITY"></div>
           <div class="title" data-px="MOTES: CA"></div>
-          <p><b>Its limits first.</b> CA shows the map, one turn a press, and in one turn <b>the pull is hard to see</b>. The ripples of the sea are larger. In the first 600 turns of A planet the push of a single turn went to the star's side 435 times; by chance it would be about 300. Twenty turns added up went to its side 30 times out of 30.</p>
+          <p><b>Its limits first.</b> CA shows the map turn by turn, and in one turn <b>the pull is hard to see</b>. The ripples of the sea are larger. In the first 600 turns of A planet the push of a single turn went to the star's side 435 times; by chance it would be about 300. Twenty turns added up went to its side 30 times out of 30.</p>
           <p><b>What is gained.</b> The whole rule fits on one screen, in numbers you can check. No cell knows of a star; each looks at its own four sides.</p>
           <p><b>The example</b>: the planet in turn 41, on its way up. The star is 14 cells to the left and 2 down.</p>
           <ol class="worlds-steps">
@@ -8773,10 +8788,10 @@ to C:   0  1  0</pre>
            PLAIN, of the whole map (app-motemap.js) and on the small world (app-motegraph.js) -->
       <div id="motes-third-about" data-rule-only="motes" hidden>
       <div id="motes-cells-about">
-        <p><b>CA</b> <span lang="ja">(しくみ)</span>, cellular automaton, under Gravity made of MOTES: the map cell by cell. One press is one turn of the rule: what comes in, what goes out, how a mote is pushed, when it hops.</p>
+        <p><b>CA</b> <span lang="ja">(しくみ)</span>, cellular automaton, under Gravity made of MOTES: the map cell by cell, turn by turn: what comes in, what goes out, how a mote is pushed, when it hops.</p>
         <p><b>Its limits first.</b> One turn hardly shows the pull. The ripples of the sea are larger than it, so a single push points now this way, now that; added up over some twenty turns, the pull is left. The whole map has no room for the numbers of its cells: they come close up, and there the star is mostly outside, its direction said in words.</p>
         <p><b>What is gained.</b> Every number the framed cell works with stands here. No cell knows of a star or of a distance. Each looks at what came in at its own four sides, and out of that come rough orbits. The map goes on from the turn you leave here.</p>
-        <p>The large button is <b>one turn</b>; nothing plays by itself. <b>NEXT HOP</b> goes on at once to the turn before the mote's next hop. <b>HOW?</b> takes the turn of the framed cell apart, in four parts.</p>
+        <p>The large button <b>plays and stops</b>; the one before NEXT HOP is <b>one turn</b>. From afar the framed cell and its rings are left out while it plays, for they would flicker; at 1/s and close up all is drawn. <b>NEXT HOP</b> goes on at once to the turn before the mote's next hop. <b>HOW?</b> takes the turn of the framed cell apart, in four parts.</p>
         <p>It opens with <b>the whole map</b>. The wheel or two fingers zoom in, a drag moves the picture, FIT in the menu shows all of it again. A tap frames a cell, far out the nearest mote; <b>a tap on the frame looks closer</b>. Close up, where several free motes share the framed cell, a second tap shows the next one.</p>
         <div class="marks" id="motes-cells-marks">
           <p><b>What the shapes and colours mean</b></p>
@@ -8786,7 +8801,7 @@ to C:   0  1  0</pre>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><path d="M3 5.5H12V3L17 6.5L12 10V7.5H3Z" data-fill="rock"/><path d="M13 13H22V10.5L27 14L22 17.5V15H13Z" data-fill="star"/></svg><span><b>Arrows</b> at the large cell: grey is what comes in, bright what goes out.</span></p>
           <p class="mark-line"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" data-fill="space"/><circle cx="15" cy="11" r="6.5" fill="none" stroke-width="2.4" data-stroke="rock"/><path d="M8.5 11A6.5 6.5 0 0 1 11.7 5.4" fill="none" stroke-width="2.4" data-stroke="young"/><path d="M14.4 1.5H15.6V7.5H14.4Z" data-fill="star"/><circle cx="8.5" cy="11" r="2" data-fill="star"/></svg><span><b>A ring</b> of the free mote, one for sideways, one for up and down; they take turns. The dot is where it stands, the bow how far its push will roll it. Past the mark at the top the mote hops one cell.</span></p>
         </div>
-        <p class="keys">Keys: Space or . one turn · , back · H the next hop · Backspace the start · ↑ ↓ the cell before, the next (far out: with a mote) · 0 the whole map, the frame at its mote · J the next map · ← the map · → GRAPH RULES · M menu</p>
+        <p class="keys">Keys: Space play or stop · . one turn · , back · H the next hop · + − the speed · Backspace the start · ↑ ↓ the cell before, the next (far out: with a mote) · 0 the whole map, the frame at its mote · J the next map · ← the map · → GRAPH RULES · M menu</p>
       </div>
       <div id="motes-map-about">
         <p><b>Graph</b> <span lang="ja">(グラフ)</span> under Gravity made of MOTES, <b>the whole map</b>: the map you watch as a graph, nodes and relations in the place of its numbers.</p>
@@ -9189,7 +9204,7 @@ to C:   0  1  0</pre>
       <div id="keys-list">
         <!-- (the compact form of the Keys lines of What this is: "Keep the hotkeys in such a
              compact format, with some clear separator inbetween") -->
-        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk; CA of MOTES: one turn)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map, GRAPH, WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>/</b> the World Explorer (Esc closes it)<span class="keys-sep" aria-hidden="true"> | </span><b>I</b> info<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (CA: the window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>H</b> how it works (INSIGHT), the next hop (CA of MOTES)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>Shift+F</b> full screen<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
+        <p id="keys-says" class="keys"><b>Space</b> starts and stops, on the screens that have a start (GRAPH RULES: the walk)<span class="keys-sep" aria-hidden="true"> | </span><b>Enter</b> presses the selected button<span class="keys-sep" aria-hidden="true"> | </span><b>.</b> one step (GRAPH RULES: one picture)<span class="keys-sep" aria-hidden="true"> | </span><b>, or B</b> one back<span class="keys-sep" aria-hidden="true"> | </span><b>Backspace</b> restart<span class="keys-sep" aria-hidden="true"> | </span><b>+ −</b> faster, slower<span class="keys-sep" aria-hidden="true"> | </span><b>← →</b> screens<span class="keys-sep" aria-hidden="true"> | </span><b>1 2 3 4</b> a screen at once<span class="keys-sep" aria-hidden="true"> | </span><b>↑ ↓</b> the world (map, GRAPH, WOLFRAM's GRAPH RULES), surface, organism or rule<span class="keys-sep" aria-hidden="true"> | </span><b>W</b> next world<span class="keys-sep" aria-hidden="true"> | </span><b>E</b> next edge (wraps round, walls, open)<span class="keys-sep" aria-hidden="true"> | </span><b>J</b> next map<span class="keys-sep" aria-hidden="true"> | </span><b>N</b> maps<span class="keys-sep" aria-hidden="true"> | </span><b>/</b> the World Explorer (Esc closes it)<span class="keys-sep" aria-hidden="true"> | </span><b>I</b> info<span class="keys-sep" aria-hidden="true"> | </span><b>M</b> menu<span class="keys-sep" aria-hidden="true"> | </span><b>S</b> look<span class="keys-sep" aria-hidden="true"> | </span><b>A</b> add a formation (WOLFRAM: next universe, Shift+A back)<span class="keys-sep" aria-hidden="true"> | </span><b>R F</b> turn, mirror<span class="keys-sep" aria-hidden="true"> | </span><b>0</b> the whole world (CA: the window; PLAIN: the graph)<span class="keys-sep" aria-hidden="true"> | </span><b>H</b> how it works (INSIGHT), the next hop (CA of MOTES)<span class="keys-sep" aria-hidden="true"> | </span><b>P</b> the picture alone<span class="keys-sep" aria-hidden="true"> | </span><b>Shift+F</b> full screen<span class="keys-sep" aria-hidden="true"> | </span><b>[ ]</b> turn a flat universe (WOLFRAM)<span class="keys-sep" aria-hidden="true"> | </span><b>Esc</b> close a sheet, stop adding, leave a big map<span class="keys-sep" aria-hidden="true"> | </span><b>← → in a book</b> pages (Lexicon, World Explanations)<span class="keys-sep" aria-hidden="true"> | </span><b>On a big map</b> Space . Backspace W N M S as above, + − zoom, 0 all, ← or Esc back</p>
       </div>
     </section>
 
@@ -29034,6 +29049,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // A phone held upright (below 700 pixels wide), and how much of its width the map fills there (0.9
   // before, as on a tablet).
   const NARROW_QUERY = "(max-width: 699px)";
+  // (from how wide a phone on one back has room beside RESTART, NEXT HOP and the speed)
+  /** @type {Logic["MOTES_BACK_QUERY"]} */
+  const MOTES_BACK_QUERY = "(min-width: 350px)";
   const PHONE_FILL = 0.98;
   // How much of its part the map fills when it is fitted: split, on a phone upright (`narrow`), else
   // the margin of fitScale.
@@ -29331,7 +29349,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
-    STAGE_PICTURES, stagePictures, DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, PHONE_FILL, mapFill,
+    STAGE_PICTURES, stagePictures, DESK_QUERY, deskShown, SPLIT_FILL, NARROW_QUERY, MOTES_BACK_QUERY, PHONE_FILL, mapFill,
     universeStartZoom, splitShown, graphLegend, legendLines, legendRoom, LEGEND_LEAST, graphControls,
     menuScrollTo, ruleKeyShown, ruleKeyBlocks, ruleKeyParts, ageLegend, ageLegendShown,
   }));
@@ -33115,12 +33133,22 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const motesPushWords = (axis, push) => (push ? whole(Math.abs(push)) + " " + wayOf(axis, push) : "0");
 
   /** @type {Logic["motesCellsCaption"]} */
-  const motesCellsCaption = (sea, near, whole, out) => out ? "The framed cell is not in this window. Tap a cell to frame it" : near ? "Beads that came in: more or less than in the still sea (" + sea + ")"
+  const motesCellsCaption = (sea, near, whole, out, flows = false) => flows ? "It plays. The numbers come back when it stands" : out ? "The framed cell is not in this window. Tap a cell to frame it" : near ? "Beads that came in: more or less than in the still sea (" + sea + ")"
     : whole ? "The whole map. Zoom in, or tap the frame, for its numbers" : "A piece of the map. Zoom in further for the numbers";
   /** @type {Logic["motesCellsLine"]} */
   const motesCellsLine = (whole) => (whole ? "THE WHOLE MAP" : "A PIECE OF THE MAP");
-  /** @type {Logic["MOTES_CELLS_STILL"]} */
-  const MOTES_CELLS_STILL = "Nothing plays on CA: a press of the large button is one turn, so there is no speed.";
+  // While the map flows (motesMapFlows) the framed cell drawn large and its rings are left out, and no word changes: what stands in their
+  // place, and in the column.
+  /** @type {Logic["MOTES_CELLS_AWAY"]} */
+  const MOTES_CELLS_AWAY = Object.freeze(["The framed cell and its rings", "stand here when it stops."]);
+  /** @type {Logic["MOTES_CELLS_FLOW"]} */
+  const MOTES_CELLS_FLOW = "It plays, seen from afar: only the motes go on. The framed cell, its numbers and its two rings are left out, for they change with every turn and would flicker. Stop, and they stand there again, for the turn it has come to. At 1/s and close up all is drawn while it plays.";
+  /** @type {Logic["motesCellsAway"]} */
+  function motesCellsAway({ large, rings }) {
+    const right = rings.x + rings.wide, low = rings.y + 2 * rings.r + rings.down + 60, left = large ? Math.min(large.x, rings.x) : rings.x, top = large ? Math.min(large.y, rings.y) : rings.y;
+    const bottom = large ? Math.max(low, large.y + large.side) : low;
+    return { x: (left + right) / 2, y: (top + bottom) / 2, wide: right - left };
+  }
 
   // Where the pull on a mote of a body comes from, seen from outside it: the star held fast, of heaps of free motes the
   // other one, of one cloud its middle; null where single motes go by themselves.
@@ -33147,7 +33175,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const leaves = (turn, over) => turn.hops !== 0 && over[2 * turn.axis + (turn.hops < 0 ? 1 : 0)];
   // What the next turn does with the mote, where it hops; what the last one did, where it left the framed cell.
   /** @type {Logic["motesHopComes"]} */
-  const motesHopComes = (turn, over) => (turn && turn.hops ? "At the next press this mote hops " + towards(turn.axis, turn.hops) + (leaves(turn, over) ? ", over the rim" : "") + "." : "");
+  const motesHopComes = (turn, over) => (turn && turn.hops ? "In the next turn this mote hops " + towards(turn.axis, turn.hops) + (leaves(turn, over) ? ", over the rim" : "") + "." : "");
   /** @type {Logic["motesHopDone"]} */
   function motesHopDone(from, to, size) {
     if (to < 0) return "The mote has hopped over the rim and is gone.";
@@ -33247,7 +33275,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
-    MOTES_NUMBERS_AT, MOTES_GRID_AT, motesCellsLayout, motesCellsFit, motesCellsClosest, motesCellsCloser, motesCellsSeen, motesInPiece, motesCellTapped, motesCellAfter, motesLetterShare, motesSigned, motesPushWords, motesCellsCaption, motesCellsLine, MOTES_CELLS_STILL,
+    MOTES_NUMBERS_AT, MOTES_GRID_AT, motesCellsLayout, motesCellsFit, motesCellsClosest, motesCellsCloser, motesCellsSeen, motesInPiece, motesCellTapped, motesCellAfter, motesLetterShare, motesSigned, motesPushWords, motesCellsCaption, motesCellsLine, MOTES_CELLS_AWAY, MOTES_CELLS_FLOW, motesCellsAway,
     motesPuller, motesPullerWords, motesPullerWay, motesOverRim, motesHopComes, motesHopDone, motesFollowedWords, motesNoHop, motesCellsWords, motesCellsLook, MOTES_HOW_PARTS, motesRingWords, motesRingText, motesHowCell, motesPushGrows, motesHowWords,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
@@ -33346,7 +33374,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const motesMapCard = (turn, relations) => ({ turn: "TURN " + whole(turn), second: whole(relations) + " RELATIONS" });
 
   // Whether the map flows: it plays from afar, faster than a turn a second (`rate`; 0: as fast as it goes). Then the bars on the
-  // strings are left out and the words stand still: both change with every turn all over the picture, and would flicker.
+  // strings, on CA the large cell and its rings, are left out and the words stand still: all of it changes with every turn, and would flicker.
   /** @type {Logic["motesMapFlows"]} */
   const motesMapFlows = ({ playing, near, rate }) => playing && !near && rate !== 1;
 
@@ -38583,7 +38611,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     "organism waves": { title: "CA (cellular automaton), with tokens", text: "A small world of its own, 4 x 4 cells, not a piece of the map: the wave rule with no arithmetic. A number is so many plus or minus tokens, and tables of three tokens do the sum: copy, flip, cancel, merge, leftover, spread, cancel, move. STEP shows the next small step of the framed cell; a tap chooses a cell." },
     "organism waves graph": { title: "Graph", text: "A small world of its own, 4 x 4 cells that wrap round, not a piece of the map: the wave rule as a graph, every node and every relation. A cell is a disc: above zero {plus}, below {minus}, as in the last turn it finished. Two rows of arrows, the strings, run between neighbours: an arrow the way the string goes is a bead, one against it ends a turn. The number of beads is the number sent. A pale band is a door. One step lets every rule work wherever it fits; a cell needs about ten of them for a turn. A tap chooses a cell, a drag moves the zoomed picture." },
     "organism waves plain": { title: "Plain", text: "The same graph as nothing but nodes and relations, changed by the five rules of GRAPH RULES, the next screen. An arrow is a relation of two nodes. An outlined band is a relation of five, a ring round a cell one that holds the cell alone, an arrow from a cell to itself holds it twice." },
-    "organism motes": { title: "CA (cellular automaton), cell by cell", text: "The map, one turn a press: motes held fast {fast}, free ones {free}. Zoom in, or tap the frame: then at every side of a cell stands how many beads came in, {plus} more or {minus} fewer than in the still sea." },
+    "organism motes": { title: "CA (cellular automaton), cell by cell", text: "The map, turn by turn: motes held fast {fast}, free ones {free}. Zoom in, or tap the frame: then at every side of a cell stands how many beads came in, {plus} more or {minus} fewer than in the still sea." },
     "organism motes mapgraph": { title: "Graph of the whole map", text: "Worked out from the numbers; no graph rule plays here. A bar up or to the right of its string: more beads than in the still sea; down or to the left: less. A {fast} square: motes held fast; a {free} disc: a free one." },
     "organism motes mapplain": { title: "Plain, the whole map", text: "The same graph in one ink, worked out from the numbers; no rule plays here. From afar: its strings and what lies on them. A small ring is a free mote; the star cannot be seen. Zoom in for every node and relation." },
     "organism motes graph": { title: "Graph", text: "A small world, no piece of the map. It ends when its free motes are lost over the rim. A small disc: a bead more than the still sea; a hollow square: less. A {fast} square: motes held fast; a {free} disc: a free one." },
@@ -58929,7 +58957,7 @@ window.RetroLife.app.gravity = function (ctx) {
   /** @type {GravityPart["chooseGravity"]} */
   function chooseGravity(key) {
     enterGravity(key, true);
-    if (!ctx.motesTurnsOn()) ctx.play();  // (nothing plays on CA; the graph of the map opens standing)
+    if (!ctx.motesTurnsOn()) ctx.play();  // (the third screen opens standing)
   }
 
   /** @type {GravityPart["nextGravity"]} */
@@ -59507,8 +59535,9 @@ window.RetroLife.app.motes = function (ctx) {
 // the still sea. One cell is framed; beside the map, or under it, it is drawn large with what comes in and what goes
 // out, and with the two rings of its free mote: where the mote stands, how far the next roll goes, and the mark past which it hops.
 //
-// The picture stands still (the developer gets motion sick): nothing plays here. A press of the large button is one turn, NEXT HOP
-// goes on at once to the turn before the mote's next hop. The window stays where it is while the mote hops over it; it is laid
+// It plays (since 2026-12-28), with GRAPH and PLAIN of the whole map as one play. From afar only the motes go on then: the large cell, the rings
+// and the words that change with every turn are left out while it plays faster than a turn a second (motesFlow), close up it goes one
+// turn a second at most: the developer gets motion sick. NEXT HOP goes on at once to the turn before the mote's next hop. The window stays where it is while the mote hops over it; it is laid
 // anew, at once, only where NEXT HOP or a choice frames a cell outside it. A tap frames another cell, far out the nearest mote;
 // a tap on the frame looks closer. The map goes on from the turn shown here, and the other way round.
 //
@@ -59521,7 +59550,7 @@ window.RetroLife.app.motes = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.moteCells = function (ctx) {
-  const { $, TAP, hint, logic, renderer, requestDraw, setPixels, state } = ctx;
+  const { $, SPEEDS, TAP, hint, logic, renderer, requestDraw, setPixels, state } = ctx;
   const engine = window.RetroLife.motes;
   const { rgbOf } = window.RetroLife.render;
   const canvas = /** @type {HTMLCanvasElement} */ ($("motes-cells"));
@@ -59547,6 +59576,10 @@ window.RetroLife.app.moteCells = function (ctx) {
   const motesCellsOn = () => ctx.motesOn() && state.view === "organism" && ctx.motesThird() === "cells";
   /** @type {MoteCellsPart["motesTurnsOn"]} */
   const motesTurnsOn = () => motesCellsOn() || ctx.motesMapOn();
+  /** @type {MoteCellsPart["motesNear"]} */
+  const motesNear = () => Boolean(eye().sight()?.near);
+  /** @type {MoteCellsPart["motesFlow"]} */
+  const motesFlow = () => logic.motesMapFlows({ playing: state.playing, near: motesNear(), rate: SPEEDS[state.speed] });
   const watched = () => ctx.motesWatched();
   /** @param {MotesRun} run @param {number} cell */
   const placeOf = (run, cell) => ({ row: Math.floor(cell / run.size), column: cell % run.size });
@@ -59582,7 +59615,7 @@ window.RetroLife.app.moteCells = function (ctx) {
   }
   const note = (/** @type {MotesRun} */ run) => { seen = { key: run.map.key, turn: run.turn }; };
 
-  // ---- time: one turn a press
+  // ---- time
 
   /** @type {MoteCellsPart["motesCellsStep"]} */
   function motesCellsStep() {
@@ -59615,7 +59648,7 @@ window.RetroLife.app.moteCells = function (ctx) {
   /** @type {MoteCellsPart["motesCellsHop"]} */
   function motesCellsHop() {
     if (!motesTurnsOn()) return;
-    ctx.pause();  // (the graph of the map may play)
+    ctx.pause();
     const { run } = watched();
     settle(run);
     done = "";
@@ -59889,9 +59922,10 @@ window.RetroLife.app.moteCells = function (ctx) {
 
   // The map in its window. Far out as the map screen draws it: the rim, where the free bodies went (TRAIL), the motes held
   // fast and the free ones, a cell each, and the frame, larger than its cell where that is small. Close up every cell with its
-  // numbers and its motes, those on the trail a shade of its colour.
-  /** @param {CanvasRenderingContext2D} c @param {MotesFrame} at @param {Edges} view @param {boolean} near @param {MotesInks} ink */
-  function drawMap(c, at, view, near, ink) {
+  // numbers and its motes, those on the trail a shade of its colour. While it flows (`flowing`) the cells of a heap stay filled for some
+  // turns, as on the map screen, or they would flicker.
+  /** @param {CanvasRenderingContext2D} c @param {MotesFrame} at @param {Edges} view @param {boolean} near @param {boolean} flowing @param {MotesInks} ink */
+  function drawMap(c, at, view, near, flowing, ink) {
     const { run } = watched(), theme = renderer.theme(), { size } = run, unit = at.scale, ratio = window.devicePixelRatio || 1;
     const snap = (/** @type {number} */ v) => Math.round(v * ratio) / ratio, line = Math.max(1, Math.round(ratio)) / ratio;
     const x = (/** @type {number} */ column) => snap(at.x + column * unit), y = (/** @type {number} */ row) => snap(at.y + row * unit);
@@ -59919,7 +59953,7 @@ window.RetroLife.app.moteCells = function (ctx) {
       for (const one of cells) square(Math.floor(one / size), one % size);
     };
     fill(way, trail);
-    fill(Array.from(run.cell).filter((one, i) => one >= 0 && !run.pinned[i]), theme.young);
+    fill(flowing ? engine.filled(watched()) : Array.from(run.cell).filter((one, i) => one >= 0 && !run.pinned[i]), theme.young);
     fill(Array.from(run.cell).filter((one, i) => one >= 0 && run.pinned[i]), theme.born);
     const half = Math.max(unit / 2 + 1, 7), middleX = (x(framed.column) + x(framed.column + 1) - gap) / 2, middleY = (y(framed.row) + y(framed.row + 1) - gap) / 2;
     c.strokeStyle = ink.ink;
@@ -60002,11 +60036,13 @@ window.RetroLife.app.moteCells = function (ctx) {
       const near = frame.scale >= logic.MOTES_NUMBERS_AT, at = near || !laid ? laid?.seen : laid.window;
       return laid && at ? { frame, seen: at, near, laid, piece: logic.motesCellsSeen(frame, at, run.size) } : null;
     });
+    const was = motesNear();
     sight = now;
-    const { c } = view, whole = !hand.zoomed();
-    const caption = sight ? logic.motesCellsCaption(run.map.sea, sight.near, whole, !logic.motesInPiece(sight.piece, framed)) : "";
+    if (was !== motesNear()) ctx.showTime();  // (close up its row of speeds is another)
+    const { c } = view, whole = !hand.zoomed(), flowing = motesFlow();
+    const caption = sight ? logic.motesCellsCaption(run.map.sea, sight.near, whole, !logic.motesInPiece(sight.piece, framed), flowing) : "";
     letters(c);
-    if (sight) drawMap(c, sight.frame, sight.seen, sight.near, ink);
+    if (sight) drawMap(c, sight.frame, sight.seen, sight.near, flowing, ink);
     c.restore();
     letters(c);
     if (sight) {
@@ -60017,8 +60053,11 @@ window.RetroLife.app.moteCells = function (ctx) {
         c.fillRect(at.right, all.top, all.right - at.right, all.bottom - all.top);
       }
       write(c, caption, place.middle, place.caption, place.text, ink.ink, "center", false, place.room);
-      [where, says].forEach((words, k) => words && write(c, words, place.middle, place.lines[k], place.text, ink.ink, "center", k === 1, place.room));
-      if (place.always || near) {
+      if (!flowing) [where, says].forEach((words, k) => words && write(c, words, place.middle, place.lines[k], place.text, ink.ink, "center", k === 1, place.room));
+      if (flowing && place.always) {
+        const { x, y, wide } = logic.motesCellsAway(place);
+        logic.MOTES_CELLS_AWAY.forEach((words, k) => write(c, words, x, y + (k - 0.5) * place.text * 1.4, place.text, ink.dim, "center", false, wide));
+      } else if (place.always || near) {
         if (place.large) drawLarge(c, parts, run.map.sea, place.large, ink);
         drawRings(c, run, parts, place.rings, ink);
       }
@@ -60028,19 +60067,19 @@ window.RetroLife.app.moteCells = function (ctx) {
     const card = logic.motesCardWords(run.turn, engine.left(run));
     setPixels("hud-generation", card.turn);
     setPixels("hud-alive", card.motes);
-    $("hud-generation").title = "Turns of the rule since the start of the map; one press is one turn";
+    $("hud-generation").title = "Turns of the rule since the start of the map";
     $("hud-alive").title = "The motes still there";
-    const read = logic.motesCellsWords(framed, parts, puller, followed).join("\n\n");
-    ctx.infoLive([where, says, read, logic.motesPullerWay(puller)].filter(Boolean).join("\n\n"));
+    const read = flowing ? logic.MOTES_CELLS_FLOW : logic.motesCellsWords(framed, parts, puller, followed).join("\n\n");
+    ctx.infoLive((flowing ? [read] : [where, says, read, logic.motesPullerWay(puller)]).filter(Boolean).join("\n\n"));
     if ($("motes-cells-words").textContent !== read) $("motes-cells-words").textContent = read;
     ctx.placeColumnWords("motes-cells-read", ["hud", "organism-ways"], split);
     document.body.dataset.generation = String(run.turn);
-    drawn = { key: run.map.key, turn: run.turn, framed: { ...framed }, mote, whole, ...sight, parts, caption, where, says, read };
+    drawn = { key: run.map.key, turn: run.turn, framed: { ...framed }, mote, whole, flows: flowing, ...sight, parts, caption, where, says, read };
     return performance.now() - started;
   }
 
   return {
-    motesCellsOn, motesTurnsOn, motesWindow, carryMotesWindow, motesFrameNow, tapMotesCell, motesCellsStep, motesCellsBack, motesCellsReset, motesCellsHop, chooseMotesCell, stepMotesCell, findMote, zoomMotesCells, motesCellsWhole: () => !eye().hand.zoomed(), followMote, motesCellsFramed, drawMotesCells,
+    motesCellsOn, motesTurnsOn, motesNear, motesFlow, motesWindow, carryMotesWindow, motesFrameNow, tapMotesCell, motesCellsStep, motesCellsBack, motesCellsReset, motesCellsHop, chooseMotesCell, stepMotesCell, findMote, zoomMotesCells, motesCellsWhole: () => !eye().hand.zoomed(), followMote, motesCellsFramed, drawMotesCells,
     motesCellsView: () => (motesCellsOn() ? drawn : null),
     motesPen: { inks, begin, write, arrow, cell, ring },
     init() {
@@ -63402,9 +63441,9 @@ window.RetroLife.app.moteGraph = function (ctx) {
 
   // ---- the view, and what one step is
 
-  // Another view, or the same of the other world. GRAPH and PLAIN of one world are one play and may go on; else it stands. From CA to
-  // the graph of the map and back the window stays.
-  const plays = () => (motesGraphOn() ? "small" : ctx.motesMapOn() ? "map" : "");
+  // Another view, or the same of the other world. CA, GRAPH and PLAIN of the map are one play and may go on, GRAPH and PLAIN of the small
+  // world another; between the two it stands. From CA to the graph of the map and back the window stays.
+  const plays = () => (motesGraphOn() ? "small" : "map");
   /** @param {string} show @param {string} world */
   function turnTo(show, world) {
     const there = ctx.motesOn() && state.view === "organism", played = plays();
@@ -63415,7 +63454,7 @@ window.RetroLife.app.moteGraph = function (ctx) {
     if (there) {
       if (played !== plays()) ctx.pause();
       ctx.takeWorldSpeed();
-      ctx.showPlaying();  // (the large button: start, on CA one turn)
+      ctx.showPlaying();
       ctx.showRule();  // (the name of the screen on the card, its tab in the menu)
     }
     ctx.savePrefs();
@@ -63641,7 +63680,7 @@ window.RetroLife.app.moteGraph = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.moteMap = function (ctx) {
-  const { $, SPEEDS, hint, logic, renderer, setPixels, state } = ctx;
+  const { $, hint, logic, renderer, setPixels, state } = ctx;
   const engine = window.RetroLife.moteMap;
   const { APART, MEASURES } = window.RetroLife.moteGraph;
   const canvas = /** @type {HTMLCanvasElement} */ ($("motes-graph"));
@@ -63659,8 +63698,6 @@ window.RetroLife.app.moteMap = function (ctx) {
   const motesMapOn = () => ctx.motesOn() && state.view === "organism" && ctx.motesThird() !== "cells" && ctx.motesWhere() === "map";
   const runNow = () => ctx.motesWatched().run;
   const split = () => document.body.dataset.split === "1";
-  const motesMapNear = () => Boolean(sight && sight.near);
-  const flows = () => logic.motesMapFlows({ playing: state.playing, near: motesMapNear(), rate: SPEEDS[state.speed] });
 
   const fitOf = (/** @type {{ width: number, height: number }} */ view) => logic.motesCellsFit(Math.min(view.width, view.height), runNow().size, window.devicePixelRatio || 1);
   const hand = ctx.makeGraphHand({
@@ -63816,10 +63853,10 @@ window.RetroLife.app.moteMap = function (ctx) {
       const own = logic.motesMapFrame(frame, window, ratio);
       return { frame: own, seen: window, near: own.scale >= logic.MOTES_NUMBERS_AT, piece: logic.motesCellsSeen(own, window, run.size) };
     });
-    const was = motesMapNear();
+    const was = Boolean(sight?.near);
     sight = at;
     if (was !== at.near) ctx.showTime();  // (close up its row of speeds is another)
-    const { c } = view, { frame, seen, near } = at, flowing = flows(), piece = logic.motesMapPiece(frame, seen, run.size), all = !hand.zoomed(), laid = logic.motesMapLaid(view.all, split(), state.alone);
+    const { c } = view, { frame, seen, near } = at, flowing = ctx.motesFlow(), piece = logic.motesMapPiece(frame, seen, run.size), all = !hand.zoomed(), laid = logic.motesMapLaid(view.all, split(), state.alone);
     close = null;
     let tally = null, crowd = false, together = false;
     if (near) ({ tally, crowd } = drawClose(c, frame, piece, plain, inks, framed, mote)); else together = drawFar(c, frame, piece, plain, inks, framed, !flowing);
@@ -63886,7 +63923,7 @@ window.RetroLife.app.moteMap = function (ctx) {
   }
   function cellSays() {
     const { framed, parts } = ctx.motesFrameNow(), { sea } = runNow().map;
-    if (flows()) return logic.motesMapFlowsCell(framed);
+    if (ctx.motesFlow()) return logic.motesMapFlowsCell(framed);
     return logic.motesMapCellWords({ ...framed, fast: parts.fast, free: parts.free.length, came: parts.came.map((n) => n - sea) });
   }
   // A tap: a dial or a wheel says what it is; else as on CA, and without a column the words of the cell on the card.
@@ -63902,7 +63939,7 @@ window.RetroLife.app.moteMap = function (ctx) {
   }
 
   return {
-    motesMapOn, motesMapEye, motesMapNear, drawMotesMap,
+    motesMapOn, motesMapEye, drawMotesMap,
     motesMapView: () => (motesMapOn() ? drawn : null),
     motesMapBeside() {
       if (!motesMapOn() || split()) return [];
@@ -71309,9 +71346,9 @@ window.RetroLife.app.draw = function (ctx) {
     if (state.playing && ctx.lineWaysOn()) ctx.pause();  // (ALL WAYS of 1D AUTOMATA: nothing plays, the world of cells waits)
     if (state.playing) {
       // on the third screen time runs slowly, so that an organism can be followed (not on CAUSAL of 1D
-      // AUTOMATA: the map's speeds there, logic.playsSlow; nor on the graph of the map of MOTES, whose row of speeds has 1/s alone close up)
+      // AUTOMATA: the map's speeds there, logic.playsSlow; nor on the map of MOTES, whose row of speeds has 1/s alone close up)
       const set = SPEEDS[state.speed];
-      const rate = state.learn ? ctx.learnRate() : logic.rateFor(set, logic.playsSlow(state.view, ctx.lineCausalOn() || ctx.insightOn() || ctx.pullCellsOn() || ctx.motesMapOn()), ORGANISM_RATE);
+      const rate = state.learn ? ctx.learnRate() : logic.rateFor(set, logic.playsSlow(state.view, ctx.lineCausalOn() || ctx.insightOn() || ctx.pullCellsOn() || ctx.motesTurnsOn()), ORGANISM_RATE);
       const elapsed = Math.min(250, now - state.last);
       state.last = now;
       const due = logic.stepsDue(state.owed, elapsed, rate);
@@ -71900,11 +71937,9 @@ window.RetroLife.app.world = function (ctx) {
   function showPlaying() {
     // (on GRAPH RULES start and stop play the walk through the rules)
     const on = ctx.rulesOn() ? ctx.walkPlaying() : state.playing;
-    // (CA of Gravity made of MOTES: the large button is one turn)
-    const turns = ctx.motesCellsOn();
     $("play").setAttribute("aria-pressed", String(on));
-    $("play").setAttribute("aria-label", turns ? "One turn" : on ? "Stop" : "Start");
-    $("play").title = turns ? "One turn of every cell (Space)" : "Start and stop (Space)";
+    $("play").setAttribute("aria-label", on ? "Stop" : "Start");
+    $("play").title = "Start and stop (Space)";
     document.body.dataset.playing = state.playing ? "1" : "0";
     if (state.learn) ctx.showLessonCard();  // which button blinks depends on it
   }
@@ -71913,7 +71948,6 @@ window.RetroLife.app.world = function (ctx) {
   function play() {
     if (state.big) return ctx.big.play();
     if (ctx.rulesOn()) return ctx.walkPlay();  // (GRAPH RULES: the world rests, the walk plays)
-    if (ctx.motesCellsOn()) return stepOnce();  // (CA of MOTES: nothing plays, a press is one turn)
     if (state.playing) return;
     if (ctx.lineWaysOn()) return void hint(logic.WAYS_NO_PLAY, 6400);  // (ALL WAYS of 1D AUTOMATA goes on by hand)
     // (a universe: it plays on its map, and stops at the end of its stored run)
@@ -72116,17 +72150,17 @@ window.RetroLife.app.world = function (ctx) {
 
   // The world whose speed is shown: the mode WOLFRAM, else the rule of the world (the setting, which
   // a lesson of the tutorial leaves as it is).
-  // (Gravity made of MOTES: a speed of its own, and whether it runs, as if it were a world; its GRAPH likewise, of the small world and of the map)
-  const shownWorld = () => (ctx.motesGraphOn() ? "motesgraph" : ctx.motesMapOn() ? "motesmap" : state.gravity ? ctx.gravityWorld() : speedWorld());
+  // (Gravity made of MOTES: a speed of its own, and whether it runs, as if it were a world; its third screen likewise, the small world and the map)
+  const shownWorld = () => (ctx.motesGraphOn() ? "motesgraph" : ctx.motesTurnsOn() ? "motesmap" : state.gravity ? ctx.gravityWorld() : speedWorld());
   const speedWorld = () => logic.speedWorld(state.rule, Boolean(state.universe), Boolean(state.gravity), Boolean(state.quantum), Boolean(state.waves), ctx.tokensOn(), Boolean(state.hooft), Boolean(state.hooft) && state.view === "organism", Boolean(state.universe) && state.view === "organism", ctx.beadsOn(), ctx.wavesSixteen(), state.pair ? ctx.pairPace() : state.particle ? ctx.particlePace() : state.pull ? ctx.pullPace() : null, ctx.universeWaves());
 
   // The speed of the world shown: on every change of the world (showRule calls it), the group of time
   // shows it at once; a world that plays goes on or stops as before, only its speed is its own. The row
   // of speeds of the world shown: logic.speedRow, by the world and under 1D AUTOMATA, its shape now. (on
   // GRAPH of 1D AUTOMATA, where the group of time is shown, NORMAL and PLAIN play slowly and offer 1/s
-  // alone, CAUSAL the map's row; logic.playsSlow; GRAPH and PLAIN of the small world of MOTES 1/s alone too, of its map close up)
+  // alone, CAUSAL the map's row; logic.playsSlow; GRAPH and PLAIN of the small world of MOTES 1/s alone too, CA and they of its map close up)
   const lineSlow = () => ctx.lineOn() && state.view === "organism" && logic.playsSlow(state.view, ctx.lineCausalOn());
-  const mapClose = () => ctx.motesMapOn() && ctx.motesMapNear();
+  const mapClose = () => ctx.motesTurnsOn() && ctx.motesNear();
   const speedRow = () => logic.speedRow(shownWorld(), state.world.rule === "line" && !state.universe && !state.gravity && !state.quantum && !state.waves && !state.hooft && !state.pull && !state.particle && !state.pair && life.lineEdge(state.world) !== "cone", SPEEDS, lineSlow() || ctx.motesGraphOn() || mapClose(), ORGANISM_RATE);
   // (why the row of speeds offers 1/s alone, where it does)
   const slowWords = () => (!state.big && lineSlow() ? logic.LINE_GRAPH_SLOW : ctx.motesGraphOn() ? logic.MOTES_GRAPH_SLOW : mapClose() ? logic.MOTES_MAP_SLOW : "");
@@ -72192,7 +72226,6 @@ window.RetroLife.app.world = function (ctx) {
   /** @type {WorldPart["slowerOrFaster"]} */
   function slowerOrFaster(by) {
     if (state.big) return void ctx.big.chooseStep(logic.bigStepAfter(ctx.big.steps(), ctx.big.stepNow(), by));
-    if (ctx.motesCellsOn()) return void hint(logic.MOTES_CELLS_STILL, 5200);
     const next = logic.speedAfter(state.speed, by, speedRow());
     // (at an end of the row nothing is written: on a row of one, NORMAL and PLAIN of 1D AUTOMATA's GRAPH,
     // the speed kept for the world stays)
@@ -72222,14 +72255,16 @@ window.RetroLife.app.world = function (ctx) {
   // A phone held upright: below 700 pixels wide, not split (logic.NARROW_QUERY).
   const narrow = window.matchMedia ? window.matchMedia(logic.NARROW_QUERY) : null;
   if (narrow) narrow.addEventListener("change", () => showTime());
+  // (the map of MOTES on its third screen: turn by turn one goes back often, so one back stands there on a phone too, but for the narrowest)
+  const roomy = window.matchMedia ? window.matchMedia(logic.MOTES_BACK_QUERY) : null;
+  if (roomy) roomy.addEventListener("change", () => showTime());
   /** @type {WorldPart["timeButtons"]} */
   function timeButtons() {
     const mode = state.learn ? "learn" : state.big ? "big" : ctx.universeOn() ? "wolfram" : ctx.pairOn() ? "pair" : ctx.particleOn() ? "particle" : ctx.pullOn() ? "pull" : ctx.hooftOn() ? "hooft" : ctx.wavesOn() ? "waves" : ctx.quantumOn() ? "quantum" : ctx.gravityOn() ? "gravity" : "game";
     const split = document.body.dataset.split === "1";
     // (a split screen, a desktop: RESTART under every world; the mode WOLFRAM's on its map, the one
     // screen of the mode that shows the group of time)
-    // (CA of MOTES has no speed in the group: room for both on a phone too)
-    return logic.timeButtons(ctx.lineWaysOn() ? "ways" : state.world.rule, mode, Boolean(narrow && narrow.matches) && !split && !ctx.motesCellsOn(), split);
+    return logic.timeButtons(ctx.lineWaysOn() ? "ways" : state.world.rule, mode, Boolean(narrow && narrow.matches) && !split && !(ctx.motesTurnsOn() && roomy && roomy.matches), split);
   }
 
   // Where the group of time and the controls of the screen are (not what they say): the group shown
