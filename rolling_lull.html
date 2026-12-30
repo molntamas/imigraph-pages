@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolling Lull</title>
+<meta name="claude:search" content="A small world to play with, in which planets go round stars though nothing pulls them. Every cell holds a bead, fresh or tired. Stars tire beads, so time runs slower near them, and things that roll turn towards the slower side. Throw planets, send light past a star, let a crowd fall together.">
+<style>
+:root{--paper:#fff3ea;--ink:#2a1b2e;--soft:#6d5a6b;--line:#e6cfc3;--card:#fffaf5;--hot:#d8442f;--night:#1f1430;--sleeper:#ff9d7a;--fresh:#79d3ff;--tired:#6c5a85;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+:root[data-theme=dark] button.go{color:#241829}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#241829}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,250,245,.92);color:#2a1b2e;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.maps button{text-align:left;border-radius:12px;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:10px 0 4px}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+a{color:var(--hot)}
+small{color:var(--soft);font-size:14px}
+</style>
+<style>
+#two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar{height:14px;border-radius:7px;margin:4px 0}
+#numbers small{display:block}
+.plain{width:100%;border-collapse:collapse;font-size:15px}.plain td,.plain th{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid #e8d5c5}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Rolling Lull</h1>
+<p>A planet goes round a star here, and nothing pulls it. The star only makes beads tired. That slows time down near it, and whatever rolls turns towards the side where time is slower.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
+    <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
+  <div class="panel">
+    <div class="row"><button class="go" id="run">Pause</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div id="two" role="group" aria-label="What you see"><button id="see-beads">See the beads</button><button id="see-time">See the time</button></div>
+    <div id="legend"></div>
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="numbers"><div><b id="n-beat">0</b><span id="n-beat-of">beats</span></div><div><b id="n-rounds">0</b><span id="n-rounds-of">rounds</span></div><div><b id="n-time">100 %</b><span id="n-time-of">is how fast time runs</span></div></div>
+    <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="6" step="1" value="4"></label>
+    <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
+    <div class="row"><button id="tires"></button><button id="trails"></button></div>
+    <small>Pick “Star”, “Planet” or “Light” and tap on the sheet. Drag to throw a star or a planet: the longer the line, the quicker.</small>
+  </div>
+</div>
+
+<h2>The four rules</h2>
+<p>Every cell holds one bead, always. A bead is fresh or tired, and that is all there is to it. Everything happens in blocks of two by two cells; in every second beat the blocks lie one cell further along both ways. The pictures are made by the rule itself. The dark cells hold fresh beads, the violet ones tired beads.</p>
+<div class="rules" id="rules"></div>
+
+<h2>One kind of thing</h2>
+<p>A star, a planet and light are all the same: a round patch that rolls. They differ in two ways only.</p>
+<div class="rules" id="kinds"></div>
+<p>So there is no rule for falling, for circling or for bending light. There is no number for a force, and none for a speed limit: nothing can do more than put its whole rolling into going ahead.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> It is a toy and no law of nature, in a flat world with a bright rim. That only fresh beads count as time is the one thing put in by hand that makes the gravity, and that a star tires beads is another. Chance shakes everything a little, so circles become wobbling ovals and no round is like the last; on this page the steps are bigger than in the measurements, so it wobbles more. Light bends by slower time alone, which is half of what Einstein found. There are no graph rules for it yet, and nobody else has checked it.</p>
+<div class="facts"><section><b>16 of 16</b>planets went once round a free star, 15 of 16 three times and more. If the star tires nobody: 0 of 16.</section><section><b>16 of 16</b>pairs that are alike went once round each other, 16 of 16 three times and more, the best 15 times.</section><section><b>46 degrees</b>is how far light turns that passes a star at 40 cells. Reckoned beforehand, with nothing fitted: 47 degrees.</section><section><b>0.50</b>of full speed is how fast time runs 10 cells from the middle of a star. It is the same all round, to 1 in 100, though the beads know only the squares.</section></div>
+
+<h2>What became of the big Lull</h2>
+<p>Lull is the world from which this one comes. It can do the same, but it needs more:</p>
+<table class="plain"><tr><th></th><th>Lull</th><th>Rolling Lull</th></tr>
+<tr><td>A cell</td><td>any number of beads, a counter, two doors, and its own rule for when it rests</td><td>one bead, fresh or tired</td></tr>
+<tr><td>Matter</td><td>a share of the beads that it tires, a broken number in every cell</td><td>every so-many-th bead that lands gets tired</td></tr>
+<tr><td>A thing that moves</td><td>a wave with two broken numbers in every cell of the sheet</td><td>a patch with a place and a heading, in whole numbers</td></tr>
+<tr><td>A round</td><td>5.7 million beats</td><td>some 35,000 beats</td></tr></table>
+<p>Every step of the rule, slowly and with a voice: <a href="https://molntamas.github.io/imigraph-pages/film_rolling_lull.html">the film about Rolling Lull</a> (eight minutes).</p>
+<p>The big one: <a href="https://molntamas.github.io/imigraph-pages/see_bodies_go_round.html">see bodies go round</a>. The small one: <a href="https://molntamas.github.io/imigraph-pages/little_lull.html">Little Lull</a>.</p>
+</main>
+<script>
+// A roller, the one kind of thing in Rolling Lull and in Little Lull 2: the same numbers as gravity-as-graph-rules/roller.h.
+"use strict";
+const CELL = 1073741824, whole = v => Math.floor(v + .5);
+
+// x, y: its place on the sheet, in cells; along, down: its speed as a share of that of light; tires: every so-many-th fresh bead (0: none);
+// steps: so many beads for one cell of way (Infinity: it is held)
+function roller(x, y, along = 0, down = 0, tires = 0, steps = 3000, radius = 7) {
+  const speed = Math.min(1, Math.hypot(along, down));
+  return { x: Math.floor(x * CELL), y: Math.floor(y * CELL), hx: whole(along * CELL), hy: whole(down * CELL), hz: whole(Math.sqrt(1 - speed * speed) * CELL),
+    step: 1 / steps, bend: 1 / steps / (radius * radius / 4), radius, tires, count: 0, landed: 0 };
+}
+
+// one beat of a roller: where(x, y) is the number of a cell (-1: off the sheet), lands(i) whether a fresh bead landed there, tire(i) makes it tired
+function rolls(q, back, where, lands, tire) {
+  const px = q.x / CELL, py = q.y / CELL, r = q.radius, cx = Math.floor(px), cy = Math.floor(py), wide = Math.floor(r) + 1;
+  let beads = 0, sx = 0, sy = 0, all = 0, gx = 0, gy = 0;
+  for (let v = -wide; v <= wide; v++) for (let u = -wide; u <= wide; u++) {
+    const x = back ? cx - u : cx + u, y = back ? cy - v : cy + v, ox = x + .5 - px, oy = y + .5 - py;
+    if (ox * ox + oy * oy > r * r) continue;
+    all++; gx += ox; gy += oy;
+    const i = where(x, y);
+    if (i < 0 || !lands(i)) continue;
+    beads++; sx += ox; sy += oy;
+    if (q.tires > 0 && ++q.count >= q.tires) { q.count = 0; tire(i); }
+  }
+  if (!beads) return;
+  q.landed += beads;
+  sx -= beads * gx / all; sy -= beads * gy / all;
+  const hx = q.hx / CELL - q.bend * sx, hy = q.hy / CELL - q.bend * sy, hz = q.hz / CELL, long = Math.sqrt(hx * hx + hy * hy + hz * hz);
+  q.x += whole(beads * q.step * q.hx); q.y += whole(beads * q.step * q.hy);
+  q.hx = whole(hx / long * CELL); q.hy = whole(hy / long * CELL); q.hz = whole(hz / long * CELL);
+}
+
+// a round patch with an arrow as long as its speed; what it rolls on the spot is the dot in the middle. x, y: its place in pixels
+function drawRoller(c, q, x, y, cell, colour) {
+  const r = q.radius * cell, a = q.hx / CELL, b = q.hy / CELL, spot = Math.abs(q.hz / CELL), line = Math.max(1.5, r * .12);
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = colour + "38"; c.fill(); c.lineWidth = line; c.strokeStyle = colour; c.stroke();
+  c.beginPath(); c.arc(x, y, Math.max(1, r * .3 * spot), 0, 7); c.fillStyle = colour; c.fill();
+  const long = Math.hypot(a, b); if (long < .03) return;
+  const ex = x + a * r * 1.7, ey = y + b * r * 1.7, w = r * .32, u = a / long, v = b / long;
+  c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.moveTo(ex - u * w - v * w, ey - v * w + u * w); c.lineTo(ex, ey); c.lineTo(ex - u * w + v * w, ey - v * w - u * w); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+}
+if (typeof module !== "undefined") module.exports = { roller, rolls, CELL, drawRoller };
+
+// Rolling Lull: every cell holds a bead, fresh or tired. The same world as gravity-as-graph-rules/rolling_lull.py, to which
+// check_rolling_lull.cjs holds it, number by number.
+"use strict";
+if (typeof rolls === "undefined") Object.assign(globalThis, require("./roller.cjs"));
+
+class RollingLull {
+  constructor(side, start = 1) {
+    Object.assign(this, { side, beat: 0, rollers: [], tires: true });
+    this.tired = new Uint8Array(side * side);
+    this.seen = new Float32Array(side * side); // how often a cell held a tired bead since somebody last looked
+    const half = side / 2;
+    this.doors = new Uint8Array(2 * half * half);
+    let s = (start * 7919) >>> 0;
+    for (let k = -9; k < this.doors.length; k++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; if (k >= 0) this.doors[k] = s >>> 30; }
+  }
+  step() {
+    const L = this.side, half = L / 2, g = this.tired, doors = this.doors, off = this.beat & 1, seen = this.seen;
+    for (let y = off; y + 1 < L; y += 2) {
+      const row = (off * half + (y >> 1)) * half;
+      for (let x = off, i = y * L + off; x + 1 < L; x += 2, i += 2) {
+        const p = g[i], q = g[i + 1], r = g[i + L + 1], s = g[i + L]; // in the order of a walk round the block
+        if (!(p | q | r | s)) continue;
+        const door = doors[row + (x >> 1)]++ & 3;
+        if (door === 1) { g[i] = s; g[i + 1] = p; g[i + L + 1] = q; g[i + L] = r; }
+        else if (door === 3) { g[i] = q; g[i + 1] = r; g[i + L + 1] = s; g[i + L] = p; }
+        else { g[i] = r; g[i + 1] = s; g[i + L + 1] = p; g[i + L] = q; }
+      }
+    }
+    for (let k = 0; k < L; k++) g[k] = g[(L - 1) * L + k] = g[k * L] = g[k * L + L - 1] = 0;
+    const back = (this.beat >> 1 & 1) === 1, where = (x, y) => x < 0 || y < 0 || x >= L || y >= L ? -1 : y * L + x, lands = i => !g[i], tire = i => { if (this.tires) g[i] = 1; };
+    for (const q of this.rollers) rolls(q, back, where, lands, tire);
+    for (let i = 0; i < g.length; i++) seen[i] += g[i];
+    this.beat++;
+  }
+  // a quiet that is there from the start: the rollers are held for so many beats
+  settle(beats) {
+    const free = this.rollers;
+    this.rollers = free.map(q => ({ ...q, step: 0, bend: 0, count: 0 }));
+    for (let k = 0; k < beats; k++) this.step();
+    this.rollers = free;
+  }
+}
+if (typeof module !== "undefined") module.exports = { RollingLull, roller, rolls, CELL };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const FRESH_C = [24,17,42], TIRED_C = [176,132,224], GOLD = "#ffd166", GREEN = "#7be0ad", WHITE = "#ffffff", SIDE = 224, MID = SIDE / 2;
+const colourOf = q => q.tires > 0 && q.tires < 200 ? GOLD : q.hz === 0 ? WHITE : GREEN;
+const ring = (n, f) => Array.from({ length:n }, (_, k) => f(k));
+// a thing: along, down (from the middle), speed along, down, tires, steps
+const MAPS = [
+  { id:"planet", name:"A star and a planet", of:[0,1], put:[[0,0,0,0,30],[30,0,0,.535,0]], say:"The star tires every 30th bead that lands on it. The planet was thrown sideways, once, at the start. Look at the time to see what it turns towards." },
+  { id:"alike", name:"Two alike", of:[0,1], put:[[-15,0,0,-.43,70],[15,0,0,.43,70]], say:"Two that tire beads equally, thrown past each other. They go round the place between them." },
+  { id:"rest", name:"Let go at rest", of:[0,1], put:[[-15,0,0,0,70],[15,0,0,0,70]], say:"Nobody throws them. Each lies in the other’s quiet, so its inner side is slower, and it turns inwards. They fall together, swing through each other and come back." },
+  { id:"light", name:"Light past a star", put:[[0,0,0,0,30],...[-75,-55,-38,-24,24,38,55,75].map(b => [-88,b,1,0,0])], say:"Eight rays of light, sent straight to the right. The nearer they pass, the more they bend. Switch the star off (“tire nobody”) and they fly dead straight." },
+  { id:"family", name:"Four planets", of:[0,1], put:[[0,0,0,0,30],[20,0,0,.58,0],[-34,0,0,-.52,0],[0,50,-.49,0,0],[0,-68,.47,0,0]], say:"The inner ones are quicker round. They do not feel each other, for planets tire nobody." },
+  { id:"crowd", name:"A crowd", put:ring(26, k => { const f = k * 2.4, r = 13 * Math.sqrt(k + .5); return [r * Math.cos(f), r * Math.sin(f), 0, 0, 400]; }), say:"Twenty-six things at rest, each of them tires only a few beads. What will they do?" },
+  { id:"own", name:"Your own", put:[], say:"An empty world. Pick “Star” below and tap on the sheet, then throw a planet." },
+];
+const BRUSHES = [["move","Move"],["star","Star"],["planet","Planet"],["light","Light"],["clear","Take away"]];
+const SPEEDS = [["one beat a second", 1/60], ["15 beats a second", .25], ["60 beats a second", 1], ["300 beats a second", 5], ["900 beats a second", 15], ["2,000 beats a second", 34], ["as fast as it goes", 300]];
+let map = MAPS[0], world, start = 1, running = true, brush = "move", look = "beads", trails = true, due = 0, turned = 0, lastAngle = null, throwing = null;
+let mean, time, since = 0, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
+
+function build() {
+  const L = SIDE; world = new RollingLull(L, start);
+  world.rollers = map.put.map(([a, b, u, v, t]) => roller(MID + a, MID + b, u, v, t));
+  for (const q of world.rollers) q.trail = [];
+  world.tires = tiring; since = 0; ready = tiring && world.rollers.some(q => q.tires) ? 12000 : 40;
+  small.width = small.height = L; pixels = small.getContext("2d").createImageData(L, L); pixels.data.fill(255);
+  mean = new Float32Array(L * L); time = new Float32Array(L * L).fill(1);
+  view = { x:0, y:0, zoom:1 }; due = 0; turned = 0; lastAngle = null; begun = 0; tell(true); draw();
+}
+// first the quiet spreads: everything is held, and the stars tire beads already
+function spread(end) {
+  const free = world.rollers; world.rollers = free.map(q => ({ ...q, step:0, bend:0 }));
+  while (ready > 0 && performance.now() < end) for (let k = 0; k < 20 && ready > 0; k++, ready--) world.step();
+  world.rollers = free; blend(.1); clock(); if (!ready) begun = world.beat;
+}
+let tiring = true, begun = 0, ready = 0;
+function choose(m) { map = m; start = 1; tiring = true; $("say").textContent = m.say; marks(); build(); }
+function marks() {
+  for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush);
+  $("tires").textContent = tiring ? "Stars tire beads" : "Stars tire nobody"; $("tires").setAttribute("aria-pressed", tiring); $("trails").textContent = "Show the ways gone"; $("trails").setAttribute("aria-pressed", trails);
+  $("see-beads").setAttribute("aria-pressed", look === "beads"); $("see-time").setAttribute("aria-pressed", look === "time"); $("run").textContent = running ? "Pause" : "Go on"; $("speed-says").textContent = SPEEDS[$("speed").value][0];
+  $("legend").innerHTML = look === "time" ? `<div class="bar" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(f => `rgb(${heat(f)})`)})"></div><small>left: time stands still; right: full speed</small>`
+    : `<div class="bar" style="background:linear-gradient(90deg,rgb(${FRESH_C}),rgb(${TIRED_C}))"></div><small>dark: all beads fresh; violet: all beads tired. Zoom in to see single ones</small>`;
+}
+function heat(f) { const stops = [[6,5,14],[38,44,110],[52,118,168],[132,196,196],[246,244,222]], p = clamp(f, 0, 1) * 4, k = Math.min(3, p | 0); return stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * (p - k))); }
+const HEAT = Array.from({ length:101 }, (_, k) => heat(k / 100));
+
+// ------------------------------------------------------------------------------------------- the picture
+function blend(k) { const g = world.tired; for (let i = 0; i < g.length; i++) mean[i] += (g[i] - mean[i]) * k; }
+function clock(k) { // how often the bead of a cell was fresh in the last beats, over the cells beside
+  const L = SIDE, many = world.beat - since; if (many < 24) return;
+  const seen = world.seen, row = new Float32Array(L * L), R = 2, w = k || Math.min(1, many / 400);
+  for (let y = 0; y < L; y++) for (let x = 0, sum = 0; x < L + R; x++) { if (x < L) sum += seen[y * L + x]; if (x > 2 * R) sum -= seen[y * L + x - 2 * R - 1]; if (x >= R) row[y * L + x - R] = sum; }
+  for (let x = 0; x < L; x++) for (let y = 0, sum = 0; y < L + R; y++) { if (y < L) sum += row[y * L + x]; if (y > 2 * R) sum -= row[(y - 2 * R - 1) * L + x]; if (y >= R) { const i = (y - R) * L + x; time[i] += (1 - sum / (25 * many) - time[i]) * w; } }
+  seen.fill(0); since = world.beat;
+}
+function paint() {
+  const d = pixels.data, n = SIDE * SIDE;
+  for (let i = 0, q = 0; i < n; i++, q += 4) { if (look === "time") { const c = HEAT[clamp(time[i] * 100, 0, 100) | 0]; d[q] = c[0]; d[q+1] = c[1]; d[q+2] = c[2]; } else { const f = mean[i]; for (let k = 0; k < 3; k++) d[q+k] = FRESH_C[k] + (TIRED_C[k] - FRESH_C[k]) * f; } }
+  small.getContext("2d").putImageData(pixels, 0, 0);
+}
+function size() { const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c; }
+const cellSize = () => Math.max($("sheet").width, $("sheet").height) / SIDE * view.zoom;
+function draw() {
+  const c = size(), x = c.getContext("2d"), L = SIDE, cell = cellSize(), X = v => (v - view.x) * cell, Y = v => (v - view.y) * cell;
+  view.x = clamp(view.x, 0, Math.max(0, L - c.width / cell)); view.y = clamp(view.y, 0, Math.max(0, L - c.height / cell));
+  paint(); x.fillStyle = "#1f1430"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = cell < 12; x.imageSmoothingQuality = "medium"; x.drawImage(small, X(0), Y(0), L * cell, L * cell);
+  if (cell >= 14) {
+    const x0 = Math.floor(view.x), y0 = Math.floor(view.y), o = world.beat & 1; x.strokeStyle = look === "time" ? "rgba(0,0,0,.3)" : "rgba(255,255,255,.2)"; x.lineWidth = 1; x.beginPath();
+    for (let i = 0; i * cell < c.width + cell; i++) if (((x0 + i) & 1) === o) { x.moveTo(X(x0 + i), 0); x.lineTo(X(x0 + i), c.height); }
+    for (let i = 0; i * cell < c.height + cell; i++) if (((y0 + i) & 1) === o) { x.moveTo(0, Y(y0 + i)); x.lineTo(c.width, Y(y0 + i)); } x.stroke();
+    for (let b = 0; b * cell < c.height + cell && y0 + b < L; b++) for (let a = 0; a * cell < c.width + cell && x0 + a < L; a++) { x.beginPath(); x.arc(X(x0 + a + .5), Y(y0 + b + .5), cell * .27, 0, 7); x.fillStyle = world.tired[(y0 + b) * L + x0 + a] ? "#96809f" : "#79d3ff"; x.fill(); x.lineWidth = Math.max(1, cell * .05); x.strokeStyle = "#1f1430"; x.stroke(); }
+  }
+  if (trails) for (const q of world.rollers) { const t = q.trail || []; if (t.length < 4) continue; x.beginPath(); for (let k = 0; k < t.length; k += 2) k ? x.lineTo(X(t[k]), Y(t[k+1])) : x.moveTo(X(t[k]), Y(t[k+1])); x.lineTo(X(q.x / CELL), Y(q.y / CELL)); x.strokeStyle = colourOf(q) + "b0"; x.lineWidth = Math.max(1.5, Math.min(cell * .7, 4)); x.lineJoin = "round"; x.stroke(); }
+  for (const q of world.rollers) drawRoller(x, q, X(q.x / CELL), Y(q.y / CELL), cell, colourOf(q));
+  if (throwing) { x.beginPath(); x.moveTo(X(throwing.x), Y(throwing.y)); x.lineTo(X(throwing.u), Y(throwing.v)); x.strokeStyle = "#fff"; x.lineWidth = 3; x.setLineDash([8, 6]); x.stroke(); x.setLineDash([]); }
+}
+function follow() { // the ways gone, and the rounds of the first two
+  for (const q of world.rollers) { const t = q.trail ||= [], n = t.length, a = q.x / CELL, b = q.y / CELL; if (!n || Math.hypot(a - t[n-2], b - t[n-1]) > .8) { t.push(a, b); if (n > 1400) t.splice(0, 2); } }
+  if (map.of && world.rollers.length > 1) { const [p, q] = map.of.map(k => world.rollers[k]), a = Math.atan2(q.y - p.y, q.x - p.x); if (lastAngle !== null) { let d = a - lastAngle; d -= 2 * Math.PI * Math.round(d / 2 / Math.PI); turned += d; } lastAngle = a; }
+}
+let told = 0;
+function tell(now) {
+  const t = performance.now(); if (!now && t - told < 500) return; told = t;
+  $("n-beat").textContent = ready ? "–" : (world.beat - begun).toLocaleString("en"); $("n-beat-of").textContent = ready ? "the quiet spreads first" : "beats"; const two = map.of && world.rollers.length > 1;
+  $("n-rounds").textContent = two ? (Math.abs(turned) / 2 / Math.PI).toFixed(1) : world.rollers.length; $("n-rounds-of").textContent = two ? "rounds" : "rolling things";
+  const q = two ? world.rollers[map.of[1]] : world.rollers[0]; let sum = 0, n = 0; if (q) for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) { const u = (q.x / CELL | 0) + x, v = (q.y / CELL | 0) + y; if (x * x + y * y < 40 && u >= 0 && v >= 0 && u < SIDE && v < SIDE) { sum += time[v * SIDE + u]; n++; } }
+  $("n-time").textContent = n ? Math.round(sum / n * 100) + " %" : "–"; $("n-time-of").textContent = !q ? "" : q.tires > 0 && q.tires < 200 ? "of full speed: time at the star" : q.hz ? "of full speed: time at the planet" : "of full speed: time at the light";
+}
+function frame() {
+  if (ready && !document.hidden) { spread(performance.now() + 12); draw(); tell(!ready); }
+  else if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1]; let many = Math.min(Math.floor(due), 300), did = 0; const end = performance.now() + 11; due -= Math.floor(due);
+    while (many-- > 0) { world.step(); did++; if (did % 8 === 0) { follow(); if (performance.now() > end) break; } }
+    if (did) { follow(); blend(did <= 2 ? 1 : did <= 8 ? .2 : .06); clock(); draw(); tell(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+const fingers = new Map(); let last = null;
+const spot = e => { const r = $("sheet").getBoundingClientRect(), k = $("sheet").width / r.width; return { x:(e.clientX - r.left) * k, y:(e.clientY - r.top) * k }; };
+const cellAt = p => { const s = cellSize(); return { u:view.x + p.x / s, v:view.y + p.y / s }; };
+function zoomAt(p, f) { const s = cellSize(), z = clamp(view.zoom * f, 1, SIDE / 10), t = s * z / view.zoom; view.x += p.x / s - p.x / t; view.y += p.y / s - p.y / t; view.zoom = z; draw(); }
+function put() {
+  const { x, y, u, v } = throwing; throwing = null; let a = (u - x) / 60, b = (v - y) / 60, long = Math.hypot(a, b);
+  if (brush === "light") { [a, b] = long < .05 ? [1, 0] : [a / long, b / long]; const h = Math.hypot(a, b); a /= h; b /= h; } else if (long < .05) a = b = 0; else if (long > .95) { a *= .95 / long; b *= .95 / long; }
+  if (world.rollers.length > 60) world.rollers.shift();
+  const q = roller(x, y, a, b, brush === "star" ? 30 : 0); if (brush === "light") q.hz = 0; q.trail = []; world.rollers.push(q); map = MAPS[MAPS.length - 1]; marks(); draw(); tell(true);
+}
+$("sheet").addEventListener("pointerdown", e => {
+  $("sheet").setPointerCapture(e.pointerId); fingers.set(e.pointerId, spot(e)); last = null; if (brush === "move" || fingers.size > 1) { throwing = null; return; }
+  const { u, v } = cellAt(spot(e)); if (brush === "clear") { world.rollers = world.rollers.filter(q => Math.hypot(q.x / CELL - u, q.y / CELL - v) > 11); draw(); tell(true); } else throwing = { x:u, y:v, u, v };
+});
+$("sheet").addEventListener("pointermove", e => {
+  if (!fingers.has(e.pointerId)) return; const was = fingers.get(e.pointerId), p = spot(e); fingers.set(e.pointerId, p);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], now = { d:Math.hypot(a.x - b.x, a.y - b.y), x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 }; if (last) { const s = cellSize(); view.x -= (now.x - last.x) / s; view.y -= (now.y - last.y) / s; zoomAt(now, now.d / Math.max(last.d, 1)); } last = now; return; }
+  if (brush === "move") { const s = cellSize(); view.x -= (p.x - was.x) / s; view.y -= (p.y - was.y) / s; draw(); } else if (throwing) { Object.assign(throwing, cellAt(p)); draw(); }
+});
+$("sheet").addEventListener("pointerup", e => { if (throwing && fingers.size === 1) put(); });
+for (const t of ["pointerup", "pointercancel"]) $("sheet").addEventListener(t, e => { fingers.delete(e.pointerId); last = null; if (t === "pointercancel") throwing = null; });
+$("sheet").addEventListener("wheel", e => { e.preventDefault(); zoomAt(spot(e), Math.exp(-e.deltaY * .0015)); }, { passive:false });
+const centre = () => ({ x:$("sheet").width / 2, y:$("sheet").height / 2 });
+$("in").onclick = () => zoomAt(centre(), 1.8); $("out").onclick = () => zoomAt(centre(), 1 / 1.8);
+$("run").onclick = () => { running = !running; marks(); };
+$("one").onclick = () => { running = false; marks(); spread(Infinity); world.step(); follow(); blend(1); clock(); draw(); tell(true); };
+$("again").onclick = () => { start++; build(); };
+$("see-beads").onclick = () => { look = "beads"; marks(); draw(); }; $("see-time").onclick = () => { look = "time"; marks(); draw(); };
+$("maps").innerHTML = MAPS.map(m => `<button data-id="${m.id}">${m.name}</button>`).join("");
+$("maps").onclick = e => { const b = e.target.closest("button"); if (b) choose(MAPS.find(m => m.id === b.dataset.id)); };
+$("brushes").innerHTML = BRUSHES.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
+$("brushes").onclick = e => { const b = e.target.closest("button"); if (b) { brush = b.dataset.id; marks(); } };
+$("tires").onclick = () => { tiring = !tiring; marks(); build(); };
+$("trails").onclick = () => { trails = !trails; marks(); draw(); };
+$("speed").oninput = () => { marks(); due = 0; };
+new ResizeObserver(() => world && draw()).observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the rules, played by the rule itself
+const svg = (w, L, mark = "") => {
+  let out = `<rect width="${L}" height="${L}" fill="rgb(${FRESH_C})"/>`;
+  w.tired.forEach((t, i) => { if (t) out += `<rect x="${i % L}" y="${i / L | 0}" width="1.02" height="1.02" fill="rgb(${TIRED_C})"/>`; });
+  if (L < 12) for (let k = 0; k <= L; k++) if ((k & 1) === (w.beat & 1)) out += `<path d="M${k} 0V${L}M0 ${k}H${L}" stroke="#fff" stroke-opacity=".35" stroke-width=".05"/>`;
+  return `<svg viewBox="0 0 ${L} ${L}" aria-hidden="true">${out}${mark}</svg>`;
+};
+const arrow = (x, y, r, a, b, colour) => { const s = Math.sqrt(Math.max(0, 1 - a * a - b * b)), l = Math.hypot(a, b), u = l ? a / l : 0, v = l ? b / l : 0, ex = x + a * r * 1.7, ey = y + b * r * 1.7, w = r * .32;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}" fill-opacity=".2" stroke="${colour}" stroke-width="${r * .12}"/><circle cx="${x}" cy="${y}" r="${r * .3 * s}" fill="${colour}"/>` + (l > .03 ? `<path d="M${x} ${y}L${ex} ${ey}M${ex - u * w - v * w} ${ey - v * w + u * w}L${ex} ${ey}L${ex - u * w + v * w} ${ey - v * w - u * w}" fill="none" stroke="${colour}" stroke-width="${r * .12}" stroke-linecap="round" stroke-linejoin="round"/>` : ""); };
+const strip = (L, put, door, beats) => { const w = new RollingLull(L); w.doors.fill(door); for (const [x, y] of put) w.tired[y * L + x] = 1; let out = svg(w, L); for (let b = 1; b <= beats; b++) { w.step(); out += svg(w, L); } return `<div class="film">${out}</div>`; };
+const passing = () => { const L = 64, w = new RollingLull(L, 3); w.rollers = [roller(32, 44, 0, 0, 9, Infinity, 6)]; for (let k = 0; k < 3000; k++) w.step(); const q = roller(8, 24, 1, 0, 0, 900, 6); w.rollers.push(q); let out = "", way = "";
+  for (const until of [1, 260, 200]) { for (let k = 0; k < until; k++) { way += `${way ? "L" : "M"}${q.x / CELL} ${q.y / CELL}`; w.step(); } out += svg(w, L, arrow(32, 44, 6, 0, 0, GOLD) + `<path d="${way}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>` + arrow(q.x / CELL, q.y / CELL, 6, q.hx / CELL, q.hy / CELL, WHITE)); } return `<div class="film">${out}</div>`; };
+$("rules").innerHTML = [
+  ["1. Beads fly", strip(8, [[2,2]], 0, 1) + strip(8, [[2,2],[5,4]], 2, 1), "Slantwise across their block; the four beads change places with the ones opposite. Every cell gets a bead, always."],
+  ["2. Every block has a swing door", strip(8, [[2,2]], 1, 1) + strip(8, [[2,2]], 3, 1), "Whenever a tired bead comes by, the door swings on. In every second of its four positions it sends the beads one cell round instead of across: once to this side, the next time to the other. So tired beads wander about."],
+  ["3. The rim is bright", strip(8, [[3,1],[1,4]], 0, 2), "A bead at the rim of the sheet is fresh again. That is the only place where beads wake up."],
+  ["4. Things roll on fresh beads", passing(), "For every fresh bead that lands on it, a thing rolls one small step ahead, and it turns a little away from where the bead landed. Tired beads do nothing. On the side of the star more beads are tired, so it turns that way, like a cart with one wheel in the sand. A star does one thing more: every so-many-th fresh bead that lands on it gets tired."],
+].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
+const one = (a, b, colour) => `<svg viewBox="0 0 30 16" aria-hidden="true" style="max-width:260px"><rect width="30" height="16" rx="1.5" fill="rgb(${FRESH_C})"/>${arrow(12, 8, 5, a, b, colour)}</svg>`;
+$("kinds").innerHTML = [
+  ["How much of its rolling goes ahead", one(0, 0, GREEN) + one(.5, 0, GREEN) + one(1, 0, WHITE), "The rest is rolled on the spot (the dot). All on the spot: it is at rest. A part of it ahead: it is slow. All of it ahead: that is light, and nothing is quicker. All of them roll one step for every fresh bead."],
+  ["How many beads it tires", one(0, 0, GOLD) + one(0, 0, GREEN), "A heavy thing, a star (gold), tires many. A light one (green) tires few or none. The rule for rolling does not ask for it. But a heavy thing lies in its own quiet, so its own time is slower and it falls more slowly."],
+].map(([h, f, t]) => `<section><h3>${h}</h3><div class="film">${f}</div><p>${t}</p></section>`).join("");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) running = false;
+choose(MAPS[0]); requestAnimationFrame(frame);
+window.rolling = { get world() { return world; }, choose: id => choose(MAPS.find(m => m.id === id)), run: n => { spread(Infinity); for (let k = 1; k <= n; k++) { world.step(); if (k % 8 === 0) follow(); if (k % 100 === 0) { blend(.2); clock(); } } clock(); draw(); tell(true); }, see: v => { look = v; marks(); draw(); }, stop: () => { running = false; marks(); }, view: v => { Object.assign(view, v); draw(); }, rounds: () => turned / 2 / Math.PI };
+}
+</script>
+</body>
+</html>

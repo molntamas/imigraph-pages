@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Lull 2</title>
+<meta name="claude:search" content="A small cellular automaton to play with, in which time is made of beads: a cell only moves on when a fresh bead lands on it. Waves curl into spirals, the hearts of the spirals tire the beads, and round them time slows down until it stands still, in a disc like a tiny black hole. Pick a map, look at the colours or at the time, paint rocks and spirals.">
+<style>
+:root{--paper:#fff3ea;--ink:#2a1b2e;--soft:#6d5a6b;--line:#e6cfc3;--card:#fffaf5;--hot:#d8442f;--night:#1f1430;--sleeper:#ff9d7a;--fresh:#79d3ff;--tired:#6c5a85;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+:root[data-theme=dark] button.go{color:#241829}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#241829}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,250,245,.92);color:#2a1b2e;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.maps button{text-align:left;border-radius:12px;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:10px 0 4px}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+a{color:var(--hot)}
+small{color:var(--soft);font-size:14px}
+</style>
+<style>
+#two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wheel{height:14px;border-radius:7px;margin:4px 0}
+#numbers small{display:block}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Little Lull 2</h1>
+<p>Here time is made of beads. A cell only moves on when a fresh bead lands on it. Where the beads are tired, less happens, and at some places nothing at all.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
+    <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
+  <div class="panel">
+    <div class="row"><button class="go" id="run">Pause</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div id="two" role="group" aria-label="What you see"><button id="see-colours">See the colours</button><button id="see-time">See the time</button></div>
+    <div id="legend"></div>
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-awake">100 %</b>of the beads fresh</div><div><b id="n-still">0 %</b>of the sheet stands still</div></div>
+    <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="6" step="1" value="3"></label>
+    <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
+    <label for="beads"><span>Beads: <span id="beads-says"></span></span><input type="range" id="beads" min="10" max="80" step="1"></label>
+    <div class="row"><button id="hearts"></button><button id="wake"></button></div>
+    <small>When it runs fast, the picture shows the mean of the last beats, so that it does not flicker.</small>
+  </div>
+</div>
+
+<h2>The four rules</h2>
+<p>Every cell holds a colour, and perhaps a bead, fresh or tired. Everything happens in blocks of two by two cells; in every second beat the blocks lie one cell further along both ways. These pictures are made by the rule itself.</p>
+<div class="rules" id="rules"></div>
+<p>The colours are a wheel of 40 notches: 1 dark, 8 alight, 31 resting, then dark again. For maps there are also <b>rocks</b>: a bead that bounces off a rock is tired. And <b>rolling things</b>: a round patch that rolls one small step for every fresh bead that lands on it, and turns a little away from that bead. (In the map “Two that circle” beads have one more habit: two that are alone in a block, side by side, fly back.) No bead is ever made or lost, there are no dice, and nothing pulls.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> It is a toy and no law of nature; “black hole” is a likeness, no more. Things fall here from some 40 cells away and no further, and only where beads are few. When a hole swallows a spiral, it is mostly the hole that has grown over it. A spiral has no weight and keeps no speed, so it never circles as a planet does; the rolling things do, but they carry a place and a direction of their own, and with so few beads they wobble. That such spirals go to where they turn more slowly is known from research on waves in heart muscle.</p>
+<div class="facts"><section><b>0.41</b>of full speed is how fast time runs right beside a rock. Twenty cells further it is 0.96. If a rock tires nobody, it is 1.00 everywhere.</section><section><b>3 in 100</b>is the most by which waves differ in speed, counted in the time of the place, while that time runs two, four and ten times slower. All clocks slow down together.</section><section><b>16 of 16</b>spirals fall onto a rock from 33 cells away, with 20 beads in a hundred cells. If the rock tires nobody, 4 of 16 get there, by chance. From 60 cells hardly any does.</section><section><b>72 of 72</b>worlds with two spirals and hearts that tire beads got a hole in which time stands still. If hearts tire nobody: 0 of 24.</section><section><b>63 of 64</b>rolling things sent into a hole came to a stand in it, though they are as quick as light. None got to the middle. If hearts tire nobody, there is no hole, and 0 of 64 stop.</section></div>
+
+<h2>Why time slows down, though no rule says so</h2>
+<ul>
+<li><b>A cell has no clock.</b> It has only the fresh beads that land on it. Those are its time.</li>
+<li><b>Matter tires beads.</b> Tired beads still fly, but they push no colour on. So near matter fewer pushes arrive.</li>
+<li><b>Everything slows alike.</b> Waves, spirals and clocks all live on the same beads. From inside, nothing seems to have changed; only a look from far away shows it.</li>
+<li><b>Things that move turn towards the slow side.</b> A rolling thing gets fewer pushes on the side of a rock, like a cart with one wheel in the sand. That is all its falling. Where time stands still, it stands still, too.</li>
+<li><b>The hearts of the spirals are the matter.</b> That a heart tires beads is a rule of ours. Where the hearts are, and the holes that grow round them, no rule says.</li>
+</ul>
+<p>Every step of the rule, slowly and with a voice: <a href="https://molntamas.github.io/imigraph-pages/film_little_lull_2.html">the film about Little Lull 2</a> (eight minutes).</p>
+<p>The first one, with sleepers in place of colours: <a href="https://molntamas.github.io/imigraph-pages/little_lull.html">Little Lull</a>. The big one, with bodies that circle: <a href="https://molntamas.github.io/imigraph-pages/see_bodies_go_round.html">see bodies go round</a>.</p>
+</main>
+<script>
+// A roller, the one kind of thing in Rolling Lull and in Little Lull 2: the same numbers as gravity-as-graph-rules/roller.h.
+"use strict";
+const CELL = 1073741824, whole = v => Math.floor(v + .5);
+
+// x, y: its place on the sheet, in cells; along, down: its speed as a share of that of light; tires: every so-many-th fresh bead (0: none);
+// steps: so many beads for one cell of way (Infinity: it is held)
+function roller(x, y, along = 0, down = 0, tires = 0, steps = 3000, radius = 7) {
+  const speed = Math.min(1, Math.hypot(along, down));
+  return { x: Math.floor(x * CELL), y: Math.floor(y * CELL), hx: whole(along * CELL), hy: whole(down * CELL), hz: whole(Math.sqrt(1 - speed * speed) * CELL),
+    step: 1 / steps, bend: 1 / steps / (radius * radius / 4), radius, tires, count: 0, landed: 0 };
+}
+
+// one beat of a roller: where(x, y) is the number of a cell (-1: off the sheet), lands(i) whether a fresh bead landed there, tire(i) makes it tired
+function rolls(q, back, where, lands, tire) {
+  const px = q.x / CELL, py = q.y / CELL, r = q.radius, cx = Math.floor(px), cy = Math.floor(py), wide = Math.floor(r) + 1;
+  let beads = 0, sx = 0, sy = 0, all = 0, gx = 0, gy = 0;
+  for (let v = -wide; v <= wide; v++) for (let u = -wide; u <= wide; u++) {
+    const x = back ? cx - u : cx + u, y = back ? cy - v : cy + v, ox = x + .5 - px, oy = y + .5 - py;
+    if (ox * ox + oy * oy > r * r) continue;
+    all++; gx += ox; gy += oy;
+    const i = where(x, y);
+    if (i < 0 || !lands(i)) continue;
+    beads++; sx += ox; sy += oy;
+    if (q.tires > 0 && ++q.count >= q.tires) { q.count = 0; tire(i); }
+  }
+  if (!beads) return;
+  q.landed += beads;
+  sx -= beads * gx / all; sy -= beads * gy / all;
+  const hx = q.hx / CELL - q.bend * sx, hy = q.hy / CELL - q.bend * sy, hz = q.hz / CELL, long = Math.sqrt(hx * hx + hy * hy + hz * hz);
+  q.x += whole(beads * q.step * q.hx); q.y += whole(beads * q.step * q.hy);
+  q.hx = whole(hx / long * CELL); q.hy = whole(hy / long * CELL); q.hz = whole(hz / long * CELL);
+}
+
+// a round patch with an arrow as long as its speed; what it rolls on the spot is the dot in the middle. x, y: its place in pixels
+function drawRoller(c, q, x, y, cell, colour) {
+  const r = q.radius * cell, a = q.hx / CELL, b = q.hy / CELL, spot = Math.abs(q.hz / CELL), line = Math.max(1.5, r * .12);
+  c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = colour + "38"; c.fill(); c.lineWidth = line; c.strokeStyle = colour; c.stroke();
+  c.beginPath(); c.arc(x, y, Math.max(1, r * .3 * spot), 0, 7); c.fillStyle = colour; c.fill();
+  const long = Math.hypot(a, b); if (long < .03) return;
+  const ex = x + a * r * 1.7, ey = y + b * r * 1.7, w = r * .32, u = a / long, v = b / long;
+  c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.moveTo(ex - u * w - v * w, ey - v * w + u * w); c.lineTo(ex, ey); c.lineTo(ex - u * w + v * w, ey - v * w - u * w); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+}
+if (typeof module !== "undefined") module.exports = { roller, rolls, CELL, drawRoller };
+
+// Little Lull 2: beads that fly, and a colour in every cell that goes on only when a fresh bead lands there. The same world as
+// gravity-as-graph-rules/little_lull_2.py, to which check_little_lull_2.cjs holds it, cell by cell.
+"use strict";
+if (typeof rolls === "undefined") Object.assign(globalThis, require("./roller.cjs"));
+const EMPTY = 0, FRESH = 1, TIRED = 2, LAMP = 5, WALL = 6, ROCK = 7, BLANK = 255;
+const isBead = c => c === FRESH || c === TIRED;
+
+// the beads of a block after one beat, in the order of a walk round it: cell 0 lies slantwise to 2, 1 to 3
+// bumps: two alone in a block, side by side, fly back where they came from (gravity-as-graph-rules/rollers.py)
+function beads(cells, wake = "crowd", bumps = false) {
+  const [a, b, c, d] = cells;
+  if (Math.max(a, b, c, d) > TIRED) {
+    const past = (one, other) => one === ROCK || other === ROCK ? [isBead(one) ? TIRED : one, isBead(other) ? TIRED : other]
+      : one === LAMP || other === LAMP ? [isBead(one) ? FRESH : one, isBead(other) ? FRESH : other] : one === WALL || other === WALL ? [one, other] : [other, one];
+    const [x, z] = past(a, c), [y, w] = past(b, d);
+    return [x, y, z, w];
+  }
+  if (wake === "crowd" && cells.filter(v => v === FRESH).length === 3 && cells.includes(TIRED)) return [FRESH, FRESH, FRESH, FRESH];
+  const meet = wake === "meet";
+  if (a && c && !b && !d) return meet && a !== c ? [0, FRESH, 0, FRESH] : [0, a, 0, c];
+  if (b && d && !a && !c) return meet && b !== d ? [FRESH, 0, FRESH, 0] : [d, 0, b, 0];
+  if (bumps && cells.filter(v => v).length === 2) return cells;
+  return [c, d, a, b];
+}
+
+function beadTable(wake, bumps) {
+  const out = new Uint16Array(4096);
+  for (let k = 0; k < 4096; k++) {
+    const cells = [k & 7, k >> 3 & 7, k >> 6 & 7, k >> 9];
+    if (cells.includes(3) || cells.includes(4)) continue;
+    const now = beads(cells, wake, bumps);
+    out[k] = now[0] | now[1] << 3 | now[2] << 6 | now[3] << 9;
+  }
+  return out;
+}
+
+class LittleLull2 {
+  constructor(side, notches = 40, lit = 8) {
+    Object.assign(this, { side, notches, lit, beat: 0, hearts: true, rollers: [] });
+    this.cells = new Uint8Array(side * side);
+    this.colours = new Uint8Array(side * side);
+    this.seen = new Float32Array(side * side); // fresh beads landed since somebody last looked
+    this.setWake("crowd");
+  }
+  setWake(wake, bumps = false) { this.wake = wake; this.table = beadTable(wake, bumps); }
+  step() { // rollers (roller.cjs) count the fresh beads that land on them, on a sheet that is wrapped round
+    if (!this.rollers.length) return this.beatOn();
+    const L = this.side, g = this.cells, seen = this.seen, before = this.before ||= new Float32Array(L * L), wrap = v => ((v % L) + L) % L, back = (this.beat >> 1 & 1) === 1;
+    before.set(seen);
+    this.beatOn();
+    for (const q of this.rollers) {
+      rolls(q, back, (x, y) => wrap(y) * L + wrap(x), i => seen[i] !== before[i], i => { if (g[i] === FRESH) g[i] = TIRED; });
+      q.x += q.x < 0 ? L * CELL : q.x >= L * CELL ? -L * CELL : 0; q.y += q.y < 0 ? L * CELL : q.y >= L * CELL ? -L * CELL : 0;
+    }
+  }
+  beatOn() {
+    const L = this.side, g = this.cells, hue = this.colours, seen = this.seen, T = this.table, N = this.notches, lit = this.lit, hearts = this.hearts, off = this.beat & 1;
+    for (let y = off; y < L + off; y += 2) {
+      const up = y * L, low = (y + 1 === L ? 0 : y + 1) * L;
+      for (let x = off; x < L + off; x += 2) {
+        const r = x + 1 === L ? 0 : x + 1, i = up + x, j = up + r, k = low + r, l = low + x, was = g[i] | g[j] << 3 | g[k] << 6 | g[l] << 9;
+        if (!was) continue;
+        const now = T[was], a = now & 7, b = now >> 3 & 7, c = now >> 6 & 7, d = now >> 9;
+        g[i] = a; g[j] = b; g[k] = c; g[l] = d;
+        if (a !== FRESH && b !== FRESH && c !== FRESH && d !== FRESH) continue;
+        const p = hue[i], q = hue[j], s = hue[k], t = hue[l], light = (q >= 1 && q <= lit) || (t >= 1 && t <= lit), other = (p >= 1 && p <= lit) || (s >= 1 && s <= lit);
+        // i lies beside j and l; j beside i and k; k beside j and l; l beside k and i
+        if (a === FRESH) { seen[i]++; if (p !== BLANK && (p || light)) hue[i] = p + 1 === N ? 0 : p + 1; }
+        if (b === FRESH) { seen[j]++; if (q !== BLANK && (q || other)) hue[j] = q + 1 === N ? 0 : q + 1; }
+        if (c === FRESH) { seen[k]++; if (s !== BLANK && (s || light)) hue[k] = s + 1 === N ? 0 : s + 1; }
+        if (d === FRESH) { seen[l]++; if (t !== BLANK && (t || other)) hue[l] = t + 1 === N ? 0 : t + 1; }
+        if (!hearts || p === BLANK || q === BLANK || s === BLANK || t === BLANK) continue;
+        const e = q - p + (q < p ? N : 0), f = s - q + (s < q ? N : 0), h = t - s + (t < s ? N : 0), o = p - t + (p < t ? N : 0);
+        if (2 * e === N || 2 * f === N || 2 * h === N || 2 * o === N) continue;
+        const round = (2 * e > N ? e - N : e) + (2 * f > N ? f - N : f) + (2 * h > N ? h - N : h) + (2 * o > N ? o - N : o);
+        if (round !== N && round !== -N) continue;
+        if (a === FRESH) g[i] = TIRED;
+        if (b === FRESH) g[j] = TIRED;
+        if (c === FRESH) g[k] = TIRED;
+        if (d === FRESH) g[l] = TIRED;
+      }
+    }
+    this.beat++;
+  }
+  // every free cell a fresh bead with this chance
+  scatter(share, start) {
+    let s = start >>> 0;
+    const next = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+    for (let k = 0; k < 9; k++) next();
+    for (let i = 0; i < this.cells.length; i++) { const lot = next(); if (this.cells[i] < LAMP) this.cells[i] = lot < share ? FRESH : EMPTY; }
+    return next;
+  }
+  // colours that turn round each place [along, down, way] (from the middle of the sheet), in a frame without colour
+  spirals(hearts, length = 45, frame = 3) {
+    const L = this.side, N = this.notches;
+    for (let i = 0, y = 0; y < L; y++) for (let x = 0; x < L; x++, i++) {
+      const u = x - L / 2 + .5, v = y - L / 2 + .5;
+      let turn = 0, far = Infinity;
+      for (const [a, b, way] of hearts) { turn += way * Math.atan2(v - b, u - a); far = Math.min(far, Math.hypot(u - a, v - b)); }
+      const phase = hearts.length ? turn / (2 * Math.PI) - far / length : 0;
+      this.colours[i] = Math.max(Math.abs(u), Math.abs(v)) > L / 2 - frame ? BLANK : Math.floor((phase - Math.floor(phase)) * N) % N;
+    }
+  }
+  disc(cx, cy, radius, kind) {
+    const L = this.side, R = Math.ceil(radius);
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (x * x + y * y <= radius * radius) {
+      const i = ((cy + y + L) % L) * L + (cx + x + L) % L;
+      this.cells[i] = kind; if (kind >= LAMP) this.colours[i] = BLANK;
+    }
+  }
+  count() { let fresh = 0, tired = 0; for (const c of this.cells) { if (c === FRESH) fresh++; else if (c === TIRED) tired++; } return { fresh, tired }; }
+}
+if (typeof module !== "undefined") module.exports = { LittleLull2, beads, EMPTY, FRESH, TIRED, LAMP, WALL, ROCK, BLANK };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const DARK = [24,17,42], BEAD = { 1:[121,211,255], 2:[150,128,172], 5:[255,255,255], 6:[143,154,148], 7:[214,222,214] };
+const wheel = (N, lit) => { const out = Array.from({ length:256 }, () => [40,32,58]); out[0] = DARK; for (let k = 1; k < N; k++) { const f = (k - lit) / (N - lit); out[k] = k <= lit ? [255,226,140] : [215,80,90].map((v, i) => Math.round(v * (1 - .85 * f) + DARK[i] * .85 * f)); } return out; };
+const MAPS = [
+  { id:"hole", name:"A hole is born", beads:40, put:[[-35,0,1],[35,0,1]], say:"Two spirals. The heart of each tires the beads that fly through it. After some 3,500 beats (half a minute; turn up the speed) the waves of one tear the heart of the other apart, and round the pieces time stops. The hole grows and swallows the other spiral. Look at the time, too." },
+  { id:"fade", name:"The hole that fades", beads:60, put:[[-35,0,1],[35,0,1]], say:"The same with more beads. They wake each other sooner. A hole comes here, too, but later, and then it shrinks. After some 20,000 beats it is gone, and one spiral is left." },
+  { id:"many", name:"Many spirals", beads:50, soup:14, say:"Fourteen spirals, half of them turning left, half right. Who is left at the end?" },
+  { id:"rock", name:"Falling onto a rock", beads:20, hearts:false, rock:8, put:[[-35,-10,1]], say:"The hearts are switched off here, only the rock tires beads. Near it time runs at a third of full speed. Nothing pulls, and yet the spiral goes to the rock and stays there. Try it with twice as many beads: then the quiet does not reach so far, and the spiral hardly feels the rock." },
+  { id:"clocks", name:"Clocks round a rock", beads:40, hearts:false, rock:8, rings:[11,18,26,36,50,70], say:"Six rings, and in each a light runs round. The inner ones have the shorter way, and yet the innermost light creeps. Look at the time to see why." },
+  { id:"soft", name:"Easily woken", beads:30, wake:"meet", put:[[-35,0,1],[35,0,-1]], say:"Here one fresh bead is enough to wake a tired one. No hole comes about. But the hearts still slow their own time, so the waves lie further apart. Switch the hearts off to compare." },
+  { id:"rays", name:"Light past a rock", beads:13, look:"time", hearts:false, rock:6, rollers:[-62,-44,-28,28,44,62].map(b => [-96,b,1,0,0,1500]), say:"New: round things that roll. A thing rolls one small step for every fresh bead that lands on it, and it turns a little away from that bead. Beside the rock fewer fresh beads land, so all six turn towards it. Nothing pulls." },
+  { id:"pair", name:"Two that circle", beads:10, look:"time", hearts:false, bumps:true, rollers:[[-15,0,0,-.33,15,2500],[15,0,0,.33,15,2500]], say:"Two rolling things that tire every 15th bead that lands on them, thrown past each other. Each turns towards the other’s quiet. A round takes some 100,000 beats, so turn the speed up, and it wobbles: with so few beads chance is strong." },
+  { id:"stuck", name:"Rolling into a hole", beads:40, look:"time", put:[[-35,0,1],[35,0,1]], rollers:Array.from({ length:8 }, (_, k) => { const f = (k + .5) * Math.PI / 4; return [98 * Math.cos(f), 98 * Math.sin(f), -Math.cos(f), -Math.sin(f), 0, 9000]; }), say:"Eight things roll straight to the middle, as fast as anything can, while a hole is born there and grows towards them. See how they fare: they get slower and slower, and where the hole takes them they stay. Time has stopped for them, and none reaches the middle." },
+  { id:"own", name:"Your own", beads:40, put:[], say:"Dark and calm. Pick “Spiral” or “Rock” below and tap on the sheet." },
+];
+const BRUSHES = [["move","Move"],["left","Spiral, turning left"],["right","Spiral, turning right"],["roller","Rolling thing"],["rock","Rock"],["lamp","Lamp"],["clear","Clear"]];
+const SPEEDS = [["one beat a second", 1/60], ["15 beats a second", .25], ["60 beats a second", 1], ["120 beats a second", 2], ["300 beats a second", 5], ["900 beats a second", 15], ["as fast as it goes", 200]];
+let map = MAPS[0], world, start = 1, running = true, brush = "move", look = "colours", hearts = true, wake = "crowd", due = 0, WHEEL = wheel(40, 8);
+let mean, time, since = 0, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
+const SIDE = 224;
+
+function build() {
+  const L = SIDE; world = new LittleLull2(L); world.setWake(wake, map.bumps); world.hearts = hearts;
+  let put = map.put || [];
+  if (map.soup) { let s = start * 77 + 5; const dice = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 9; k++) dice(); put = Array.from({ length:map.soup }, (_, k) => [(dice() - .5) * L * .85, (dice() - .5) * L * .85, k & 1 ? 1 : -1]); }
+  world.spirals(put);
+  if (map.rings) for (let i = 0, y = 0; y < L; y++) for (let x = 0; x < L; x++, i++) {
+    const u = x - L / 2 + .5, v = y - L / 2 + .5, far = Math.hypot(u, v), r = map.rings.find(q => Math.abs(far - q) < 2.5), angle = (Math.atan2(v, u) + 2 * Math.PI) % (2 * Math.PI);
+    world.colours[i] = !r ? BLANK : angle * r < 5 ? 1 : (2 * Math.PI - angle) * r < 24 ? 24 : 0;
+  }
+  if (map.rock) world.disc(L / 2, L / 2, map.rock, ROCK);
+  world.scatter(+$("beads").value / 100, start);
+  if (map.rock) { const c = world.colours.slice(); for (let k = 0; k < 5000; k++) world.step(); world.colours.set(c); world.beat = 0; } // the quiet round the rock is there first
+  const held = (map.rollers || []).map(([a, b, u, v, t, s]) => Object.assign(roller(L / 2 + a, L / 2 + b, u, v, t, s), { trail:[] }));
+  if (map.bumps) { world.rollers = held.map(q => ({ ...q, step:0, bend:0 })); for (let k = 0; k < 8000; k++) world.step(); world.beat = 0; } // the quiet round them is there first
+  world.rollers = held;
+  world.seen.fill(0); since = 0; small.width = small.height = L; pixels = small.getContext("2d").createImageData(L, L); pixels.data.fill(255);
+  mean = new Float32Array(L * L * 3); time = new Float32Array(L * L).fill(1); blend(1); view = { x:0, y:0, zoom:1 }; due = 0; tell(true); draw();
+}
+function choose(m) { map = m; start = 1; $("beads").value = m.beads; hearts = m.hearts !== false; wake = m.wake || "crowd"; look = m.look || "colours"; $("say").textContent = m.say; words(); marks(); build(); }
+function words() { $("beads-says").textContent = $("beads").value + " in a hundred cells"; $("speed-says").textContent = SPEEDS[$("speed").value][0]; }
+function marks() {
+  for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush);
+  $("hearts").setAttribute("aria-pressed", hearts); $("hearts").textContent = hearts ? "Hearts tire beads" : "Hearts tire nobody"; $("wake").textContent = wake === "crowd" ? "Three wake one" : "One wakes one"; $("wake").setAttribute("aria-pressed", wake === "crowd");
+  $("see-colours").setAttribute("aria-pressed", look === "colours"); $("see-time").setAttribute("aria-pressed", look === "time"); $("run").textContent = running ? "Pause" : "Go on";
+  $("legend").innerHTML = look === "time" ? `<div class="wheel" style="background:linear-gradient(90deg,rgb(${heat(0)}),rgb(${heat(.25)}),rgb(${heat(.5)}),rgb(${heat(.75)}),rgb(${heat(1)}))"></div><small>left: time stands still; right: full speed, a fresh bead in every bead</small>`
+    : `<div class="wheel" style="background:linear-gradient(90deg,rgb(${WHEEL[1]}) 0 20%,rgb(${WHEEL[9]}) 20%,rgb(${WHEEL[39]}) 94%,rgb(${DARK}) 94%)"></div><small>a cell’s colours, one after the other: alight, resting, dark; then it waits for a light beside it</small>`;
+}
+// time: from black (stands still) over blue to nearly white
+function heat(f) { const stops = [[6,5,14],[38,44,110],[52,118,168],[132,196,196],[246,244,222]], p = clamp(f, 0, 1) * 4, k = Math.min(3, p | 0); return stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * (p - k))); }
+const HEAT = Array.from({ length:101 }, (_, k) => heat(k / 100));
+
+// ------------------------------------------------------------------------------------------- the picture
+function blend(k) {
+  const g = world.cells, h = world.colours, n = g.length;
+  for (let i = 0, j = 0; i < n; i++, j += 3) { const c = g[i] >= LAMP ? BEAD[g[i]] : WHEEL[h[i]]; mean[j] += (c[0] - mean[j]) * k; mean[j+1] += (c[1] - mean[j+1]) * k; mean[j+2] += (c[2] - mean[j+2]) * k; }
+}
+function clock() { // the pushes of the last beats, over the cells beside, as a share of what they are when every bead is fresh
+  const L = SIDE, many = world.beat - since; if (many < 24) return;
+  const seen = world.seen, n = world.count(), share = (n.fresh + n.tired) / (L * L) || 1, k = Math.min(1, many / 160), row = new Float32Array(L * L), R = 2;
+  for (let y = 0; y < L; y++) for (let x = 0, sum = 0; x < L + R; x++) { if (x < L) sum += seen[y * L + x]; if (x > 2 * R) sum -= seen[y * L + x - 2 * R - 1]; if (x >= R) row[y * L + x - R] = sum; }
+  for (let x = 0; x < L; x++) for (let y = 0, sum = 0; y < L + R; y++) { if (y < L) sum += row[y * L + x]; if (y > 2 * R) sum -= row[(y - 2 * R - 1) * L + x]; if (y >= R) { const i = (y - R) * L + x; time[i] += (sum / (25 * share * many) - time[i]) * k; } }
+  seen.fill(0); since = world.beat;
+}
+function paint() {
+  const d = pixels.data, n = SIDE * SIDE, g = world.cells;
+  if (look === "time") for (let i = 0, q = 0; i < n; i++, q += 4) { const c = g[i] >= LAMP ? BEAD[g[i]] : HEAT[clamp(time[i] * 100, 0, 100) | 0]; d[q] = c[0]; d[q+1] = c[1]; d[q+2] = c[2]; }
+  else for (let i = 0, j = 0, q = 0; i < n; i++, j += 3, q += 4) { d[q] = mean[j]; d[q+1] = mean[j+1]; d[q+2] = mean[j+2]; }
+  small.getContext("2d").putImageData(pixels, 0, 0);
+}
+function size() { const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c; }
+const cellSize = () => Math.max($("sheet").width, $("sheet").height) / SIDE * view.zoom;
+function draw() {
+  const c = size(), x = c.getContext("2d"), L = SIDE, cell = cellSize();
+  view.x = clamp(view.x, 0, Math.max(0, L - c.width / cell)); view.y = clamp(view.y, 0, Math.max(0, L - c.height / cell));
+  paint(); x.fillStyle = "#1f1430"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = cell < 6; x.imageSmoothingQuality = "medium"; x.drawImage(small, -view.x * cell, -view.y * cell, L * cell, L * cell);
+  things(x, c, cell);
+  if (cell < 12) return;
+  const x0 = Math.floor(view.x), y0 = Math.floor(view.y), g = world.cells;
+  if (cell >= 14) { x.strokeStyle = "rgba(255,255,255,.2)"; x.lineWidth = 1; x.beginPath(); const o = world.beat & 1;
+    for (let i = 0; i * cell < c.width + cell; i++) if (((x0 + i) & 1) === o) { const p = (x0 + i - view.x) * cell; x.moveTo(p, 0); x.lineTo(p, c.height); }
+    for (let i = 0; i * cell < c.height + cell; i++) if (((y0 + i) & 1) === o) { const p = (y0 + i - view.y) * cell; x.moveTo(0, p); x.lineTo(c.width, p); } x.stroke(); }
+  for (let b = 0; b * cell < c.height + cell && y0 + b < L; b++) for (let a = 0; a * cell < c.width + cell && x0 + a < L; a++) { const k = g[(y0 + b) * L + x0 + a]; if (k !== FRESH && k !== TIRED) continue;
+    x.beginPath(); x.arc((x0 + a + .5 - view.x) * cell, (y0 + b + .5 - view.y) * cell, cell * .27, 0, 7); x.fillStyle = `rgb(${BEAD[k]})`; x.fill(); x.lineWidth = Math.max(1, cell * .05); x.strokeStyle = "#1f1430"; x.stroke(); }
+}
+// the rolling things and the ways they went; the sheet is joined at its edges, so a way may jump
+function things(x, c, cell) {
+  for (const q of world.rollers) {
+    const t = q.trail ||= [], a = q.x / CELL, b = q.y / CELL, n = t.length, colour = q.tires ? "#ffd166" : "#ff9db0", X = v => (v - view.x) * cell, Y = v => (v - view.y) * cell;
+    if (!n || Math.hypot(a - t[n-2], b - t[n-1]) > .8) { t.push(a, b); if (n > 1400) t.splice(0, 2); }
+    x.beginPath(); for (let k = 0; k < t.length; k += 2) k && Math.hypot(t[k] - t[k-2], t[k+1] - t[k-1]) < 40 ? x.lineTo(X(t[k]), Y(t[k+1])) : x.moveTo(X(t[k]), Y(t[k+1]));
+    x.strokeStyle = colour + "b0"; x.lineWidth = Math.max(1.5, Math.min(cell * .7, 4)); x.lineJoin = "round"; x.stroke(); drawRoller(x, q, X(a), Y(b), cell, colour);
+  }
+}
+let told = 0;
+function tell(now) {
+  const t = performance.now(); if (!now && t - told < 500) return; told = t;
+  const n = world.count(), beads = n.fresh + n.tired; let still = 0; for (const v of time) if (v < .1) still++;
+  $("n-beat").textContent = world.beat.toLocaleString("en"); $("n-awake").textContent = beads ? Math.round(n.fresh / beads * 100) + " %" : "–"; $("n-still").textContent = Math.round(still / time.length * 100) + " %";
+}
+function frame() {
+  if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1]; let many = Math.min(Math.floor(due), 200), did = 0; const end = performance.now() + 11; due -= Math.floor(due);
+    while (many-- > 0) { world.step(); did++; if (performance.now() > end) break; }
+    if (did) { blend(did <= 3 ? 1 : did <= 8 ? .25 : .08); clock(); draw(); tell(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+const fingers = new Map(); let last = null;
+const spot = e => { const r = $("sheet").getBoundingClientRect(), k = $("sheet").width / r.width; return { x:(e.clientX - r.left) * k, y:(e.clientY - r.top) * k }; };
+function zoomAt(p, f) { const s = cellSize(), z = clamp(view.zoom * f, 1, SIDE / 10), t = s * z / view.zoom; view.x += p.x / s - p.x / t; view.y += p.y / s - p.y / t; view.zoom = z; draw(); }
+function dab(p, first) {
+  const s = cellSize(), a = Math.floor(view.x + p.x / s), b = Math.floor(view.y + p.y / s), L = SIDE, R = brush === "rock" ? 5 : brush === "lamp" ? 2 : brush === "clear" ? 7 : 26, way = brush === "left" ? -1 : 1;
+  if (R === 26 && !first) return;
+  if (brush === "roller") { const f = world.rollers.length * 2.4; if (world.rollers.length < 40) world.rollers.push(Object.assign(roller(view.x + p.x / s, view.y + p.y / s, Math.cos(f), Math.sin(f), 0, 3000), { trail:[] })); draw(); return; }
+  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+    const u = a + x, v = b + y, far = Math.hypot(x, y); if (far > R || u < 3 || v < 3 || u >= L - 3 || v >= L - 3) continue; const i = v * L + u;
+    if (brush === "rock" || brush === "lamp") { world.cells[i] = brush === "rock" ? ROCK : LAMP; world.colours[i] = BLANK; }
+    else if (brush === "clear") { if (world.cells[i] >= LAMP) world.cells[i] = EMPTY; world.colours[i] = 0; }
+    else if (world.colours[i] !== BLANK) { const f = way * Math.atan2(y + .5, x + .5) / (2 * Math.PI) - far / 45; world.colours[i] = Math.floor((f - Math.floor(f)) * 40) % 40; }
+  }
+  blend(1); draw(); tell(true);
+}
+$("sheet").addEventListener("pointerdown", e => { $("sheet").setPointerCapture(e.pointerId); fingers.set(e.pointerId, spot(e)); last = null; if (brush !== "move" && fingers.size === 1) dab(spot(e), true); });
+$("sheet").addEventListener("pointermove", e => {
+  if (!fingers.has(e.pointerId)) return; const was = fingers.get(e.pointerId), p = spot(e); fingers.set(e.pointerId, p);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], now = { d:Math.hypot(a.x - b.x, a.y - b.y), x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 }; if (last) { const s = cellSize(); view.x -= (now.x - last.x) / s; view.y -= (now.y - last.y) / s; zoomAt(now, now.d / Math.max(last.d, 1)); } last = now; return; }
+  if (brush === "move") { const s = cellSize(); view.x -= (p.x - was.x) / s; view.y -= (p.y - was.y) / s; draw(); } else dab(p, false);
+});
+for (const t of ["pointerup", "pointercancel"]) $("sheet").addEventListener(t, e => { fingers.delete(e.pointerId); last = null; });
+$("sheet").addEventListener("wheel", e => { e.preventDefault(); zoomAt(spot(e), Math.exp(-e.deltaY * .0015)); }, { passive:false });
+const centre = () => ({ x:$("sheet").width / 2, y:$("sheet").height / 2 });
+$("in").onclick = () => zoomAt(centre(), 1.8); $("out").onclick = () => zoomAt(centre(), 1 / 1.8);
+$("run").onclick = () => { running = !running; marks(); };
+$("one").onclick = () => { running = false; marks(); world.step(); blend(1); clock(); draw(); tell(true); };
+$("again").onclick = () => { start++; build(); };
+$("see-colours").onclick = () => { look = "colours"; marks(); draw(); }; $("see-time").onclick = () => { look = "time"; marks(); draw(); };
+$("maps").innerHTML = MAPS.map(m => `<button data-id="${m.id}">${m.name}</button>`).join("");
+$("maps").onclick = e => { const b = e.target.closest("button"); if (b) choose(MAPS.find(m => m.id === b.dataset.id)); };
+$("brushes").innerHTML = BRUSHES.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
+$("brushes").onclick = e => { const b = e.target.closest("button"); if (b) { brush = b.dataset.id; marks(); } };
+$("hearts").onclick = () => { hearts = !hearts; world.hearts = hearts; marks(); };
+$("wake").onclick = () => { wake = wake === "crowd" ? "meet" : "crowd"; world.setWake(wake, map.bumps); marks(); };
+$("speed").oninput = () => { words(); due = 0; };
+$("beads").oninput = words; $("beads").onchange = build;
+new ResizeObserver(() => world && draw()).observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the rules, played by the rule itself
+const svg = (w, L, mark) => {
+  let out = "", o = w.beat & 1;
+  for (let i = 0; i < L * L; i++) out += `<rect x="${i % L}" y="${i / L | 0}" width="1.02" height="1.02" fill="rgb(${WHEEL[w.colours[i]]})"/>`;
+  for (let k = 0; k <= L; k++) if ((k & 1) === o) out += `<path d="M${k} 0V${L}M0 ${k}H${L}" stroke="#fff" stroke-opacity=".35" stroke-width=".05"/>`;
+  w.cells.forEach((c, i) => { if (c === FRESH || c === TIRED) out += `<circle cx="${i % L + .5}" cy="${(i / L | 0) + .5}" r=".28" fill="rgb(${BEAD[c]})" stroke="#1f1430" stroke-width=".06"/>`; });
+  if (mark) out += `<rect x="${mark[0]}" y="${mark[1]}" width="2" height="2" fill="none" stroke="#fff" stroke-width=".12"/>`;
+  return `<svg viewBox="0 0 ${L} ${L}" aria-hidden="true">${out}</svg>`;
+};
+const strip = (L, put, tint, beats, mark) => { const w = new LittleLull2(L); for (const [x, y, k] of put) w.cells[y * L + x] = k; for (const [x, y, k] of tint) w.colours[y * L + x] = k; let out = svg(w, L, mark); for (let b = 1; b <= beats; b++) { w.step(); out += svg(w, L); } return `<div class="film">${out}</div>`; };
+$("rules").innerHTML = [
+  ["1. Beads fly", strip(6, [[0,0,FRESH],[5,5,TIRED],[0,3,FRESH]], [], 4), "Slantwise, one cell a beat. Two that meet head-on and alone turn aside. The blue ones are fresh, the grey ones tired."],
+  ["2. A fresh bead pushes the colour on", strip(6, [[0,0,FRESH],[4,0,TIRED]], [[1,0,3],[2,1,5],[3,2,7],[4,3,8],[3,1,20],[1,3,20],[2,3,20]], 4), "One notch, where it lands. A dark cell lights up only if a cell beside it in the block is alight. A tired bead changes nothing. That is all the time there is."],
+  ["3. A heart tires beads", strip(6, [[2,2,FRESH],[3,3,FRESH]], [[0,0,4],[1,0,4],[2,0,8],[3,0,11],[4,0,14],[5,0,14],[0,1,2],[1,1,3],[2,1,8],[3,1,11],[4,1,16],[5,1,17],[0,2,1],[1,2,2],[2,2,4],[3,2,14],[4,2,18],[5,2,19],[0,3,38],[1,3,37],[2,3,34],[3,3,24],[4,3,21],[5,3,20],[0,4,36],[1,4,34],[2,4,31],[3,4,28],[4,4,24],[5,4,22],[0,5,34],[1,5,33],[2,5,30],[3,5,28],[4,5,26],[5,5,24]], 1, [2,2]), "In the middle of a spiral the four colours of a block go once round the wheel. Fresh beads that fly through it come out tired."],
+  ["4. Three wake one", strip(4, [[0,0,FRESH],[1,0,FRESH],[0,1,FRESH],[1,1,TIRED]], [], 1, [0,0]), "A tired bead wakes up only in a block with three fresh ones. So a few tired beads in a crowd wake soon, and many tired ones together sleep on."],
+].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) running = false;
+choose(MAPS[0]); requestAnimationFrame(frame);
+window.little2 = { get world() { return world; }, choose: id => choose(MAPS.find(m => m.id === id)), run: n => { for (let k = 0; k < n; k++) { world.step(); if (k % 100 === 99) clock(); } blend(1); clock(); draw(); tell(true); }, see: v => { look = v; marks(); draw(); }, stop: () => { running = false; marks(); }, view: v => { Object.assign(view, v); draw(); } };
+}
+</script>
+</body>
+</html>
