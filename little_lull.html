@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Lull</title>
+<meta name="claude:search" content="A small cellular automaton to play with, in the spirit of the Game of Life. Beads fly about, get tired when they bump into sleepers, and the sleepers gather into threads, walls and foam by themselves. Pick a map, paint sleepers, lamps and walls, zoom in to single cells, and see the three rules as pictures.">
+<style>
+:root{--paper:#fff3ea;--ink:#2a1b2e;--soft:#6d5a6b;--line:#e6cfc3;--card:#fffaf5;--hot:#d8442f;--night:#1f1430;--sleeper:#ff9d7a;--fresh:#79d3ff;--tired:#6c5a85;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+:root[data-theme=dark] button.go{color:#241829}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#241829}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,250,245,.92);color:#2a1b2e;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.maps button{text-align:left;border-radius:12px;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:10px 0 4px}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+a{color:var(--hot)}
+small{color:var(--soft);font-size:14px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Little Lull</h1>
+<p>Beads fly about. Some cells sleep. A bead that bumps into a sleeper gets tired. That is nearly all, and yet the sleepers gather by themselves.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
+    <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
+  <div class="panel">
+    <div class="row"><button class="go" id="run">Pause</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-awake">100 %</b>of the beads awake</div><div><b id="n-heap">1.0</b>times as heaped as scattered ones</div></div>
+    <ul class="key"><li><i style="background:var(--sleeper)"></i>sleeper</li><li><i style="background:var(--fresh)"></i>fresh bead</li><li><i style="background:var(--tired)"></i>tired bead</li><li><i style="background:#fff;border:1.5px solid var(--soft)"></i>lamp</li><li><i style="background:#8f9a94;border-radius:3px"></i>wall</li></ul>
+    <label for="speed"><span>Speed: <span id="speed-says"></span><span id="speed-now"></span></span><input type="range" id="speed" min="0" max="6" step="1" value="5"></label>
+    <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
+    <label for="beads"><span>Beads: <span id="beads-says"></span></span><input type="range" id="beads" min="2" max="60" step="1"></label>
+    <label for="sleepers"><span>Sleepers: <span id="sleepers-says"></span></span><input type="range" id="sleepers" min="0" max="30" step="1"></label>
+    <div class="row"><button id="tires" aria-pressed="true">Beads get tired</button><button id="calm" aria-pressed="true">Calm picture</button>
+      <select id="side" aria-label="Size of the sheet"><option value="256">256 × 256 cells</option><option value="512">512 × 512 cells</option><option value="1024">1024 × 1024 cells</option></select></div>
+    <small>Calm picture: far away you see the mean of the last beats, not the flicker. Come closer than four dots a cell and you see the cells themselves.</small>
+  </div>
+</div>
+
+<h2>The three rules</h2>
+<p>Everything happens in blocks of two by two cells. In every second beat the blocks lie one cell further along both ways, so everything can get everywhere. These pictures are made by the rule itself, one beat from picture to picture.</p>
+<div class="rules" id="rules"></div>
+<p>For maps there are two more things: a bead that flies into a <b>lamp</b> bounces off and is fresh, and everything bounces off a <b>wall</b>. There are no counters, no numbers in the cells and no dice. No bead and no sleeper is ever made or lost.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> Nothing circles here, and two heaps that lie far apart do not fall together, at most they creep a little nearer: a tired bead meets a fresh one too soon, so the quiet does not reach far. The walls like to run upright and level, because the beads fly slantwise. And it is a toy: it shows an idea, and no law of nature.</p>
+<div class="facts"><section><b>15 times</b>as heaped as scattered ones lie the sleepers of “The net” after 40,000 beats. If beads never get tired, it is 1.0 times: nothing gathers. Eight starts each.</section><section><b>11, 12, 13</b>With 20 beads in a hundred cells, 8 of 8 worlds stay awake at 11 sleepers in a hundred, 2 of 8 at 12 and 0 of 8 at 13. Asleep means for good.</section><section><b>1.2 against 3.4</b>times as wide as at first is a cloud of sleepers after 30,000 beats, with beads that get tired and with beads that do not. Tiredness holds it together.</section><section><b>1.9 times</b>as often does a sleeper take a step where few sleep as inside the heaps. Less happens among many, as in Lull less happens near matter.</section></div>
+
+<h2>What it has to do with Lull</h2>
+<p>In Lull less happens near matter, and things go to where less happens. There that takes rooms, doors, two lanes of beads, a wake-up counter and a wave of numbers for each body. Here only the idea is left:</p>
+<ul>
+<li><b>Nothing happens by itself.</b> A sleeper only ever steps because a bead comes.</li>
+<li><b>Sleepers use the beads up.</b> Where many sleep, few fresh beads are left, and it is quiet.</li>
+<li><b>So they gather.</b> A sleeper gets more bumps from the busy side than from the quiet one, and ends up in the quiet. Nothing pulls it.</li>
+</ul>
+<p>Every step of the rule, slowly and with a voice: <a href="https://molntamas.github.io/imigraph-pages/film_little_lull.html">the film about Little Lull</a> (nine and a half minutes).</p>
+<p>The big Lull, with bodies that circle: <a href="https://molntamas.github.io/imigraph-pages/see_bodies_go_round.html">see bodies go round</a>, or <a href="https://molntamas.github.io/imigraph-pages/film_lull.html">the film</a>.</p>
+</main>
+<script>
+// Little Lull: five kinds of cell (and lamps and walls), blocks of two by two, one table. The same world as gravity-as-graph-rules/little_lull.py,
+// to which check_little_lull.cjs holds it, cell by cell.
+"use strict";
+const EMPTY = 0, FRESH = 1, TIRED = 2, ASLEEP = 3, NUDGED = 4, LAMP = 5, WALL = 6;
+const isSleeper = c => c === ASLEEP || c === NUDGED;
+
+// two cells that lie slantwise in a block with more in it than beads
+function across(one, other, tires) {
+  if (one > other) return across(other, one, tires).reverse();
+  if (other === LAMP && (one === FRESH || one === TIRED)) return [FRESH, LAMP];
+  if (other >= LAMP) return [one, other];
+  if (isSleeper(one) === isSleeper(other)) return [other, one];
+  if (one === FRESH && other === ASLEEP) return [EMPTY, NUDGED];
+  if (one === EMPTY && other === NUDGED) return [ASLEEP, tires ? TIRED : FRESH];
+  return [one, other];
+}
+
+// one beat of a block, its cells in the order of a walk round it: a lies slantwise to c, b to d
+function block([a, b, c, d], tires = true, meeting = true) {
+  if (Math.max(a, b, c, d) > TIRED) {
+    const [x, z] = across(a, c, tires), [y, w] = across(b, d, tires);
+    return [x, y, z, w];
+  }
+  if (a && c && !b && !d) return meeting && a !== c ? [0, FRESH, 0, FRESH] : [0, a, 0, c];
+  if (b && d && !a && !c) return meeting && b !== d ? [FRESH, 0, FRESH, 0] : [d, 0, b, 0];
+  return [c, d, a, b];
+}
+
+function ruleTable(tires, meeting) {
+  const out = new Uint16Array(4096);
+  for (let k = 0; k < 4096; k++) {
+    const cells = [k & 7, k >> 3 & 7, k >> 6 & 7, k >> 9];
+    if (cells.includes(7)) continue;
+    const now = block(cells, tires, meeting);
+    out[k] = now[0] | now[1] << 3 | now[2] << 6 | now[3] << 9;
+  }
+  return out;
+}
+
+class LittleLull {
+  constructor(side) {
+    this.side = side;
+    this.cells = new Uint8Array(side * side);
+    this.beat = 0;
+    this.setRule(true, true);
+  }
+  setRule(tires, meeting) { this.tires = tires; this.meeting = meeting; this.table = ruleTable(tires, meeting); }
+  step() {
+    const L = this.side, g = this.cells, T = this.table, off = this.beat & 1;
+    for (let y = off; y < L + off; y += 2) {
+      const up = y * L, low = (y + 1 === L ? 0 : y + 1) * L;
+      for (let x = off; x < L + off; x += 2) {
+        const r = x + 1 === L ? 0 : x + 1;
+        const was = g[up + x] | g[up + r] << 3 | g[low + r] << 6 | g[low + x] << 9;
+        if (!was) continue;
+        const now = T[was];
+        if (now === was) continue;
+        g[up + x] = now & 7; g[up + r] = now >> 3 & 7; g[low + r] = now >> 6 & 7; g[low + x] = now >> 9;
+      }
+    }
+    this.beat++;
+  }
+  // every cell a sleeper with this chance (a number, or one for each cell), else a fresh bead with that one; what is a lamp or a wall stays
+  scatter(beads, sleepers, start) {
+    let s = start >>> 0;
+    const next = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+    for (let k = 0; k < 9; k++) next();
+    for (let i = 0; i < this.cells.length; i++) {
+      const one = next(), two = next();
+      if (this.cells[i] >= LAMP) continue;
+      this.cells[i] = one < (typeof sleepers === "number" ? sleepers : sleepers[i]) ? ASLEEP : two < beads ? FRESH : EMPTY;
+    }
+    return next;
+  }
+  disc(cx, cy, radius, kind) {
+    const L = this.side, R = Math.ceil(radius);
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++)
+      if (x * x + y * y <= radius * radius) this.cells[((cy + y + L) % L) * L + (cx + x + L) % L] = kind;
+  }
+  count() {
+    const n = new Uint32Array(8), g = this.cells;
+    for (let i = 0; i < g.length; i++) n[g[i]]++;
+    return n;
+  }
+  // how unevenly the sleepers lie: the variance of their number in boxes, as a share of that of scattered ones (1)
+  gathered(box = 16) {
+    const L = this.side, B = L / box, many = new Uint16Array(B * B), g = this.cells;
+    let all = 0;
+    for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) if (isSleeper(g[y * L + x])) { many[(y / box | 0) * B + (x / box | 0)]++; all++; }
+    const mean = all / many.length, share = all / g.length;
+    let v = 0;
+    for (const m of many) v += (m - mean) ** 2;
+    return all ? v / many.length / (box * box * share * (1 - share)) : 1;
+  }
+}
+if (typeof module !== "undefined") module.exports = { LittleLull, block, ruleTable, EMPTY, FRESH, TIRED, ASLEEP, NUDGED, LAMP, WALL, isSleeper };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const COLOURS = [[31,20,48],[121,211,255],[108,90,133],[255,157,122],[255,214,190],[255,255,255],[143,154,148]];
+const MAPS = [
+  { id:"net", name:"The net", side:512, beads:20, sleepers:10, say:"Ten in a hundred cells sleep, scattered evenly. Watch: threads and knots form, and empty halls between them. Give it half a minute." },
+  { id:"weave", name:"The weave", side:512, beads:40, sleepers:13, say:"Twice as many beads, more sleepers. The walls get thick and look woven." },
+  { id:"foam", name:"Lamps in the dark", side:512, beads:20, sleepers:14, lamps:14, say:"So many sleepers that this world falls asleep at once. Only the lamps wake beads up again, and each blows a hall free." },
+  { id:"asleep", name:"One too many", side:256, beads:20, sleepers:13, say:"At 11 in a hundred this world lives on. At 13 every bead gets tired, and then nothing ever happens again. Try the slider: where does it tip? And is it the same on a larger sheet?" },
+  { id:"clearing", name:"One clearing", side:512, beads:40, sleepers:16, clearing:12, say:"Everybody sleeps or is tired. Only one round spot in the middle has been cleared, with fresh beads in it. It grows, and carves halls into the sleeping world. A spot less than half as wide goes out." },
+  { id:"cloud", name:"One cloud", side:256, beads:20, sleepers:0, cloud:14, say:"A round cloud, half full of sleepers. It stays together, though nothing holds it. Now switch “Beads get tired” off and watch it dissolve." },
+  { id:"house", name:"The house", side:256, beads:25, sleepers:16, house:true, say:"Sixteen rooms, all fallen asleep, and a lamp in one corner. How far does the waking get?" },
+  { id:"own", name:"Your own", side:256, beads:20, sleepers:0, say:"Only beads. Pick “Sleepers”, “Lamp” or “Wall” below and paint." },
+];
+const BRUSHES = [["move","Move"],["sleep","Sleepers"],["lamp","Lamp"],["wall","Wall"],["bead","Fresh beads"],["clear","Clear"]];
+const SPEEDS = [["one beat a second", 1/60], ["four beats a second", 4/60], ["15 beats a second", .25], ["60 beats a second", 1], ["500 beats a second", 8], ["up to 2,000 beats a second", 34], ["as fast as it goes", 1e9]];
+let map = MAPS[0], world, start = 1, running = true, brush = "move", calm = true, tires = true, due = 0;
+let mean, soft, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
+
+function build() {
+  const side = +$("side").value, scale = side / map.side, L = side;
+  world = new LittleLull(side); world.setRule(tires, true);
+  if (map.lamps) { let s = 7; const dice = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 9; k++) dice();
+    for (let k = 0; k < Math.round(map.lamps * scale * scale); k++) world.disc(dice() * L | 0, dice() * L | 0, 2, LAMP); }
+  if (map.house) {
+    const r = L / 4;
+    for (let k = 0; k < 4; k++) for (let i = 0; i < L; i++) for (let t = 0; t < 4; t++) {
+      const inDoor = Math.abs(i % r - r / 2) < 7 && k > 0;
+      if (!inDoor) { world.cells[(k * r + t) * L + i] = WALL; world.cells[i * L + k * r + t] = WALL; }
+    }
+    world.disc(r / 2 + 2 | 0, r / 2 + 2 | 0, 3, LAMP);
+  }
+  const beads = +$("beads").value / 100, share = +$("sleepers").value / 100;
+  let sleep = share;
+  if (map.cloud) { sleep = new Float64Array(L * L).fill(share); const R = map.cloud, m = L / 2;
+    for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (x * x + y * y < R * R) sleep[(m + y) * L + m + x] = .5; }
+  world.scatter(beads, sleep, start);
+  if (map.clearing) { const R = map.clearing, m = L / 2; // nobody is fresh but in the spot, and nobody sleeps there
+    for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) { const i = y * L + x, inside = (x - m) ** 2 + (y - m) ** 2 < R * R; if (inside && world.cells[i] === ASLEEP) world.cells[i] = EMPTY; else if (!inside && world.cells[i] === FRESH) world.cells[i] = TIRED; } }
+  small.width = small.height = L; pixels = small.getContext("2d").createImageData(L, L); pixels.data.fill(255);
+  mean = new Float32Array(L * L * 3); soft = 1; blend(1); view = { x:0, y:0, zoom:1 }; due = 0; tell(true); draw();
+}
+function choose(m) { map = m; start = 1; $("side").value = m.side; $("beads").value = m.beads; $("sleepers").value = m.sleepers; if (!tires) flip(); $("say").textContent = m.say; words(); marks(); build(); }
+function words() { $("beads-says").textContent = $("beads").value + " in a hundred cells"; $("sleepers-says").textContent = $("sleepers").value + " in a hundred cells" + (map.cloud ? " outside the cloud" : ""); $("speed-says").textContent = SPEEDS[$("speed").value][0]; }
+function marks() { for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush); $("tires").setAttribute("aria-pressed", tires); $("tires").textContent = tires ? "Beads get tired" : "Beads never tire"; $("calm").setAttribute("aria-pressed", calm); $("run").textContent = running ? "Pause" : "Go on"; $("sheet").style.cursor = brush === "move" ? "grab" : "crosshair"; }
+function flip() { tires = !tires; world?.setRule(tires, true); marks(); }
+
+// ------------------------------------------------------------------------------------------- the picture
+function blend(k) { const g = world.cells, n = g.length; for (let i = 0, j = 0; i < n; i++, j += 3) { const c = COLOURS[g[i]]; mean[j] += (c[0] - mean[j]) * k; mean[j+1] += (c[1] - mean[j+1]) * k; mean[j+2] += (c[2] - mean[j+2]) * k; } }
+function paint() {
+  const d = pixels.data, g = world.cells, n = g.length;
+  if (calm) for (let i = 0, j = 0, q = 0; i < n; i++, j += 3, q += 4) { d[q] = mean[j]; d[q+1] = mean[j+1]; d[q+2] = mean[j+2]; }
+  else for (let i = 0, q = 0; i < n; i++, q += 4) { const c = COLOURS[g[i]]; d[q] = c[0]; d[q+1] = c[1]; d[q+2] = c[2]; }
+  small.getContext("2d").putImageData(pixels, 0, 0);
+}
+function size() { const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c; }
+function draw() {
+  const c = size(), x = c.getContext("2d"), L = world.side, cell = Math.max(c.width, c.height) / L * view.zoom, wrap = v => ((v % L) + L) % L;
+  view.x = wrap(view.x); view.y = wrap(view.y);
+  if (cell >= 8) return close(x, c, L, cell);
+  paint(); x.imageSmoothingEnabled = cell < 3; x.imageSmoothingQuality = "medium";
+  const w = L * cell;
+  for (let a = -view.x * cell; a < c.width; a += w) for (let b = -view.y * cell; b < c.height; b += w) x.drawImage(small, a, b, w, w);
+}
+const rgb = k => `rgb(${COLOURS[k]})`;
+function figure(x, kind, a, b, s) { // one cell, drawn into the square at a, b
+  const m = s / 2;
+  if (kind === FRESH || kind === TIRED) { x.fillStyle = rgb(kind); x.beginPath(); x.arc(a + m, b + m, s * .27, 0, 7); x.fill(); return; }
+  if (kind === WALL) { x.fillStyle = rgb(WALL); x.fillRect(a, b, s + .5, s + .5); return; }
+  if (kind === LAMP) { x.fillStyle = "rgba(255,255,255,.25)"; x.beginPath(); x.arc(a + m, b + m, s * .5, 0, 7); x.fill(); x.fillStyle = "#fff"; x.beginPath(); x.arc(a + m, b + m, s * .32, 0, 7); x.fill(); return; }
+  if (kind === NUDGED) { x.strokeStyle = rgb(FRESH); x.lineWidth = s * .09; x.beginPath(); x.arc(a + m, b + m, s * .44, 0, 7); x.stroke(); }
+  x.fillStyle = rgb(ASLEEP); x.beginPath(); x.arc(a + m, b + m, s * .39, 0, 7); x.fill();
+  if (s < 14) return;
+  x.strokeStyle = "#4a2436"; x.lineWidth = Math.max(1, s * .05); x.lineCap = "round";
+  for (const e of [-1, 1]) { x.beginPath(); x.arc(a + m + e * s * .15, b + m - s * .04, s * .08, .2, Math.PI - .2); x.stroke(); }
+  x.beginPath(); x.arc(a + m, b + m + s * .16, s * .04, 0, 7); x.stroke();
+}
+function close(x, c, L, s) {
+  x.fillStyle = rgb(EMPTY); x.fillRect(0, 0, c.width, c.height);
+  const x0 = Math.floor(view.x), y0 = Math.floor(view.y);
+  if (s >= 14) { // the blocks of the coming beat
+    x.strokeStyle = "rgba(255,255,255,.13)"; x.lineWidth = 1; x.beginPath(); const o = world.beat & 1;
+    for (let i = 0; i * s < c.width + s; i++) if (((x0 + i) & 1) === o) { const p = (x0 + i - view.x) * s; x.moveTo(p, 0); x.lineTo(p, c.height); }
+    for (let i = 0; i * s < c.height + s; i++) if (((y0 + i) & 1) === o) { const p = (y0 + i - view.y) * s; x.moveTo(0, p); x.lineTo(c.width, p); }
+    x.stroke();
+  }
+  for (let b = 0; b * s < c.height + s; b++) for (let a = 0; a * s < c.width + s; a++) { const k = world.cells[((y0 + b) % L) * L + (x0 + a) % L]; if (k) figure(x, k, (x0 + a - view.x) * s, (y0 + b - view.y) * s, s); }
+}
+let told = 0, beatsThen = 0;
+function tell(now) {
+  const t = performance.now(); if (!now && t - told < 500) return;
+  if (!now) $("speed-now").textContent = SPEEDS[$("speed").value][1] >= 8 ? ` (now ${Math.round((world.beat - beatsThen) / (t - told) * 100) * 10})` : "";
+  told = t; beatsThen = world.beat;
+  const n = world.count(), beads = n[FRESH] + n[TIRED], share = beads ? n[FRESH] / beads : 0;
+  $("n-beat").textContent = world.beat.toLocaleString("en");
+  $("n-awake").textContent = (share > 0 && share < .01 ? "<1" : Math.round(share * 100)) + " %";
+  $("n-heap").textContent = n[ASLEEP] + n[NUDGED] ? world.gathered().toFixed(1) : "–";
+}
+function frame() {
+  if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1];
+    let many = Math.min(Math.floor(due), 400); const end = performance.now() + 11;
+    due = many < Math.floor(due) ? 0 : due - many;
+    const did = many;
+    while (many > 0) { world.step(); many--; if ((many & 3) === 0 && performance.now() > end) { due = 0; break; } }
+    if (did) { blend(did > 4 ? .12 : .3); draw(); tell(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+const fingers = new Map(); let last = null;
+const spot = e => { const r = $("sheet").getBoundingClientRect(), k = $("sheet").width / r.width; return { x:(e.clientX - r.left) * k, y:(e.clientY - r.top) * k }; };
+const cellSize = () => Math.max($("sheet").width, $("sheet").height) / world.side * view.zoom;
+function zoomAt(p, f) { const s = cellSize(), z = clamp(view.zoom * f, 1, world.side / 10); const t = s * z / view.zoom; view.x += p.x / s - p.x / t; view.y += p.y / s - p.y / t; view.zoom = z; draw(); }
+function dab(p) {
+  const s = cellSize(), a = Math.floor(view.x + p.x / s), b = Math.floor(view.y + p.y / s), L = world.side, R = s > 20 ? 0 : brush === "lamp" ? 2 : brush === "wall" ? 2 : Math.max(2, Math.round(L / 45 / Math.sqrt(view.zoom)));
+  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (x * x + y * y <= R * R) {
+    const i = (((b + y) % L + L) % L) * L + ((a + x) % L + L) % L;
+    world.cells[i] = brush === "lamp" ? LAMP : brush === "wall" ? WALL : brush === "clear" ? EMPTY : R && Math.random() < .45 ? world.cells[i] : brush === "sleep" ? ASLEEP : FRESH;
+  }
+  blend(1); draw(); tell(true);
+}
+$("sheet").addEventListener("pointerdown", e => { $("sheet").setPointerCapture(e.pointerId); fingers.set(e.pointerId, spot(e)); last = null; if (brush !== "move" && fingers.size === 1) dab(spot(e)); });
+$("sheet").addEventListener("pointermove", e => {
+  if (!fingers.has(e.pointerId)) return; const was = fingers.get(e.pointerId), p = spot(e); fingers.set(e.pointerId, p);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], now = { d:Math.hypot(a.x - b.x, a.y - b.y), x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 }; if (last) { const s = cellSize(); view.x -= (now.x - last.x) / s; view.y -= (now.y - last.y) / s; zoomAt(now, now.d / Math.max(last.d, 1)); } last = now; return; }
+  if (brush === "move") { const s = cellSize(); view.x -= (p.x - was.x) / s; view.y -= (p.y - was.y) / s; draw(); } else dab(p);
+});
+for (const t of ["pointerup", "pointercancel"]) $("sheet").addEventListener(t, e => { fingers.delete(e.pointerId); last = null; });
+$("sheet").addEventListener("wheel", e => { e.preventDefault(); zoomAt(spot(e), Math.exp(-e.deltaY * .0015)); }, { passive:false });
+const centre = () => ({ x:$("sheet").width / 2, y:$("sheet").height / 2 });
+$("in").onclick = () => zoomAt(centre(), 1.8); $("out").onclick = () => zoomAt(centre(), 1 / 1.8);
+$("run").onclick = () => { running = !running; marks(); };
+$("one").onclick = () => { running = false; marks(); world.step(); blend(.5); draw(); tell(true); };
+$("again").onclick = () => { start++; build(); };
+$("maps").innerHTML = MAPS.map(m => `<button data-id="${m.id}">${m.name}</button>`).join("");
+$("maps").onclick = e => { const b = e.target.closest("button"); if (b) choose(MAPS.find(m => m.id === b.dataset.id)); };
+$("brushes").innerHTML = BRUSHES.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
+$("brushes").onclick = e => { const b = e.target.closest("button"); if (b) { brush = b.dataset.id; marks(); } };
+$("tires").onclick = flip; $("calm").onclick = () => { calm = !calm; marks(); draw(); };
+$("speed").oninput = () => { words(); due = 0; };
+for (const id of ["beads", "sleepers"]) { $(id).oninput = words; $(id).onchange = build; }
+$("side").onchange = build;
+const watch = new ResizeObserver(() => world && draw()); watch.observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the rules, played by the rule itself
+const svg = (cells, L, beat) => {
+  let out = ""; const o = beat & 1;
+  for (let k = 0; k <= L; k++) if ((k & 1) === o) out += `<path d="M${k} 0V${L}M0 ${k}H${L}" stroke="#fff" stroke-opacity=".22" stroke-width=".04"/>`;
+  cells.forEach((c, i) => { if (!c) return; const x = i % L + .5, y = (i / L | 0) + .5;
+    if (c === FRESH || c === TIRED) out += `<circle cx="${x}" cy="${y}" r=".28" fill="${rgb(c)}"/>`;
+    else out += `${c === NUDGED ? `<circle cx="${x}" cy="${y}" r=".47" fill="none" stroke="${rgb(FRESH)}" stroke-width=".09"/>` : ""}<circle cx="${x}" cy="${y}" r=".4" fill="${rgb(ASLEEP)}"/><path d="M${x-.23} ${y-.04}q.08 .11 .16 0M${x+.07} ${y-.04}q.08 .11 .16 0" stroke="#4a2436" stroke-width=".06" fill="none" stroke-linecap="round"/>`; });
+  return `<svg viewBox="0 0 ${L} ${L}" aria-hidden="true">${out}</svg>`;
+};
+const strip = (L, put, beats) => { const w = new LittleLull(L); for (const [x, y, k] of put) w.cells[y * L + x] = k; let out = svg([...w.cells], L, 0); for (let b = 1; b <= beats; b++) { w.step(); out += svg([...w.cells], L, b); } return `<div class="film">${out}</div>`; };
+$("rules").innerHTML = [
+  ["Beads fly straight on", strip(6, [[0,0,FRESH],[5,5,TIRED]], 5), "Slantwise, one cell a beat. If two meet head-on and alone, they turn aside. If one of them is fresh, it wakes the other."],
+  ["A bump goes through, and the last one steps", strip(6, [[0,0,FRESH],[2,2,ASLEEP],[3,3,ASLEEP]], 5), "Like Newton’s cradle: a fresh bead nudges the first sleeper, the nudge flies on through all who sleep in line, the last one takes one step. The bead comes out behind it, tired."],
+  ["A tired bead bounces off", strip(6, [[0,0,TIRED],[2,2,ASLEEP]], 2), "It moves nobody. That is why it is quiet where many are tired."],
+].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) running = false;
+choose(MAPS[0]); requestAnimationFrame(frame);
+window.little = { get world() { return world; }, choose: id => choose(MAPS.find(m => m.id === id)), run: n => { for (let k = 0; k < n; k++) world.step(); for (let k = 0; k < 40; k++) { world.step(); blend(.12); } draw(); tell(true); }, stop: () => { running = false; marks(); }, view: v => { Object.assign(view, v); draw(); } };
+}
+</script>
+</body>
+</html>
