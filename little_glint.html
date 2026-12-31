@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Glint</title>
+<meta name="claude:search" content="A tiny cellular automaton to play with, in the spirit of the Game of Life. Light is single tokens, plus or minus, that run from cell to cell. Shake a charge and it sends out light; the light lifts another charge, and that one shines too. Three sentences are the whole rule, and it runs exactly back.">
+<style>
+:root{--paper:#fff3ea;--ink:#2a1b2e;--soft:#6d5a6b;--line:#e6cfc3;--card:#fffaf5;--hot:#d8442f;--night:#1f1430;--sleeper:#ff9d7a;--fresh:#79d3ff;--tired:#6c5a85;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+:root[data-theme=dark] button.go{color:#241829}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#241829}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,250,245,.92);color:#2a1b2e;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.maps button{text-align:left;border-radius:12px;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:10px 0 4px}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+a{color:var(--hot)}
+small{color:var(--soft);font-size:14px}
+</style>
+<style>
+:root{--paper:#ffe6a6;--ink:#1d2240;--soft:#5b5a63;--line:#e3c477;--card:#fff5d8;--hot:#c9331a;--night:#101629;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#20263f;--ink:#fff1cf;--soft:#c3bfb4;--line:#454d70;--card:#2b3252;--hot:#ff8b70;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#20263f;--ink:#fff1cf;--soft:#c3bfb4;--line:#454d70;--card:#2b3252;--hot:#ff8b70;color-scheme:dark}
+#sheet{cursor:pointer;touch-action:manipulation}
+#say{min-height:6.2em}
+#told{min-height:1.5em;display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin:14px 0}
+.pair figure{margin:0}.pair canvas{width:100%;display:block;border-radius:14px;background:var(--night)}.pair figcaption{font-size:15px;margin-top:6px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Little Glint</h1>
+<p>Shake a charge, and it sends out light. The light runs from cell to cell and lifts another charge. That one shines, too. Three sentences are the whole rule.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The sheet of cells with its light and its charges"></canvas></div>
+  <div class="panel">
+    <div class="row"><button class="go" id="run">Play</button><button id="one">One beat</button><button id="back">Run back</button><button id="again">Start again</button></div>
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <small>Tap a charge to shake it: up, and four beats later down again. Tap an empty cell to put a charge there.</small>
+    <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-light">0</b>tokens of light</div><div><b id="n-most">0</b>largest height</div></div>
+    <small id="told"></small>
+    <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="4" step="1"></label>
+    <ul class="key"><li><i style="background:#ffb765"></i>plus: lifts by one</li><li><i style="background:#6fb6ff"></i>minus: lowers by one</li><li><i style="background:#fff5d8;border:2px solid #1d2240"></i>charge, with its height</li></ul>
+  </div>
+</div>
+
+<h2>The three sentences</h2>
+<p>A cell has four ways, one to each neighbour. On each way there is nothing, a plus or a minus. Every beat, all cells do this at once, and then every token runs on by one cell. The pictures are made by the rule itself, one beat after the other.</p>
+<div class="rules" id="rules"></div>
+<p>That is all. There is no list of charges, no fraction and no rounding: every cell looks only at what comes in, and does what all the others do. So it is a cellular automaton and nothing else, like the Game of Life. (In the big Glint, only the light is one. Its charges are arithmetic.)</p>
+<p><b>Even shorter.</b> The first two sentences are one: of the four things that come into a cell, the highest and the lowest change places. (A plus is higher than nothing, a minus is lower. What lies between them stays on its way.) So the whole world can also be played by four small graph rules, without a clock and in any order.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> The light is a square standing on its corner, not a circle, and it never gets weaker. So light grows out of nothing but a shake, and nothing like energy stays the same. Light is there or not there: there is no bright and no dim, and two flashes alike can melt into one instead of crossing. Charges do not pull each other, and they do not wander; they only rise and sink on their cell. And a crowd of charges throws the light to and fro until the sheet boils.</p>
+<div class="facts"><section><b>8 of 8</b>shakes moved another charge, 15 to 31 cells of way off. The light runs one cell a beat.</section><section><b>8 of 8</b>worlds ran home, every token as at the start, after 100 beats there and 100 back. None of the 81 states of a cell is ever mixed up with another.</section><section><b>0 of 174</b>pairs of flashes alike went through each other, if they met in the same cells. A plus and a minus did in 126 of 174, and two that slip past each other between the cells always.</section><section><b>8 of 8</b>crowds of five charges boiled, after a single shake of one of them. That is the price of so small a rule.</section></div>
+<p><b>What nobody put in:</b> a row of charges is a mirror, and a gap in the row sends out new light. No sentence says “mirror”.</p>
+
+<h2>And round light?</h2>
+<p>The same rule can have many tokens on a way. Then each way out gets half of all that came in, less what came in there. This is arithmetic with whole numbers, and it has to round. Both pictures are made by the rules just now, from the same six shakes.</p>
+<div class="pair"><figure><canvas id="square" width="480" height="480" aria-label="Squares of light, one inside the other"></canvas><figcaption><b>One token.</b> The largest number is 1. Sharp corners, and as bright outside as inside.</figcaption></figure><figure><canvas id="circle" width="480" height="480" aria-label="Circles of light that get weaker outwards"></canvas><figcaption><b>256 tokens a shake.</b> Nearly circles, and weaker outside. But it takes such numbers: with 256 the light is 9 % off the round one, with 32 it is 77 % off.</figcaption></figure></div>
+
+<h2>Things to try</h2>
+<ul>
+<li><b>Be the light.</b> In “One shake” press “One beat” again and again, and say for each token where it goes next, before you look.</li>
+<li><b>Which side of the mirror?</b> In “A mirror” the light comes back in the other colour. Why? (Third sentence.)</li>
+<li><b>Can two charges talk for ever?</b> In “Your own” put two charges side by side, or in one row, and shake one.</li>
+<li><b>Build a dark room.</b> Close a ring of charges round a lamp. Does any light get out? Then build one with a gap.</li>
+<li><b>Undo a storm.</b> In “There and back” let it boil, shake what you like, and then press “Run back”.</li>
+</ul>
+</main>
+<script>
+// Little Glint: single tokens of light, and charges that turn them back. The same world as ``Tokens`` in research/charge-from-arrows/little_glint_ways.py,
+// to which experiments/wolframs-game-of-life/tests/test_little_glint.py holds it, cell by cell.
+"use strict";
+const RIGHT = 0, LEFT = 1, DOWN = 2, UP = 3, BACK = [1, 0, 3, 2]; // the four ways, and the way back of each
+
+class LittleGlint {
+  // how: "one" (a token or none on a way) or "many" (whole numbers, the wave rule). open: what goes over the edge is gone, else it comes in on the other side
+  constructor(side, how = "one", open = false) {
+    const n = side * side, sheet = () => new Int32Array(n);
+    Object.assign(this, { side, how, open, beat: 0, size: how === "many" ? 256 : 1, ways: [0, 0, 0, 0].map(sheet), out: [0, 0, 0, 0].map(sheet), stands: new Uint8Array(n), height: sheet(), hands: {} });
+  }
+  at(x, y) { return y * this.side + x; } // row by row, as in Python
+  put(x, y) { this.stands[this.at(x, y)] = 1; }
+  // the hand lifts a charge by two (up = 1) or lowers it (up = -1), in the beat ``when``; it is written down, so that it can be undone
+  shake(x, y, up, when = this.beat) { (this.hands[when] ||= []).push([this.at(x, y), up]); }
+  shaking(i, up) { this.height[i] += 2 * up * this.size; for (const a of this.out) { const v = a[i] - up * this.size; a[i] = this.how === "many" ? v : (v + 4) % 3 - 1; } }
+  // the whole rule: what comes into each cell of ``from`` -> what goes out of it, in ``to``. Turned round it is its own way back
+  meet(from, to) {
+    const [r, l, d, u] = from, many = this.how === "many";
+    for (let i = 0; i < r.length; i++) {
+      const a = r[i], b = l[i], c = d[i], e = u[i], all = a + b + c + e;
+      // one: the highest and the lowest of what comes in change places (what lies between them stays). many: half of all goes out by each way. Less what came in by it.
+      // A charge turns all light back, with the other sign: as if both were nothing
+      const both = this.stands[i] ? 0 : many ? (all % 2 === 0 ? all / 2 : 2 * Math.floor((all + 2) / 4)) : Math.max(a, b, c, e) + Math.min(a, b, c, e);
+      to[0][i] = both - b; to[1][i] = both - a; to[2][i] = both - e; to[3][i] = both - c;
+    }
+  }
+  move(from, to, sign) { // every token one cell on (sign 1) or back (-1)
+    const n = this.side, step = [[1, 0], [-1, 0], [0, 1], [0, -1]], round = v => (v + n) % n;
+    for (let k = 0; k < 4; k++) {
+      const [dx, dy] = step[k].map(v => v * sign); to[k].fill(0);
+      for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) { const v = from[k][y * n + x]; if (!v) continue; const a = x + dx, b = y + dy; if (!this.open || (a >= 0 && b >= 0 && a < n && b < n)) to[k][round(b) * n + round(a)] = v; }
+    }
+  }
+  lift(sign) { for (let i = 0; i < this.height.length; i++) if (this.stands[i]) this.height[i] += sign * this.light(i); }
+  light(i) { return this.ways[0][i] + this.ways[1][i] + this.ways[2][i] + this.ways[3][i]; }
+  step() { this.lift(1); this.meet(this.ways, this.out); for (const [i, up] of this.hands[this.beat] || []) this.shaking(i, up); this.move(this.out, this.ways, 1); this.beat++; }
+  stepBack() {
+    this.beat--; this.move(this.ways, this.out, -1); for (const [i, up] of (this.hands[this.beat] || []).slice().reverse()) this.shaking(i, -up);
+    const turn = a => BACK.map(k => a[k]); this.meet(turn(this.out), turn(this.ways)); this.lift(-1);
+  }
+  tokens() { let n = 0; for (const a of this.ways) for (const v of a) n += Math.abs(v); return n; }
+}
+if (typeof module !== "undefined") module.exports = { LittleGlint, RIGHT, LEFT, DOWN, UP };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), SLOW = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PLUS = "#ffb765", MINUS = "#6fb6ff", NIGHT = "#101629", CREAM = "#fff5d8", TINT = [[255,183,101], [111,182,255]], DARK = [16,22,41];
+const wall = (x, from, to, gap = () => false) => Array.from({ length:to - from }, (_, k) => [x, from + k]).filter(([, y]) => !gap(y));
+// side: cells a row; put: charges; shakes: [beat, which charge]; open: light may leave at the edge
+const MAPS = [
+  { id:"shake", name:"One shake", side:21, open:true, speed:1, put:() => [[10, 10]], shakes:[[0, 0, 1], [4, 0, -1]], say:"One charge is lifted by two, and four beats later lowered again. Each time it sends out one square of light, first minus, then plus. Behind the light it is dark again." },
+  { id:"move", name:"Light moves another", side:33, open:true, speed:1, put:() => [[9, 18], [23, 13]], shakes:[[0, 0, 1], [4, 0, -1]], say:"The left charge is shaken. The light needs 19 beats to the right one: 14 cells across and 5 up. Then that one sinks, rises again, and shines itself. Nobody has touched it." },
+  { id:"cross", name:"Plus crosses minus", side:61, open:true, speed:1, bare:true, put:() => [[20, 30], [40, 30]], shakes:[[0, 0, 1], [0, 1, -1]], say:"The left one is lifted, the right one lowered; then both are taken away. Where the flashes meet, every plus goes back as a minus and every minus as a plus. From far it looks as if they went through each other, as real light does." },
+  { id:"melt", name:"Two alike melt", side:61, open:true, speed:1, bare:true, put:() => [[20, 30], [40, 30]], shakes:[[0, 0, 1], [0, 1, 1]], say:"The same, but both are lifted. Now alike meets alike, and the two squares melt into one outline, like two drops. Real light never does that. It adds up, but here a way has no room for two." },
+  { id:"mirror", name:"A mirror", side:61, open:true, speed:1, put:() => [[18, 30], ...wall(42, 0, 61)], shakes:[[0, 0, 1]], say:"A row of charges. Each turns back what hits it, with the other sign, and together they are a mirror. The light comes back as if a second lamp stood behind it, as far away as the first." },
+  { id:"gap", name:"A gap", side:61, open:true, speed:1, put:() => [[14, 30], ...wall(32, 0, 61, y => y === 30)], shakes:[[0, 0, 1]], say:"The same row with one charge missing. Light goes through the gap, and behind it spreads to all sides anew, as if the gap were a lamp. Real light does so, too, at a hole that is small enough." },
+  { id:"boil", name:"Five charges boil", side:81, open:true, speed:1, put:() => [[36, 41], [44, 37], [40, 47], [48, 46], [42, 43]], shakes:[[0, 0, 1], [4, 0, -1]], say:"Five charges, and one of them is shaken once. They throw the light to and fro, and soon the whole sheet is full of it. This is the limit of the tiny rule: it knows no dim light." },
+  { id:"home", name:"There and back", side:41, open:false, speed:1, put:() => [[14, 20], [22, 13], [27, 24], [18, 29]], shakes:[[0, 0, 1], [4, 0, -1]], say:"Here nothing can leave: what goes out on one side comes in on the other. Let it boil, for as long as you like. Then press “Run back”, and out of the storm the first shake comes home." },
+  { id:"own", name:"Your own", side:41, open:true, speed:1, put:() => [], shakes:[], say:"An empty sheet. Tap to put charges, then tap one of them to shake it. A few are enough for trouble." },
+];
+const SPEEDS = [["1 beat a second", 1 / 60], ["3 beats a second", 1 / 20], ["10 beats a second, flickers", 1 / 6], ["20 beats a second, may flicker", 1 / 3], ["60 beats a second, may flicker", 1]];
+let map, world, shown, running = false, backwards = false, due = 0, since = 0;
+
+function build() {
+  world = new LittleGlint(map.side, "one", map.open); shown = new Float32Array(map.side ** 2); since = 0; due = 0; running = backwards = false;
+  const all = map.put(); for (const [x, y] of all) world.put(x, y);
+  for (const [t, k, up] of map.shakes) world.shake(...all[k], up, t);
+  blend(1); marks(); tell(); draw();
+}
+function shake(x, y) { world.shake(x, y, 1); world.shake(x, y, -1, world.beat + 4); }
+function choose(m) { map = m; $("speed").value = SLOW ? 0 : m.speed; $("say").textContent = m.say; words(); build(); }
+function beat() {
+  if (backwards) { if (world.beat <= since) { backwards = running = false; marks(); return; } world.stepBack(); return; }
+  world.step(); if (map.bare && world.beat === 1) { world.stands.fill(0); world.height.fill(0); since = 1; }
+}
+// at more than ten beats a second the picture is the mean of the last beats, so that it does not flicker
+function blend(part) { for (let i = 0; i < shown.length; i++) shown[i] += part * (world.light(i) - shown[i]); }
+function words() { $("speed-says").textContent = SPEEDS[$("speed").value][0]; }
+function marks() {
+  for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id);
+  $("run").textContent = running && !backwards ? "Pause" : "Play"; $("back").textContent = backwards ? "Running back" : "Run back"; $("back").hidden = map.open;
+}
+function tell() {
+  let most = 0; world.stands.forEach((s, i) => { if (s && Math.abs(world.height[i]) > Math.abs(most)) most = world.height[i]; });
+  const n = world.tokens(); $("n-beat").textContent = world.beat.toLocaleString("en"); $("n-light").textContent = n.toLocaleString("en"); $("n-most").textContent = signed(most);
+  $("back").disabled = world.beat <= since;
+  $("told").textContent = map.id === "home" && !world.beat ? "Beat 0: no light, every charge at height 0." : map.open && n === 0 && world.beat > 30 ? "All the light has left the sheet." : "";
+}
+const signed = v => v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0";
+
+// ------------------------------------------------------------------------------------------- the picture
+function token(g, X, Y, s, way, plus, off) { // what comes into the cell going that way: it is still on the side it came from
+  const [dx, dy] = [[1, 0], [-1, 0], [0, 1], [0, -1]][way], a = X + s * (.5 - off * dx), b = Y + s * (.5 - off * dy), l = s * .19;
+  g.fillStyle = plus ? PLUS : MINUS; g.beginPath(); g.moveTo(a + dx * l, b + dy * l); g.lineTo(a - dx * l * .7 - dy * l, b - dy * l * .7 + dx * l); g.lineTo(a - dx * l * .7 + dy * l, b - dy * l * .7 - dx * l); g.fill();
+}
+function draw() {
+  const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), W = Math.round(c.clientWidth * r); if (!W) return; if (c.width !== W) c.width = c.height = W;
+  const g = c.getContext("2d"), n = map.side, s = W / n, near = s >= 17 * Math.sqrt(r); g.fillStyle = NIGHT; g.fillRect(0, 0, W, W);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const i = world.at(x, y), v = near ? world.light(i) : shown[i], f = Math.min(1, Math.abs(v)) * (near ? .3 : .95); if (f < .02) continue;
+    const t = TINT[v > 0 ? 0 : 1]; g.fillStyle = `rgb(${DARK.map((d, k) => Math.round(d + (t[k] - d) * f))})`; g.fillRect(Math.floor(x * s), Math.floor(y * s), Math.ceil(s), Math.ceil(s));
+  }
+  if (s > 8 * r / 2 + 4) { g.strokeStyle = "rgba(255,255,255,.09)"; g.lineWidth = 1; g.beginPath(); for (let k = 1; k < n; k++) { const p = Math.round(k * s) + .5; g.moveTo(p, 0); g.lineTo(p, W); g.moveTo(0, p); g.lineTo(W, p); } g.stroke(); }
+  if (near) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (let k = 0; k < 4; k++) { const v = world.ways[k][world.at(x, y)]; if (v) token(g, x * s, y * s, s, k, v > 0, world.stands[world.at(x, y)] ? .62 : .27); }
+  const crowd = world.stands.reduce((a, b) => a + b, 0) > 30;
+  world.stands.forEach((on, i) => { if (!on) return; const x = (i % n + .5) * s, y = ((i / n | 0) + .5) * s, h = world.height[i], R = crowd ? s * .5 : Math.max(s * .52, 7 * r);
+    g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = h > 0 ? "#ffd9a8" : h < 0 ? "#bfdcff" : CREAM; g.fill(); g.lineWidth = Math.max(1, R * .12); g.strokeStyle = NIGHT; g.stroke();
+    if (R >= 7 * r) { g.fillStyle = NIGHT; g.font = `700 ${R * (Math.abs(h) > 9 ? .85 : 1.05)}px "Nunito Sans", sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(signed(h), x, y + R * .06); } });
+}
+let toldAt = 0;
+function frame(now) {
+  if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1]; let did = 0; while (due >= 1 && running) { due--; beat(); did++; }
+    if (did) { blend(+$("speed").value < 3 ? 1 : .3); draw(); if (now - toldAt > 120 || +$("speed").value < 3) { toldAt = now; tell(); } }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+$("sheet").addEventListener("click", e => {
+  const r = $("sheet").getBoundingClientRect(), n = map.side, x = Math.min(n - 1, (e.clientX - r.left) / r.width * n | 0), y = Math.min(n - 1, (e.clientY - r.top) / r.height * n | 0);
+  if (backwards) { backwards = false; for (const t of Object.keys(world.hands)) if (+t >= world.beat) delete world.hands[t]; } // from here on another story
+  let best = null, far = Math.max(1.5, 20 * n / r.width); world.stands.forEach((on, i) => { const d = Math.hypot(i % n - x, (i / n | 0) - y); if (on && d < far) { far = d; best = i; } });
+  if (best !== null && !(far >= 1 && far > 14 * n / r.width)) shake(best % n, best / n | 0); else { world.put(x, y); since = world.beat; }
+  if (best !== null) running = true; marks(); tell(); draw();
+});
+$("run").onclick = () => { running = backwards || !running; backwards = false; marks(); };
+$("one").onclick = () => { running = backwards = false; beat(); blend(1); marks(); tell(); draw(); };
+$("back").onclick = () => { if (world.beat > since) { backwards = running = true; marks(); } };
+$("again").onclick = build;
+$("maps").innerHTML = MAPS.map(m => `<button data-id="${m.id}">${m.name}</button>`).join("");
+$("maps").onclick = e => { const b = e.target.closest("button"); if (b) choose(MAPS.find(m => m.id === b.dataset.id)); };
+$("speed").oninput = () => { words(); due = 0; };
+new ResizeObserver(() => world && draw()).observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the sentences, played by the rule itself
+const picture = w => {
+  const n = w.side, k = 24; let out = ""; const step = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = w.light(w.at(x, y)); out += `<rect x="${x * k}" y="${y * k}" width="${k}" height="${k}" fill="${v > 0 ? PLUS : v < 0 ? MINUS : NIGHT}" fill-opacity="${v ? .25 : 1}" stroke="#ffffff26"/>`; }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (let q = 0; q < 4; q++) { const v = w.ways[q][w.at(x, y)]; if (!v) continue; const [dx, dy] = step[q], f = w.stands[w.at(x, y)] ? .56 : .27, a = (x + .5 - f * dx) * k, b = (y + .5 - f * dy) * k, l = 4.8; out += `<path d="M${a + dx * l} ${b + dy * l}L${a - dx * l * .7 - dy * l} ${b - dy * l * .7 + dx * l}L${a - dx * l * .7 + dy * l} ${b - dy * l * .7 - dx * l}z" fill="${v > 0 ? PLUS : MINUS}"/>`; }
+  w.stands.forEach((on, i) => { if (on) out += `<circle cx="${(i % n + .5) * k}" cy="${((i / n | 0) + .5) * k}" r="8" fill="${CREAM}" stroke="${NIGHT}"/><text x="${(i % n + .5) * k}" y="${((i / n | 0) + .5) * k + 3.4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="${NIGHT}" font-family="Nunito Sans,sans-serif">${signed(w.height[i])}</text>`; });
+  return `<svg viewBox="0 0 ${n * k} ${n * k}" aria-hidden="true">${out}</svg>`;
+};
+const strip = (tokens, charges, shakes, looks) => { const w = new LittleGlint(5, "one", true); for (const [way, x, y, v] of tokens) w.ways[way][w.at(x, y)] = v; for (const c of charges) w.put(...c); for (const s of shakes) w.shake(...s); let out = ""; for (const t of looks) { while (w.beat < t) w.step(); out += picture(w); } return `<div class="film">${out}</div>`; };
+$("rules").innerHTML = [
+  ["1. Light goes on by every way it did not come", strip([[RIGHT, 1, 2, 1]], [], [], [0, 1, 2]) + strip([[RIGHT, 2, 2, -1], [LEFT, 2, 2, -1]], [], [], [0, 1, 2]), "One token comes in from the left: three go out, on, up and down. Two alike come in from left and right: two go out, up and down. (If they come in by all four ways, no way is left, and all four go straight on.)"],
+  ["2. Where plus and minus meet, each goes back with the other sign", strip([[RIGHT, 2, 2, 1], [LEFT, 2, 2, -1]], [], [], [0, 1]) + strip([[RIGHT, 2, 2, 1], [UP, 2, 2, -1]], [], [], [0, 1]), "The plus came from the left and goes back to the left, as a minus. The minus goes back to where it came from, as a plus. From far it looks as if they had gone through each other."],
+  ["3. A charge does that to all light, and is lifted or lowered by it", strip([[RIGHT, 2, 2, 1]], [[2, 2]], [], [0, 1]) + strip([], [[2, 2]], [[2, 2, 1, 0]], [0, 1, 2]), "A plus lifts a charge by one, a minus lowers it. Below, the same the other way round: your hand lifts the charge by two, and one minus goes out by each way. That is the shake."],
+].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
+for (const [id, how] of [["square", "one"], ["circle", "many"]]) { // six shakes, 60 beats: the light as it is then
+  const n = 121, w = new LittleGlint(n, how, true), c = $(id), g = c.getContext("2d"), image = g.createImageData(n, n), small = document.createElement("canvas"); small.width = small.height = n; w.put(60, 60);
+  for (let k = 0; k < 6; k++) { w.shake(60, 60, 1, 10 * k); w.shake(60, 60, -1, 10 * k + 5); } while (w.beat < 58) w.step();
+  for (let i = 0; i < n * n; i++) { const u = w.light(i) / w.size * (how === "one" ? 9 : 5), v = Math.abs(u) / (1 + Math.abs(u)), t = TINT[u > 0 ? 0 : 1]; for (let k = 0; k < 3; k++) image.data[4 * i + k] = DARK[k] + (t[k] - DARK[k]) * v; image.data[4 * i + 3] = 255; }
+  small.getContext("2d").putImageData(image, 0, 0); g.imageSmoothingEnabled = how === "many"; g.drawImage(small, 0, 0, c.width, c.height);
+}
+choose(MAPS[0]); requestAnimationFrame(frame); document.fonts?.ready.then(() => draw());
+window.little = { get world() { return world; }, choose:id => choose(MAPS.find(m => m.id === id)), run:n => { for (; n > 0; n--) beat(); blend(1); tell(); draw(); } };
+}
+</script>
+</body>
+</html>

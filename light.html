@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glint: charges and light</title>
+<meta name="claude:search" content="A reversible world in whole numbers to play with: arrows on the links of a net, squares that remember, and charges that keep a speed. Four rules. Light runs at one speed. A charge circles another, shines and comes down; one that is thrown faster than light is braked. Glass slows light, metal reflects it, a hot gas cools by shining. Also known as: Maxwell equations, electrodynamics, Yee lattice, particle in cell, radiation, antenna, plasma, refraction.">
+<style>
+:root{--paper:#ffe6a6;--ink:#1d2240;--soft:#5b5a63;--line:#e3c477;--card:#fff5d8;--hot:#c9331a;--cool:#1668c4;--night:#101629;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#20263f;--ink:#fff1cf;--soft:#c3bfb4;--line:#454d70;--card:#2b3252;--hot:#ff8b70;--cool:#8cc4ff;--on:#1d2240;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#20263f;--ink:#fff1cf;--soft:#c3bfb4;--line:#454d70;--card:#2b3252;--hot:#ff8b70;--cool:#8cc4ff;--on:#1d2240;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:700;min-width:92px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template:"stage panel" auto "below panel" 1fr/minmax(0,1.3fr) minmax(0,1fr);align-items:start}#stage{grid-area:stage}.panel{grid-area:panel}.below{grid-area:below}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,245,216,.92);color:#1d2240;border:0}
+#held{position:absolute;left:12px;top:12px;margin:0;padding:4px 12px;border-radius:99px;background:rgba(255,245,216,.92);color:#1d2240;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.maps button{text-align:left;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel,.below{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.sliders{display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+@media(max-width:560px){.film{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+small{color:var(--soft);font-size:14px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+#sheet{cursor:default}
+.see{position:absolute;left:10px;top:10px;display:flex;gap:4px;flex-wrap:wrap}
+.see button{border:0;background:rgba(255,245,216,.92);color:#1d2240;padding:4px 14px}
+.see button[aria-pressed=true]{background:#1d2240;color:#ffe6a6;outline:1.5px solid #ffe6a6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 4px}
+.two svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--hot);flex:none}
+#share{display:flex;height:12px;border-radius:9px;overflow:hidden;background:var(--card);margin:6px 0 2px}
+#share i{display:block;height:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>Glint</h1>
+<p><b>A world of charges and light.</b> A charge glints whenever it is turned. Arrows lie on the links of a net. Every square of the net adds up what goes round it, and lays a quarter of that the other way round. So it swings, its neighbours swing along, and waves run through the net: light. Charges feel the arrows they lie on, and keep their speed. All of it in whole numbers, and it runs exactly back.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The net with its light, its arrows and its charges"></canvas><div class="see" id="see" role="group" aria-label="What is drawn"></div></div>
+  <div class="panel">
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <div class="row"><button class="go" id="run">Play</button><button id="rewind">Run back</button><button id="again">Start again</button></div>
+    <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
+    <small id="hint"></small>
+    <div class="sliders">
+      <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="5" step="1"></label>
+      <label for="wave" id="wave-row"><span>Waves of the light: <span id="wave-says"></span></span><input type="range" id="wave" min="20" max="100" step="2"></label>
+    </div>
+    <label class="tick"><input type="checkbox" id="open"><span>Light may leave at the edge (then the world cannot run back)</span></label>
+  </div>
+  <div class="below">
+    <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-move">0</b>in the motion of the charges</div><div><b id="n-light">0</b>in the light</div></div>
+    <ul class="key"><li><i style="background:#ff7a5e"></i>plus: arrows go out</li><li><i style="background:#5aa9ff"></i>minus: arrows come in</li><li><i style="background:#0000;border:2px solid var(--ink)"></i>held</li><li><i style="background:#ffb765"></i>rings turning one way</li><li><i style="background:#6fb6ff"></i>rings turning the other way</li></ul>
+    <p class="hint">Light and arrows are drawn as the mean of the last eight beats, so that nothing flickers.</p>
+    <small id="told"></small>
+  </div>
+</div>
+
+<h2>The four rules</h2>
+<p>There is one number for each link (its arrows), one for each square (its memory), and one line in a list for each charge. All of them are whole numbers. In every beat:</p>
+<div class="rules" id="rules"></div>
+<p>That is all. No rule says “light”, “glass”, “mirror” or “friction”. Rules 2 and 3 are the light, and they are a cellular automaton: the same in every place, all at the same time, seeing only the next neighbours, with plus, minus and a quarter. Rules 1 and 4 are the charges, and they are arithmetic: a list, worked through line by line, with multiplying, dividing and rounding.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> The pull is put in here: a charge is pushed by the arrows it lies on. (In the sister world <i>Charge from arrows</i> the pull comes out by itself, but there is no light.) The charges are things of their own, with a place, a mass and a speed. One charge is a great many arrows, 65,536; with 4,096 the metal no longer sends light back. Two free charges that go round each other wander off a little, because the net can be felt. The physics is known, and so is this way to compute it, but for the whole numbers. And it is a flat world: the pull is half as strong at twice the distance, not a quarter.</p>
+<div class="facts"><section><b>1.01 to 1.06</b>times as fast as in the textbook does the circle close, for six circles of 8 to 16 cells and three masses. The textbook says that its size makes no difference, and so it is.</section><section><b>11.4 of 12</b>pairs have found each other in the hot gas after 5,000 beats, because it shines. With the same pull but no light it is 0.5, even after 20,000.</section><section><b>1.66 times</b>slower is light in the densest glass, 1.24 times in a thinner one and 1.14 times in the thinnest. The textbook's formula is met to 5 %, with nothing fitted.</section><section><b>1.0 % or 99 %</b>of the light gets through the metal: at three quarters of the metal's own tone, and at one and a half times it.</section><section><b>5 times</b>as far as an eye 30 % heavier does an eye swing that has the lamp's mass, and 4 times as far as one 30 % lighter. So matter has colours.</section><section><b>16 of 16</b>worlds came home, every number as at the start, after 3,000 beats there and 3,000 back. No cell ever miscounted its charge.</section></div>
+
+<h2>Things to try</h2>
+<ul>
+<li><b>Light comes home.</b> Take “There and back”, wait until the net is full of ripples, and press “Run back”. All the light returns to the charge and lifts it up to its old circle.</li>
+<li><b>Which eye sees the lamp?</b> In “Lamp and eyes” all three eyes get the same light. Only one swings along. Change the length of the waves: which one does now?</li>
+<li><b>Open the mirror.</b> In “Metal” make the waves shorter, step by step. At some length the mirror turns into a window. Why does metal shine, and why do X-rays go through it?</li>
+<li><b>A burning glass.</b> In “A drop of glass” look at “Brightness” for a while. Where does it get hot?</li>
+<li><b>Keep the light in.</b> In “Hot gas” take the tick away, so that no light may leave. Do the pairs still find each other?</li>
+<li><b>Faster than light.</b> In “Faster than light” watch the speed. Where does it stay? And what happens to the cone then?</li>
+<li><b>Shake it.</b> Drag any charge to and fro. What you see running away is light.</li>
+</ul>
+</main>
+<script>
+// The world of ../charge-from-arrows/simple_glint.py, for a page: arrows on links, squares that remember, charges that keep a speed. The same numbers, held to it by test_simple_glint.py.
+// A cell is x * side + y. arrows[cell]: on the link to x + 1, along it if above 0; arrows[side * side + cell]: to y + 1. sums[cell]: all that ever went round the square between the cell, x + 1 and y + 1, against it.
+// Whole numbers throughout, no table; every sum stays below 2^53, so a page counts them exactly.
+"use strict";
+const CELL = 4096, ONE = 65536, WIDE = 5, LESS = 12, THIRD = 3 * 2 ** 24; // places in a cell; arrows of a charge; cells a charge touches
+const nearest = (v, by) => Math.floor((v + by / 2) / by);
+const wrap = (v, side) => v < 0 ? v + side : v >= side ? v - side : v;
+const line = cell => cell * CELL + CELL / 2; // between it and the next
+const firstCell = place => Math.floor((place - 1.5 * CELL) / CELL);
+function thick(far) { // how thick a charge lies so many places from its middle: a bell of two parabolas, four cells wide
+  const a = Math.abs(far), rest = 2 * CELL - a; return a >= 2 * CELL ? 0 : a >= CELL ? (rest * rest) >> 12 : 8192 - ((a * a) >> 12);
+}
+function left(far) { // how much of it, of 2^14, lies left of a line
+  const a = Math.abs(far), rest = 2 * CELL - a, beyond = a >= 2 * CELL ? 0 : a >= CELL ? nearest(rest * rest * rest, THIRD) : 8192 - 2 * a + nearest(a * a * a, THIRD); return far < 0 ? beyond : 16384 - beyond;
+}
+class SimpleGlint {
+  constructor(side, rim = 0) { // rim: so many cells at the edge let light out (then it cannot run back)
+    const n = side * side; this.side = side; this.beat = 0; this.arrows = new Int32Array(2 * n); this.sums = new Int32Array(n);
+    this.charge = []; this.mass = []; this.place = [[], []]; this.push = [[], []]; // mass 0: held
+    this.edge = new Int32Array(WIDE + 1); this.link = new Int32Array(WIDE); this.edge2 = new Int32Array(WIDE + 1); this.link2 = new Int32Array(WIDE); this.rim = null;
+    if (rim) { this.rim = new Int32Array(n); for (let x = 0; x < side; x++) for (let y = 0; y < side; y++) { const d = Math.max(0, rim - Math.min(x, side - 1 - x, y, side - 1 - y)); this.rim[x * side + y] = Math.floor(1024 * d * d / (rim * rim)); } }
+  }
+  put(charge, x, y, mass = 0, u = 0, v = 0) { // speed in cells a beat
+    const round = this.side * CELL; this.charge.push(charge); this.mass.push(mass); [x, y].forEach((p, a) => this.place[a].push(((Math.round(p * CELL) % round) + round) % round)); [u, v].forEach((s, a) => this.push[a].push(Math.round(s * mass * 2 ** 24))); return this.charge.length - 1;
+  }
+  at(k) { return [this.place[0][k] / CELL, this.place[1][k] / CELL]; }
+  speed(k) { const m = this.mass[k]; return m ? this.push.map(p => p[k] / m / 2 ** 24) : [0, 0]; }
+
+  lies(place, first, edge, link) { edge[0] = left(line(first - 1) - place); for (let i = 0; i < WIDE; i++) { const far = line(first + i) - place; edge[i + 1] = left(far); link[i] = thick(far); } }
+  feel(sign) { // a charge is pushed by the arrows on the links it lies on
+    const { side, arrows, edge, link, edge2, link2 } = this, n = side * side;
+    for (let k = 0; k < this.charge.length; k++) {
+      if (!this.mass[k]) continue; const p = this.place[0][k], q = this.place[1][k], x = firstCell(p), y = firstCell(q); this.lies(p, x, edge, link); this.lies(q, y, edge2, link2); let u = 0, v = 0;
+      for (let i = 0; i < WIDE; i++) { const o = wrap(x + i, side) * side; let a = 0, b = 0; for (let j = 0; j < WIDE; j++) { const c = o + wrap(y + j, side); a += (edge2[j + 1] - edge2[j]) * arrows[c]; b += link2[j] * arrows[n + c]; } u += link[i] * a; v += (edge[i + 1] - edge[i]) * b; }
+      this.push[0][k] += sign * this.charge[k] * nearest(u, ONE); this.push[1][k] += sign * this.charge[k] * nearest(v, ONE);
+    }
+  }
+  light() { // every square adds up what goes round it, then lays a quarter of its sum, rounded down, as rings of arrows: in one walk, since nobody asks for the arrows of a square that is done
+    const L = this.side, n = L * L, e = this.arrows, s = this.sums;
+    for (let x = 0; x < L; x++) {
+      const o = x * L, up = n + (x + 1 === L ? 0 : o + L), own = n + o; let a = e[o], before = 0; const first = a;
+      for (let y = 0; y < L; y++) {
+        const next = y + 1 === L ? first : e[o + y + 1], b = e[own + y], sum = s[o + y] - a - e[up + y] + next + b, here = sum >> 2;
+        s[o + y] = sum; e[o + y] = a + here - before; if (x) e[own + y] = b + (s[o + y - L] >> 2) - here; a = next; before = here;
+      }
+      e[o] -= before;
+    }
+    for (let y = 0; y < L; y++) e[n + y] += (s[n - L + y] >> 2) - (s[y] >> 2);
+  }
+  darkness() { // the same, undone
+    const L = this.side, n = L * L, e = this.arrows, s = this.sums;
+    for (let x = 0; x < L; x++) for (let y = 0; y < L; y++) { const i = x * L + y, here = s[i] >> 2; e[i] -= here - (s[y ? i - 1 : i + L - 1] >> 2); e[n + i] -= (s[x ? i - L : n - L + y] >> 2) - here; }
+    for (let x = 0; x < L; x++) for (let y = 0; y < L; y++) { const i = x * L + y; s[i] += e[i] + e[n + (x + 1 === L ? y : i + L)] - e[y + 1 === L ? i + 1 - L : i + 1] - e[n + i]; }
+  }
+  go(k, a, from, to, sign) { // along axis a: arrows are laid, and the sums that are passed push it sideways
+    if (from === to) return; const { side, arrows, sums, edge, link } = this, beside = this.place[1 - a][k], y = firstCell(beside), last = firstCell(Math.max(from, to)) + WIDE, q = sign * this.charge[k], o = a * side * side; this.lies(beside, y, edge, link); let passed = 0;
+    for (let i = firstCell(Math.min(from, to)); i < last; i++) {
+      const was = left(line(i) - from), is = left(line(i) - to); if (was === is) continue; const here = (i % side + side) % side; let row = 0;
+      for (let j = 0; j < WIDE; j++) { const there = wrap(y + j, side), c = a ? there * side + here : here * side + there; arrows[o + c] -= q * ((was * edge[j + 1] >> LESS) - (was * edge[j] >> LESS) - (is * edge[j + 1] >> LESS) + (is * edge[j] >> LESS)); row += link[j] * sums[c]; }
+      passed += (was - is) * row;
+    }
+    if (this.mass[k]) this.push[1 - a][k] += (a ? 1 : -1) * q * nearest(passed, ONE);
+  }
+  move(a, sign) {
+    const round = this.side * CELL, n = this.charge.length, p = this.place[a];
+    for (let i = 0; i < n; i++) { const k = sign > 0 ? i : n - 1 - i, m = this.mass[k]; if (!m) continue; const next = p[k] + sign * nearest(this.push[a][k], m * CELL); if (sign > 0) this.go(k, a, p[k], next, 1); else this.go(k, a, next, p[k], -1); p[k] = ((next % round) + round) % round; }
+  }
+  fade(rim) { const s = this.sums; for (let i = 0; i < s.length; i++) if (rim[i]) s[i] -= (s[i] * rim[i]) >> 12; }
+  step() { this.feel(1); this.light(); this.move(0, 1); this.move(1, 1); if (this.rim) this.fade(this.rim); this.beat++; }
+  stepBack() { this.beat--; this.move(1, -1); this.move(0, -1); this.darkness(); this.feel(-1); }
+  live(beats) { for (; beats > 0; beats--) this.step(); for (; beats < 0; beats++) this.stepBack(); }
+  carry(k, a, by) { const round = this.side * CELL, p = this.place[a]; this.go(k, a, p[k], p[k] + by, 1); p[k] = (((p[k] + by) % round) + round) % round; } // a hand moves it by so many places
+
+  counted(i) { const L = this.side, n = L * L, x = Math.floor(i / L), y = i % L, e = this.arrows; return e[i] - e[(x ? x - 1 : L - 1) * L + y] + e[n + i] - e[n + x * L + (y ? y - 1 : L - 1)]; } // arrows out less arrows in
+  lay() { // the arrows of the field at rest of all charges (together nought): any arrows that count right, then the light fades everywhere, gently and then faster, until all is at rest
+    const L = this.side, n = L * L, due = new Float64Array(n), { edge, edge2, link, arrows } = this;
+    for (let k = 0; k < this.charge.length; k++) { const p = this.place[0][k], q = this.place[1][k], x = firstCell(p), y = firstCell(q); this.lies(p, x, edge, link); this.lies(q, y, edge2, link); const g = (i, j) => edge[i] * edge2[j] >> LESS; for (let i = 0; i < WIDE; i++) for (let j = 0; j < WIDE; j++) due[wrap(x + i, L) * L + wrap(y + j, L)] += this.charge[k] * (g(i + 1, j + 1) - g(i, j + 1) - g(i + 1, j) + g(i, j)); }
+    const mean = [0, 0], path = new Float64Array(2 * n); let down = 0;
+    for (let x = 0; x < L; x++) { let along = 0; for (let y = 0; y < L; y++) { along += due[x * L + y]; if (y < L - 1) path[n + x * L + y] = along; } down += along; path[x * L + L - 1] = down; }
+    for (let i = 0; i < n; i++) { mean[0] += path[i]; mean[1] += path[n + i]; } for (let i = 0; i < n; i++) { arrows[i] = path[i] - nearest(mean[0], n); arrows[n + i] = path[n + i] - nearest(mean[1], n); }
+    for (const [beats, rate] of [[2 * L, Math.max(Math.floor(25735 / L), 1)], [L, 128]]) { const everywhere = new Int32Array(n).fill(rate); for (let t = 0; t < beats; t++) { this.light(); this.fade(everywhere); } } this.sums.fill(0);
+  }
+  energy() { // in units of one charge squared
+    let arrows = 0, turning = 0, motion = 0; for (const e of this.arrows) arrows += e * e; for (const s of this.sums) turning += s * s;
+    for (let k = 0; k < this.mass.length; k++) { const [u, v] = this.speed(k); motion += this.mass[k] / 32 * (u * u + v * v); } return { arrows: arrows / 2 / ONE ** 2, turning: turning / 8 / ONE ** 2, motion };
+  }
+}
+if (typeof module !== "undefined") module.exports = { SimpleGlint };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = 2 * Math.PI, QUARTER = 4 * ONE, SIDE = 256, M = SIDE / 2, SLOW = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const round = (w, mass, far, at = [M, M]) => { const more = 5.09 * Math.log(far / 1.2), v = Math.sqrt(2.546 / (mass + more)) * (1 + more / mass), a = w.put(1, ...at), b = w.put(-1, at[0] + far, at[1], mass, 0, v); w.lay(); };
+const tuned = wave => Math.round(1.125 * (2 * wave / TAU) ** 2 - 35); // the mass whose own swing has this wave (a swing takes 2 * wave beats)
+const MAPS = [
+  { id:"round", name:"Round and down", open:true, gain:260, speed:3, see:"light", make:w => round(w, 100, 20), say:"A light charge goes round a held one. It is always being turned, and a charge that is turned shines. The light carries strength away, so the circle closes until the minus lies on the plus. Physicists once feared this for every atom." },
+  { id:"back", name:"There and back", open:false, gain:260, speed:3, see:"light", make:w => round(w, 100, 20), say:"The same, but the net is closed, like the skin of a ball: what leaves on one side comes in on the other. Let it run for a while, then press “Run back”." },
+  { id:"lamp", name:"Lamp and eyes", open:true, gain:900, speed:3, see:"light", wave:70, lamp:[56, 128, 2.5], eyes:[[150, 72, 50], [170, 128, 70], [150, 184, 96]], say:"The lamp on the left swings evenly. On the right are three eyes: charges bound to their places, a light one on top, a heavy one at the bottom. The ring round an eye shows how far it swings." },
+  { id:"glass", name:"A drop of glass", open:true, gain:900, speed:3, see:"light", wave:50, wall:54, make:w => { for (let x = -36; x <= 36; x += 4) for (let y = -36; y <= 36; y += 4) if (Math.hypot(x, y) < 36) w.put(-1, 122 + x, M + y, 60); }, say:"Light comes from the left and meets a drop made of 250 charges, each bound to its place. They swing along and are always a little late, so light is slower in there. It comes together at the back of the drop." },
+  { id:"metal", name:"Metal", open:true, gain:900, speed:3, see:"light", wave:70, wall:54, make:w => { for (let x = 0; x < 20; x += 2) for (let y = 0; y < SIDE; y += 2) w.put(-1, 150 + x, y, 400); }, say:"The same light meets a strip in which the charges are free. They give way at once and send all of it back: a mirror. Make the waves shorter, and it becomes a window." },
+  { id:"gas", name:"Hot gas", open:true, gain:260, speed:2, see:"light", make:(w, dice) => { for (let k = 0; k < 24; k++) w.put(1 - 2 * (k % 2), M + 100 * (dice() - .5), M + 100 * (dice() - .5), 260, .2 * (dice() + dice() - 1), .2 * (dice() + dice() - 1)); w.lay(); }, say:"Twelve plus and twelve minus, all free and fast. At first they fly past each other. But whoever is turned shines, gets slower, and in the end every plus has found a minus. No rule says friction." },
+  { id:"born", name:"Out of nothing", open:false, gain:200, speed:1, see:"arrows", make:w => { w.put(1, M, M, 3000, -.16, .05); w.put(-1, M, M, 3000, .16, -.05); }, say:"A plus and a minus begin on the same spot, so there is no arrow anywhere. They fly apart, and the arrows between them grow. How far away has the net heard of it? The news goes half a cell a beat." },
+  { id:"fast", name:"Faster than light", open:true, gain:60, speed:1, see:"light", make:w => { w.put(1, 52.3, M + .2); w.put(-1, 52.3, M + .2, 600, .8, 0); }, say:"Light runs half a cell a beat. This minus is thrown at 0.8, and no rule forbids it. It drags a cone of light behind it, as a boat drags its wave, and the light costs it speed, until it is slower than light. Then the cone lets go." },
+  { id:"own", name:"Your own", open:true, gain:300, speed:3, see:"light", make:() => {}, brush:"star", say:"An empty net. Pick “Star” and drag: a held plus stays where you begin, and a minus sets out on a circle where you let go. Or tap with “Atom”, and shake something." },
+];
+const BRUSHES = [["shake", "Shake"], ["star", "Star"], ["atom", "Atom"]], SEE = [["light", "Light"], ["arrows", "Arrows"], ["bright", "Brightness"]];
+const HINTS = { shake:"Drag a charge. It follows your finger at most a third of a cell a beat, slower than light.", star:"Drag from where the plus shall be held to where the minus shall set out.", atom:"Tap: a minus, bound to this place." };
+const SPEEDS = [["4 beats a second", 4 / 60], ["15 beats a second", .25], ["30 beats a second", .5], ["60 beats a second", 1], ["180 beats a second, may flicker", 3], ["as fast as it goes, may flicker", 1e9]];
+let map, world, start = 1, running = false, backwards = false, brush = "shake", see = "light", due = 0, since = 0, wave = 70, hand = null, star = null, bright, many = 0, homes, lampAt = null, swing = [], spent = 8;
+
+// what is driven from outside, beat by beat, so that it can also be taken back: the lamp's even swing, and the wall of light
+const lampPlace = t => Math.round(map.lamp[2] * CELL * Math.min(1, t / (2 * wave)) * Math.sin(TAU * t / (2 * wave)));
+function outside(t, sign) {
+  if (map.lamp) { const by = lampPlace(t + 1) - lampPlace(t); if (by) world.carry(lampAt, 1, sign * by); }
+  if (map.wall) { const v = sign * Math.round(.004 * ONE * Math.min(1, t / (4 * wave)) * Math.sin(TAU * t / (2 * wave))), e = world.arrows, o = (SIDE + map.wall) * SIDE; for (let y = 0; y < SIDE; y++) e[o + y] += v; }
+}
+function build() {
+  let seed = start * 7919 + 5; const dice = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  world = new SimpleGlint(SIDE, $("open").checked ? 48 : 0); lampAt = null; hand = star = null; since = 0; backwards = false; due = 0;
+  if (map.lamp) { lampAt = world.put(-1, map.lamp[0], map.lamp[1]); for (const [x, y, own] of map.eyes) world.put(-1, x, y, tuned(own)); }
+  map.make?.(world, dice); homes = world.charge.map((_, k) => world.at(k)); swing = world.charge.map(() => 0); fresh(); marks(); tell(); draw();
+}
+function fresh() { bright = new Float64Array(SIDE * SIDE); many = 0; settle(); }
+function settle() { const now = seen(); last = Array.from({ length: CALM }, () => Float64Array.from(now)); mean = Float64Array.from(now, v => v * CALM); }
+// what is drawn is the mean of the last eight beats played: beat by beat it would flicker (a point may go on and off three times a second at most)
+const CALM = 8; let last, mean;
+const seen = () => see === "arrows" ? world.arrows : world.sums;
+function calm() { const now = seen(), old = last.shift(); for (let i = 0; i < now.length; i++) { mean[i] += now[i] - old[i]; old[i] = now[i]; } last.push(old); }
+function changed() { since = world.beat; backwards = false; } // a finger was in it: running back ends here
+function choose(m) { map = m; start = 1; wave = m.wave || 70; $("wave").value = wave; $("wave-row").hidden = !m.wave; $("open").checked = m.open; $("speed").value = SLOW ? 1 : m.speed; see = m.see; brush = m.brush || "shake"; running = backwards = false; $("say").textContent = m.say; words(); build(); }
+function beat() {
+  if (backwards) { if (world.beat <= since) { backwards = running = false; marks(); tell(); return; } outside(world.beat - 1, -1); world.stepBack(); follow(); calm(); return; }
+  world.step(); outside(world.beat - 1, 1); if (hand) drag(); follow(); calm();
+  if (see === "bright") { many++; const t = world.sums, f = 1 / QUARTER; for (let i = 0; i < t.length; i++) { const v = t[i] * f; bright[i] += v * v; } }
+}
+function follow() { if (!map.eyes) return; for (let k = 0; k < homes.length; k++) { if (k === lampAt) continue; const [x, y] = world.at(k), d = Math.hypot(x - homes[k][0], y - homes[k][1]); swing[k] = Math.max(swing[k] * .995, d); } }
+function drag() { // the hand goes towards the finger, slower than light
+  const [x, y] = world.at(hand.k), near = v => ((v + M) % SIDE + SIDE) % SIDE - M, d = [near(hand.x - x), near(hand.y - y)], far = Math.hypot(...d), f = far > .33 ? .33 / far : 1; d.forEach((v, a) => { const by = Math.round(v * f * CELL); if (by) world.carry(hand.k, a, by); }); if (world.mass[hand.k]) { world.push[0][hand.k] = 0; world.push[1][hand.k] = 0; } changed();
+}
+
+function words() { $("speed-says").textContent = SPEEDS[$("speed").value][0]; $("wave-says").textContent = `${wave} cells long`; }
+function marks() {
+  for (const [box, now] of [["maps", map.id], ["brushes", brush], ["see", see]]) for (const b of $(box).children) b.setAttribute("aria-pressed", b.dataset.id === now);
+  $("run").textContent = running && !backwards ? "Pause" : world && world.beat > 0 ? "Go on" : "Play"; $("rewind").textContent = backwards ? "Running back" : "Run back"; $("rewind").disabled = !world || world.beat <= since || $("open").checked; $("hint").textContent = HINTS[brush];
+}
+const mild = v => v < .001 ? "0" : v < .1 ? v.toFixed(3) : v.toFixed(2);
+function tell() {
+  const e = world.energy(); $("n-beat").textContent = world.beat.toLocaleString("en"); $("n-move").textContent = mild(e.motion); $("n-light").textContent = mild(2 * e.turning); $("rewind").disabled = world.beat <= since || $("open").checked;
+  if (map.id === "back" && world.beat === since) $("told").textContent = world.beat ? "" : "Every number is as at the start.";
+  else if (map.id === "gas") { let n = 0; for (let k = 0; k < 24; k += 2) { const [x, y] = world.at(k); let best = 99; for (let j = 1; j < 24; j += 2) { const [u, v] = world.at(j), d = [x - u, y - v].map(q => ((q + M) % SIDE + SIDE) % SIDE - M); best = Math.min(best, Math.hypot(...d)); } n += best < 3; } $("told").textContent = `${n} of 12 pluses have a minus beside them.`; }
+  else if (map.id === "fast") { const v = Math.hypot(...world.speed(1)); $("told").textContent = `It runs ${v.toFixed(2)} cells a beat, ${v > .5 ? "faster" : "slower"} than light (0.50).`; }
+  else if (map.eyes) $("told").textContent = "The eyes’ own waves: " + map.eyes.map(q => q[2]).join(", ") + " cells. They swing " + map.eyes.map((q, i) => swing[i + 1].toFixed(2)).join(", ") + " cells far.";
+  else $("told").textContent = see === "bright" ? `Mean of ${many.toLocaleString("en")} beats.` : "Strength is measured in units of one charge squared.";
+}
+
+// ------------------------------------------------------------------------------------------- the picture
+const small = document.createElement("canvas"); small.width = small.height = SIDE; const sg = small.getContext("2d"), image = sg.createImageData(SIDE, SIDE);
+function size() { const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r); if (c.width !== w) { c.width = w; c.height = w; } return c; }
+const NIGHT = [16, 22, 41], WARM = [255, 183, 101], COOL = [111, 182, 255], SUN = [255, 236, 170];
+function draw() {
+  const c = size(), g = c.getContext("2d"), s = c.width / SIDE, d = image.data, one = ONE; if (!c.width) return;
+  const slow = $("speed").value === "0", t = see !== "light" || slow ? world.sums : mean.map(v => v / CALM), e = see !== "arrows" || slow ? world.arrows : mean.map(v => v / CALM), up = SIDE * SIDE; let top = 1e-12; if (see === "bright") for (let i = 0; i < bright.length; i++) { const x = i / SIDE | 0; if (bright[i] > top && (!map.wall || x > map.wall + 6)) top = bright[i]; }
+  for (let x = 0; x < SIDE; x++) for (let y = 0; y < SIDE; y++) {
+    const i = x * SIDE + y, o = 4 * (y * SIDE + x); let v, ink;
+    if (see === "light") { v = -t[i] / QUARTER * map.gain; ink = v < 0 ? COOL : WARM; v = Math.abs(v); v = v / (1 + v); } else if (see === "arrows") { v = Math.hypot(e[i], e[up + i]) / one * 14; ink = SUN; v = .85 * v / (1 + v); } else { v = many ? Math.sqrt(bright[i] / top) : 0; ink = SUN; v = Math.min(1, v); }
+    d[o] = NIGHT[0] + (ink[0] - NIGHT[0]) * v; d[o + 1] = NIGHT[1] + (ink[1] - NIGHT[1]) * v; d[o + 2] = NIGHT[2] + (ink[2] - NIGHT[2]) * v; d[o + 3] = 255;
+  }
+  sg.putImageData(image, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.globalAlpha = 1; g.drawImage(small, 0, 0, c.width, c.height);
+  if (see === "arrows") { g.strokeStyle = g.fillStyle = "#fff5d8"; for (let x = 4; x < SIDE; x += 8) for (let y = 4; y < SIDE; y += 8) { const i = x * SIDE + y, u = e[i] / one, v = e[up + i] / one, m = Math.hypot(u, v); if (m < 1e-5) continue; const a = clamp(1 + .16 * Math.log10(m), .12, .95), L = 3 * a * s, ux = u / m, uy = v / m, X = (x + .5) * s, Y = (y + .5) * s; g.globalAlpha = a; g.lineWidth = Math.max(1, s * .45); g.beginPath(); g.moveTo(X - ux * L, Y - uy * L); g.lineTo(X + ux * L, Y + uy * L); g.moveTo(X + ux * L - (ux - uy * .7) * L * .7, Y + uy * L - (uy + ux * .7) * L * .7); g.lineTo(X + ux * L, Y + uy * L); g.lineTo(X + ux * L - (ux + uy * .7) * L * .7, Y + uy * L - (uy - ux * .7) * L * .7); g.stroke(); } g.globalAlpha = 1; }
+  const crowd = world.charge.length > 60, r = Math.max(crowd ? s * 1.1 : s * 2.6, c.width / (crowd ? 330 : 110));
+  for (let k = 0; k < world.charge.length; k++) {
+    const [x, y] = world.at(k), X = (x + .5) * s, Y = (y + .5) * s; if (crowd) { g.globalAlpha = .55; g.fillStyle = world.charge[k] > 0 ? "#ff7a5e" : "#9fd0ff"; g.beginPath(); g.arc(X, Y, r, 0, TAU); g.fill(); g.globalAlpha = 1; continue; }
+    if (map.eyes && k !== lampAt && k <= map.eyes.length) { const lit = clamp(swing[k] / .4, 0, 1), R = s * (6 + 8 * lit); g.lineWidth = s * (.8 + 1.6 * lit); g.strokeStyle = `rgba(255,236,170,${.3 + .7 * lit})`; g.beginPath(); g.arc((homes[k][0] + .5) * s, (homes[k][1] + .5) * s, R, 0, TAU); g.stroke(); }
+    ball(g, X, Y, r, world.charge[k], !world.mass[k]);
+  }
+  if (star) { g.strokeStyle = "rgba(255,245,216,.5)"; g.lineWidth = s; g.beginPath(); g.arc((star.x0 + .5) * s, (star.y0 + .5) * s, Math.hypot(star.x - star.x0, star.y - star.y0) * s, 0, TAU); g.stroke(); ball(g, (star.x0 + .5) * s, (star.y0 + .5) * s, r, 1, true); ball(g, (star.x + .5) * s, (star.y + .5) * s, r, -1, false); }
+}
+function ball(g, x, y, r, q, held) {
+  g.beginPath(); g.arc(x, y, r, 0, TAU); g.fillStyle = q > 0 ? "#ff7a5e" : "#5aa9ff"; g.fill(); g.lineWidth = r * (held ? .28 : .14); g.strokeStyle = held ? "#fff5d8" : "#101629"; g.stroke();
+  g.fillStyle = "#101629"; const w = r * .24, l = r * .55; g.fillRect(x - l, y - w / 2, 2 * l, w); if (q > 0) g.fillRect(x - w / 2, y - l, w, 2 * l);
+}
+let toldAt = 0;
+function frame(now) {
+  if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1]; let n = Math.min(Math.floor(due), 400); due = Math.min(due - n, 1); const did = n > 0, end = performance.now() + 13;
+    while (n-- > 0 && running) { beat(); if (performance.now() > end) { due = 0; break; } }
+    if (did) draw();
+  }
+  if (now - toldAt > 400 && running) { toldAt = now; tell(); }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+const spot = e => { const r = $("sheet").getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map(v => clamp(v * SIDE - .5, 0, SIDE - 1)); };
+function near(x, y) { let best = -1, far = Math.max(7, 24 * SIDE / $("sheet").clientWidth); for (let k = 0; k < world.charge.length; k++) { const [a, b] = world.at(k), d = Math.hypot(a - x, b - y); if (d < far) { far = d; best = k; } } return best; }
+$("sheet").addEventListener("pointerdown", e => {
+  const [x, y] = spot(e); $("sheet").setPointerCapture(e.pointerId);
+  if (brush === "shake") { const k = near(x, y); if (k < 0 || k === lampAt) return; hand = { k, x, y }; if (!running || backwards) { backwards = false; running = true; marks(); } }
+  else if (brush === "star") star = { x0:x, y0:y, x, y };
+  else if (world.charge.length < 1400) { world.put(-1, x, y, 520); homes.push([x, y]); swing.push(0); changed(); }
+  draw();
+});
+$("sheet").addEventListener("pointermove", e => { const [x, y] = spot(e); if (hand) { hand.x = x; hand.y = y; } else if (star) { star.x = x; star.y = y; draw(); } });
+for (const t of ["pointerup", "pointercancel"]) $("sheet").addEventListener(t, () => {
+  if (star) { const { x0, y0, x, y } = star, far = Math.hypot(x - x0, y - y0); star = null; if (far > 5 && far < 110) { const mass = 260, more = 5.09 * Math.log(far / 1.2), v = Math.sqrt(2.546 / (mass + more)) * (1 + more / mass), alone = new SimpleGlint(SIDE); alone.put(1, x0, y0); alone.put(-1, x, y); alone.lay(); alone.arrows.forEach((n, i) => { world.arrows[i] += n; }); world.put(1, x0, y0); world.put(-1, x, y, mass, -(y - y0) / far * v, (x - x0) / far * v); homes.push([x0, y0], [x, y]); swing.push(0, 0); changed(); } }
+  hand = null; draw();
+});
+$("run").onclick = () => { running = backwards || !running; backwards = false; marks(); };
+$("rewind").onclick = () => { if (world.beat > since && !$("open").checked) { backwards = running = true; fresh(); marks(); } };
+$("again").onclick = () => { start++; running = true; build(); };
+for (const [box, all] of [["maps", MAPS.map(m => [m.id, m.name])], ["brushes", BRUSHES], ["see", SEE]]) $(box).innerHTML = all.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
+const pick = (box, f) => { $(box).onclick = e => { const b = e.target.closest("button"); if (b) f(b.dataset.id); }; };
+pick("maps", id => choose(MAPS.find(m => m.id === id))); pick("brushes", id => { brush = id; marks(); }); pick("see", id => { see = id; if (id === "bright") fresh(); else settle(); marks(); tell(); draw(); });
+$("speed").oninput = () => { words(); due = 0; }; $("wave").oninput = () => { wave = +$("wave").value; words(); }; $("wave").onchange = () => { running = true; build(); }; $("open").onchange = () => { running = true; build(); };
+new ResizeObserver(() => world && draw()).observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the rules as pictures
+const line = (x, y, dx, dy, on = 1, w = .09) => `<path d="M${x} ${y}l${dx} ${dy}" stroke="#ffe08a" stroke-width="${w}" opacity="${on}"/><path d="M${x + dx * .62} ${y + dy * .62}l${-dx * .22 - dy * .14} ${-dy * .22 + dx * .14}l${dy * .28} ${-dx * .28}z" fill="#ffe08a" opacity="${on}"/>`;
+const net = inside => { let out = ""; for (let x = 0; x < 4; x++) for (let y = 0; y < 3; y++) out += `<circle cx="${x + .5}" cy="${y + .5}" r=".06" fill="#c8d4ff" opacity=".5"/>`; return `<svg viewBox="0 0 4 3" aria-hidden="true">${out}${inside}</svg>`; };
+const spin = (x, y, n) => `<path d="M${x - .22} ${y}a.22 .22 0 1 1 .22 .22" fill="none" stroke="#ffb765" stroke-width=".06"/><path d="M${x + .02} ${y + .12}v.2l-.17-.1z" fill="#ffb765"/><text x="${x}" y="${y + .07}" font-size=".22" text-anchor="middle" fill="#ffb765" font-family="Fredoka,sans-serif">${n}</text>`;
+const minus = (x, y, r = .24) => `<circle cx="${x}" cy="${y}" r="${1.9 * r}" fill="#5aa9ff" opacity=".28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#5aa9ff"/><path d="M${x - .12} ${y}h.24" stroke="#101629" stroke-width=".07"/>`, go = (x, y, dx, dy) => `<path d="M${x} ${y}l${dx} ${dy}" stroke="#fff5d8" stroke-width=".06"/><path d="M${x + dx * 1.25} ${y + dy * 1.25}l${-dx * .3 - dy * .2} ${-dy * .3 + dx * .2}l${dy * .4} ${-dx * .4}z" fill="#fff5d8"/>`;
+const ring = on => line(1.5, .5, 1, 0, on) + line(2.5, .5, 0, 1, on) + line(2.5, 1.5, -1, 0, on) + line(1.5, 1.5, 0, -1, on);
+$("rules").innerHTML = [
+  ["1. Arrows push", net([.5, 1.5, 2.5].map(x => line(x, 1.5, 1, 0)).join("") + minus(2, 1.5)), net([.5, 1.5, 2.5].map(x => line(x, 1.5, 1, 0)).join("") + minus(2, 1.5) + go(1.6, 1.02, -.7, 0)), "A charge is pushed by the arrows on the links it lies on, a plus along them and a minus against them. It lies spread over some four cells, like a soft hill, and each link counts by its share. The push is never forgotten."],
+  ["2. Squares add up", net(ring(1) + spin(2, 1, 0)), net(ring(1) + spin(2, 1, 4)), "Every square looks at the arrows that go round it, and adds them to its memory: one on each of the four sides makes four more. Nothing is rounded, and nothing is forgotten."],
+  ["3. Squares lay a quarter", net(ring(1) + spin(2, 1, 4)), net(spin(2, 1, 4)), "Then every square lays a quarter of its memory as rings of arrows, the other way round. Here that takes the ring away. But the memory stays, so in the next beat it lays again: it swings past, and that is why waves run on."],
+  ["4. Charges move", net(minus(1.5, 1.5) + go(1.78, 1.5, .5, 0)), net(line(1.5, 1.5, 1, 0) + minus(2.5, 1.5)), "Every charge moves on, by its push divided by its mass, and lays arrows on its way, so that each cell goes on counting its charge exactly. The memories it passes push it sideways."],
+].map(([h, a, b, p]) => `<section><h3>${h}</h3><div class="two">${a}${b}</div><p>${p}</p></section>`).join("");
+choose(MAPS[0]); requestAnimationFrame(frame);
+window.light = { get world() { return world; }, get shown() { return { see, many, since, running, backwards, swing, hand, star }; }, choose:id => choose(MAPS.find(m => m.id === id)), stop:() => { running = false; marks(); }, run:n => { for (; n > 0; n--) beat(); tell(); draw(); }, look:id => { see = id; fresh(); marks(); draw(); } };
+}
+</script>
+</body>
+</html>
