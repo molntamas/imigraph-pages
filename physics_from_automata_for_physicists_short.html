@@ -121,7 +121,7 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
   body { max-width:none; padding:0; font-size:9.6pt; line-height:1.36; }
   h1 { font-size:17pt; margin:.1em 0 .3em; }
   .box { padding:.3em 1em; margin:.5em 0; }
-  li, p { margin-top:.25em; margin-bottom:.25em; }
+  li, p { margin-top:.25em; margin-bottom:.25em; max-width:none !important; }
   nav { display:none; }
   h2 { font-size:12pt; margin:.7em 0 .2em; }
   h2, h3 { break-after:avoid; }
@@ -132,9 +132,9 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
 </head>
 <body>
 <header>
-  <p class="note">28 December 2026. The full text: <a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_for_physicists.html">Physics from automata: findings for physicists</a>.</p>
+  <p class="note">31 December 2026. The full text: <a href="https://molntamas.github.io/imigraph-pages/physics_from_automata_for_physicists.html">Physics from automata: findings for physicists</a>.</p>
   <h1>Physics from automata, on one page</h1>
-  <p class="lead">A local rule on whole numbers carries a charged Klein–Gordon wave and, in a closed world, runs back exactly, bit for bit. A second rule lets counters attract each other as 1/<i>r</i> in the plane. No physicist has checked this yet. <b>Would you look at one part of it?</b></p>
+  <p class="lead">A local rule on whole numbers (fixed point, some twenty bits) carries a charged wave that is Klein–Gordon’s when it is long, and in a closed world runs back exactly, bit for bit. A second rule lets counters attract each other as 1/<i>r</i> in the plane. No physicist has checked this yet. <b>Would you look at one part of it?</b></p>
 </header>
 
 <div class="box">
@@ -149,23 +149,23 @@ summary { cursor:pointer; font-weight:600; color:var(--link); padding:.3em 0; }
 <div class="box good">
   <h2>What stands</h2>
   <ul>
-    <li><b>The wave.</b> 26 comparisons with the Schrödinger equation, all within the 2 to 3&nbsp;% set beforehand at the largest of three sizes. A consistent scheme has to pass this. The runs are in floating point; integers, run at the smallest size, moved the errors by less than 0.002 points. High barriers follow the Klein–Gordon equation to 5&nbsp;%.</li>
-    <li><b>The attraction.</b> Space is an even “sea” of units under the same rule. A mote swallows one unit a link and is pushed by what arrives. In effect this is a massless scalar field. In the plane, flux and falls to a held clump are within about 2&nbsp;% of the foretold, with nothing fitted; two free clumps fall 4 to 6&nbsp;% short. Lasting orbits have needed an open rim, so nothing runs back.</li>
-    <li><b>Both together.</b> A wave packet falls in the motes’ field as in the same potential drawn by us, to 2.2&nbsp;% or better in 54 falls beside one heap (up to 6&nbsp;% beside others). How the field acts on the wave is our choice; the motes are held. It acts back only in a newer form.</li>
-    <li><b>No arithmetic.</b> On tiny graphs the wave, its mass, a slope that we draw and the attraction also run as rewriting rules without a clock; numbers are strings of beads. In every order tried the integers were the same; for five newer rules that is proved in Lean while the motes are held. The slope there is slower clocks, not the phase above.</li>
-    <li><b>A failure explained.</b> Two clumps in orbit merge after 6 to 14 periods, because a mote reads the force once per cell; under Newton’s law read that way too, later.</li>
+    <li><b>The wave.</b> 26 comparisons with the Schrödinger equation (not independent), all within the 2 to 3&nbsp;% fixed before the runs that count, at the largest of three sizes; a consistent scheme has to pass. These runs are in floating point. At the smallest size integers that start near a million moved the errors by less than 0.002 points; small ones are noisy. Barriers up to 0.8 of the rest frequency follow the Klein–Gordon equation to 5&nbsp;%.</li>
+    <li><b>The attraction.</b> Space is an even “sea” of units under the same rule. A mote swallows one unit a link and is pushed by what arrives. For long waves and slow motes this is a massless scalar field. In the plane, flux and falls to a held clump are within about 2&nbsp;% of the foretold, with nothing fitted; two free clumps fall 4 to 6&nbsp;% short. Lasting orbits have needed an open rim, so nothing runs back.</li>
+    <li><b>Both together.</b> A wave packet falls in the motes’ field as in the same potential drawn by us, to 2.2&nbsp;% or better in 54 falls beside one heap (up to 6&nbsp;% beside others). How the field acts on the wave is our choice. The motes are held; the wave acts back only in a newer form.</li>
+    <li><b>By rewriting.</b> On tiny graphs the wave without a potential, its mass and the attraction also run as rewriting rules without a clock, which count beads. <b>The potential above has no rewriting form</b>; a slope there is slower clocks. In every order tried the integers were the same. For five newer rules Lean has proved it, for held motes and clocks of three teeth or more.</li>
+    <li><b>A failure, explained in part.</b> Two clumps in orbit merge after 6 to 14 periods, because a mote reads the force once per cell; under Newton’s law read that way too, but some 15&nbsp;% later, and why is open.</li>
   </ul>
 </div>
 
 <h2>Check it yourself</h2>
-<p>The full text has three short Python programs that run in seconds: one for each rule, which print their numbers beside the foretold ones and go back to the starting integers, and one that plays the wave rule by rewriting in orders drawn by chance.</p>
+<p>The full text has three short Python programs that run in seconds: one for each rule, there and back, and one that plays the wave rule by rewriting in orders drawn by chance.</p>
 
 <h2>One question, by your field</h2>
 <ul class="ask">
-  <li><b>Quantum walks, quantum cellular automata:</b> which earlier work has an exactly reversible whole-number Klein–Gordon rule, or graph rewriting that plays a wave with mass and gives the same numbers in every order? We know Elze’s automata and the work of Arrighi, Costes, Dowek and Maignan. (Sections 1, 4 and 9.)</li>
-  <li><b>Computational physics:</b> is the wave rule more than a finite-difference scheme with careful rounding? Which test would you ask for first? (Sections 1 and 2.)</li>
+  <li><b>Quantum walks, quantum cellular automata:</b> do you know a paper with this rule, <span style="white-space:nowrap"><i>q</i> = rnd(2/<i>N</i> · Σ<i>n<sub>d</sub></i>)</span>, <span style="white-space:nowrap"><i>n<sub>d</sub></i> → <i>q</i> − <i>n<sub>d</sub></i></span>, with a mirror for the mass, or one like it? We know Elze’s automata, and Levesque and Verlet. (Section 1.)</li>
+  <li><b>Graph rewriting:</b> do you know rewriting that plays a wave with mass and ends with the same integers in every order? We know Arrighi, Costes, Dowek and Maignan. (Section 4.)</li>
+  <li><b>Computational physics:</b> which test of the wave rule would you ask for first? (Sections 1 and 2.)</li>
   <li><b>Particle simulation:</b> is our reason for the merging right, and is there a local cure for the self-force on an irregular lattice? (Sections 5 and 7.)</li>
 </ul>
-<p><b>If you have five minutes only:</b> tell us the first thing that is wrong.</p>
 </body>
 </html>
