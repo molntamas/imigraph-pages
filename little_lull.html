@@ -60,7 +60,7 @@ small{color:var(--soft);font-size:14px}
   <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
     <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
   <div class="panel">
-    <div class="row"><button class="go" id="run">Pause</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div class="row"><button class="go" id="run">Start</button><button id="one">One beat</button><button id="again">Start again</button></div>
     <div class="maps" id="maps" role="group" aria-label="Maps"></div>
     <p id="say" aria-live="polite"></p>
     <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-awake">100 %</b>of the beads awake</div><div><b id="n-heap">1.0</b>times as heaped as scattered ones</div></div>
@@ -82,7 +82,7 @@ small{color:var(--soft);font-size:14px}
 
 <h2>What comes out of it</h2>
 <p><b>What it cannot do, first.</b> Nothing circles here, and two heaps that lie far apart do not fall together, at most they creep a little nearer: a tired bead meets a fresh one too soon, so the quiet does not reach far. The walls like to run upright and level, because the beads fly slantwise. And it is a toy: it shows an idea, and no law of nature.</p>
-<div class="facts"><section><b>15 times</b>as heaped as scattered ones lie the sleepers of “The net” after 40,000 beats. If beads never get tired, it is 1.0 times: nothing gathers. Eight starts each.</section><section><b>11, 12, 13</b>With 20 beads in a hundred cells, 8 of 8 worlds stay awake at 11 sleepers in a hundred, 2 of 8 at 12 and 0 of 8 at 13. Asleep means for good.</section><section><b>1.2 against 3.4</b>times as wide as at first is a cloud of sleepers after 30,000 beats, with beads that get tired and with beads that do not. Tiredness holds it together.</section><section><b>1.9 times</b>as often does a sleeper take a step where few sleep as inside the heaps. Less happens among many, as in Lull less happens near matter.</section></div>
+<div class="facts"><section><b>15 times</b>as unevenly as scattered ones lie the sleepers of “The net” after 40,000 beats, counted in squares of 16 by 16 cells. If beads never get tired, it is 1.0 times: nothing gathers. Eight starts each.</section><section><b>11, 12, 13</b>With beads in 20 of a hundred free cells, 8 of 8 worlds stay awake at 11 sleepers in a hundred, 2 of 8 at 12 and 0 of 8 at 13. Asleep means for good.</section><section><b>1.2 against 3.4</b>times as wide as at first is a cloud of sleepers after 30,000 beats, with beads that get tired and with beads that do not. Tiredness holds it together.</section><section><b>1.9 times</b>as often does a sleeper take a step where few sleep as inside the heaps. Less happens among many, as in Lull less happens near matter.</section></div>
 
 <h2>What it has to do with Lull</h2>
 <p>In Lull less happens near matter, and things go to where less happens. There that takes rooms, doors, two lanes of beads, a wake-up counter and a wave of numbers for each body. Here only the idea is left:</p>
@@ -209,7 +209,7 @@ const MAPS = [
 ];
 const BRUSHES = [["move","Move"],["sleep","Sleepers"],["lamp","Lamp"],["wall","Wall"],["bead","Fresh beads"],["clear","Clear"]];
 const SPEEDS = [["one beat a second", 1/60], ["four beats a second", 4/60], ["15 beats a second", .25], ["60 beats a second", 1], ["500 beats a second", 8], ["up to 2,000 beats a second", 34], ["as fast as it goes", 1e9]];
-let map = MAPS[0], world, start = 1, running = true, brush = "move", calm = true, tires = true, due = 0;
+let map = MAPS[0], world, start = 1, running = false, brush = "move", calm = true, tires = true, due = 0;
 let mean, soft, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
 
 function build() {
@@ -237,7 +237,7 @@ function build() {
 }
 function choose(m) { map = m; start = 1; $("side").value = m.side; $("beads").value = m.beads; $("sleepers").value = m.sleepers; if (!tires) flip(); $("say").textContent = m.say; words(); marks(); build(); }
 function words() { $("beads-says").textContent = $("beads").value + " in a hundred cells"; $("sleepers-says").textContent = $("sleepers").value + " in a hundred cells" + (map.cloud ? " outside the cloud" : ""); $("speed-says").textContent = SPEEDS[$("speed").value][0]; }
-function marks() { for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush); $("tires").setAttribute("aria-pressed", tires); $("tires").textContent = tires ? "Beads get tired" : "Beads never tire"; $("calm").setAttribute("aria-pressed", calm); $("run").textContent = running ? "Pause" : "Go on"; $("sheet").style.cursor = brush === "move" ? "grab" : "crosshair"; }
+function marks() { for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush); $("tires").setAttribute("aria-pressed", tires); $("tires").textContent = tires ? "Beads get tired" : "Beads never tire"; $("calm").setAttribute("aria-pressed", calm); $("run").textContent = running ? "Pause" : world && (world.beat || world.tick) ? "Go on" : "Start"; $("sheet").style.cursor = brush === "move" ? "grab" : "crosshair"; }
 function flip() { tires = !tires; world?.setRule(tires, true); marks(); }
 
 // ------------------------------------------------------------------------------------------- the picture

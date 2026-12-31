@@ -74,12 +74,12 @@ small{color:var(--soft);font-size:14px}
     <div id="numbers"><div><b id="n-beat">0</b><span id="n-beat-of">beats</span></div><div><b id="n-rounds">0</b><span id="n-rounds-of">rounds</span></div><div><b id="n-time">100 %</b><span id="n-time-of">is how fast time runs</span></div></div>
     <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="6" step="1" value="4"></label>
     <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
-    <div class="row"><button id="tires"></button><button id="trails"></button></div>
+    <div class="row"><button id="tires"></button><button id="meets"></button><button id="trails"></button></div>
     <small>Pick “Star”, “Planet” or “Light” and tap on the sheet. Drag to throw a star or a planet: the longer the line, the quicker.</small>
   </div>
 </div>
 
-<h2>The four rules</h2>
+<h2>The five rules</h2>
 <p>Every cell holds one bead, always. A bead is fresh or tired, and that is all there is to it. Everything happens in blocks of two by two cells; in every second beat the blocks lie one cell further along both ways. The pictures are made by the rule itself. The dark cells hold fresh beads, the violet ones tired beads.</p>
 <div class="rules" id="rules"></div>
 
@@ -88,9 +88,13 @@ small{color:var(--soft);font-size:14px}
 <div class="rules" id="kinds"></div>
 <p>So there is no rule for falling, for circling or for bending light. There is no number for a force, and none for a speed limit: nothing can do more than put its whole rolling into going ahead.</p>
 
+<h2>On four feet: the same with less</h2>
+<p>Does a thing need a round patch and a direction? No. Four of the maps above have things that stand on four cells and only count.</p>
+<div class="rules" id="feet"></div>
+
 <h2>What comes out of it</h2>
-<p><b>What it cannot do, first.</b> It is a toy and no law of nature, in a flat world with a bright rim. That only fresh beads count as time is the one thing put in by hand that makes the gravity, and that a star tires beads is another. Chance shakes everything a little, so circles become wobbling ovals and no round is like the last; on this page the steps are bigger than in the measurements, so it wobbles more. Light bends by slower time alone, which is half of what Einstein found. How far a thing turns for a bead is a number we chose, so that light bends as slow time says. Two alike close in on each other, from 38 cells to 20 in 400,000 beats. There are no graph rules for it yet. A second hand has checked it with a program of its own; the rounds below are that hand’s strict count.</p>
-<div class="facts"><section><b>31 of 32</b>planets went once round a free star, 29 of 32 three times and more. If the star tires nobody: 0 of 16.</section><section><b>32 of 32</b>pairs that are alike went once round each other, 26 of 32 three times and more. Two that are let go at rest fall through each other and come back instead.</section><section><b>46 degrees</b>is how far light turns that passes a star at 40 cells. Reckoned beforehand: 47 degrees.</section><section><b>0.50</b>of full speed is how fast time runs 10 cells from the middle of a star. It is the same all round, to 1 in 100, though the beads know only the squares.</section></div>
+<p><b>What it cannot do, first.</b> It is a toy and no law of nature, in a flat world with a bright rim. That only fresh beads count as time is the one thing put in by hand that makes the gravity, and that a star tires beads is another. Chance shakes everything a little, so circles become wobbling ovals and no round is like the last; on this page the steps are bigger than in the measurements, so it wobbles more. Light bends by slower time alone, which is half of what Einstein found. That motion dies away when things touch is put in, too. How far a thing turns for a bead is a number we chose, so that light bends as slow time says. Two alike close in on each other, from 38 cells to 20 in 400,000 beats. There are no graph rules for it yet. A second hand has checked it with a program of its own; the rounds below are that hand’s strict count. The heaps (rule 5) and the things on four feet and with drums are new and not checked yet.</p>
+<div class="facts"><section><b>31 of 32</b>planets went once round a free star, 29 of 32 three times and more. If the star tires nobody: 0 of 16.</section><section><b>32 of 32</b>pairs that are alike went once round each other, 26 of 32 three times and more. Two that are let go at rest fall through each other and come back instead.</section><section><b>16 of 16</b>worlds in which thirty scattered things made one heap and stayed in it. If they only bump and nothing settles: 0 of 16. If they pass through each other: 0 of 16.</section><section><b>9 times</b>as much as one thing is what a heap of 37 pulls, and not 37 times. Each lies in the quiet of the others, gets fewer fresh beads, and so tires fewer.</section><section><b>16 of 16</b>pairs of stars on four feet went three times round each other and more. Planets on four feet went twice round a star in 16 of 16. Let go and not thrown: 0 of 16. With drums: 16 of 16 pairs twice and more.</section><section><b>46 degrees</b>is how far light turns that passes a star at 40 cells. Reckoned beforehand: 47 degrees.</section><section><b>0.50</b>of full speed is how fast time runs 10 cells from the middle of a star. It is the same all round, to 1 in 100, though the beads know only the squares.</section></div>
 
 <h2>What became of the big Lull</h2>
 <p>Lull is the world from which this one comes. It can do the same, but it needs more:</p>
@@ -115,6 +119,38 @@ function roller(x, y, along = 0, down = 0, tires = 0, steps = 3000, radius = 7) 
     step: 1 / steps, bend: 1 / steps / (radius * radius / 4), radius, tires, count: 0, landed: 0 };
 }
 
+// a thing on four feet (part 23, four_feet.py): x, y: the cell in its middle; along, down: its speed as a share of that of light; star: it tires every bead that lands on
+// its feet. hx, hy tell the drawing how far one clock is ahead of the other.
+function fourFeet(x, y, along = 0, down = 0, star = false, steps = 100, arm = 10) {
+  const pace = steps * arm / 2, q = { at: [Math.floor(x), Math.floor(y)], ahead: [Math.round(along * pace), Math.round(down * pace)], to: [0, 0], full: Math.round(pace * steps), pace, arm, radius: arm, tires: star ? 1 : 0, count: 0, landed: 0 };
+  return shown(q);
+}
+function shown(q) { q.x = (q.at[0] + .5) * CELL; q.y = (q.at[1] + .5) * CELL; q.hx = q.ahead[0] / q.pace * CELL; q.hy = q.ahead[1] / q.pace * CELL; q.hz = CELL; return q; }
+// a music box (part 24, music_box.py): the same on two drums with pins. A bead turns both by one place; a pin is a tick to the right, none a tick to the left, a place that is being changed no tick.
+function musicBox(x, y, along = 0, down = 0, tires = 0, step = 200, arm = 10) {
+  const many = step * arm, drum = v => { const n = Math.round(many * (1 + v) / 2); return Uint8Array.from({ length: many }, (_, k) => Math.floor((k + 1) * n / many) - Math.floor(k * n / many)); };
+  const q = { at: [Math.floor(x), Math.floor(y)], drums: [drum(along), drum(down)], owe: [0, 0], tick: [0, 0], next: 0, full: many, arm, radius: arm, tires, count: 0, landed: 0, ticks: step };
+  q.pace = many; q.ahead = q.drums.map(d => 2 * d.reduce((a, b) => a + b, 0) - many); return shown(q);
+}
+function turns(q, on) {
+  for (const k of [0, 1]) q.owe[k] = Math.max(-20, Math.min(20, q.owe[k] + on[k] - on[k + 2]));
+  for (let bead = on[0] + on[1] + on[2] + on[3]; bead > 0; bead--) {
+    q.drums.forEach((d, k) => {
+      if (q.owe[k] > 0 && !d[q.next]) { d[q.next] = 1; q.owe[k]--; q.ahead[k] += 2; } else if (q.owe[k] < 0 && d[q.next]) { d[q.next] = 0; q.owe[k]++; q.ahead[k] -= 2; } else q.tick[k] += d[q.next] ? 1 : -1;
+      if (Math.abs(q.tick[k]) >= q.ticks) { q.at[k] += Math.sign(q.tick[k]); q.tick[k] = 0; }
+    });
+    q.next = (q.next + 1) % q.full;
+  }
+  shown(q);
+}
+const FEET = [[-1, 0], [0, -1], [1, 0], [0, 1]]; // left, upper, right, lower
+function stands(q, where, lands, tire) {
+  const on = FEET.map(([u, v]) => { const i = where(q.at[0] + u * q.arm, q.at[1] + v * q.arm), f = i >= 0 && lands(i); if (f && q.tires && ++q.count >= q.tires) { q.count = 0; tire(i); } return +f; }), beads = on[0] + on[1] + on[2] + on[3];
+  q.landed += beads; if (!q.full) return; if (q.drums) return turns(q, on);
+  for (const k of [0, 1]) { q.to[k] += beads * q.ahead[k]; q.ahead[k] += on[k] - on[k + 2]; if (q.to[k] >= q.full) { q.to[k] -= q.full; q.at[k]++; } else if (q.to[k] < 0) { q.to[k] += q.full; q.at[k]--; } }
+  shown(q);
+}
+
 // one beat of a roller: where(x, y) is the number of a cell (-1: off the sheet), lands(i) whether a fresh bead landed there, tire(i) makes it tired
 function rolls(q, back, where, lands, tire) {
   const px = q.x / CELL, py = q.y / CELL, r = q.radius, cx = Math.floor(px), cy = Math.floor(py), wide = Math.floor(r) + 1;
@@ -136,8 +172,36 @@ function rolls(q, back, where, lands, tire) {
   q.hx = whole(hx / long * CELL); q.hy = whole(hy / long * CELL); q.hz = whole(hz / long * CELL);
 }
 
+// rule 5: for every fresh bead that lands on a cell that two things cover, both turn away from each other, and a little of the motion with which they come
+// nearer or part dies away. As in rolling_lull.c.
+function meet(all, { hard, soft }, where, lands) {
+  const push = all.map(() => null);
+  for (let c = 0; c < all.length; c++) for (let e = c + 1; e < all.length; e++) {
+    const q = all[c], w = all[e], r = q.radius, o = w.radius, px = q.x / CELL, py = q.y / CELL, ax = w.x / CELL - px, ay = w.y / CELL - py, far = Math.sqrt(ax * ax + ay * ay);
+    if (far >= r + o || far === 0) continue;
+    let beads = 0;
+    for (let y = Math.floor(py - r); y <= Math.floor(py + r); y++) for (let x = Math.floor(px - r); x <= Math.floor(px + r); x++) {
+      const ox = x + .5 - px, oy = y + .5 - py;
+      if (ox * ox + oy * oy > r * r || (ox - ax) * (ox - ax) + (oy - ay) * (oy - ay) > o * o) continue;
+      const i = where(x, y);
+      if (i >= 0 && lands(i)) beads++;
+    }
+    if (!beads) continue;
+    const ux = ax / far, uy = ay / far, apart = ((w.hx - q.hx) * ux + (w.hy - q.hy) * uy) / CELL, much = beads * hard * far, rub = beads * soft * apart / 2;
+    const a = push[c] ||= [0, 0], b = push[e] ||= [0, 0];
+    a[0] += (-q.bend * much + q.step * rub) * ux; a[1] += (-q.bend * much + q.step * rub) * uy;
+    b[0] -= (-w.bend * much + w.step * rub) * ux; b[1] -= (-w.bend * much + w.step * rub) * uy;
+  }
+  all.forEach((q, k) => {
+    if (!push[k]) return;
+    const hx = q.hx / CELL + push[k][0], hy = q.hy / CELL + push[k][1], hz = q.hz / CELL, long = Math.sqrt(hx * hx + hy * hy + hz * hz);
+    q.hx = whole(hx / long * CELL); q.hy = whole(hy / long * CELL); q.hz = whole(hz / long * CELL);
+  });
+}
+
 // a round patch with an arrow as long as its speed; what it rolls on the spot is the dot in the middle. x, y: its place in pixels
 function drawRoller(c, q, x, y, cell, colour) {
+  if (q.arm) return drawFeet(c, q, x, y, cell, colour);
   const r = q.radius * cell, a = q.hx / CELL, b = q.hy / CELL, spot = Math.abs(q.hz / CELL), line = Math.max(1.5, r * .12);
   c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = colour + "38"; c.fill(); c.lineWidth = line; c.strokeStyle = colour; c.stroke();
   c.beginPath(); c.arc(x, y, Math.max(1, r * .3 * spot), 0, 7); c.fillStyle = colour; c.fill();
@@ -145,16 +209,25 @@ function drawRoller(c, q, x, y, cell, colour) {
   const ex = x + a * r * 1.7, ey = y + b * r * 1.7, w = r * .32, u = a / long, v = b / long;
   c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.moveTo(ex - u * w - v * w, ey - v * w + u * w); c.lineTo(ex, ey); c.lineTo(ex - u * w + v * w, ey - v * w - u * w); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
 }
-if (typeof module !== "undefined") module.exports = { roller, rolls, CELL, drawRoller };
+function drawFeet(c, q, x, y, cell, colour) {
+  const r = q.arm * cell, foot = Math.max(3.5, cell / 2), a = q.hx / CELL, b = q.hy / CELL, long = Math.hypot(a, b);
+  c.strokeStyle = colour; c.fillStyle = colour; c.lineCap = c.lineJoin = "round"; c.lineWidth = Math.max(1, r * .05); c.globalAlpha = .55; c.beginPath(); c.moveTo(x - r, y); c.lineTo(x + r, y); c.moveTo(x, y - r); c.lineTo(x, y + r); c.stroke(); c.globalAlpha = 1;
+  for (const [u, v] of FEET) c.fillRect(x + u * r - foot, y + v * r - foot, 2 * foot, 2 * foot);
+  c.beginPath(); c.arc(x, y, Math.max(2, r * .16), 0, 7); c.fill(); if (long < .03) return;
+  const ex = x + a * r * 1.5, ey = y + b * r * 1.5, w = r * .3, u = a / long, v = b / long;
+  c.lineWidth = Math.max(2, r * .13); c.beginPath(); c.moveTo(x, y); c.lineTo(ex, ey); c.moveTo(ex - u * w - v * w, ey - v * w + u * w); c.lineTo(ex, ey); c.lineTo(ex - u * w + v * w, ey - v * w - u * w); c.stroke();
+}
+if (typeof module !== "undefined") module.exports = { roller, rolls, meet, fourFeet, musicBox, stands, CELL, drawRoller };
 
 // Rolling Lull: every cell holds a bead, fresh or tired. The same world as gravity-as-graph-rules/rolling_lull.py, to which
 // check_rolling_lull.cjs holds it, number by number.
 "use strict";
 if (typeof rolls === "undefined") Object.assign(globalThis, require("./roller.cjs"));
 
+const held = q => ({ ...q, step: 0, bend: 0, count: 0, full: 0 });
 class RollingLull {
   constructor(side, start = 1) {
-    Object.assign(this, { side, beat: 0, rollers: [], tires: true });
+    Object.assign(this, { side, beat: 0, rollers: [], tires: true, meeting: null }); // meeting: { hard, soft }, or null: things pass through each other
     this.tired = new Uint8Array(side * side);
     this.seen = new Float32Array(side * side); // how often a cell held a tired bead since somebody last looked
     const half = side / 2;
@@ -177,19 +250,20 @@ class RollingLull {
     }
     for (let k = 0; k < L; k++) g[k] = g[(L - 1) * L + k] = g[k * L] = g[k * L + L - 1] = 0;
     const back = (this.beat >> 1 & 1) === 1, where = (x, y) => x < 0 || y < 0 || x >= L || y >= L ? -1 : y * L + x, lands = i => !g[i], tire = i => { if (this.tires) g[i] = 1; };
-    for (const q of this.rollers) rolls(q, back, where, lands, tire);
+    if (this.meeting) meet(this.rollers.filter(q => !q.arm), this.meeting, where, lands);
+    for (const q of this.rollers) q.arm ? stands(q, where, lands, tire) : rolls(q, back, where, lands, tire);
     for (let i = 0; i < g.length; i++) seen[i] += g[i];
     this.beat++;
   }
   // a quiet that is there from the start: the rollers are held for so many beats
   settle(beats) {
     const free = this.rollers;
-    this.rollers = free.map(q => ({ ...q, step: 0, bend: 0, count: 0 }));
+    this.rollers = free.map(held);
     for (let k = 0; k < beats; k++) this.step();
     this.rollers = free;
   }
 }
-if (typeof module !== "undefined") module.exports = { RollingLull, roller, rolls, CELL };
+if (typeof module !== "undefined") module.exports = { RollingLull, roller, rolls, fourFeet, musicBox, CELL };
 
 </script>
 <script>
@@ -198,7 +272,9 @@ const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Ma
 const FRESH_C = [24,17,42], TIRED_C = [176,132,224], GOLD = "#ffd166", GREEN = "#7be0ad", WHITE = "#ffffff", SIDE = 224, MID = SIDE / 2;
 const colourOf = q => q.tires > 0 && q.tires < 200 ? GOLD : q.hz === 0 ? WHITE : GREEN;
 const ring = (n, f) => Array.from({ length:n }, (_, k) => f(k));
-// a thing: along, down (from the middle), speed along, down, tires, steps
+// a thing: along, down (from the middle), speed along, down, tires, steps; meets: rule 5 holds
+const packed = (n, d) => { const all = []; for (let i = -6; i < 7; i++) for (let j = -6; j < 7; j++) all.push([d * (i + j / 2), d * j * Math.sqrt(3) / 2]); return all.sort((p, q) => Math.hypot(...p) - Math.hypot(...q)).slice(0, n); };
+const lot = (n, wide, seed) => { const all = []; let s = seed; const dice = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; while (all.length < n) { const p = [(2 * dice() - 1) * wide, (2 * dice() - 1) * wide]; if (Math.hypot(...p) < wide && all.every(q => Math.hypot(p[0] - q[0], p[1] - q[1]) > 16)) all.push(p); } return all; };
 const MAPS = [
   { id:"planet", name:"A star and a planet", of:[0,1], put:[[0,0,0,0,30],[30,0,0,.535,0]], say:"The star tires every 30th bead that lands on it. The planet was thrown sideways, once, at the start. Look at the time to see what it turns towards." },
   { id:"alike", name:"Two alike", of:[0,1], put:[[-15,0,0,-.43,70],[15,0,0,.43,70]], say:"Two that tire beads equally, thrown past each other. They go round the place between them." },
@@ -206,6 +282,14 @@ const MAPS = [
   { id:"light", name:"Light past a star", put:[[0,0,0,0,30],...[-75,-55,-38,-24,24,38,55,75].map(b => [-88,b,1,0,0])], say:"Eight rays of light, sent straight to the right. The nearer they pass, the more they bend. Switch the star off (“tire nobody”) and they fly dead straight." },
   { id:"family", name:"Four planets", of:[0,1], put:[[0,0,0,0,30],[20,0,0,.58,0],[-34,0,0,-.52,0],[0,50,-.49,0,0],[0,-68,.47,0,0]], say:"The inner ones are quicker round. They do not feel each other, for planets tire nobody." },
   { id:"crowd", name:"A crowd", put:ring(26, k => { const f = k * 2.4, r = 13 * Math.sqrt(k + .5); return [r * Math.cos(f), r * Math.sin(f), 0, 0, 400]; }), say:"Twenty-six things at rest, each of them tires only a few beads. What will they do?" },
+  { id:"heap", name:"Make a heap", meets:true, put:lot(30, 90, 5).map(([a, b]) => [a, b, 0, 0, 200, 1500]), say:"Thirty things at rest, and now they bump and settle (rule 5). They fall together and stay together. Switch rule 5 off, and they swarm through each other for good." },
+  { id:"round", name:"A planet round a heap", of:[0,7], meets:true, put:[...packed(7, 13.4).map(([a, b]) => [a, b, 0, 0, 200]), [50,0,0,.6,0]], say:"Seven things that hold together only because each lies in the quiet of the others. The planet goes round all of them as round one star." },
+  { id:"crush", name:"A heap too heavy", meets:true, put:packed(37, 14).map(([a, b]) => [a, b, 0, 0, 30, 1500]), say:"The same rules, but every one of them tires many beads. In the middle of the heap no fresh bead lands any more. Where nothing lands, nobody pushes back, and the heap crushes itself." },
+  { id:"dark", name:"Light at a heavy heap", meets:true, put:[...packed(37, 6).map(([a, b]) => [a, b, 0, 0, 30, 1500]), ...[-75,-50,-25,0,25,50,75].map(b => [-100, b, 1, 0, 0, 1500])], say:"Seven rays of light at a crushed heap. About half of such rays get stuck, for where no fresh bead lands nothing can roll, not even light. The others bump against the heap and fly on." },
+  { id:"feet", name:"A planet on four feet", of:[0,1], feet:fourFeet, put:[[0,0,0,0,true,200],[30,0,0,.53,false,200]], say:"The same world, with simpler things. Each stands on four cells and has a clock on each foot. The planet moves to the side whose clock is ahead. Near the star the inner clock falls behind." },
+  { id:"feet2", name:"Two stars on four feet", of:[0,1], feet:fourFeet, put:[[-17,0,0,-.4,true,200],[17,0,0,.4,true,200]], say:"Both tire the beads that land on their feet. Neither knows of the other. They go round each other." },
+  { id:"feet3", name:"Four feet, let go", of:[0,1], feet:fourFeet, put:[[-20,0,0,0,true,200],[20,0,0,0,true,200]], say:"Nobody throws them. Each inner foot gets fewer fresh beads than the outer one. So they come together." },
+  { id:"box", name:"A planet on a music box", of:[0,1], feet:musicBox, put:[[0,0,0,0,3,300],[25,0,0,.33,0,300]], say:"Now each thing carries two drums with pins, like a music box. Every bead that lands on a foot turns them by one place. More pins, more steps to the right. With all places pinned it goes at the speed of light, and no pin more fits in." },
   { id:"own", name:"Your own", put:[], say:"An empty world. Pick “Star” below and tap on the sheet, then throw a planet." },
 ];
 const BRUSHES = [["move","Move"],["star","Star"],["planet","Planet"],["light","Light"],["clear","Take away"]];
@@ -215,7 +299,7 @@ let mean, time, since = 0, view = { x:0, y:0, zoom:1 }, small = document.createE
 
 function build() {
   const L = SIDE; world = new RollingLull(L, start);
-  world.rollers = map.put.map(([a, b, u, v, t]) => roller(MID + a, MID + b, u, v, t));
+  world.rollers = map.put.map(([a, b, u, v, t, s]) => (map.feet || roller)(MID + a, MID + b, u, v, t, s)); world.meeting = meets ? { hard:1, soft:10 } : null;
   for (const q of world.rollers) q.trail = [];
   world.tires = tiring; since = 0; ready = tiring && world.rollers.some(q => q.tires) ? 12000 : 40;
   small.width = small.height = L; pixels = small.getContext("2d").createImageData(L, L); pixels.data.fill(255);
@@ -224,15 +308,15 @@ function build() {
 }
 // first the quiet spreads: everything is held, and the stars tire beads already
 function spread(end) {
-  const free = world.rollers; world.rollers = free.map(q => ({ ...q, step:0, bend:0 }));
+  const free = world.rollers; world.rollers = free.map(held);
   while (ready > 0 && performance.now() < end) for (let k = 0; k < 20 && ready > 0; k++, ready--) world.step();
   world.rollers = free; blend(.1); clock(); if (!ready) begun = world.beat;
 }
-let tiring = true, begun = 0, ready = 0;
-function choose(m) { map = m; start = 1; tiring = true; $("say").textContent = m.say; marks(); build(); }
+let meets = false, tiring = true, begun = 0, ready = 0;
+function choose(m) { map = m; start = 1; tiring = true; meets = !!m.meets; $("say").textContent = m.say; marks(); build(); }
 function marks() {
   for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush);
-  $("tires").textContent = tiring ? "Stars tire beads" : "Stars tire nobody"; $("tires").setAttribute("aria-pressed", tiring); $("trails").textContent = "Show the ways gone"; $("trails").setAttribute("aria-pressed", trails);
+  $("tires").textContent = tiring ? "Stars tire beads" : "Stars tire nobody"; $("tires").setAttribute("aria-pressed", tiring); $("meets").textContent = meets ? "They bump and settle" : "They pass through each other"; $("meets").setAttribute("aria-pressed", meets); $("trails").textContent = "Show the ways gone"; $("trails").setAttribute("aria-pressed", trails);
   $("see-beads").setAttribute("aria-pressed", look === "beads"); $("see-time").setAttribute("aria-pressed", look === "time"); $("run").textContent = running ? "Pause" : world && world.beat ? "Go on" : "Start"; $("speed-says").textContent = SPEEDS[$("speed").value][0];
   $("legend").innerHTML = look === "time" ? `<div class="bar" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(f => `rgb(${heat(f)})`)})"></div><small>left: time stands still; right: full speed</small>`
     : `<div class="bar" style="background:linear-gradient(90deg,rgb(${FRESH_C}),rgb(${TIRED_C}))"></div><small>dark: all beads fresh; violet: all beads tired. Zoom in to see single ones</small>`;
@@ -326,6 +410,7 @@ $("maps").onclick = e => { const b = e.target.closest("button"); if (b) choose(M
 $("brushes").innerHTML = BRUSHES.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
 $("brushes").onclick = e => { const b = e.target.closest("button"); if (b) { brush = b.dataset.id; marks(); } };
 $("tires").onclick = () => { tiring = !tiring; marks(); build(); };
+$("meets").onclick = () => { meets = !meets; world.meeting = meets ? { hard:1, soft:10 } : null; marks(); };
 $("trails").onclick = () => { trails = !trails; marks(); draw(); };
 $("speed").oninput = () => { marks(); due = 0; };
 new ResizeObserver(() => world && draw()).observe($("stage"));
@@ -342,13 +427,22 @@ const arrow = (x, y, r, a, b, colour) => { const s = Math.sqrt(Math.max(0, 1 - a
 const strip = (L, put, door, beats) => { const w = new RollingLull(L); w.doors.fill(door); for (const [x, y] of put) w.tired[y * L + x] = 1; let out = svg(w, L); for (let b = 1; b <= beats; b++) { w.step(); out += svg(w, L); } return `<div class="film">${out}</div>`; };
 const passing = () => { const L = 64, w = new RollingLull(L, 3); w.rollers = [roller(32, 44, 0, 0, 9, Infinity, 6)]; for (let k = 0; k < 3000; k++) w.step(); const q = roller(8, 24, 1, 0, 0, 900, 6); w.rollers.push(q); let out = "", way = "";
   for (const until of [1, 260, 200]) { for (let k = 0; k < until; k++) { way += `${way ? "L" : "M"}${q.x / CELL} ${q.y / CELL}`; w.step(); } out += svg(w, L, arrow(32, 44, 6, 0, 0, GOLD) + `<path d="${way}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/>` + arrow(q.x / CELL, q.y / CELL, 6, q.hx / CELL, q.hy / CELL, WHITE)); } return `<div class="film">${out}</div>`; };
+const bumping = () => { const L = 64, w = new RollingLull(L, 3); w.meeting = { hard:1, soft:10 }; w.rollers = [roller(17, 32, .5, 0, 0, 900, 9), roller(47, 32, -.5, 0, 0, 900, 9)]; let out = "";
+  for (const until of [1, 75, 90, 200]) { for (let k = 0; k < until; k++) w.step(); out += svg(w, L, w.rollers.map(q => arrow(q.x / CELL, q.y / CELL, 9, q.hx / CELL, q.hy / CELL, GREEN)).join("")); } return `<div class="film">${out}</div>`; };
 $("rules").innerHTML = [
   ["1. Beads fly", strip(8, [[2,2]], 0, 1) + strip(8, [[2,2],[5,4]], 2, 1), "Slantwise across their block; the four beads change places with the ones opposite. Every cell gets a bead, always."],
   ["2. Every block has a swing door", strip(8, [[2,2]], 1, 1) + strip(8, [[2,2]], 3, 1), "Whenever a tired bead comes by, the door swings on. In every second of its four positions it sends the beads one cell round instead of across: once to this side, the next time to the other. So tired beads wander about."],
   ["3. The rim is bright", strip(8, [[3,1],[1,4]], 0, 2), "A bead at the rim of the sheet is fresh again. That is the only place where beads wake up."],
   ["4. Things roll on fresh beads", passing(), "For every fresh bead that lands on it, a thing rolls one small step ahead, and it turns a little away from where the bead landed. Tired beads do nothing. On the side of the star more beads are tired, so it turns that way, like a cart with one wheel in the sand. A star does one thing more: every so-many-th fresh bead that lands on it gets tired."],
+  ["5. Things bump and settle", bumping(), "For every fresh bead that lands where two things lie on each other, both turn away from each other, as if a bead had landed in the middle of the other. And a little of the motion between them dies away. This rule can be switched off: then they pass through each other."],
 ].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
 const one = (a, b, colour) => `<svg viewBox="0 0 30 16" aria-hidden="true" style="max-width:260px"><rect width="30" height="16" rx="1.5" fill="rgb(${FRESH_C})"/>${arrow(12, 8, 5, a, b, colour)}</svg>`;
+const standing = () => { const L = 40; let out = "", way = ""; const w = new RollingLull(L, 3); w.rollers = [fourFeet(10, 20, 0, 0, true, 0, 6)]; for (let k = 0; k < 1500; k++) w.step(); const q = fourFeet(27, 12, 0, .5, false, 24, 6); w.rollers.push(q);
+  const look = (t, c) => FEET.map(([u, v]) => `<rect x="${t.at[0] + u * t.arm - .4}" y="${t.at[1] + v * t.arm - .4}" width="1.8" height="1.8" fill="${c}"/>`).join("") + `<path d="M${t.at[0] + .5 - t.arm} ${t.at[1] + .5}h${2 * t.arm}M${t.at[0] + .5} ${t.at[1] + .5 - t.arm}v${2 * t.arm}" stroke="${c}" stroke-opacity=".6" stroke-width=".4"/>`;
+  for (const until of [1, 130, 130]) { for (let k = 0; k < until; k++) { w.step(); way += `${way ? "L" : "M"}${q.at[0] + .5} ${q.at[1] + .5}`; } out += svg(w, L, `<path d="${way}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".5"/>` + look(w.rollers[0], GOLD) + look(q, GREEN)); } return `<div class="film">${out}</div>`; };
+const drums = () => `<div class="film">${[[20, "stays"], [30, "goes right"], [40, "speed of light"]].map(([n, word]) => { let out = '<circle cx="50" cy="44" r="26" fill="none" stroke="#fff" stroke-opacity=".5"/>'; for (let k = 0; k < 40; k++) { const a = k * Math.PI / 20, on = Math.floor((k + 1) * n / 40) > Math.floor(k * n / 40), [c, s] = [Math.cos(a), Math.sin(a)]; out += on ? `<path d="M${50 + 26 * c} ${44 + 26 * s}L${50 + 35 * c} ${44 + 35 * s}" stroke="${GREEN}" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${50 + 26 * c}" cy="${44 + 26 * s}" r="1.1" fill="#fff" fill-opacity=".6"/>`; } return `<svg viewBox="0 0 100 100" role="img" aria-label="A drum with ${n} pins in 40 places: ${word}"><rect width="100" height="100" fill="#171029"/>${out}<text x="50" y="94" fill="#fff" font-size="9" text-anchor="middle">${word}</text></svg>`; }).join("")}</div>`;
+$("feet").innerHTML = [["A clock on each foot", standing(), "Each foot counts the fresh beads that land on it. If the left clock is ahead of the right one, the thing moves right, the quicker the more it is ahead; up and down likewise. To throw it is to set one clock ahead. A star is such a thing that tires every bead that lands on its feet. No direction is written down, and there are only whole numbers, added and compared. What it lacks: nothing holds it below the speed of light."],
+  ["Two drums with pins", drums(), "Drawn: a drum with 40 places in a thing that stays, one that goes right, and one at the speed of light. Every fresh bead on a foot turns the drum by one place. A pin there is a tick to the right, no pin a tick to the left. A bead on the left foot puts a pin into the next empty place, a bead on the right foot pulls the next pin out; while a pin is changed there is no tick. A second drum does the same for up and down. When every place has its pin, no more go in: that is the speed of light."]].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
 $("kinds").innerHTML = [
   ["How much of its rolling goes ahead", one(0, 0, GREEN) + one(.5, 0, GREEN) + one(1, 0, WHITE), "The rest is rolled on the spot (the dot). All on the spot: it is at rest. A part of it ahead: it is slow. All of it ahead: that is light, and nothing is quicker. All of them roll one step for every fresh bead."],
   ["How many beads it tires", one(0, 0, GOLD) + one(0, 0, GREEN), "A heavy thing, a star (gold), tires many. A light one (green) tires few or none. The rule for rolling does not ask for it. But a heavy thing lies in its own quiet, so its own time is slower and it falls more slowly."],
