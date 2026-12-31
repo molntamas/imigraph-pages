@@ -1,0 +1,956 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.246
+Look at this little ring, with a dot inside.
+
+00:00:03.286 --> 00:00:05.433
+Every square of it is a tiny cogwheel.
+
+00:00:05.773 --> 00:00:07.397
+Now we let them turn each other.
+
+00:00:10.037 --> 00:00:11.107
+Oh no. You broke it!
+
+00:00:11.447 --> 00:00:14.728
+It looks like it, doesn't it? Nothing but noise. But wait.
+
+00:00:14.768 --> 00:00:17.011
+After two hundred and sixteen steps...
+
+00:00:18.651 --> 00:00:19.991
+It's back! How did you do that?
+
+00:00:20.331 --> 00:00:22.634
+I did nothing at all. The cogs did it.
+
+00:00:22.674 --> 00:00:27.318
+And a man with a Nobel Prize wonders whether our whole world could work like this.
+
+00:00:28.458 --> 00:00:30.793
+Hello! I am Onigiri, the rice ball.
+
+00:00:30.833 --> 00:00:34.384
+And this film is about the clockwork of Gerard 't Hooft.
+
+00:00:34.624 --> 00:00:36.258
+And I'm a cog! I have three teeth.
+
+00:00:36.498 --> 00:00:38.180
+You don't need to know any physics.
+
+00:00:38.220 --> 00:00:40.154
+And you can jump to any chapter you like.
+
+00:00:41.194 --> 00:00:42.774
+So what is a cog here?
+
+00:00:42.814 --> 00:00:46.070
+A little wheel that can only stand in a few places.
+
+00:00:46.110 --> 00:00:49.251
+This one has three teeth, so it has three places.
+
+00:00:49.291 --> 00:00:52.721
+Zero, that is its rest. One. Two. And then zero again.
+
+00:00:52.961 --> 00:00:54.586
+Like a clock with only three hours.
+
+00:00:54.826 --> 00:00:57.670
+Just like that. The colours say the same thing.
+
+00:00:57.710 --> 00:01:00.445
+Dark is at rest. Pink is turned to the right.
+
+00:01:00.485 --> 00:01:05.342
+And mint green is turned to the left, because from two, it is only one more to zero.
+
+00:01:05.682 --> 00:01:08.123
+Some worlds have cogs with five teeth.
+
+00:01:08.163 --> 00:01:12.690
+Then a pale colour is one tooth away from rest, and a strong colour is two.
+
+00:01:12.730 --> 00:01:16.017
+And with only two teeth, left and right are the same.
+
+00:01:16.057 --> 00:01:18.611
+So there, a turned cog is simply yellow.
+
+00:01:19.651 --> 00:01:22.311
+The cogs lie like the squares of a chessboard.
+
+00:01:22.351 --> 00:01:24.699
+In one step, all the black squares turn.
+
+00:01:24.739 --> 00:01:26.931
+In the next step, all the white ones.
+
+00:01:27.171 --> 00:01:28.332
+And how far do we turn?
+
+00:01:28.572 --> 00:01:30.363
+A cog asks its four neighbours:
+
+00:01:30.403 --> 00:01:31.601
+where do you stand?
+
+00:01:31.641 --> 00:01:34.770
+It adds up the four answers, and turns by that many teeth.
+
+00:01:35.210 --> 00:01:36.792
+This one stands at one.
+
+00:01:36.832 --> 00:01:40.484
+Its neighbours say two, zero, one, and one. That makes four.
+
+00:01:40.524 --> 00:01:43.672
+With three teeth, four is once round, and one more.
+
+00:01:43.712 --> 00:01:45.518
+So it goes from one to two.
+
+00:01:45.959 --> 00:01:47.249
+That's it? That's the whole rule?
+
+00:01:47.489 --> 00:01:49.603
+That's the whole rule. No dice, no luck.
+
+00:01:49.643 --> 00:01:51.289
+You could do it with a pencil.
+
+00:01:52.329 --> 00:01:53.274
+Let's do that.
+
+00:01:53.314 --> 00:01:56.822
+All cogs are at rest, only the one in the middle is turned by one.
+
+00:01:57.262 --> 00:02:00.551
+Step one, black turns. The middle asks around:
+
+00:02:00.591 --> 00:02:04.585
+zero, zero, zero, zero. So it stays. Nothing happens yet.
+
+00:02:05.025 --> 00:02:06.461
+Step two, white turns.
+
+00:02:06.501 --> 00:02:10.153
+Each of the four neighbours sees a single one, and turns to one.
+
+00:02:10.193 --> 00:02:11.788
+Now five cogs are turned.
+
+00:02:12.328 --> 00:02:13.929
+Step three, black again.
+
+00:02:13.969 --> 00:02:17.266
+The middle counts four, so it goes one further, to two.
+
+00:02:17.306 --> 00:02:20.220
+The cogs on the diagonal see two, and go to two.
+
+00:02:20.260 --> 00:02:23.011
+And those further out see one, and go to one.
+
+00:02:23.051 --> 00:02:24.433
+That makes thirteen.
+
+00:02:24.773 --> 00:02:25.758
+It's growing a flower!
+
+00:02:26.798 --> 00:02:28.386
+And it goes on growing.
+
+00:02:28.426 --> 00:02:32.540
+This is the big map, with a hundred and sixty two cogs in every row.
+
+00:02:32.580 --> 00:02:36.188
+After nine steps, a hundred and twenty one cogs are turned.
+
+00:02:36.228 --> 00:02:39.163
+After twenty seven steps, more than a thousand.
+
+00:02:39.503 --> 00:02:42.033
+It's a snowflake. With small snowflakes inside!
+
+00:02:42.273 --> 00:02:45.016
+It copies itself, and there is a pretty reason.
+
+00:02:45.056 --> 00:02:46.329
+The rule only adds.
+
+00:02:46.369 --> 00:02:49.636
+So a cog far away just counts the routes that lead to it.
+
+00:02:49.676 --> 00:02:50.844
+Take three moves:
+
+00:02:50.884 --> 00:02:54.152
+two to the left, one up. There are three ways to do that.
+
+00:02:54.192 --> 00:02:57.197
+And three, on a cog with three teeth, is once round.
+
+00:02:57.237 --> 00:02:58.142
+So, nothing!
+
+00:02:58.482 --> 00:03:01.730
+Only the routes that go straight on have no partners.
+
+00:03:01.770 --> 00:03:04.740
+So after three steps, it is the same rule again,
+
+00:03:04.780 --> 00:03:07.749
+but with neighbours three cells away. Then nine.
+
+00:03:07.789 --> 00:03:09.086
+Then twenty seven.
+
+00:03:09.426 --> 00:03:12.345
+And one more thing. A cog only sees its neighbours.
+
+00:03:12.385 --> 00:03:15.149
+So nothing gets further than one cell in a step.
+
+00:03:15.189 --> 00:03:17.952
+That is the speed of light of this little world.
+
+00:03:18.992 --> 00:03:22.545
+Now the most important thing. All of this also runs backwards.
+
+00:03:22.885 --> 00:03:26.730
+When a cog has turned, its neighbours still stand where they stood.
+
+00:03:26.770 --> 00:03:29.871
+So it can ask them again, gets the same four answers,
+
+00:03:29.911 --> 00:03:31.840
+and turns back by just as much.
+
+00:03:31.880 --> 00:03:33.863
+Nobody has to remember anything.
+
+00:03:34.103 --> 00:03:35.271
+Can't every world do that?
+
+00:03:35.511 --> 00:03:36.146
+Oh no.
+
+00:03:36.186 --> 00:03:40.984
+In the famous Game of Life, many different pictures end in the same empty board.
+
+00:03:41.024 --> 00:03:44.078
+And afterwards, nobody can tell which one it was.
+
+00:03:44.118 --> 00:03:45.372
+The past is lost.
+
+00:03:45.812 --> 00:03:47.476
+Here, nothing is ever lost.
+
+00:03:47.516 --> 00:03:50.574
+And there are only so many pictures the cogs can make.
+
+00:03:50.614 --> 00:03:53.414
+So one day, they must come back to the first one.
+
+00:03:53.454 --> 00:03:55.324
+That is why our ring came back.
+
+00:03:55.364 --> 00:03:57.699
+In the game, this number is called LOOP.
+
+00:03:58.839 --> 00:04:00.848
+So who thinks about such cogs?
+
+00:04:00.888 --> 00:04:04.034
+Gerard 't Hooft, a physicist from the Netherlands.
+
+00:04:04.074 --> 00:04:08.244
+He was born in nineteen forty six, in Den Helder, a town by the sea.
+
+00:04:08.584 --> 00:04:11.861
+When he was little, his teacher asked him what he wanted to be.
+
+00:04:11.901 --> 00:04:12.534
+He said:
+
+00:04:12.574 --> 00:04:14.120
+a man who knows everything.
+
+00:04:14.360 --> 00:04:15.366
+I like him already.
+
+00:04:15.706 --> 00:04:18.905
+In nineteen seventy one he was a student in Utrecht.
+
+00:04:18.945 --> 00:04:23.762
+Physicists had beautiful equations for the forces between the smallest particles.
+
+00:04:23.802 --> 00:04:27.001
+But when they worked them out, the answer was often:
+
+00:04:27.041 --> 00:04:29.123
+infinity. And that is no answer.
+
+00:04:29.463 --> 00:04:33.960
+With his teacher, Martinus Veltman, he showed how to get sensible numbers out.
+
+00:04:34.000 --> 00:04:37.525
+Much of what we know about particles today is built on that.
+
+00:04:37.565 --> 00:04:40.873
+In nineteen ninety nine, the two shared the Nobel Prize.
+
+00:04:41.213 --> 00:04:43.292
+He also thinks about black holes.
+
+00:04:43.332 --> 00:04:47.911
+One idea he helped to start says that everything inside a room could be written
+
+00:04:47.951 --> 00:04:51.443
+down on its walls. So he is not afraid of strange thoughts.
+
+00:04:51.483 --> 00:04:54.214
+And he knows quantum physics from the inside.
+
+00:04:54.454 --> 00:04:55.304
+And he likes it?
+
+00:04:55.544 --> 00:04:58.660
+He uses it. But he thinks it is not the end of the story.
+
+00:04:59.800 --> 00:05:01.140
+It's an old question:
+
+00:05:01.180 --> 00:05:02.418
+clockwork, or dice?
+
+00:05:02.458 --> 00:05:06.353
+Two hundred years ago, many people thought of the world as a clockwork.
+
+00:05:06.393 --> 00:05:10.697
+If you knew exactly how everything is now, you could work out the whole future.
+
+00:05:11.037 --> 00:05:14.292
+Then, about a hundred years ago, came quantum physics.
+
+00:05:14.332 --> 00:05:16.269
+It is about very small things:
+
+00:05:16.309 --> 00:05:19.619
+atoms, electrons, light. And it only tells you chances.
+
+00:05:19.659 --> 00:05:23.299
+Where will we find the electron? Perhaps here. Perhaps there.
+
+00:05:23.539 --> 00:05:24.734
+Perhaps? That's physics?
+
+00:05:24.974 --> 00:05:28.536
+The best we ever had! There would be no computers without it.
+
+00:05:28.576 --> 00:05:31.117
+But Albert Einstein did not like the dice.
+
+00:05:31.157 --> 00:05:34.343
+In nineteen twenty six he wrote that he was convinced:
+
+00:05:34.383 --> 00:05:35.902
+God does not play dice.
+
+00:05:36.342 --> 00:05:38.047
+Most physicists today say:
+
+00:05:38.087 --> 00:05:40.773
+the chances are really there. 't Hooft says:
+
+00:05:40.813 --> 00:05:41.754
+perhaps not.
+
+00:05:41.794 --> 00:05:45.134
+Perhaps deep down, far smaller than anything we can see,
+
+00:05:45.174 --> 00:05:47.152
+there is a clockwork after all.
+
+00:05:47.192 --> 00:05:50.477
+And we only need chances because we can't see the cogs.
+
+00:05:50.917 --> 00:05:55.049
+In his book from twenty fourteen, he tries that out on small toy worlds.
+
+00:05:55.089 --> 00:05:58.471
+Our cogs are one of them. In the book they have two teeth.
+
+00:05:58.511 --> 00:06:01.199
+Three and five teeth were added for the game.
+
+00:06:02.339 --> 00:06:04.913
+Now you can read this screen of the game.
+
+00:06:04.953 --> 00:06:07.472
+It is called CA, for cellular automaton.
+
+00:06:07.512 --> 00:06:11.366
+It looks like a lot, but it is only three pictures of one thing.
+
+00:06:11.806 --> 00:06:15.103
+On the left, thirty six cogs. A small world of its own.
+
+00:06:15.143 --> 00:06:18.605
+The number says where a cog stands. And a bright rim says:
+
+00:06:18.645 --> 00:06:20.246
+I turn in the next step.
+
+00:06:20.686 --> 00:06:24.699
+Tap a cog, and it gets a frame, with lines to the neighbours it asks.
+
+00:06:24.739 --> 00:06:27.941
+And beside the picture, the game does the sum for you.
+
+00:06:28.381 --> 00:06:30.208
+On the right, one big wheel.
+
+00:06:30.248 --> 00:06:33.943
+After twenty four steps, our small world is back at its start.
+
+00:06:33.983 --> 00:06:37.402
+So it goes through twenty four pictures, round and round.
+
+00:06:37.442 --> 00:06:40.368
+And every picture is one tooth of the big wheel.
+
+00:06:40.608 --> 00:06:42.416
+Wait. The big one is all of us together?
+
+00:06:42.656 --> 00:06:46.423
+Yes! Thirty six small cogs, or one cog with twenty four teeth.
+
+00:06:46.463 --> 00:06:49.335
+It's the same world, written down in two ways.
+
+00:06:49.375 --> 00:06:51.855
+The hand shows which picture we are at.
+
+00:06:52.295 --> 00:06:54.744
+And below, a ladder with twenty four rungs.
+
+00:06:54.784 --> 00:06:57.386
+That is the quantum part. We'll climb it soon.
+
+00:06:58.426 --> 00:07:01.544
+First, the buttons. NEIGHBOURS says whom a cog asks:
+
+00:07:01.584 --> 00:07:03.667
+all four, or only left and right.
+
+00:07:03.707 --> 00:07:06.280
+And START says how the small world begins.
+
+00:07:06.720 --> 00:07:08.603
+Three teeth, that one you know.
+
+00:07:08.643 --> 00:07:12.397
+One cog is turned, and after twenty four steps, everything is back.
+
+00:07:12.837 --> 00:07:16.537
+Five teeth is the same rule, but every cog has five places.
+
+00:07:16.577 --> 00:07:19.069
+Now it takes sixty steps to come back.
+
+00:07:19.109 --> 00:07:23.270
+So the big wheel gets sixty teeth, and the ladder gets sixty rungs.
+
+00:07:24.310 --> 00:07:27.841
+The button Energy has a rule of its own. Energy here means:
+
+00:07:27.881 --> 00:07:30.258
+how far apart do two neighbours stand?
+
+00:07:30.298 --> 00:07:34.104
+Counted the shorter way round, and added up over all neighbours.
+
+00:07:34.544 --> 00:07:39.378
+A cog may only go to a place that is just as far from its neighbours as before.
+
+00:07:39.418 --> 00:07:41.385
+Look. This one stands at two.
+
+00:07:41.425 --> 00:07:44.825
+Its neighbours are zero, one, one, and two teeth away.
+
+00:07:44.865 --> 00:07:46.086
+That makes four.
+
+00:07:46.526 --> 00:07:49.575
+At three, it would be one, zero, two, and one away.
+
+00:07:49.615 --> 00:07:51.579
+Four again! So it may go there.
+
+00:07:51.619 --> 00:07:54.071
+And if there is no such place, it stays.
+
+00:07:54.411 --> 00:07:56.807
+So everything moves, but the sum stays the same.
+
+00:07:57.047 --> 00:08:00.389
+Exactly. That is what physicists mean when they say:
+
+00:08:00.429 --> 00:08:01.905
+energy is conserved.
+
+00:08:01.945 --> 00:08:04.763
+The small world is back after twenty steps.
+
+00:08:04.803 --> 00:08:07.562
+The big map, Energy kept, boils on and on.
+
+00:08:07.602 --> 00:08:11.178
+After two hundred thousand steps, it still was not back.
+
+00:08:12.218 --> 00:08:13.775
+Now press Left and Right.
+
+00:08:13.815 --> 00:08:17.021
+A cog takes its left neighbour, plus its right neighbour,
+
+00:08:17.061 --> 00:08:19.339
+minus the place where it stands itself.
+
+00:08:19.779 --> 00:08:21.910
+With this rule, pictures can travel.
+
+00:08:21.950 --> 00:08:24.443
+In the first row, a pair runs to the right.
+
+00:08:24.483 --> 00:08:26.769
+In the third row, one runs to the left.
+
+00:08:26.809 --> 00:08:28.992
+And in the fifth row, there are both.
+
+00:08:29.232 --> 00:08:30.558
+Careful! They're going to crash!
+
+00:08:31.198 --> 00:08:33.714
+They don't. They run right through each other.
+
+00:08:33.754 --> 00:08:36.465
+Like two ripples on a pond, or two beams of light.
+
+00:08:36.505 --> 00:08:39.021
+That is why the button is called Pass through.
+
+00:08:39.461 --> 00:08:42.893
+On the big map, a disc runs right, and a ring runs left.
+
+00:08:42.933 --> 00:08:46.030
+Where they meet, plus two and minus two make zero.
+
+00:08:46.070 --> 00:08:48.102
+And then, both are whole again.
+
+00:08:48.542 --> 00:08:51.299
+On or off is the same rule with two teeth.
+
+00:08:51.339 --> 00:08:54.679
+So a cog is only on, or off. Keep this rule in mind.
+
+00:08:54.719 --> 00:08:57.884
+It is the one that comes closest to real physics.
+
+00:08:59.024 --> 00:09:00.134
+Now, the ladder.
+
+00:09:00.174 --> 00:09:03.324
+Quantum physics has its own way of writing things down.
+
+00:09:03.364 --> 00:09:04.788
+It uses little arrows.
+
+00:09:05.228 --> 00:09:09.543
+Take the smallest wheel, with three teeth, and put an arrow on every tooth.
+
+00:09:09.583 --> 00:09:13.091
+One step of the wheel moves each arrow on to the next tooth.
+
+00:09:13.531 --> 00:09:17.797
+Are there patterns that look the same after a step, only turned a little?
+
+00:09:17.837 --> 00:09:20.850
+Yes, exactly three. All arrows point the same way.
+
+00:09:20.890 --> 00:09:24.120
+Or each is turned a third further than the one before.
+
+00:09:24.160 --> 00:09:25.210
+Or two thirds.
+
+00:09:25.650 --> 00:09:29.961
+And how fast the arrows turn, that is what quantum physics calls energy.
+
+00:09:30.001 --> 00:09:34.758
+So three teeth give three levels of energy, with the same distance between them.
+
+00:09:34.798 --> 00:09:35.595
+A ladder.
+
+00:09:35.935 --> 00:09:38.110
+And twenty four teeth give twenty four rungs!
+
+00:09:38.350 --> 00:09:38.924
+Right!
+
+00:09:38.964 --> 00:09:42.405
+It's a bit like a guitar string, which has only certain tones.
+
+00:09:42.445 --> 00:09:44.607
+And such ladders are found in nature.
+
+00:09:44.647 --> 00:09:47.627
+Some atoms have one, when you put them near a magnet.
+
+00:09:48.067 --> 00:09:50.455
+So this is what 't Hooft points out:
+
+00:09:50.495 --> 00:09:55.600
+a plain clockwork can be written down, exactly, in the language of quantum physics.
+
+00:09:55.640 --> 00:10:00.225
+Its great law, the equation of Schrödinger, is right at every single step.
+
+00:10:00.265 --> 00:10:02.942
+That is not a guess. That is mathematics.
+
+00:10:03.982 --> 00:10:07.523
+That is what the last row of buttons shows, Quantum state.
+
+00:10:07.563 --> 00:10:10.545
+Outside each tooth is an arrow. Inside is a bar:
+
+00:10:10.585 --> 00:10:13.286
+the chance to find the wheel at this tooth.
+
+00:10:13.326 --> 00:10:16.084
+It is the length of the arrow, times itself.
+
+00:10:16.524 --> 00:10:18.088
+One state. A single arrow.
+
+00:10:18.128 --> 00:10:20.543
+We know for certain where the wheel stands.
+
+00:10:20.583 --> 00:10:21.996
+But look at the ladder:
+
+00:10:22.036 --> 00:10:25.003
+all bars are equal. About its energy, we know nothing.
+
+00:10:25.443 --> 00:10:28.726
+Chances. Say you did not look closely. Then you only know:
+
+00:10:28.766 --> 00:10:32.983
+three chances in six for this tooth, two for that one, and one for that one.
+
+00:10:33.023 --> 00:10:35.942
+The wheel turns, and your chances go round with it.
+
+00:10:36.382 --> 00:10:38.853
+One level. Now it's the other way round.
+
+00:10:38.893 --> 00:10:42.184
+We know the energy exactly, a single bar on the ladder.
+
+00:10:42.224 --> 00:10:44.478
+But every tooth has the same chance.
+
+00:10:44.518 --> 00:10:47.372
+So we don't know at all where the wheel stands.
+
+00:10:47.412 --> 00:10:48.791
+You can't have both.
+
+00:10:48.831 --> 00:10:52.068
+That is a relative of Heisenberg's famous uncertainty.
+
+00:10:52.508 --> 00:10:54.733
+Two levels. Two patterns, added up.
+
+00:10:54.773 --> 00:10:58.160
+Here the arrows point the same way, and help each other.
+
+00:10:58.200 --> 00:11:01.642
+There they point against each other, and nothing is left.
+
+00:11:01.682 --> 00:11:04.902
+That is called interference. Chances can only add up.
+
+00:11:04.942 --> 00:11:06.505
+Arrows can also cancel.
+
+00:11:06.845 --> 00:11:10.155
+And what do we small cogs do, when somebody presses these buttons?
+
+00:11:10.395 --> 00:11:12.179
+Nothing! You turn just the same.
+
+00:11:12.219 --> 00:11:13.955
+The arrows are not in the cogs.
+
+00:11:13.995 --> 00:11:16.115
+They are in what we say about the cogs.
+
+00:11:17.255 --> 00:11:19.615
+And that is the heart of his philosophy.
+
+00:11:19.655 --> 00:11:22.120
+Think of a weather map. It is very useful.
+
+00:11:22.160 --> 00:11:24.676
+But nobody ever got wet from a weather map.
+
+00:11:25.116 --> 00:11:28.724
+For 't Hooft, the arrows of quantum physics are such a map.
+
+00:11:28.764 --> 00:11:32.091
+The world itself is always in one state, and only one.
+
+00:11:32.131 --> 00:11:35.121
+Like our hand, which always points at one tooth.
+
+00:11:35.561 --> 00:11:38.023
+You may have heard of Schrödinger's cat.
+
+00:11:38.063 --> 00:11:42.919
+It sits in a box, and it is said to be dead and alive at once, until somebody looks.
+
+00:11:42.959 --> 00:11:44.007
+'t Hooft says:
+
+00:11:44.047 --> 00:11:46.835
+no. The cat is one or the other, all the time.
+
+00:11:46.875 --> 00:11:48.739
+It is only us who don't know.
+
+00:11:48.979 --> 00:11:49.947
+I say it's alive.
+
+00:11:50.287 --> 00:11:52.721
+So do I! And looking is not magic, either.
+
+00:11:52.761 --> 00:11:56.999
+You look, you see where the hand points, and you throw the other arrows away.
+
+00:11:57.039 --> 00:11:59.576
+The world did not change. What you know did.
+
+00:12:00.016 --> 00:12:03.222
+He even sorts the questions one can ask. What is there?
+
+00:12:03.262 --> 00:12:06.788
+What comes next? And questions that mix many states, such as:
+
+00:12:06.828 --> 00:12:08.118
+what is the energy?
+
+00:12:08.158 --> 00:12:11.258
+He thinks we ask nearly everything in the mixing way.
+
+00:12:11.298 --> 00:12:14.505
+And that is why the small world looks so strange to us.
+
+00:12:15.645 --> 00:12:17.464
+But one wheel is not a world.
+
+00:12:17.504 --> 00:12:19.749
+Take two cogs, with three teeth each.
+
+00:12:19.789 --> 00:12:22.087
+Together, they can stand in nine ways.
+
+00:12:22.127 --> 00:12:25.009
+Follow the steps, and they fall into three rings.
+
+00:12:25.049 --> 00:12:28.516
+In one, nothing ever moves. The others have four steps each.
+
+00:12:28.556 --> 00:12:32.288
+Your start decides on which ring you are, and you never leave it.
+
+00:12:32.728 --> 00:12:36.905
+Our thirty six cogs can stand in a hundred and fifty million billion ways.
+
+00:12:36.945 --> 00:12:39.594
+The ring that we see has twenty four of them.
+
+00:12:40.034 --> 00:12:41.839
+And where are the particles?
+
+00:12:41.879 --> 00:12:44.769
+For one rule, 't Hooft found a whole dictionary.
+
+00:12:44.809 --> 00:12:48.133
+Remember Pass through? On one side, there are the cells.
+
+00:12:48.173 --> 00:12:52.365
+On the other side, a real quantum theory of particles, on a single line.
+
+00:12:52.405 --> 00:12:54.861
+Everything can be translated, both ways.
+
+00:12:54.901 --> 00:12:58.876
+And for On or off, he found particles of the family of the electron.
+
+00:12:59.116 --> 00:12:59.873
+So he's done!
+
+00:13:00.113 --> 00:13:01.297
+Oh, far from it.
+
+00:13:01.337 --> 00:13:04.804
+In that world, everything just passes through everything.
+
+00:13:04.844 --> 00:13:07.365
+Nobody has found the cogs for our world,
+
+00:13:07.405 --> 00:13:10.482
+with its forces and its three directions of space.
+
+00:13:10.522 --> 00:13:13.209
+He calls his ideas very incomplete himself.
+
+00:13:14.349 --> 00:13:16.791
+And there is one really hard question.
+
+00:13:16.831 --> 00:13:20.062
+In nineteen sixty four, John Bell thought of a test.
+
+00:13:20.102 --> 00:13:23.390
+Make two particles together, and send them far apart.
+
+00:13:23.430 --> 00:13:27.621
+At each end, somebody picks one of two questions, and gets an answer:
+
+00:13:27.661 --> 00:13:28.805
+plus, or minus.
+
+00:13:29.245 --> 00:13:31.688
+Then you count how well the answers agree.
+
+00:13:31.728 --> 00:13:33.136
+That gives one number.
+
+00:13:33.176 --> 00:13:36.963
+If every particle carries its answers along, like a small clockwork,
+
+00:13:37.003 --> 00:13:40.998
+and the questions are picked freely, this number can't be more than two.
+
+00:13:41.438 --> 00:13:42.810
+Quantum physics says:
+
+00:13:42.850 --> 00:13:45.791
+it can be two point eight. And the experiments say:
+
+00:13:45.831 --> 00:13:47.413
+quantum physics is right.
+
+00:13:47.453 --> 00:13:50.603
+There was a Nobel Prize for that, in twenty twenty two.
+
+00:13:50.843 --> 00:13:51.929
+So, no clockwork?
+
+00:13:52.269 --> 00:13:55.929
+That's what most physicists say. 't Hooft has a daring answer.
+
+00:13:55.969 --> 00:13:58.214
+If the whole world is one clockwork,
+
+00:13:58.254 --> 00:14:01.750
+then the people who pick the questions are cogs in it, too.
+
+00:14:01.790 --> 00:14:04.416
+They and the particles share the same past.
+
+00:14:04.456 --> 00:14:08.116
+So the choice was never free. This is called superdeterminism.
+
+00:14:08.556 --> 00:14:09.245
+Many say:
+
+00:14:09.285 --> 00:14:10.847
+that would be a conspiracy!
+
+00:14:10.887 --> 00:14:14.781
+We could let a mouse decide, and the particles would have to fit the mouse.
+
+00:14:14.821 --> 00:14:16.577
+Few physicists follow him here.
+
+00:14:16.617 --> 00:14:18.859
+But some do find it worth thinking about.
+
+00:14:19.999 --> 00:14:22.663
+So let's be honest about our small world.
+
+00:14:22.703 --> 00:14:26.574
+It is a plain clockwork. No cog is ever in two places at once.
+
+00:14:26.614 --> 00:14:30.543
+The arrows are worked out beside it, and the cogs never notice.
+
+00:14:30.983 --> 00:14:33.606
+It isn't a picture of our universe, either.
+
+00:14:33.646 --> 00:14:38.115
+The rungs of most real things, like the hydrogen atom, are not evenly spaced.
+
+00:14:38.155 --> 00:14:41.321
+And some things here are ours, and not from his book:
+
+00:14:41.361 --> 00:14:46.102
+three and five teeth, a simpler energy rule, and the small world with its buttons.
+
+00:14:46.642 --> 00:14:47.623
+What is certain:
+
+00:14:47.663 --> 00:14:50.038
+a clockwork can be written as quantum physics.
+
+00:14:50.078 --> 00:14:51.060
+What is a guess:
+
+00:14:51.100 --> 00:14:53.196
+that our quantum physics is a clockwork.
+
+00:14:54.436 --> 00:14:57.270
+Perhaps he is wrong. But it is a wonderful question.
+
+00:14:57.310 --> 00:14:59.796
+And he did want to know everything, remember?
+
+00:15:00.136 --> 00:15:01.178
+And what do I do now?
+
+00:15:01.418 --> 00:15:03.875
+You turn, of course! And you, out there:
+
+00:15:03.915 --> 00:15:07.079
+open the game, press one step, and do a sum yourself.
+
+00:15:07.119 --> 00:15:11.748
+And if you'd like to see how a cog can be made of nothing but points and arrows,
+
+00:15:11.788 --> 00:15:14.300
+there is a second, shorter film. Bye bye!
+
+00:15:14.640 --> 00:15:16.270
+Bye! Can we watch it backwards now?
+

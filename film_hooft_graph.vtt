@@ -1,0 +1,284 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.527
+This is a cog with three teeth.
+
+00:00:02.567 --> 00:00:06.248
+And this is the same cog, made of nothing but points and arrows.
+
+00:00:06.688 --> 00:00:08.142
+That's me? I look like a spider!
+
+00:00:08.382 --> 00:00:09.533
+A clever spider.
+
+00:00:09.573 --> 00:00:12.999
+It can count to three, take turns, and even run backwards.
+
+00:00:13.039 --> 00:00:15.166
+And nobody ever tells it a number.
+
+00:00:16.106 --> 00:00:17.978
+Hello again! I am Onigiri.
+
+00:00:18.018 --> 00:00:21.803
+In the first film we met the clockwork of Gerard 't Hooft:
+
+00:00:21.843 --> 00:00:26.643
+cogs on a chessboard, and each one turns by the sum of its four neighbours.
+
+00:00:26.983 --> 00:00:28.849
+Now we take the numbers away.
+
+00:00:28.889 --> 00:00:31.027
+Some people, like Stephen Wolfram,
+
+00:00:31.067 --> 00:00:34.947
+ask whether a world could be only points and arrows at the bottom,
+
+00:00:34.987 --> 00:00:38.105
+and a few rules that change them. So here is a game:
+
+00:00:38.145 --> 00:00:40.119
+can we build our cogs that way?
+
+00:00:40.459 --> 00:00:41.918
+The cogs are 't Hooft's.
+
+00:00:41.958 --> 00:00:44.216
+Writing them as a graph is our own work.
+
+00:00:45.156 --> 00:00:48.325
+Let's build one. In the middle is a point called the hub.
+
+00:00:48.365 --> 00:00:52.706
+It has a little arrow to itself, so that it can't be mistaken for anything else.
+
+00:00:53.046 --> 00:00:55.000
+Round it, three teeth in a ring.
+
+00:00:55.040 --> 00:00:58.411
+A pink arrow, the hand, says at which tooth the cog stands.
+
+00:00:58.751 --> 00:01:01.647
+And a zero mark says which tooth counts as zero.
+
+00:01:01.687 --> 00:01:05.454
+So the position is simply how far the hand is ahead of the mark.
+
+00:01:05.494 --> 00:01:06.596
+Here, it's one.
+
+00:01:07.036 --> 00:01:08.973
+Then, one port for each neighbour:
+
+00:01:09.013 --> 00:01:10.949
+left, right, up, down. And a home.
+
+00:01:10.989 --> 00:01:12.629
+The green arrow is a finger.
+
+00:01:12.669 --> 00:01:14.803
+While the cog waits, it rests at home.
+
+00:01:15.243 --> 00:01:17.184
+Last, the links to the neighbours.
+
+00:01:17.224 --> 00:01:19.709
+Each one is two arrows, one behind the other.
+
+00:01:19.749 --> 00:01:21.938
+When they point at you, it's your turn.
+
+00:01:22.178 --> 00:01:23.462
+So nobody needs a clock?
+
+00:01:23.702 --> 00:01:27.316
+No clock, and no chessboard. The arrows know whose turn it is.
+
+00:01:28.256 --> 00:01:29.868
+And what is a rule? It says:
+
+00:01:29.908 --> 00:01:32.782
+find this little piece, and put that one in its place.
+
+00:01:32.822 --> 00:01:34.288
+That's all a rule can do.
+
+00:01:34.628 --> 00:01:36.247
+The first is called Begin.
+
+00:01:36.287 --> 00:01:38.684
+All four links point at a cog that waits.
+
+00:01:38.724 --> 00:01:42.313
+So it takes hold of them, and its finger goes to the first port.
+
+00:01:43.253 --> 00:01:46.089
+Now it reads. The left neighbour stands at one.
+
+00:01:46.129 --> 00:01:50.322
+So the hand goes on by one tooth, and the finger moves to the next port.
+
+00:01:50.862 --> 00:01:53.630
+The right one stands at one as well. One tooth more.
+
+00:01:54.170 --> 00:01:56.723
+The upper one stands at two. Two teeth more.
+
+00:01:57.263 --> 00:01:59.172
+And the lower one stands at zero.
+
+00:01:59.212 --> 00:02:02.370
+The hand stays, and the finger has come all the way round.
+
+00:02:02.910 --> 00:02:04.350
+Then comes the rule End.
+
+00:02:04.390 --> 00:02:07.210
+The finger goes home, and the links are turned over.
+
+00:02:07.250 --> 00:02:09.035
+Now it is the neighbours' turn.
+
+00:02:09.375 --> 00:02:10.325
+But who did the sum?
+
+00:02:10.565 --> 00:02:13.688
+Nobody! The hand was simply moved on, four times.
+
+00:02:13.728 --> 00:02:17.311
+It started at one, and went on by one, one, two and zero.
+
+00:02:17.351 --> 00:02:18.864
+Now it stands at two.
+
+00:02:18.904 --> 00:02:21.797
+That is just what the rule with numbers says.
+
+00:02:22.737 --> 00:02:25.311
+So for three teeth, five rules are enough.
+
+00:02:25.351 --> 00:02:29.612
+Begin, End, and one Read rule for each place where a neighbour can stand.
+
+00:02:29.952 --> 00:02:33.110
+Two teeth need four rules, and five teeth need seven.
+
+00:02:33.150 --> 00:02:36.145
+The rule that keeps the energy needs twenty eight.
+
+00:02:36.185 --> 00:02:38.801
+There, each cog gets a second little wheel,
+
+00:02:38.841 --> 00:02:42.650
+to count how much nearer or further away the next tooth would be.
+
+00:02:43.590 --> 00:02:46.700
+And here are all thirty six cogs of the small world.
+
+00:02:46.740 --> 00:02:48.655
+This is the view called Graph:
+
+00:02:48.695 --> 00:02:53.109
+four hundred and thirty two points, and seven hundred and ninety two arrows.
+
+00:02:53.149 --> 00:02:54.738
+A filled hub turns next.
+
+00:02:55.178 --> 00:02:58.255
+The view called Plain shows the same without colours.
+
+00:02:58.295 --> 00:03:00.157
+That's all the rules ever see.
+
+00:03:00.197 --> 00:03:04.119
+Each press is one change of the graph, and six of them make one turn.
+
+00:03:04.559 --> 00:03:08.201
+Watch the points. None is ever made, and none is ever removed.
+
+00:03:08.241 --> 00:03:09.446
+Only arrows move.
+
+00:03:10.386 --> 00:03:14.419
+When cogs look only left and right, there are no arrows up or down.
+
+00:03:14.459 --> 00:03:18.157
+So the graph falls into six separate rings, one for each row.
+
+00:03:18.197 --> 00:03:21.281
+Six little worlds that know nothing of each other.
+
+00:03:22.221 --> 00:03:25.374
+And backwards? Take every rule, and swap its two sides.
+
+00:03:25.414 --> 00:03:29.195
+Where it said find this, put that, it now says find that, put this.
+
+00:03:29.535 --> 00:03:32.779
+Then the whole graph runs back to its start, arrow for arrow.
+
+00:03:33.019 --> 00:03:33.933
+I'm unspidering!
+
+00:03:34.873 --> 00:03:36.867
+One more view is called Causal.
+
+00:03:36.907 --> 00:03:38.957
+Every point in it is one change.
+
+00:03:38.997 --> 00:03:42.587
+And a line goes from a change to a later one that needed it.
+
+00:03:42.627 --> 00:03:45.227
+So you see what had to happen before what.
+
+00:03:45.667 --> 00:03:47.765
+Does it matter which cog goes first?
+
+00:03:47.805 --> 00:03:50.106
+For where the cogs stand in the end, no.
+
+00:03:50.146 --> 00:03:52.193
+For who caused what, yes, a little.
+
+00:03:52.233 --> 00:03:56.469
+Two cogs may want to read the same neighbour, and one of them has to go first.
+
+00:03:57.409 --> 00:03:58.371
+To be honest:
+
+00:03:58.411 --> 00:04:00.746
+the big map is not worked out this way.
+
+00:04:00.786 --> 00:04:03.437
+It uses numbers, because that is much faster.
+
+00:04:03.477 --> 00:04:06.076
+And we checked that both give the same cogs.
+
+00:04:06.416 --> 00:04:09.741
+The graph tells us nothing new about quantum physics, either.
+
+00:04:09.781 --> 00:04:11.900
+We built it so that it does the same.
+
+00:04:11.940 --> 00:04:14.763
+It is another way to write down the same clockwork.
+
+00:04:15.703 --> 00:04:16.813
+But isn't it lovely?
+
+00:04:16.853 --> 00:04:19.378
+A thing that adds up, without a single number in it.
+
+00:04:19.718 --> 00:04:20.625
+And with eight legs!
+
+00:04:20.865 --> 00:04:23.582
+Open Graph rules in the game, and press start.
+
+00:04:23.622 --> 00:04:26.392
+Then you can watch every rule at work. Bye bye!
+
