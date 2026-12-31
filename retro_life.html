@@ -1620,6 +1620,7 @@ body:not([data-split="1"]) #worlds { width: 100%; border-left: 0; }  /* (no colu
 body:not([data-split="1"]) #worlds :is(#worlds-text, .book-page) { width: 100%; max-width: 680px; margin: 0 auto; box-sizing: border-box; }
 #worlds [hidden], #worlds[hidden] { display: none !important; }
 #worlds .book-page { overflow: visible; }
+#worlds .book-page * + .group { margin-top: 10px; }
 #worlds .book-page + .book-page { padding-top: 0; padding-right: 20px; border-left: 0; box-shadow: none; }
 /* the button of the menu that opens it, above the parts of every tab */
 #worlds-part { display: grid; gap: 4px; padding: 12px 0 10px; border-bottom: 1px solid var(--dim); }
@@ -1633,6 +1634,8 @@ body:not([data-split="1"]) #worlds :is(#worlds-text, .book-page) { width: 100%; 
 .worlds-figure svg { width: 100%; max-width: 220px; height: auto; border: 1px solid var(--dim); }
 .worlds-figure svg.wide { max-width: 360px; }
 .worlds-figure svg.wide.full { max-width: 480px; }  /* (the diagrams of INSIGHT: words in them) */
+.worlds-figure svg.wide.full.large { max-width: 560px; }  /* (those of QUANTUM CELLS: many words and numbers) */
+#worlds-text li .worlds-figure { margin: 8px 0 4px; }
 /* a formula of the explanation (Quantum): a line of its own in a serif face of the system (the page
    loads no font), on the second surface with a bar of the accent; a word of code in a fixed width */
 .book-page .formula { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif; font-size: 16px; text-align: center; padding: 6px 10px; background: var(--surface-2); border-left: var(--px) solid var(--accent); overflow-wrap: anywhere; }
@@ -1648,7 +1651,7 @@ body:not([data-split="1"]) #worlds :is(#worlds-text, .book-page) { width: 100%; 
 body[data-theme="kuroi"] .worlds-figure svg { border-radius: 8px; }
 @media (max-width: 640px) {
   #worlds .book-page:first-child { padding: 12px 14px; }
-  #worlds .book-page + .book-page { padding: 0 14px 12px; }
+  #worlds .book-page + .book-page { padding: 14px 14px 12px; }  /* (the line between two parts stays clear of the heading under it) */
   .cells.two { grid-template-columns: repeat(2, 15px); }
   #worlds h2 .px { height: 17px; }
   #worlds-text { padding: 12px 14px 18px; }
@@ -3624,10 +3627,79 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
       <div data-is="how">
         <p>Every second cell has its turn, then the others. What one turn of one cell does:</p>
         <ol>
-          <li><b>Count.</b> Is the number of its alive neighbours right (on the first map: exactly one)? Then it changes.</li>
-          <li><b>Split.</b> A dead cell becomes dead and alive. An alive cell becomes dead and <b>minus</b> alive. Each part gets the number times 0.7071.</li>
-          <li><b>Add up.</b> Two ways into the same pattern: their numbers are added. Plus and minus cancel.</li>
-          <li><b>Look.</b> The square of its number says how often one would find a pattern. A look leaves one answer.</li>
+          <li><b>Count.</b> Is the number of its alive neighbours right (on the first map: exactly one)? Then it changes.
+            <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 46" role="img" aria-label="Three cells in a row, three times, the middle one in a frame. No neighbour alive: it rests. One alive: it changes. Two alive: it rests" data-figure="qcells-how-count">
+              <rect width="240" height="46" data-fill="space"/>
+              <rect x="14" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="31" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="37.5" y="20.4" font-size="11" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="48" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="28.8" y="7.8" width="17.4" height="17.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="37.5" y="39" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0 alive: it rests</text>
+              <rect x="90" y="10" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="107" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="113.5" y="20.4" font-size="11" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="124" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="104.8" y="7.8" width="17.4" height="17.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="113.5" y="39" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">1 alive: it changes</text>
+              <rect x="166" y="10" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="183" y="10" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="189.5" y="20.4" font-size="11" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="200" y="10" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="180.8" y="7.8" width="17.4" height="17.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="189.5" y="39" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2 alive: it rests</text>
+            </svg></figure>
+          </li>
+          <li><b>Split.</b> A dead cell becomes dead and alive. An alive cell becomes dead and <b>minus</b> alive. Each part gets the number times 0.7071.
+            <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 54" role="img" aria-label="A dead cell becomes dead +0.71 and alive +0.71. An alive cell becomes dead +0.71 and alive minus 0.71" data-figure="qcells-how-split">
+              <rect width="240" height="54" data-fill="space"/>
+              <rect x="18" y="20" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M35 26.5L61 14.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M56.4 14.2L61 14.5L58.3 18.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="65" y="8" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="82" y="17.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M35 26.5L61 40.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M58.5 36.7L61 40.5L56.4 40.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="65" y="34" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="82" y="43.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <rect x="134" y="20" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <path d="M151 26.5L177 14.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M172.4 14.2L177 14.5L174.3 18.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="181" y="8" width="13" height="13" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="198" y="17.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M151 26.5L177 40.5" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M174.5 36.7L177 40.5L172.4 40.5" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <rect x="181" y="34" width="13" height="13" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="198" y="43.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">−0.71</text>
+            </svg></figure>
+          </li>
+          <li><b>Add up.</b> Two ways into the same pattern: their numbers are added. Plus and minus cancel.
+            <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 54" role="img" aria-label="Left, two ways that both bring a plus: together a bar twice as long. Right, one brings a plus and one a minus: a cross, nothing is left" data-figure="qcells-how-add">
+              <rect width="240" height="54" data-fill="space"/>
+              <path d="M24 6L24 18" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="24" y="8.5" width="13" height="7" data-fill="wavesPlus"/>
+              <path d="M44 12L70 25" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M67.4 21.2L70 25L65.4 25.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M24 32L24 44" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="24" y="34.5" width="13" height="7" data-fill="wavesPlus"/>
+              <path d="M44 38L70 25" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M65.4 24.8L70 25L67.4 28.8" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M78 19L78 31" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="78" y="21.5" width="26" height="7" data-fill="wavesPlus"/>
+              <text x="90" y="47" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">added up</text>
+              <path d="M144 6L144 18" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="144" y="8.5" width="13" height="7" data-fill="wavesPlus"/>
+              <path d="M164 12L190 25" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M187.4 21.2L190 25L185.4 25.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M144 32L144 44" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="131" y="35" width="13" height="6" fill="none" stroke-width="1.1" data-stroke="wavesMinus"/>
+              <path d="M164 38L190 25" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M185.4 24.8L190 25L187.4 28.8" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <path d="M197.5 20.5L206.5 29.5" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M197.5 29.5L206.5 20.5" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <text x="204" y="47" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">nothing left</text>
+            </svg></figure>
+          </li>
+          <li><b>Look.</b> The square of its number says how often one would find a pattern. A look leaves one answer.
+            <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 74" role="img" aria-label="Before a look four patterns with equal bars; after it one of them alone" data-figure="qcells-how-look">
+              <rect width="240" height="74" data-fill="space"/>
+              <text x="29" y="11" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">before</text>
+              <text x="196" y="11" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">after a look</text>
+              <rect x="6" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="17" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M74 15.5L74 27.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="74" y="18" width="20" height="7" data-fill="wavesPlus"/>
+              <rect x="6" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M74 29L74 41" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="74" y="31.5" width="20" height="7" data-fill="wavesPlus"/>
+              <path d="M108 35L156 35" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M152 32.8L156 35L152 37.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="166" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="176.5" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="187" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="197.5" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="208" y="30.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="6" y="44" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="44" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="44" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="44" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="44" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M74 42.5L74 54.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="74" y="45" width="20" height="7" data-fill="wavesPlus"/>
+              <rect x="6" y="57.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="57.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="57.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="57.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="57.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M74 56L74 68" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="74" y="58.5" width="20" height="7" data-fill="wavesPlus"/>
+            </svg></figure>
+          </li>
         </ol>
       </div>
       <p data-is="why">The same line plays without the quantum part. With <b>FLIP</b> a cell just changes: one pattern, always. With <b>TOSS</b> a coin decides, and chances only add up. <b>SPLIT</b> sends the same halves with one minus sign, so some ways cancel. That sign lets the live part run outward where the coin lets it creep.</p>
@@ -8266,7 +8338,550 @@ to C:   0  1  0</pre>
           <p><b>Why it goes back exactly.</b> Every part changes one number by an amount worked out from other numbers, and those are still there after it. So the same amount, rounding and all, can be worked out again and taken off.</p>
         </div>
       </article>
-      <!-- QUANTUM CELLS: the same rule in three ways, one meeting of plus and minus worked out, why turns, the real machines -->
+      <!-- QUANTUM CELLS: the rule from nothing, a picture for every step; the same rule in three ways, one meeting of plus and minus worked out,
+           why turns, the real machines. The pictures: tests/write_qcells_figures.py -->
+      <article class="worlds-page" data-world="qcells" data-title="The rule, step by step" data-screen="organism">
+        <div class="book-page">
+          <div class="group" data-px="QUANTUM CELLS"></div>
+          <div class="title" data-px="THE RULE, STEP BY STEP"></div>
+          <p>This page builds the rule up from nothing, one small thing at a time, with a picture for each. You need no physics, and no more mathematics than adding and multiplying. The example is the small line of the third screen, under the map <b>One live cell</b>.</p>
+          <div class="group" data-px="1. THE LINE"></div>
+          <p>Five cells stand side by side. Each is <b>alive</b> (filled) or <b>dead</b> (hollow). At the start only the one in the middle is alive. A cell has two neighbours, the one at its left and the one at its right. Beyond both ends all is dead, for ever.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 62" role="img" aria-label="Five boxes in a row, numbered 1 to 5. Box 3 is filled: alive. The others are hollow: dead. A dashed box beyond each end: always dead" data-figure="qcells-line">
+              <rect width="240" height="62" data-fill="space"/>
+              <rect x="50" y="22" width="19" height="19" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="74" y="22" width="19" height="19" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="98" y="22" width="19" height="19" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="122" y="22" width="19" height="19" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="146" y="22" width="19" height="19" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="59.5" y="17" font-size="9" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <text x="83.5" y="17" font-size="9" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <text x="107.5" y="17" font-size="9" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <text x="131.5" y="17" font-size="9" font-family="sans-serif" text-anchor="middle" data-fill="star">4</text>
+              <text x="155.5" y="17" font-size="9" font-family="sans-serif" text-anchor="middle" data-fill="star">5</text>
+              <rect x="26" y="22" width="19" height="19" fill="none" stroke-width="0.9" stroke-dasharray="3 2.4" data-stroke="rock"/>
+              <text x="24" y="53" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">always dead</text>
+              <rect x="170" y="22" width="19" height="19" fill="none" stroke-width="0.9" stroke-dasharray="3 2.4" data-stroke="rock"/>
+              <text x="216" y="53" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">always dead</text>
+              <text x="107.5" y="53" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">alive</text>
+              <text x="83.5" y="53" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">dead</text>
+              <text x="131.5" y="53" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">dead</text>
+            </svg><figcaption>The small line at the start</figcaption></figure>
+          <div class="group" data-px="2. A PATTERN"></div>
+          <p>A <b>pattern</b> says for every cell of the line whether it is alive or dead. An ordinary automaton is always in one pattern. A quantum line can be in several <b>at once</b>. So we keep a list: every pattern that is there now, and beside each a <b>number</b>. The bar shows the number: the longer, the larger.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 96" role="img" aria-label="On the left one row of five cells, the third alive. On the right four rows, four different patterns, each with a bar and the number +0.50" data-figure="qcells-patterns">
+              <rect width="240" height="96" data-fill="space"/>
+              <text x="5" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">AN ORDINARY LINE</text>
+              <text x="5" y="23" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">is in one pattern</text>
+              <rect x="5" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="15.5" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="26" y="47" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="36.5" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="47" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M87 6L87 92" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="96" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">A QUANTUM LINE</text>
+              <text x="96" y="23" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">is in several, each with its number</text>
+              <rect x="96" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="106.5" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="117" y="32" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="127.5" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="138" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M160 30.5L160 42.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="160" y="33" width="30" height="7" data-fill="wavesPlus"/>
+              <text x="232" y="39.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="96" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="106.5" y="47" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="117" y="47" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="127.5" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="138" y="47" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M160 45.5L160 57.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="160" y="48" width="30" height="7" data-fill="wavesPlus"/>
+              <text x="232" y="54.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="96" y="62" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="106.5" y="62" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="117" y="62" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="127.5" y="62" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="138" y="62" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M160 60.5L160 72.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="160" y="63" width="30" height="7" data-fill="wavesPlus"/>
+              <text x="232" y="69.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="96" y="77" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="106.5" y="77" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="117" y="77" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="127.5" y="77" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="138" y="77" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M160 75.5L160 87.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="160" y="78" width="30" height="7" data-fill="wavesPlus"/>
+              <text x="232" y="84.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+            </svg><figcaption>One pattern, and a list of four</figcaption></figure>
+          <p>With five cells there are 32 patterns, for each cell can be in two ways: 2 x 2 x 2 x 2 x 2. Everything the rule does, it does to this list.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="3. WHAT THE NUMBER MEANS"></div>
+          <p>Nobody can see the list. One can only <b>look</b>, and a look always finds one single pattern. The number says how often it will be this one: <b>multiply it by itself</b>. Think of the number as the side of a square. Then the chance is the area of the square.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 106" role="img" aria-label="Four squares. Side 1: chance 1, always. Side 0.71: half the area, one look of two. Side 0.50: a quarter of the area, one look of four. A hollow one with the number minus 0.50: the same area, the same chance" data-figure="qcells-number">
+              <rect width="240" height="106" data-fill="space"/>
+              <rect x="10" y="14" width="52" height="52" data-fill="wavesPlus"/>
+              <text x="36" y="79" font-size="9" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">1</text>
+              <text x="36" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">chance 1</text>
+              <text x="36" y="100" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">always</text>
+              <rect x="76" y="29.2" width="36.8" height="36.8" data-fill="wavesPlus"/>
+              <text x="98" y="79" font-size="9" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">0.71</text>
+              <text x="98" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">chance 0.5</text>
+              <text x="98" y="100" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">1 look of 2</text>
+              <rect x="134" y="40" width="26" height="26" data-fill="wavesPlus"/>
+              <text x="156" y="79" font-size="9" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">0.50</text>
+              <text x="156" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">chance 0.25</text>
+              <text x="156" y="100" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">1 look of 4</text>
+              <rect x="192" y="40" width="26" height="26" fill="none" stroke-width="1.4" data-stroke="wavesMinus"/>
+              <text x="214" y="79" font-size="9" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">−0.50</text>
+              <text x="214" y="90" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">chance 0.25</text>
+              <text x="214" y="100" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">1 look of 4</text>
+            </svg><figcaption>The number is the side, the chance is the area</figcaption></figure>
+          <p>A number can also be <b>minus</b> (drawn hollow). Minus 0.50 times minus 0.50 is 0.25, just as with plus. So a look cannot tell a minus from a plus. It becomes important only when two numbers are added: see part 8.</p>
+          <div class="group" data-px="4. WHOSE TURN IT IS"></div>
+          <p>The cells do not change all together, they take turns. In the small line one cell has its turn at a time: 2, 4, 1, 3, 5, and then again from the beginning. On the map it goes faster: every second cell at once, in the next step the others. Two neighbours never have their turn together, so a cell can always read its neighbours while they stand still.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 114" role="img" aria-label="Left, the small line: in turns 1 to 5 the frame stands round cell 2, 4, 1, 3 and 5. Right, a piece of the map: in steps 1 and 3 every second cell has a frame, in steps 2 and 4 the others" data-figure="qcells-order">
+              <rect width="240" height="114" data-fill="space"/>
+              <text x="8" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">THE SMALL LINE</text>
+              <text x="8" y="23" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">one cell at a time</text>
+              <path d="M112 6L112 112" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="122" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">THE MAP</text>
+              <text x="122" y="23" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">every second cell, then the others</text>
+              <text x="8" y="39.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">turn 1</text>
+              <rect x="44" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="54.5" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="65" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="75.5" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="86" y="32" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="52.3" y="29.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="8" y="55" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">turn 2</text>
+              <rect x="44" y="47.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="54.5" y="47.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="65" y="47.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="75.5" y="47.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="86" y="47.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="73.3" y="45.3" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="8" y="70.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">turn 3</text>
+              <rect x="44" y="63" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="54.5" y="63" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="65" y="63" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="75.5" y="63" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="86" y="63" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="41.8" y="60.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="8" y="86" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">turn 4</text>
+              <rect x="44" y="78.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="54.5" y="78.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="65" y="78.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="75.5" y="78.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="86" y="78.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="62.8" y="76.3" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="8" y="101.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">turn 5</text>
+              <rect x="44" y="94" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="54.5" y="94" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="65" y="94" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="75.5" y="94" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="86" y="94" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="83.8" y="91.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="122" y="39.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">step 1</text>
+              <rect x="156" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="154.2" y="30.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="167.5" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="179" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="177.2" y="30.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="190.5" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="202" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="200.2" y="30.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="213.5" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="225" y="32" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="223.2" y="30.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="122" y="57.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">step 2</text>
+              <rect x="156" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="167.5" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="165.7" y="48.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="179" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="190.5" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="188.7" y="48.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="202" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="213.5" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="211.7" y="48.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="225" y="50" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="122" y="75.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">step 3</text>
+              <rect x="156" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="154.2" y="66.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="167.5" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="179" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="177.2" y="66.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="190.5" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="202" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="200.2" y="66.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="213.5" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="225" y="68" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="223.2" y="66.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="122" y="93.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">step 4</text>
+              <rect x="156" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="167.5" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="165.7" y="84.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="179" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="190.5" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="188.7" y="84.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="202" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="213.5" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="211.7" y="84.2" width="11.6" height="11.6" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="225" y="86" width="8" height="8" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+            </svg><figcaption>The frame: the cell whose turn it is</figcaption></figure>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="5. FIRST THE CELL COUNTS"></div>
+          <p>The cell whose turn it is looks at its two neighbours and counts how many are alive: 0, 1 or 2. The rule says which count is right. If it is right, the cell changes. If not, it rests and stays as it is. Whether the cell itself is alive makes no difference here (the question mark).</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 108" role="img" aria-label="The four ways the two neighbours can be: both dead, count 0; the left one alive, 1; the right one alive, 1; both alive, 2. Under the rule exactly one the cell changes at 1 and rests at 0 and 2; under none it changes at 0; under one or two at 1 and 2" data-figure="qcells-count">
+              <rect width="240" height="108" data-fill="space"/>
+              <text x="4" y="21" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">neighbours</text>
+              <text x="4" y="44" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">alive ones</text>
+              <text x="4" y="60" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">THE RULE</text>
+              <rect x="62" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="75" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="80.5" y="21.8" font-size="9.3" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="88" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="72.8" y="10.8" width="15.4" height="15.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="80.5" y="45" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">0</text>
+              <text x="80.5" y="73" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <text x="80.5" y="87" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <text x="80.5" y="101" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <rect x="107" y="13" width="11" height="11" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="120" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="125.5" y="21.8" font-size="9.3" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="133" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="117.8" y="10.8" width="15.4" height="15.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="125.5" y="45" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">1</text>
+              <text x="125.5" y="73" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <text x="125.5" y="87" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <text x="125.5" y="101" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <rect x="152" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <rect x="165" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="170.5" y="21.8" font-size="9.3" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="178" y="13" width="11" height="11" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="162.8" y="10.8" width="15.4" height="15.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="170.5" y="45" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">1</text>
+              <text x="170.5" y="73" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <text x="170.5" y="87" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <text x="170.5" y="101" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <rect x="197" y="13" width="11" height="11" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="210" y="13" width="11" height="11" stroke-width="0.9" data-fill="space" data-stroke="star"/><text x="215.5" y="21.8" font-size="9.3" font-family="sans-serif" text-anchor="middle" data-fill="star">?</text>
+              <rect x="223" y="13" width="11" height="11" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <rect x="207.8" y="10.8" width="15.4" height="15.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="215.5" y="45" font-size="11" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">2</text>
+              <text x="215.5" y="73" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <text x="215.5" y="87" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">rests</text>
+              <text x="215.5" y="101" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="wavesPlus">changes</text>
+              <text x="4" y="73" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">exactly one</text>
+              <text x="4" y="87" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">none</text>
+              <text x="4" y="101" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">one or two</text>
+            </svg><figcaption>All cases there are, for the three rules of the maps</figcaption></figure>
+          <p>The rule of our example is the first one: <b>exactly one</b>.</p>
+          <div class="group" data-px="6. THEN IT CHANGES"></div>
+          <p>What "changes" means, you choose with three buttons.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 126" role="img" aria-label="Three rows. FLIP: dead becomes alive, alive becomes dead. TOSS: from both, dead 0.5 and alive 0.5, two chances. SPLIT: dead becomes dead +0.71 and alive +0.71; alive becomes dead +0.71 and alive minus 0.71" data-figure="qcells-change">
+              <rect width="240" height="126" data-fill="space"/>
+              <text x="92" y="12" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">a dead cell</text>
+              <text x="188" y="12" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">an alive cell</text>
+              <path d="M4 18L236 18" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="6" y="34" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">FLIP</text>
+              <text x="6" y="45" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">it turns over</text>
+              <rect x="62" y="30" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M75 35L95 35" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M91 32.8L95 35L91 37.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="98" y="30" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="112" y="37.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star"></text>
+              <rect x="158" y="30" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <path d="M171 35L191 35" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M187 32.8L191 35L187 37.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="194" y="30" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="208" y="37.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star"></text>
+              <path d="M4 54L236 54" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="6" y="70" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TOSS</text>
+              <text x="6" y="81" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">a coin decides</text>
+              <rect x="62" y="66" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M75 71L95 62" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M90.4 61.6L95 62L92.3 65.6" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="98" y="57" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="112" y="64.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <path d="M75 71L95 80" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M92.3 76.4L95 80L90.4 80.4" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="98" y="75" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="112" y="82.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <rect x="158" y="66" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <path d="M171 71L191 62" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M186.4 61.6L191 62L188.3 65.6" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="194" y="57" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="208" y="64.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <path d="M171 71L191 80" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M188.3 76.4L191 80L186.4 80.4" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="194" y="75" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="208" y="82.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <path d="M4 90L236 90" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="6" y="106" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">SPLIT</text>
+              <text x="6" y="117" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">both at once</text>
+              <rect x="62" y="102" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M75 107L95 98" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M90.4 97.6L95 98L92.3 101.6" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="98" y="93" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="112" y="100.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M75 107L95 116" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M92.3 112.4L95 116L90.4 116.4" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="98" y="111" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="112" y="118.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <rect x="158" y="102" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <path d="M171 107L191 98" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M186.4 97.6L191 98L188.3 101.6" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="194" y="93" width="10" height="10" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="208" y="100.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M171 107L191 116" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M188.3 112.4L191 116L186.4 116.4" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <rect x="194" y="111" width="10" height="10" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="208" y="118.8" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">−0.71</text>
+            </svg><figcaption>What becomes of the cell when the count is right</figcaption></figure>
+          <ul class="facts words">
+            <li><b>FLIP</b>: dead becomes alive, alive becomes dead. An ordinary automaton.</li>
+            <li><b>TOSS</b>: a coin decides, dead or alive. It is one of the two, and we do not know which.</li>
+            <li><b>SPLIT</b>: the cell becomes <b>both</b>. One pattern of the list turns into two: one in which the cell is dead, one in which it is alive.</li>
+          </ul>
+          <p><b>Why 0.71?</b> Both halves are to be equally likely, and together they must be certain. Two squares, each with half the area: the side of such a square is 0.7071, for 0.7071 x 0.7071 = 0.5. So every split multiplies the number by 0.7071, for both parts.</p>
+          <p><b>The one minus.</b> Look at the dashed arrow: when an <b>alive</b> cell splits, the part that stays alive gets a minus. This is the whole difference between a quantum cell and a coin.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="7. THE FIRST FOUR TURNS"></div>
+          <p>Now we play. At the start the list has one pattern, with the number 1. In the pictures below read from left to right: the list before the turn, what the cell counts, the list after it.</p>
+          <p><b>Turn 1.</b> Cell 2 has a dead neighbour at its left and an alive one at its right. It counts 1, that is right, and it splits. One pattern becomes two, each with 1 x 0.71.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 66" role="img" aria-label="Turn 1, cell 2. Before: ○○●○○ +1.00 splits. After: ○○●○○ +0.71; ○●●○○ +0.71" data-figure="qcells-turn-1">
+              <rect width="240" height="66" data-fill="space"/>
+              <text x="6" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TURN 1: CELL 2</text>
+              <text x="6" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">before</text>
+              <text x="86" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">counts</text>
+              <text x="160" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">after</text>
+              <rect x="6" y="41.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="41.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="41.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="41.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="41.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="49" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+1.00</text>
+              <text x="87" y="49" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="160" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="34" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="41.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <rect x="160" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <path d="M122 46.2L155 38.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.6 37.3L155 38.5L151.6 41.6" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 46.2L155 54" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151.6 50.9L155 54L150.6 55.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="14.3" y="38.8" width="13.4" height="15" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="168.3" y="31" width="13.4" height="30.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+            </svg></figure>
+          <p><b>Turn 2.</b> Cell 4 has its turn, <b>in every pattern of the list by itself</b>. In both it counts 1 (cell 3). So both split, and there are four: 0.71 x 0.71 = 0.50.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 97" role="img" aria-label="Turn 2, cell 4. Before: ○○●○○ +0.71 splits; ○●●○○ +0.71 splits. After: ○○●○○ +0.50; ○○●●○ +0.50; ○●●○○ +0.50; ○●●●○ +0.50" data-figure="qcells-turn-2">
+              <rect width="240" height="97" data-fill="space"/>
+              <text x="6" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TURN 2: CELL 4</text>
+              <text x="6" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">before</text>
+              <text x="86" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">counts</text>
+              <text x="160" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">after</text>
+              <rect x="6" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <text x="87" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="6" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <text x="87" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="160" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="34" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="41.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="87.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M122 54L155 38.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.4 38.2L155 38.5L152.3 42.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 54L155 54" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151 51.8L155 54L151 56.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 69.5L155 69.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151 67.3L155 69.5L151 71.7" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 69.5L155 85" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M152.3 81.3L155 85L150.4 85.3" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="35.3" y="46.5" width="13.4" height="30.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="189.3" y="31" width="13.4" height="61.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+            </svg></figure>
+          <p><b>Turn 3.</b> Cell 1 has only one neighbour that can be alive, cell 2. In two patterns cell 2 is dead: cell 1 counts 0 and rests, and these patterns go on as they are, with the same number. In the other two it is alive: cell 1 counts 1 and splits. So the same cell rests and splits at once, each in its own pattern.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 128" role="img" aria-label="Turn 3, cell 1. Before: ○○●○○ +0.50 rests; ○○●●○ +0.50 rests; ○●●○○ +0.50 splits; ○●●●○ +0.50 splits. After: ○○●○○ +0.50; ○○●●○ +0.50; ○●●○○ +0.35; ●●●○○ +0.35; ○●●●○ +0.35; ●●●●○ +0.35" data-figure="qcells-turn-3">
+              <rect width="240" height="128" data-fill="space"/>
+              <text x="6" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TURN 3: CELL 1</text>
+              <text x="6" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">before</text>
+              <text x="86" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">counts</text>
+              <text x="160" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">after</text>
+              <rect x="6" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">0: rests</text>
+              <rect x="6" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">0: rests</text>
+              <rect x="6" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="87.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="87.7" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="6" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="103.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="103.2" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="160" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="34" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="41.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <rect x="160" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="170.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="87.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <rect x="160" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="103.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <rect x="160" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="170.5" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="118.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <path d="M122 54L155 38.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.4 38.2L155 38.5L152.3 42.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 69.5L155 54" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.4 53.7L155 54L152.3 57.7" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 85L155 69.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.4 69.2L155 69.5L152.3 73.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 85L155 85" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151 82.8L155 85L151 87.2" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 100.5L155 100.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151 98.3L155 100.5L151 102.7" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 100.5L155 116" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M152.3 112.3L155 116L150.4 116.3" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="3.8" y="46.5" width="13.4" height="61.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="157.8" y="31" width="13.4" height="92.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+            </svg></figure>
+          <p><b>Turn 4.</b> Cell 3 is alive in all six patterns. In three it counts 1 and splits. Here an alive cell splits for the first time: the part that stays alive gets the minus (dashed). In one pattern it counts 0, in two it counts 2: it rests.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 174.5" role="img" aria-label="Turn 4, cell 3. Before: ○○●○○ +0.50 rests; ○○●●○ +0.50 splits; ○●●○○ +0.35 splits; ●●●○○ +0.35 splits; ○●●●○ +0.35 rests; ●●●●○ +0.35 rests. After: ○○●○○ +0.50; ○○●●○ −0.35; ○○○●○ +0.35; ○●●○○ −0.25; ○●○○○ +0.25; ●●●○○ −0.25; ●●○○○ +0.25; ○●●●○ +0.35; ●●●●○ +0.35" data-figure="qcells-turn-4">
+              <rect width="240" height="174.5" data-fill="space"/>
+              <text x="6" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TURN 4: CELL 3</text>
+              <text x="6" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">before</text>
+              <text x="86" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">counts</text>
+              <text x="160" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">after</text>
+              <rect x="6" y="57.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="57.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="57.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="57.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="57.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="64.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="64.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">0: rests</text>
+              <rect x="6" y="72.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="72.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="72.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="72.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="72.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="80" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <text x="87" y="80" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="6" y="88.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="88.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="88.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="88.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="88.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="95.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <text x="87" y="95.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="6" y="103.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="16.5" y="103.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="103.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="103.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="103.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="111" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <text x="87" y="111" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="wavesPlus">1: splits</text>
+              <rect x="6" y="119.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="119.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="119.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="119.2" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="119.2" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="126.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <text x="87" y="126.5" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">2: rests</text>
+              <rect x="6" y="134.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="16.5" y="134.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="134.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="134.8" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="134.8" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="83" y="141.9" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <text x="87" y="141.9" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">2: rests</text>
+              <rect x="160" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="34" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="34" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="41.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <rect x="160" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="49.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="56.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">−0.35</text>
+              <rect x="160" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="181" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="191.5" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="72.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <rect x="160" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="80.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="87.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">−0.25</text>
+              <rect x="160" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="191.5" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="96" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="103.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.25</text>
+              <rect x="160" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="170.5" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="111.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="118.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">−0.25</text>
+              <rect x="160" y="127" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="170.5" y="127" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="127" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="191.5" y="127" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="202" y="127" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="134.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.25</text>
+              <rect x="160" y="142.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="170.5" y="142.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="142.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="142.5" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="142.5" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="149.7" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <rect x="160" y="158" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="170.5" y="158" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="181" y="158" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="191.5" y="158" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="202" y="158" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="237" y="165.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.35</text>
+              <path d="M122 61.8L155 38.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.5 39L155 38.5L153 42.6" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 123.8L155 147" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M153 142.9L155 147L150.5 146.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 139.2L155 162.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M153 158.4L155 162.5L150.5 162" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 92.8L155 100.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M151.6 97.4L155 100.5L150.6 101.7" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 92.8L155 85" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M150.6 83.8L155 85L151.6 88.1" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <path d="M122 77.2L155 69.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M150.6 68.3L155 69.5L151.6 72.6" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 77.2L155 54" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M150.5 54.5L155 54L153 58.1" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <path d="M122 108.2L155 131.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M153 127.4L155 131.5L150.5 131" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M122 108.2L155 116" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M151.6 112.9L155 116L150.6 117.2" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <rect x="24.8" y="54.2" width="13.4" height="92.5" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="178.8" y="31" width="13.4" height="139" fill="none" stroke-width="1.4" data-stroke="born"/>
+            </svg><figcaption>Nine patterns at once, three of them with a minus</figcaption></figure>
+          <p>That is all that ever happens. The rest is the same again and again, with a longer list.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="8. WHEN TWO WAYS MEET"></div>
+          <p>Sooner or later two patterns of the list become the same pattern. Then it stands in the list only once, and <b>its numbers are added</b>. The smallest example is one cell that splits two times, one after the other.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 172" role="img" aria-label="The same dead cell, two times. Left SPLIT: after the first, dead +0.71 and alive +0.71. After the second, into dead come 0.5 and 0.5, together 1; into alive come 0.5 and minus 0.5: nothing, a cross. Right TOSS: into each come 0.25 and 0.25, together 0.5" data-figure="qcells-twice">
+              <rect width="240" height="172" data-fill="space"/>
+              <path d="M120 6L120 170" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="8" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">SPLIT TWICE</text>
+              <rect x="28" y="22" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="44" y="31" font-size="8.5" font-family="sans-serif" text-anchor="start" data-fill="star">1</text>
+              <path d="M34 37L34 66" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M36.2 62L34 66L31.8 62" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="28" y="70" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="43" y="79" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M34 37L84 66" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M81.6 62.1L84 66L79.4 65.9" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <rect x="78" y="70" width="12" height="12" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="93" y="79" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">+0.71</text>
+              <path d="M34 85L31 118" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M33.6 114.2L31 118L29.2 113.8" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M84 85L37 118" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M41.5 117.5L37 118L39 113.9" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M34 85L81 118" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M79 113.9L81 118L76.5 117.5" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M84 85L87 118" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M88.8 113.8L87 118L84.4 114.2" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <rect x="28" y="122" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="34" y="146" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.5 + 0.5</text>
+              <text x="34" y="157" font-size="8.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">= 1</text>
+              <rect x="78" y="122" width="12" height="12" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="84" y="146" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.5 − 0.5</text>
+              <text x="84" y="157" font-size="8.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">= 0</text>
+              <path d="M94 124L102 132" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M94 132L102 124" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <text x="128" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TOSS TWICE</text>
+              <rect x="148" y="22" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="164" y="31" font-size="8.5" font-family="sans-serif" text-anchor="start" data-fill="star">1</text>
+              <path d="M154 37L154 66" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M156.2 62L154 66L151.8 62" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="148" y="70" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="163" y="79" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <path d="M154 37L204 66" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M201.6 62.1L204 66L199.4 65.9" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="198" y="70" width="12" height="12" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="213" y="79" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">0.5</text>
+              <path d="M154 85L151 118" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M153.6 114.2L151 118L149.2 113.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M204 85L157 118" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M161.5 117.5L157 118L159 113.9" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M154 85L201 118" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M199 113.9L201 118L196.5 117.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M204 85L207 118" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M208.8 113.8L207 118L204.4 114.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="148" y="122" width="12" height="12" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="154" y="146" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.25 + 0.25</text>
+              <text x="154" y="157" font-size="8.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">= 0.5</text>
+              <rect x="198" y="122" width="12" height="12" stroke-width="0.9" data-fill="star" data-stroke="star"/>
+              <text x="204" y="146" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.25 + 0.25</text>
+              <text x="204" y="157" font-size="8.5" font-family="sans-serif" text-anchor="middle" font-weight="700" data-fill="star">= 0.5</text>
+            </svg><figcaption>The same dead cell, two times</figcaption></figure>
+          <p>On the left, with SPLIT, two ways lead to alive. One brings 0.5, the other minus 0.5, for it went through an alive cell that stayed alive. Together: nothing. It <b>never</b> happens that one finds the cell alive, though each way alone would lead there. The two ways to dead bring 0.5 and 0.5: together 1, certain. The cell is back where it began.</p>
+          <p>On the right, with TOSS, the ways are the same. But chances have no minus, so they can only add up: half and half, as after one toss.</p>
+          <p>Physicists call this <b>interference</b>. In the small line it happens for the first time in turn 6; the page <b>One meeting, by hand</b> works that one out.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="9. A LOOK"></div>
+          <p>LOOK is not a part of the rule: you do it. Ask one cell whether it is alive, and chance draws the answer. All patterns that say otherwise are gone. The others grow, all by the same factor, until their chances together are 1 again. Ask all cells at once, and one single pattern is left.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 182" role="img" aria-label="Four patterns with the number +0.50 each. Above, cell 2 is asked and answers alive: the two patterns in which it is dead are crossed out, the other two grow to +0.71. Below, all cells are asked: one pattern is left, with the number +1.00" data-figure="qcells-look">
+              <rect width="240" height="182" data-fill="space"/>
+              <text x="6" y="14" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">LOOK AT CELL 2: IT ANSWERS ALIVE</text>
+              <rect x="6" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="23" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="30.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 27.5L124 27.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 25.3L124 27.5L120 29.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="144.5" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="155" y="23" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="165.5" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="176" y="23" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/>
+              <path d="M190.8 24.3L197.2 30.7" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M190.8 30.7L197.2 24.3" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <rect x="6" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="39" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="39" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="46.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 43.5L124 43.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 41.3L124 43.5L120 45.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="144.5" y="39" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="155" y="39" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="165.5" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="176" y="39" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M194 37.5L194 49.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="194" y="40" width="12.7" height="7" data-fill="wavesPlus"/>
+              <text x="236" y="46.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <rect x="6" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="55" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="55" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="62.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 59.5L124 59.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 57.3L124 59.5L120 61.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="144.5" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="155" y="55" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="165.5" y="55" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="176" y="55" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/>
+              <path d="M190.8 56.3L197.2 62.7" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M190.8 62.7L197.2 56.3" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <rect x="6" y="71" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="71" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="78.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 75.5L124 75.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 73.3L124 75.5L120 77.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="71" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="144.5" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="155" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="165.5" y="71" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="176" y="71" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M194 69.5L194 81.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="194" y="72" width="12.7" height="7" data-fill="wavesPlus"/>
+              <text x="236" y="78.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.71</text>
+              <rect x="14.3" y="20" width="13.4" height="63" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <rect x="142.3" y="20" width="13.4" height="63" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <path d="M4 90L236 90" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <text x="6" y="106" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">LOOK AT ALL</text>
+              <rect x="6" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="115" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="122.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 119.5L124 119.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 117.3L124 119.5L120 121.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="144.5" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="155" y="115" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="165.5" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="176" y="115" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/>
+              <path d="M190.8 116.3L197.2 122.7" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M190.8 122.7L197.2 116.3" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <rect x="6" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="131" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="131" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="48" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="138.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 135.5L124 135.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 133.3L124 135.5L120 137.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="144.5" y="131" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="155" y="131" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="165.5" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="176" y="131" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <path d="M194 129.5L194 141.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="194" y="132" width="18" height="7" data-fill="wavesPlus"/>
+              <text x="236" y="138.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+1.00</text>
+              <rect x="6" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="147" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="147" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="154.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 151.5L124 151.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 149.3L124 151.5L120 153.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="144.5" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="155" y="147" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="165.5" y="147" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="176" y="147" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/>
+              <path d="M190.8 148.3L197.2 154.7" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M190.8 154.7L197.2 148.3" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <rect x="6" y="163" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="163" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="163" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="163" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="163" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="86" y="170.2" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">+0.50</text>
+              <path d="M94 167.5L124 167.5" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M120 165.3L124 167.5L120 169.7" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="134" y="163" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/><rect x="144.5" y="163" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="155" y="163" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="165.5" y="163" width="9" height="9" stroke-width="0.9" data-fill="link" data-stroke="link"/><rect x="176" y="163" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="link"/>
+              <path d="M190.8 164.3L197.2 170.7" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M190.8 170.7L197.2 164.3" fill="none" stroke-width="1.4" data-stroke="star"/>
+            </svg><figcaption>The list after turn 2, and two ways to look at it. A cross: gone</figcaption></figure>
+          <div class="group" data-px="10. FROM THE LIST TO THE MAP"></div>
+          <p>The map cannot draw the whole list; it can have thousands of patterns. So it draws one row of cells and shows how often each would be found <b>alive</b>. For one cell: take every pattern in which it is alive, and add up their chances. The larger the sum, the brighter the cell.</p>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 157" role="img" aria-label="Six patterns, one under the other, each with the square of its number. Under them five boxes, one for each cell, as bright as the cell is often alive: 0.25, 0.5, 1, 0.5 and never" data-figure="qcells-row">
+              <rect width="240" height="157" data-fill="space"/>
+              <text x="6" y="11" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">the patterns</text>
+              <text x="234" y="11" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="rock">how often: its square</text>
+              <rect x="12" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="36" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="60" y="17" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="108" y="17" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="24.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.5 x 0.5 = 0.25</text>
+              <rect x="12" y="33" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="36" y="33" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="60" y="33" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="33" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="108" y="33" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="40.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.354 x 0.354 = 0.125</text>
+              <rect x="12" y="49" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="36" y="49" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="60" y="49" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="49" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="108" y="49" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="56.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.5 x 0.5 = 0.25</text>
+              <rect x="12" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="36" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="60" y="65" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="108" y="65" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="72.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.354 x 0.354 = 0.125</text>
+              <rect x="12" y="81" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="36" y="81" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="60" y="81" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="81" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="108" y="81" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="88.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.354 x 0.354 = 0.125</text>
+              <rect x="12" y="97" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="36" y="97" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="60" y="97" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="84" y="97" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="108" y="97" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/>
+              <text x="234" y="104.5" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0.354 x 0.354 = 0.125</text>
+              <path d="M4 117L236 117" fill="none" stroke-width="0.8" data-stroke="link"/>
+              <rect x="10" y="125" width="13" height="13" data-fill="cellAlive:25"/>
+              <text x="16.5" y="151" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.25</text>
+              <rect x="34" y="125" width="13" height="13" data-fill="cellAlive:50"/>
+              <text x="40.5" y="151" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.5</text>
+              <rect x="58" y="125" width="13" height="13" data-fill="cellAlive:100"/>
+              <text x="64.5" y="151" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="82" y="125" width="13" height="13" data-fill="cellAlive:50"/>
+              <text x="88.5" y="151" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0.5</text>
+              <rect x="111.5" y="130.5" width="2" height="2" data-fill="rock"/>
+              <text x="112.5" y="151" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <text x="234" y="134" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">the row of the map</text>
+              <text x="234" y="151" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">how often alive</text>
+            </svg><figcaption>The list after turn 3, and the row drawn for it</figcaption></figure>
+          <p>Cell 1 is alive in two of the six patterns, each with the chance 0.125: together 0.25, a dark cell. Cell 3 is alive in all: 1, full light. Cell 5 is alive in none: a dot.</p>
+          <div class="group" data-px="THE WHOLE RULE AGAIN"></div>
+          <ol class="worlds-steps">
+            <li><b>Take</b> the cell whose turn it is.</li>
+            <li><b>In every pattern</b> of the list let it count its alive neighbours. Wrong count: the pattern goes on unchanged.</li>
+            <li><b>Right count: split.</b> Two patterns out of one, cell dead and cell alive, each with the number times 0.7071. Was the cell alive before, and is alive after? Then turn the sign over.</li>
+            <li><b>Add up.</b> The same pattern twice becomes one, its numbers added. If that is 0, it is gone.</li>
+            <li><b>The next cell.</b></li>
+          </ol>
+          <p>See it move: go to the third screen, <b>CA</b>, on the map One live cell and press one step at a time. It draws the same pictures as part 7, with all patterns that can ever come. <b>ALL WAYS</b> draws many turns, one under the other.</p>
+        </div>
+      </article>
       <article class="worlds-page" data-world="qcells" data-title="One rule, three ways">
         <div class="book-page">
           <div class="group" data-px="QUANTUM CELLS"></div>
@@ -8277,6 +8892,133 @@ to C:   0  1  0</pre>
             <li><b>SPLIT</b>: 8.9 cells. It widens in step with the time, like a wave.</li>
             <li><b>TOSS</b>: 4.4 cells. To be twice as wide it needs four times as long, like a drop of ink in water.</li>
           </ul>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 132" role="img" aria-label="Three rows of bars over the 51 cells after 24 steps: how often each is alive. FLIP: a broad block, every cell in it always alive. SPLIT: a broad hill. TOSS: a narrow hill round the middle" data-figure="qcells-wide">
+              <rect width="240" height="132" data-fill="space"/>
+              <text x="6" y="32" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">FLIP</text>
+              <path d="M48 40.5L231.6 40.5" fill="none" stroke-width="0.7" data-stroke="rock"/>
+              <rect x="51.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="55.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="58.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="62.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="66" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="69.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="73.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="76.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="80.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="84" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="87.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="91.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="94.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="98.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="102" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="105.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="109.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="112.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="116.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="120" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="123.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="127.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="130.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="134.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="138" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="141.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="145.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="148.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="152.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="156" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="159.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="163.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="166.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="170.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="174" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="177.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="181.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="184.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="188.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="192" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="195.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="199.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="202.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="206.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="210" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="213.6" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="217.2" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="220.8" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <rect x="224.4" y="14" width="3" height="26" data-fill="cellAlive"/>
+              <text x="6" y="70" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">SPLIT</text>
+              <path d="M48 78.5L231.6 78.5" fill="none" stroke-width="0.7" data-stroke="rock"/>
+              <rect x="69.6" y="77.9" width="3" height="0.1" data-fill="cellAlive"/>
+              <rect x="73.2" y="76.5" width="3" height="1.5" data-fill="cellAlive"/>
+              <rect x="76.8" y="75.9" width="3" height="2.1" data-fill="cellAlive"/>
+              <rect x="80.4" y="69.2" width="3" height="8.8" data-fill="cellAlive"/>
+              <rect x="84" y="67.6" width="3" height="10.4" data-fill="cellAlive"/>
+              <rect x="87.6" y="64" width="3" height="14" data-fill="cellAlive"/>
+              <rect x="91.2" y="64" width="3" height="14" data-fill="cellAlive"/>
+              <rect x="94.8" y="62.5" width="3" height="15.5" data-fill="cellAlive"/>
+              <rect x="98.4" y="61.6" width="3" height="16.4" data-fill="cellAlive"/>
+              <rect x="102" y="61.5" width="3" height="16.5" data-fill="cellAlive"/>
+              <rect x="105.6" y="61.2" width="3" height="16.8" data-fill="cellAlive"/>
+              <rect x="109.2" y="59.8" width="3" height="18.2" data-fill="cellAlive"/>
+              <rect x="112.8" y="60" width="3" height="18" data-fill="cellAlive"/>
+              <rect x="116.4" y="58.9" width="3" height="19.1" data-fill="cellAlive"/>
+              <rect x="120" y="58.9" width="3" height="19.1" data-fill="cellAlive"/>
+              <rect x="123.6" y="58.6" width="3" height="19.4" data-fill="cellAlive"/>
+              <rect x="127.2" y="58.4" width="3" height="19.6" data-fill="cellAlive"/>
+              <rect x="130.8" y="58.5" width="3" height="19.5" data-fill="cellAlive"/>
+              <rect x="134.4" y="58.2" width="3" height="19.8" data-fill="cellAlive"/>
+              <rect x="138" y="58.5" width="3" height="19.5" data-fill="cellAlive"/>
+              <rect x="141.6" y="58.2" width="3" height="19.8" data-fill="cellAlive"/>
+              <rect x="145.2" y="58.5" width="3" height="19.5" data-fill="cellAlive"/>
+              <rect x="148.8" y="58.4" width="3" height="19.6" data-fill="cellAlive"/>
+              <rect x="152.4" y="58.6" width="3" height="19.4" data-fill="cellAlive"/>
+              <rect x="156" y="58.9" width="3" height="19.1" data-fill="cellAlive"/>
+              <rect x="159.6" y="58.9" width="3" height="19.1" data-fill="cellAlive"/>
+              <rect x="163.2" y="60" width="3" height="18" data-fill="cellAlive"/>
+              <rect x="166.8" y="59.8" width="3" height="18.2" data-fill="cellAlive"/>
+              <rect x="170.4" y="61.2" width="3" height="16.8" data-fill="cellAlive"/>
+              <rect x="174" y="61.5" width="3" height="16.5" data-fill="cellAlive"/>
+              <rect x="177.6" y="61.6" width="3" height="16.4" data-fill="cellAlive"/>
+              <rect x="181.2" y="62.5" width="3" height="15.5" data-fill="cellAlive"/>
+              <rect x="184.8" y="64" width="3" height="14" data-fill="cellAlive"/>
+              <rect x="188.4" y="64" width="3" height="14" data-fill="cellAlive"/>
+              <rect x="192" y="67.6" width="3" height="10.4" data-fill="cellAlive"/>
+              <rect x="195.6" y="69.2" width="3" height="8.8" data-fill="cellAlive"/>
+              <rect x="199.2" y="75.9" width="3" height="2.1" data-fill="cellAlive"/>
+              <rect x="202.8" y="76.5" width="3" height="1.5" data-fill="cellAlive"/>
+              <rect x="206.4" y="77.9" width="3" height="0.1" data-fill="cellAlive"/>
+              <text x="6" y="108" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TOSS</text>
+              <path d="M48 116.5L231.6 116.5" fill="none" stroke-width="0.7" data-stroke="rock"/>
+              <rect x="87.6" y="115.9" width="3" height="0.1" data-fill="cellAlive"/>
+              <rect x="91.2" y="115.8" width="3" height="0.2" data-fill="cellAlive"/>
+              <rect x="94.8" y="115.6" width="3" height="0.4" data-fill="cellAlive"/>
+              <rect x="98.4" y="115.4" width="3" height="0.6" data-fill="cellAlive"/>
+              <rect x="102" y="114.9" width="3" height="1.1" data-fill="cellAlive"/>
+              <rect x="105.6" y="114.4" width="3" height="1.6" data-fill="cellAlive"/>
+              <rect x="109.2" y="113.3" width="3" height="2.7" data-fill="cellAlive"/>
+              <rect x="112.8" y="112.2" width="3" height="3.8" data-fill="cellAlive"/>
+              <rect x="116.4" y="110.4" width="3" height="5.6" data-fill="cellAlive"/>
+              <rect x="120" y="108.7" width="3" height="7.3" data-fill="cellAlive"/>
+              <rect x="123.6" y="106.5" width="3" height="9.5" data-fill="cellAlive"/>
+              <rect x="127.2" y="104.6" width="3" height="11.4" data-fill="cellAlive"/>
+              <rect x="130.8" y="102.9" width="3" height="13.1" data-fill="cellAlive"/>
+              <rect x="134.4" y="101.7" width="3" height="14.3" data-fill="cellAlive"/>
+              <rect x="138" y="101.3" width="3" height="14.7" data-fill="cellAlive"/>
+              <rect x="141.6" y="101.7" width="3" height="14.3" data-fill="cellAlive"/>
+              <rect x="145.2" y="102.9" width="3" height="13.1" data-fill="cellAlive"/>
+              <rect x="148.8" y="104.6" width="3" height="11.4" data-fill="cellAlive"/>
+              <rect x="152.4" y="106.5" width="3" height="9.5" data-fill="cellAlive"/>
+              <rect x="156" y="108.7" width="3" height="7.3" data-fill="cellAlive"/>
+              <rect x="159.6" y="110.4" width="3" height="5.6" data-fill="cellAlive"/>
+              <rect x="163.2" y="112.2" width="3" height="3.8" data-fill="cellAlive"/>
+              <rect x="166.8" y="113.3" width="3" height="2.7" data-fill="cellAlive"/>
+              <rect x="170.4" y="114.4" width="3" height="1.6" data-fill="cellAlive"/>
+              <rect x="174" y="114.9" width="3" height="1.1" data-fill="cellAlive"/>
+              <rect x="177.6" y="115.4" width="3" height="0.6" data-fill="cellAlive"/>
+              <rect x="181.2" y="115.6" width="3" height="0.4" data-fill="cellAlive"/>
+              <rect x="184.8" y="115.8" width="3" height="0.2" data-fill="cellAlive"/>
+              <rect x="188.4" y="115.9" width="3" height="0.1" data-fill="cellAlive"/>
+              <text x="139.8" y="127" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="rock">cell 26, alive at the start</text>
+            </svg><figcaption>How often each cell is alive after 24 steps</figcaption></figure>
           <p>(How wide: the usual distance of a live cell from the middle, worked out as physicists do, by squares.)</p>
           <p>After these 24 steps the left end of the live block is 12 cells out or more in 61 of 100 looks with SPLIT, in 1 or 2 with TOSS.</p>
           <p><b>What makes the difference?</b> SPLIT and TOSS send halves along the same ways. With TOSS they are chances, and two chances never cancel. With SPLIT they are numbers with a sign. Near the middle many ways meet with plus and minus and take each other away. What is left is mostly far out.</p>
@@ -8299,6 +9041,27 @@ to C:   0  1  0</pre>
             <li><b>Split.</b> In ○○●●○ cell 2 is dead: −0.25 times 0.7071 is −0.18, and that goes to dead and to alive. In ○●●●○ it is alive: +0.18 goes to dead, and with the minus sign −0.18 to alive.</li>
             <li><b>Add up.</b> Into ○○●●○ come −0.18 and +0.18: nothing is left. Into ○●●●○ come −0.18 and −0.18: −0.35.</li>
           </ol>
+          <figure class="worlds-figure"><svg class="wide full large" viewBox="0 0 240 114" role="img" aria-label="Two patterns that differ in cell 2 alone, with the numbers minus 0.25 and plus 0.25. From each a way goes to both. In the upper one minus 0.18 and plus 0.18 arrive: nothing is left, a cross. In the lower one minus 0.18 and minus 0.18 arrive: minus 0.35" data-figure="qcells-meet">
+              <rect width="240" height="114" data-fill="space"/>
+              <text x="6" y="13" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="born">TURN 6: CELL 2</text>
+              <text x="6" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">before</text>
+              <text x="136" y="25" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="rock">what arrives, added up</text>
+              <rect x="6" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="27" y="36" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="36" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="14.3" y="33.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="6" y="57" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="star">−0.25</text>
+              <rect x="6" y="86" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="16.5" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="27" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="37.5" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="48" y="86" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="14.3" y="83.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="6" y="107" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="star">+0.25</text>
+              <path d="M64 40.5L128 36" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M123.9 34.1L128 36L124.2 38.5" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <path d="M64 40.5L128 86" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M126 81.9L128 86L123.5 85.5" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <path d="M64 90.5L128 45" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/><path d="M123.5 45.5L128 45L126 49.1" fill="none" stroke-width="1.3" data-stroke="wavesPlus"/>
+              <path d="M64 90.5L128 95" fill="none" stroke-width="1.3" stroke-dasharray="3 2" data-stroke="wavesMinus"/><path d="M124.2 92.5L128 95L123.9 96.9" fill="none" stroke-width="1.3" data-stroke="wavesMinus"/>
+              <rect x="136" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="146.5" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="157" y="36" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="167.5" y="36" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="178" y="36" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="144.3" y="33.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="136" y="57" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="star">−0.18 + 0.18 = 0</text>
+              <path d="M194 36.5L202 44.5" fill="none" stroke-width="1.4" data-stroke="star"/><path d="M194 44.5L202 36.5" fill="none" stroke-width="1.4" data-stroke="star"/>
+              <text x="206" y="43.2" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">gone</text>
+              <rect x="136" y="86" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="146.5" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="157" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="167.5" y="86" width="9" height="9" stroke-width="0.9" data-fill="star" data-stroke="star"/><rect x="178" y="86" width="9" height="9" stroke-width="0.9" data-fill="space" data-stroke="star"/><rect x="144.3" y="83.8" width="13.4" height="13.4" fill="none" stroke-width="1.4" data-stroke="born"/>
+              <text x="136" y="107" font-size="7.5" font-family="sans-serif" text-anchor="start" font-weight="700" data-fill="star">−0.18 − 0.18 = −0.35</text>
+              <path d="M222 84.5L222 96.5" fill="none" stroke-width="0.8" data-stroke="link"/><rect x="200.8" y="87.5" width="21.2" height="6" fill="none" stroke-width="1.1" data-stroke="wavesMinus"/>
+            </svg></figure>
           <p>Nothing was lost. The squares before are a sixteenth and a sixteenth, together an eighth; after it one pattern has the whole eighth. Cancelling in one place always makes another stronger.</p>
         </div>
         <div class="book-page">
@@ -40518,16 +41281,17 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   // Where one step can be gone through part by part, and where that opens (app-info.js); null in a world without it. The lessons of
-  // the Game of Life are its steps.
-  /** @type {Record<string, { does: string, says: string }>} */
+  // the Game of Life are its steps; `page`: those of a page of DEEPER, by its title.
+  /** @type {Record<string, { does: string, says: string, page?: string }>} */
   const STEPS = {
     life: { does: "lessons", says: "The rules in small lessons, to try by hand" },
     waves: { does: "waves", says: "One step of a cell, part by part" },
     motes: { does: "motes", says: "One turn of a cell, part by part" },
-    hooft: { does: "page", says: "The first steps of nine cogs, by hand" },
+    hooft: { does: "page", page: "The first steps, by hand", says: "The first steps of nine cogs, by hand" },
     pull: { does: "pull", says: "One step of a cell, part by part" },
     particle: { does: "pull", says: "One step of a cell, part by part" },
     pair: { does: "pull", says: "One step of a cell, part by part" },
+    qcells: { does: "page", page: "The rule, step by step", says: "The whole rule from the beginning, a picture for each step" },
   };
   /** @type {Logic["aboutSteps"]} */
   const aboutSteps = (world) => STEPS[world] ?? null;
@@ -50424,7 +51188,7 @@ window.RetroLife.app.about = function (ctx) {
       case "waves": return ctx.openWavesHow(here ? undefined : "numbers");
       case "pull": return ctx.openPullHow(here ? undefined : world);
       case "motes": return ctx.openMotesHow(!here);
-      case "page": return ctx.openWorlds(world, "The first steps, by hand");
+      case "page": return ctx.openWorlds(world, steps.page ?? "deeper");
       case "lessons":
         ctx.closeSheets();
         return ctx.startLearning();
