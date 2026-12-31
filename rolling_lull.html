@@ -66,7 +66,7 @@ small{color:var(--soft);font-size:14px}
   <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
     <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
   <div class="panel">
-    <div class="row"><button class="go" id="run">Pause</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div class="row"><button class="go" id="run">Start</button><button id="one">One beat</button><button id="again">Start again</button></div>
     <div id="two" role="group" aria-label="What you see"><button id="see-beads">See the beads</button><button id="see-time">See the time</button></div>
     <div id="legend"></div>
     <div class="maps" id="maps" role="group" aria-label="Maps"></div>
@@ -89,8 +89,8 @@ small{color:var(--soft);font-size:14px}
 <p>So there is no rule for falling, for circling or for bending light. There is no number for a force, and none for a speed limit: nothing can do more than put its whole rolling into going ahead.</p>
 
 <h2>What comes out of it</h2>
-<p><b>What it cannot do, first.</b> It is a toy and no law of nature, in a flat world with a bright rim. That only fresh beads count as time is the one thing put in by hand that makes the gravity, and that a star tires beads is another. Chance shakes everything a little, so circles become wobbling ovals and no round is like the last; on this page the steps are bigger than in the measurements, so it wobbles more. Light bends by slower time alone, which is half of what Einstein found. There are no graph rules for it yet, and nobody else has checked it.</p>
-<div class="facts"><section><b>16 of 16</b>planets went once round a free star, 15 of 16 three times and more. If the star tires nobody: 0 of 16.</section><section><b>16 of 16</b>pairs that are alike went once round each other, 16 of 16 three times and more, the best 15 times.</section><section><b>46 degrees</b>is how far light turns that passes a star at 40 cells. Reckoned beforehand, with nothing fitted: 47 degrees.</section><section><b>0.50</b>of full speed is how fast time runs 10 cells from the middle of a star. It is the same all round, to 1 in 100, though the beads know only the squares.</section></div>
+<p><b>What it cannot do, first.</b> It is a toy and no law of nature, in a flat world with a bright rim. That only fresh beads count as time is the one thing put in by hand that makes the gravity, and that a star tires beads is another. Chance shakes everything a little, so circles become wobbling ovals and no round is like the last; on this page the steps are bigger than in the measurements, so it wobbles more. Light bends by slower time alone, which is half of what Einstein found. How far a thing turns for a bead is a number we chose, so that light bends as slow time says. Two alike close in on each other, from 38 cells to 20 in 400,000 beats. There are no graph rules for it yet. A second hand has checked it with a program of its own; the rounds below are that hand’s strict count.</p>
+<div class="facts"><section><b>31 of 32</b>planets went once round a free star, 29 of 32 three times and more. If the star tires nobody: 0 of 16.</section><section><b>32 of 32</b>pairs that are alike went once round each other, 26 of 32 three times and more. Two that are let go at rest fall through each other and come back instead.</section><section><b>46 degrees</b>is how far light turns that passes a star at 40 cells. Reckoned beforehand: 47 degrees.</section><section><b>0.50</b>of full speed is how fast time runs 10 cells from the middle of a star. It is the same all round, to 1 in 100, though the beads know only the squares.</section></div>
 
 <h2>What became of the big Lull</h2>
 <p>Lull is the world from which this one comes. It can do the same, but it needs more:</p>
@@ -210,7 +210,7 @@ const MAPS = [
 ];
 const BRUSHES = [["move","Move"],["star","Star"],["planet","Planet"],["light","Light"],["clear","Take away"]];
 const SPEEDS = [["one beat a second", 1/60], ["15 beats a second", .25], ["60 beats a second", 1], ["300 beats a second", 5], ["900 beats a second", 15], ["2,000 beats a second", 34], ["as fast as it goes", 300]];
-let map = MAPS[0], world, start = 1, running = true, brush = "move", look = "beads", trails = true, due = 0, turned = 0, lastAngle = null, throwing = null;
+let map = MAPS[0], world, start = 1, running = false, brush = "move", look = "beads", trails = true, due = 0, turned = 0, lastAngle = null, throwing = null;
 let mean, time, since = 0, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
 
 function build() {
@@ -233,7 +233,7 @@ function choose(m) { map = m; start = 1; tiring = true; $("say").textContent = m
 function marks() {
   for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush);
   $("tires").textContent = tiring ? "Stars tire beads" : "Stars tire nobody"; $("tires").setAttribute("aria-pressed", tiring); $("trails").textContent = "Show the ways gone"; $("trails").setAttribute("aria-pressed", trails);
-  $("see-beads").setAttribute("aria-pressed", look === "beads"); $("see-time").setAttribute("aria-pressed", look === "time"); $("run").textContent = running ? "Pause" : "Go on"; $("speed-says").textContent = SPEEDS[$("speed").value][0];
+  $("see-beads").setAttribute("aria-pressed", look === "beads"); $("see-time").setAttribute("aria-pressed", look === "time"); $("run").textContent = running ? "Pause" : world && world.beat ? "Go on" : "Start"; $("speed-says").textContent = SPEEDS[$("speed").value][0];
   $("legend").innerHTML = look === "time" ? `<div class="bar" style="background:linear-gradient(90deg,${[0,.25,.5,.75,1].map(f => `rgb(${heat(f)})`)})"></div><small>left: time stands still; right: full speed</small>`
     : `<div class="bar" style="background:linear-gradient(90deg,rgb(${FRESH_C}),rgb(${TIRED_C}))"></div><small>dark: all beads fresh; violet: all beads tired. Zoom in to see single ones</small>`;
 }
@@ -283,7 +283,7 @@ function tell(now) {
   $("n-time").textContent = n ? Math.round(sum / n * 100) + " %" : "–"; $("n-time-of").textContent = !q ? "" : q.tires > 0 && q.tires < 200 ? "of full speed: time at the star" : q.hz ? "of full speed: time at the planet" : "of full speed: time at the light";
 }
 function frame() {
-  if (ready && !document.hidden) { spread(performance.now() + 12); draw(); tell(!ready); }
+  if (ready && running && !document.hidden) { spread(performance.now() + 12); draw(); tell(!ready); }
   else if (running && !document.hidden) {
     due += SPEEDS[$("speed").value][1]; let many = Math.min(Math.floor(due), 300), did = 0; const end = performance.now() + 11; due -= Math.floor(due);
     while (many-- > 0) { world.step(); did++; if (did % 8 === 0) { follow(); if (performance.now() > end) break; } }
@@ -353,7 +353,6 @@ $("kinds").innerHTML = [
   ["How much of its rolling goes ahead", one(0, 0, GREEN) + one(.5, 0, GREEN) + one(1, 0, WHITE), "The rest is rolled on the spot (the dot). All on the spot: it is at rest. A part of it ahead: it is slow. All of it ahead: that is light, and nothing is quicker. All of them roll one step for every fresh bead."],
   ["How many beads it tires", one(0, 0, GOLD) + one(0, 0, GREEN), "A heavy thing, a star (gold), tires many. A light one (green) tires few or none. The rule for rolling does not ask for it. But a heavy thing lies in its own quiet, so its own time is slower and it falls more slowly."],
 ].map(([h, f, t]) => `<section><h3>${h}</h3><div class="film">${f}</div><p>${t}</p></section>`).join("");
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) running = false;
 choose(MAPS[0]); requestAnimationFrame(frame);
 window.rolling = { get world() { return world; }, choose: id => choose(MAPS.find(m => m.id === id)), run: n => { spread(Infinity); for (let k = 1; k <= n; k++) { world.step(); if (k % 8 === 0) follow(); if (k % 100 === 0) { blend(.2); clock(); } } clock(); draw(); tell(true); }, see: v => { look = v; marks(); draw(); }, stop: () => { running = false; marks(); }, view: v => { Object.assign(view, v); draw(); }, rounds: () => turned / 2 / Math.PI };
 }
