@@ -3447,13 +3447,38 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <article data-about="motes" data-kana="つぶの じゅうりょく">
       <p data-is="what">Gravity that <b>nobody wrote down</b>. Cells pass beads to and fro, and specks of matter, the motes, swallow a few. New beads stream in to fill the gap and push other motes along. So things fall together and go round each other.</p>
       <p data-is="by">Made for this game</p>
+      <div data-is="film">
+        <div class="film" data-film="swell" data-title="Swell: the world that falls uphill" data-long="639" data-still="map">
+          <p><b>Swell: the world that falls uphill</b>, a film. What the sea does, why motes fall, and how two heaps go round each other. It shows a newer form of this world than the map: waves on the sea, and a particle that is a cloud.</p>
+          <ol class="film-parts">
+            <li data-at="0">Two dots, two worlds</li>
+            <li data-at="41">Into the sea</li>
+            <li data-at="65.4">Beads that count</li>
+            <li data-at="99.2">A wheel that divides</li>
+            <li data-at="126.6">How a sea makes waves</li>
+            <li data-at="171.5">Motes make it swell</li>
+            <li data-at="201.1">Falling uphill</li>
+            <li data-at="249">The hand and its list</li>
+            <li data-at="266.4">Dots, arrows and five rules</li>
+            <li data-at="322.8">The Moon, and what is in between</li>
+            <li data-at="359.7">Two heaps go around each other</li>
+            <li data-at="390.4">How the news travels</li>
+            <li data-at="426.2">A particle that is a cloud</li>
+            <li data-at="480.2">Let's break it</li>
+            <li data-at="494.4">Swell against Lull</li>
+            <li data-at="543">Backwards, to the last number</li>
+            <li data-at="575.9">What Swell is not</li>
+            <li data-at="613.9">Toast, uphill</li>
+          </ol>
+        </div>
+      </div>
       <p data-is="rule">A mote <b>swallows</b> some of the beads that pass, is <b>pushed</b> by the rest, and <b>rolls</b> on. No rule says attract.</p>
       <div data-is="how">
         <p>Think of a calm sea of beads, about 40 to 120 of them between every two cells. One turn, the same in every cell:</p>
         <ol>
           <li><b>It reads</b> how many beads came from its four sides. More from the right than from the left is a push to the left, and the mote keeps it.</li>
           <li><b>It shares.</b> Half of all that came goes out again on every side, less what came from there. This is a wave rule: a calm sea stays calm.</li>
-          <li><b>It sends</b>, but a mote swallows one bead on each side. So the sea is a little lower round it.</li>
+          <li><b>It sends</b>, but a mote swallows one bead on each side. So fewer beads come from its side than from the others.</li>
           <li><b>It rolls.</b> A ring of the mote turns by the push it has. Once round is one cell further.</li>
         </ol>
       </div>
@@ -3495,6 +3520,38 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     <article data-about="swell" data-kana="こぼれる じゅうりょく">
       <p data-is="what">Gravity from <b>spilling</b>. A star drops beads into a sea of cells. A cell with four beads spills them to its four sides. Things in the sea step to the side the beads come from. So they fall in.</p>
       <p data-is="by">Made for this game</p>
+      <div data-is="film">
+        <div class="film" data-film="swell_steps" data-title="Swell, step by step: a small one and a big one" data-long="599" data-still="map">
+          <p><b>Swell, step by step: a small one and a big one</b>, a film. The first half takes SWELL apart, rule by rule. The second half is about its big relative, of which MOTES is made.</p>
+          <ol class="film-parts">
+            <li data-at="0">A riddle</li>
+            <li data-at="34.5">The small one: cells and beads</li>
+            <li data-at="50.7">Rule one: spill</li>
+            <li data-at="69.8">Rule one alone</li>
+            <li data-at="90.1">Rule two: give</li>
+            <li data-at="114.8">Rule three: lean, and step</li>
+            <li data-at="138.6">One whole turn</li>
+            <li data-at="159.5">Why things fall</li>
+            <li data-at="196.1">Two that meet</li>
+            <li data-at="213.3">Seventy pieces</li>
+            <li data-at="232.2">Let's break it</li>
+            <li data-at="246.7">What is missing</li>
+            <li data-at="267.3">The big one: a sea that remembers</li>
+            <li data-at="301.3">Motes keep their push</li>
+            <li data-at="335.3">Round and round</li>
+            <li data-at="351.6">Two that last</li>
+            <li data-at="379">A particle that is a wave</li>
+            <li data-at="413.6">Why the wave falls</li>
+            <li data-at="431.2">And in space</li>
+            <li data-at="451">A square without multiplying</li>
+            <li data-at="490.9">Now both fall</li>
+            <li data-at="507.9">Dots, arrows and five rules</li>
+            <li data-at="534.9">Side by side</li>
+            <li data-at="552.8">What they are not</li>
+            <li data-at="583">Once more</li>
+          </ol>
+        </div>
+      </div>
       <p data-is="rule">Four beads: <b>spill</b> one to each side. A thing that got <b>two beads more</b> from one side than from the other <b>steps</b> there.</p>
       <div data-is="how">
         <p>One beat, the same in every cell:</p>
@@ -7032,16 +7089,438 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         </div>
       </article>
       <!-- and made of MOTES (World, MADE OF; app-motes.js) -->
-      <article class="worlds-page" data-world="motes" data-title="What the motes do">
+      <article class="worlds-page" data-world="motes" data-title="What a cell does with its beads">
         <div class="book-page">
-          <div class="group" data-px="GRAVITY"></div>
-          <div class="title" data-px="WHAT THE MOTES DO"></div>
-          <p>These are five maps, each measured. Other starts do the same kind of thing in other numbers, and some fail: of twelve planets that started alike but for the turn of their rings, eight were lost over the rim within 250,000 turns, the first after about 44,000. The oval of the map is lost too, after about 147,000.</p>
-          <p><b>A planet of one mote</b> goes 22 times round a star of 49 motes in 40,000 turns, the first time in about 1,800. <b>An oval that turns</b>: a planet that starts too slowly for a circle draws ovals, each turned against the last. Newton's law gives the same in a flat world. <b>Two stars of 100 motes</b> go round each other 13 times, then become one. <b>A cloud falls together</b> into a loose swarm. <b>Three motes coasting</b> keep their speeds, with nothing to drive them.</p>
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="A CELL SHARES"></div>
+          <p>The sheet is made of cells, and between every two neighbours beads go both ways, all the time. A cell does one thing in every turn: it counts what came in from its four sides and <b>sends as many out again</b>.</p>
+          <ol class="worlds-steps">
+            <li>Add up what came from the four sides.</li>
+            <li>Take half of that: the <b>share</b>.</li>
+            <li>To every side goes the share, less what came from that side.</li>
+          </ol>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 128" role="img" aria-label="Three cells with what comes in and goes out on each side. Calm: 40 in, 40 out. Two more from the left: 39 go back to the left, 41 to each other side. With a mote: 40 in, 39 out" data-figure="motes-share">
+              <rect width="240" height="128" data-fill="space"/>
+              <text x="40" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">a calm sea</text>
+              <rect x="29" y="51" width="22" height="22" data-fill="space" stroke-width="0.6" data-stroke="rock"/>
+              <path d="M64 67L53 67" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M56.4 69.2L53 67L56.4 64.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M53 57L64 57" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M60.6 54.8L64 57L60.6 59.2" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="59" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="59" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">40</text>
+              <path d="M16 57L27 57" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M23.6 54.8L27 57L23.6 59.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M27 67L16 67" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M19.4 69.2L16 67L19.4 64.8" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="21" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="21" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">40</text>
+              <path d="M35 86L35 75" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M32.8 78.4L35 75L37.2 78.4" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M45 75L45 86" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M47.2 82.6L45 86L42.8 82.6" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="27" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="53" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">40</text>
+              <path d="M45 38L45 49" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M47.2 45.6L45 49L42.8 45.6" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M35 49L35 38" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M32.8 41.4L35 38L37.2 41.4" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="53" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="27" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">40</text>
+              <text x="120" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">two more from the left</text>
+              <rect x="109" y="51" width="22" height="22" data-fill="space" stroke-width="0.6" data-stroke="rock"/>
+              <path d="M144 67L133 67" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M136.4 69.2L133 67L136.4 64.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M133 57L144 57" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M140.6 54.8L144 57L140.6 59.2" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="139" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="139" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">41</text>
+              <path d="M96 57L107 57" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M103.6 54.8L107 57L103.6 59.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M107 67L96 67" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M99.4 69.2L96 67L99.4 64.8" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="101" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">42</text>
+              <text x="101" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">39</text>
+              <path d="M115 86L115 75" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M112.8 78.4L115 75L117.2 78.4" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M125 75L125 86" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M127.2 82.6L125 86L122.8 82.6" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="107" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="133" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">41</text>
+              <path d="M125 38L125 49" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M127.2 45.6L125 49L122.8 45.6" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M115 49L115 38" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M112.8 41.4L115 38L117.2 41.4" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="133" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="107" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">41</text>
+              <text x="200" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">a mote swallows</text>
+              <rect x="189" y="51" width="22" height="22" data-fill="space" stroke-width="0.6" data-stroke="rock"/>
+              <circle cx="200" cy="62" r="5" data-fill="young"/>
+              <path d="M224 67L213 67" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M216.4 69.2L213 67L216.4 64.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M213 57L224 57" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M220.6 54.8L224 57L220.6 59.2" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="219" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="219" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">39</text>
+              <path d="M176 57L187 57" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M183.6 54.8L187 57L183.6 59.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M187 67L176 67" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M179.4 69.2L176 67L179.4 64.8" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="181" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="181" y="76" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">39</text>
+              <path d="M195 86L195 75" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M192.8 78.4L195 75L197.2 78.4" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M205 75L205 86" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M207.2 82.6L205 86L202.8 82.6" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="187" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="213" y="83.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">39</text>
+              <path d="M205 38L205 49" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M207.2 45.6L205 49L202.8 45.6" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M195 49L195 38" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M192.8 41.4L195 38L197.2 41.4" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="213" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <text x="187" y="45.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="born">39</text>
+              <path d="M40 118L52 118" fill="none" stroke-width="0.9" data-stroke="rock"/><path d="M48.6 115.8L52 118L48.6 120.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="56" y="120.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">comes in</text>
+              <path d="M130 118L142 118" fill="none" stroke-width="0.9" data-stroke="born"/><path d="M138.6 115.8L142 118L138.6 120.2" fill="none" stroke-width="0.9" data-stroke="born"/>
+              <text x="146" y="120.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="born">goes out</text>
+            </svg>
+            <figcaption>The number at an arrow is how many beads. The dot in the last cell is a mote.</figcaption>
+          </figure>
+          <ul class="facts words">
+            <li><b>A calm sea.</b> 4 times 40 are 160, half is 80, less 40 is 40. Nothing changes, for ever.</li>
+            <li><b>Two more from the left.</b> 162, half is 81. To the left go 81 less 42, that is 39. To the other three sides go 41 each. The two are passed on: one more in each of three directions, one less goes back.</li>
+            <li><b>A mote is here.</b> It swallows a bead on each side. 39 go out in place of 40.</li>
+          </ul>
+          <p>If the sum is odd, one bead is left over. The cell keeps it and adds it in the next turn, so that none is lost.</p>
         </div>
         <div class="book-page">
+          <div class="group" data-px="THE SEA MAKES WAVES"></div>
+          <p>Look at the middle picture again. A bead more runs on ahead, one less runs back: that is how a <b>wave</b> passes through water. The sea of beads makes waves by itself, though no line of the rule has the word. Every hop of a mote sends out such a wave.</p>
+          <p>This is why the sea is never quite calm once motes are in it, and why everything here jitters a little.</p>
+          <p><b>The rim.</b> Waves that come to the rim run out. In their place new beads come in, just as many as are needed to hold the sea at its level. Without that the motes would swallow the sea empty in the long run.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="motes" data-title="Two rings for a speed">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="HOW A MOTE MOVES"></div>
+          <p>A mote sits in a cell and can only hop to the next one. How can it be fast or slow, then? With a <b>ring</b> that has a mark at the top.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 96" role="img" aria-label="A ring of twelve teeth, six times: the dot goes on by five teeth a roll, 0, 5, 10, 3, 8, 1; twice it passes the mark at the top, and each time the mote hops one cell" data-figure="motes-wheel">
+              <rect width="240" height="96" data-fill="space"/>
+              <circle cx="22" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M22 21L22 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M28.5 22.7L29.5 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M33.3 27.5L35 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M35 34L37 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M33.3 40.5L35 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M28.5 45.3L29.5 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M22 47L22 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M15.5 45.3L14.5 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M10.7 40.5L9 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M9 34L7 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M10.7 27.5L9 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M15.5 22.7L14.5 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="22" cy="21" r="2.8" data-fill="young"/>
+              <text x="22" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <text x="22" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">start</text>
+              <circle cx="61.2" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M61.2 21L61.2 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M67.7 22.7L68.7 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M72.5 27.5L74.2 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M74.2 34L76.2 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M72.5 40.5L74.2 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M67.7 45.3L68.7 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M61.2 47L61.2 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M54.7 45.3L53.7 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M49.9 40.5L48.2 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M48.2 34L46.2 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M49.9 27.5L48.2 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M54.7 22.7L53.7 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="67.7" cy="45.3" r="2.8" data-fill="young"/>
+              <text x="61.2" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">5</text>
+              <text x="61.2" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">+5</text>
+              <circle cx="100.4" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M100.4 21L100.4 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M106.9 22.7L107.9 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M111.7 27.5L113.4 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M113.4 34L115.4 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M111.7 40.5L113.4 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M106.9 45.3L107.9 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M100.4 47L100.4 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M93.9 45.3L92.9 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M89.1 40.5L87.4 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M87.4 34L85.4 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M89.1 27.5L87.4 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M93.9 22.7L92.9 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="89.1" cy="27.5" r="2.8" data-fill="young"/>
+              <text x="100.4" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">10</text>
+              <text x="100.4" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">+5</text>
+              <circle cx="139.6" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M139.6 21L139.6 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M146.1 22.7L147.1 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M150.9 27.5L152.6 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M152.6 34L154.6 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M150.9 40.5L152.6 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M146.1 45.3L147.1 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M139.6 47L139.6 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M133.1 45.3L132.1 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M128.3 40.5L126.6 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M126.6 34L124.6 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M128.3 27.5L126.6 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M133.1 22.7L132.1 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="152.6" cy="34" r="2.8" data-fill="young"/>
+              <text x="139.6" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <text x="139.6" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">hop!</text>
+              <circle cx="178.8" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M178.8 21L178.8 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M185.3 22.7L186.3 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M190.1 27.5L191.8 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M191.8 34L193.8 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M190.1 40.5L191.8 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M185.3 45.3L186.3 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M178.8 47L178.8 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M172.3 45.3L171.3 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M167.5 40.5L165.8 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M165.8 34L163.8 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M167.5 27.5L165.8 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M172.3 22.7L171.3 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="167.5" cy="40.5" r="2.8" data-fill="young"/>
+              <text x="178.8" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">8</text>
+              <text x="178.8" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">+5</text>
+              <circle cx="218" cy="34" r="13" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M218 21L218 16.5" fill="none" stroke-width="1.2" data-stroke="star"/>
+              <path d="M224.5 22.7L225.5 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M229.3 27.5L231 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M231 34L233 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M229.3 40.5L231 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M224.5 45.3L225.5 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M218 47L218 49" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M211.5 45.3L210.5 47" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M206.7 40.5L205 41.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M205 34L203 34" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M206.7 27.5L205 26.5" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <path d="M211.5 22.7L210.5 21" fill="none" stroke-width="0.8" data-stroke="rock"/>
+              <circle cx="224.5" cy="22.7" r="2.8" data-fill="young"/>
+              <text x="218" y="36.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <text x="218" y="62" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">hop!</text>
+              <rect x="57" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="71" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="85" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="99" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="113" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="127" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="141" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="155" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="169" y="74" width="14" height="14" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <circle cx="64" cy="81" r="3.4" data-fill="young"/>
+              <circle cx="78" cy="81" r="3.4" data-fill="young"/>
+              <circle cx="92" cy="81" r="3.4" data-fill="young"/>
+            </svg>
+            <figcaption>A ring of 12 teeth and a push of 5. Each time the dot passes the mark, the mote hops one cell.</figcaption>
+          </figure>
+          <p>The number that says how many teeth it rolls on is its <b>push</b>. A large push passes the mark often, a small one seldom, one of 0 never. So the push is the speed: 5 teeth of 12 are 5 cells in 12 rolls.</p>
+          <p>On the map A planet the ring has 6,239 teeth. That is why a planet moves so evenly: its speed can be told in very small steps.</p>
+          <p>A mote has <b>two rings</b>, one for left and right, one for up and down. They take turns, each rolls in every second turn. Together they make any direction.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="PUSHED, AND KEPT"></div>
+          <p>In every turn the mote compares: how many beads came from the left, how many from the right? If 6 more came from the right, its push to the left grows by 6. The same for up and down.</p>
+          <p>And if as many came from both sides? Then nothing is added, and <b>the push stays as it is</b>. It is not used up by rolling. So a mote that goes keeps going, with nothing to drive it. Physicists call this <b>inertia</b>, and Newton made it his first law. Here it is just a number that nobody touches.</p>
+          <p><b>More teeth, more inertia.</b> With twice the teeth, the same beads change the speed half as much. All motes of a map have equally many, so all are equally heavy. A heavier star is just more motes.</p>
+          <p><b>The order in a turn matters:</b> first read, then send, then roll. A mote that rolled first would be pushed by its own beads.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="motes" data-title="Why they fall together">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="A STREAM"></div>
+          <p>The star does one thing: each of its 49 motes swallows four beads a turn. They must come from somewhere. So beads stream in from the rim, from all sides, all the time.</p>
+          <p><b>A mote on the way</b> gets a few more beads from outside than from the star's side, since the star has eaten some. Those few push it to the star. The star does not pull. The sea pushes.</p>
+          <p>Every bead that the star eats has to pass every circle round it. A circle twice as wide is twice as long, so the stream is half as thick there:</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph: how many beads more come from outside than from the star's side, 6 to 20 cells away: seven measured dots lie on the line that halves when the distance doubles" data-figure="motes-pull">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M30 16L30 100L224 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M30 100L30 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M74.1 100L74.1 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="74.1" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">5</text>
+              <path d="M118.2 100L118.2 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="118.2" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">10</text>
+              <path d="M162.3 100L162.3 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="162.3" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">15</text>
+              <path d="M206.4 100L206.4 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="206.4" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">20</text>
+              <path d="M27.5 100L30 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M27.5 72L30 72" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="74.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">2</text>
+              <path d="M27.5 44L30 44" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="46.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">4</text>
+              <path d="M27.5 16L30 16" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="18.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">6</text>
+              <path d="M78.5 20.6L82.9 27.2L87.3 32.8L91.7 37.6L96.1 41.8L100.5 45.4L105 48.6L109.4 51.5L113.8 54L118.2 56.3L122.6 58.4L127 60.3L131.4 62L135.8 63.6L140.2 65.1L144.6 66.4L149 67.7L153.5 68.8L157.9 69.9L162.3 70.9L166.7 71.8L171.1 72.7L175.5 73.5L179.9 74.3L184.3 75L188.7 75.7L193.1 76.4L197.5 77L202 77.6L206.4 78.2L210.8 78.7L215.2 79.2L219.6 79.7L224 80.1" fill="none" stroke-width="1.1" data-stroke="rock"/>
+              <circle cx="82.9" cy="25.5" r="2.2" data-fill="young"/>
+              <circle cx="100.5" cy="44.9" r="2.2" data-fill="young"/>
+              <circle cx="118.2" cy="55.9" r="2.2" data-fill="young"/>
+              <circle cx="135.8" cy="63.2" r="2.2" data-fill="young"/>
+              <circle cx="153.5" cy="68.3" r="2.2" data-fill="young"/>
+              <circle cx="179.9" cy="73.5" r="2.2" data-fill="young"/>
+              <circle cx="206.4" cy="77" r="2.2" data-fill="young"/>
+              <text x="34" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">beads more from outside, in a turn</text>
+              <text x="224" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">cells from the star</text>
+            </svg>
+            <figcaption>Dots: counted about the star of A planet. Line: what the circles ask for. Nothing is fitted.</figcaption>
+          </figure>
+          <p class="formula">beads more from outside, a turn = 4 × motes / (2 × π × distance)</p>
+          <p>From 7 to 14 cells away this is right to 2 in 100. At 20 cells it is 5 in 100 too much, since the rim is near and it is a square.</p>
+          <p><b>No hollow.</b> One might think that the sea is lower round the star. On average it is not: we counted 40 beads a side everywhere, as in the calm sea. Only the sides differ. It is a stream, not a dent.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHY IT GOES ROUND"></div>
+          <p>Now both come together. The planet has a push upwards and keeps it. In every turn the stream adds a little to the left, where the star is. So its way bends, on and on, and closes round the star. It falls all the time and always misses. The real Moon does the same.</p>
+          <p><b>One speed for all circles.</b> Here the pull halves when the distance doubles, and a wider circle needs a weaker pull. The two just balance: at every distance the same speed makes a circle. About a star of 49 motes with these rings it is 0.05 cells a turn. In our world, where a planet twice as far feels only a quarter, the outer planets are slower.</p>
+          <p><b>Heavy and light fall alike.</b> A heap of a hundred motes does not fall faster than a single one, since each mote falls by itself. Galileo found this for real things. Here nobody had to put it in.</p>
+          <p><b>It takes time.</b> When a mote hops, the sea far away does not know of it yet. The news runs through the sea as a wave.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="motes" data-title="The maps of MOTES, measured">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="FIVE MAPS"></div>
+          <p>Other starts do the same kind of thing in other numbers, and some fail: of twelve planets that started alike but for the turn of their rings, eight were lost over the rim within 250,000 turns, the first after about 44,000.</p>
+          <p><b>1. A planet of one mote.</b> It goes 22 times round a star of 49 motes in 40,000 turns, the first time in about 1,800. Its distance wanders between 9 and 19 cells.</p>
+          <p><b>2. An oval that turns.</b> A planet that starts too slowly for a circle draws ovals, each turned against the last. Newton's law gives the same in a flat world. It is lost over the rim after about 147,000 turns.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 122" role="img" aria-label="Two paths about a star: the planet's is a rough circle that hardly closes; the other is a rosette of long ovals, each turned against the last" data-figure="motes-paths">
+              <rect width="240" height="122" data-fill="space"/>
+              <text x="60" y="11" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">A planet: 1,800 turns</text>
+              <text x="180" y="11" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">An oval: 6,000 turns</text>
+              <circle cx="60" cy="66" r="10.5" data-fill="born"/>
+              <path d="M96.8 66L96.8 63.4L96.8 60.7L96.8 58.1L96.8 55.5L96.8 52.8L94.2 52.8L94.2 50.2L94.2 47.6L91.6 44.9L88.9 42.3L88.9 39.7L86.3 39.7L86.3 37.1L83.7 37.1L83.7 34.4L81.1 34.4L78.4 31.8L75.8 31.8L73.2 29.2L70.5 29.2L67.9 29.2L65.3 29.2L65.3 26.5L62.6 26.5L60 26.5L57.4 26.5L54.7 26.5L54.7 29.2L52.1 29.2L49.5 29.2L46.8 29.2L44.2 31.8L41.6 31.8L41.6 34.4L38.9 34.4L36.3 34.4L36.3 37.1L33.7 37.1L33.7 39.7L31.1 39.7L31.1 42.3L28.4 44.9L28.4 47.6L25.8 47.6L25.8 50.2L25.8 52.8L23.2 55.5L23.2 58.1L23.2 60.7L23.2 63.4L23.2 66L23.2 68.6L23.2 71.3L23.2 73.9L25.8 76.5L25.8 79.2L28.4 81.8L28.4 84.4L31.1 87.1L33.7 89.7L33.7 92.3L36.3 92.3L36.3 94.9L38.9 94.9L41.6 97.6L44.2 97.6L44.2 100.2L46.8 100.2L49.5 100.2L52.1 100.2L52.1 102.8L54.7 102.8L57.4 102.8L60 102.8L62.6 102.8L65.3 102.8L67.9 102.8L70.5 100.2L73.2 100.2L75.8 100.2L75.8 97.6L78.4 97.6L81.1 97.6L81.1 94.9L83.7 94.9L83.7 92.3L86.3 92.3L86.3 89.7L88.9 89.7L88.9 87.1L91.6 87.1L91.6 84.4L91.6 81.8L94.2 79.2L94.2 76.5L94.2 73.9L94.2 71.3L94.2 68.6L94.2 66L94.2 63.4" fill="none" stroke-width="0.8" data-stroke="young"/>
+              <circle cx="96.8" cy="66" r="2" data-fill="star"/>
+              <circle cx="180" cy="66" r="10.5" data-fill="born"/>
+              <path d="M222.1 66L222.1 63.4L222.1 60.7L222.1 58.1L219.5 58.1L219.5 55.5L219.5 52.8L216.8 52.8L214.2 52.8L214.2 50.2L211.6 50.2L211.6 47.6L208.9 47.6L206.3 47.6L203.7 47.6L203.7 44.9L201.1 44.9L198.4 44.9L195.8 44.9L193.2 44.9L190.5 44.9L187.9 44.9L185.3 44.9L182.6 47.6L180 47.6L177.4 47.6L174.7 50.2L172.1 50.2L172.1 52.8L169.5 52.8L166.8 52.8L166.8 55.5L164.2 55.5L164.2 58.1L161.6 58.1L161.6 60.7L161.6 63.4L158.9 63.4L158.9 66L156.3 68.6L156.3 71.3L156.3 73.9L153.7 76.5L153.7 79.2L153.7 81.8L153.7 84.4L153.7 87.1L153.7 89.7L153.7 92.3L156.3 92.3L156.3 94.9L156.3 97.6L158.9 97.6L158.9 100.2L161.6 100.2L161.6 102.8L164.2 102.8L166.8 105.5L169.5 105.5L172.1 105.5L174.7 105.5L174.7 102.8L177.4 102.8L180 102.8L180 100.2L182.6 100.2L185.3 97.6L187.9 94.9L190.5 92.3L190.5 89.7L193.2 89.7L193.2 87.1L193.2 84.4L195.8 84.4L195.8 81.8L195.8 79.2L195.8 76.5L195.8 73.9L198.4 73.9L198.4 71.3L198.4 68.6L198.4 66L198.4 63.4L195.8 60.7L195.8 58.1L195.8 55.5L193.2 52.8L193.2 50.2L190.5 47.6L190.5 44.9L187.9 44.9L187.9 42.3L185.3 42.3L185.3 39.7L182.6 39.7L182.6 37.1L180 37.1L180 34.4L177.4 34.4L174.7 34.4L174.7 31.8L172.1 31.8L169.5 31.8L166.8 31.8L164.2 31.8L161.6 31.8L158.9 31.8L156.3 31.8L156.3 34.4L153.7 34.4L153.7 37.1L151.1 37.1L151.1 39.7L151.1 42.3L148.4 42.3L148.4 44.9L148.4 47.6L148.4 50.2L148.4 52.8L151.1 52.8L151.1 55.5L151.1 58.1L153.7 60.7L153.7 63.4L156.3 66L156.3 68.6L158.9 68.6L158.9 71.3L161.6 71.3L161.6 73.9L164.2 73.9L166.8 76.5L169.5 76.5L169.5 79.2L172.1 79.2L174.7 79.2L177.4 81.8L180 81.8L182.6 81.8L185.3 81.8L187.9 81.8L190.5 81.8L193.2 81.8L195.8 79.2L198.4 79.2L201.1 79.2L203.7 76.5L206.3 76.5L208.9 73.9L211.6 73.9L211.6 71.3L214.2 71.3L214.2 68.6L216.8 68.6L216.8 66L216.8 63.4L219.5 63.4L219.5 60.7L219.5 58.1L219.5 55.5L219.5 52.8L216.8 52.8L216.8 50.2L214.2 47.6L211.6 47.6L211.6 44.9L208.9 44.9L206.3 44.9L203.7 44.9L203.7 42.3L201.1 42.3L198.4 42.3L195.8 42.3L193.2 42.3L190.5 42.3L190.5 44.9L187.9 44.9L185.3 44.9L182.6 44.9L182.6 47.6L180 47.6L177.4 47.6L174.7 50.2L172.1 52.8L169.5 55.5L166.8 55.5L166.8 58.1L166.8 60.7L164.2 60.7L164.2 63.4L161.6 63.4L161.6 66L161.6 68.6L158.9 71.3L158.9 73.9L158.9 76.5L158.9 79.2L158.9 81.8L158.9 84.4L158.9 87.1L158.9 89.7L158.9 92.3L161.6 92.3L161.6 94.9L161.6 97.6L164.2 97.6L164.2 100.2L166.8 102.8L169.5 105.5L172.1 105.5L174.7 105.5L177.4 105.5L180 105.5L182.6 105.5L182.6 102.8L185.3 102.8L185.3 100.2L187.9 100.2L187.9 97.6L190.5 97.6L190.5 94.9L193.2 92.3L193.2 89.7L195.8 89.7L195.8 87.1L195.8 84.4L195.8 81.8L195.8 79.2L198.4 79.2L198.4 76.5L198.4 73.9L198.4 71.3L195.8 68.6L195.8 66L195.8 63.4L195.8 60.7L193.2 58.1L193.2 55.5L190.5 55.5L190.5 52.8L190.5 50.2L187.9 50.2L187.9 47.6L185.3 47.6L185.3 44.9L182.6 44.9L180 42.3L177.4 42.3L177.4 39.7L174.7 39.7L172.1 39.7L172.1 37.1L169.5 37.1L166.8 37.1L164.2 37.1L161.6 37.1L158.9 37.1L156.3 37.1L153.7 37.1L151.1 37.1L148.4 37.1L148.4 39.7L145.8 39.7L145.8 42.3L143.2 42.3L143.2 44.9L143.2 47.6L140.5 47.6L140.5 50.2L140.5 52.8L140.5 55.5L143.2 55.5L143.2 58.1L143.2 60.7L145.8 63.4L145.8 66L148.4 66L148.4 68.6L151.1 68.6L151.1 71.3L153.7 71.3L153.7 73.9L156.3 73.9L156.3 76.5L158.9 76.5L161.6 79.2L164.2 79.2L166.8 81.8L169.5 81.8L172.1 81.8L174.7 81.8L177.4 81.8L180 81.8L182.6 81.8L185.3 81.8L187.9 81.8L190.5 81.8L193.2 79.2L195.8 79.2L198.4 76.5L201.1 76.5L201.1 73.9L203.7 73.9L206.3 71.3L206.3 68.6L208.9 68.6L211.6 66L211.6 63.4L214.2 63.4L214.2 60.7L214.2 58.1L216.8 55.5L216.8 52.8L216.8 50.2L216.8 47.6L216.8 44.9L214.2 42.3L214.2 39.7L211.6 37.1L208.9 37.1L208.9 34.4L206.3 34.4L203.7 34.4L201.1 31.8" fill="none" stroke-width="0.8" data-stroke="young"/>
+              <circle cx="222.1" cy="66" r="2" data-fill="star"/>
+            </svg>
+            <figcaption>The way of the planet about its star, from the small dot on.</figcaption>
+          </figure>
+        </div>
+        <div class="book-page">
+          <p><b>3. Two stars of 100 motes</b> go round each other 13 times, then become one. Nothing holds a star together but its own pull.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph: how far the two stars are from each other over 24,000 turns: 30 at the most in the first round, less and less from round to round, and at about 23,500 they are one" data-figure="motes-stars">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M30 16L30 100L226 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M30 100L30 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M79 100L79 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="79" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">6,000</text>
+              <path d="M128 100L128 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="128" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">12,000</text>
+              <path d="M177 100L177 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="177" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">18,000</text>
+              <path d="M226 100L226 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="226" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">24,000</text>
+              <path d="M27.5 100L30 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M27.5 73.8L30 73.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="76.3" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">10</text>
+              <path d="M27.5 47.5L30 47.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="50.1" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">20</text>
+              <path d="M27.5 21.2L30 21.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="23.9" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">30</text>
+              <path d="M30 26.5L30.3 25.8L30.7 27.4L31 26.9L31.3 24.8L31.6 22.1L32 23.3L32.3 23.9L32.6 21.7L32.9 25.7L33.3 26L33.6 27.8L33.9 27.4L34.2 26.1L34.6 26.5L34.9 26.1L35.2 24.2L35.6 26.9L35.9 23.7L36.2 24.3L36.5 25.4L36.9 27.6L37.2 26.5L37.5 27.1L37.8 29.3L38.2 28.6L38.5 25.8L38.8 26.5L39.1 26.1L39.5 30L39.8 27.8L40.1 24.8L40.5 27.1L40.8 25.4L41.1 25.8L41.4 25.4L41.8 25.7L42.1 24.8L42.4 27.8L42.7 27.4L43.1 26.3L43.4 26.5L43.7 25.8L44 27.4L44.4 27.8L44.7 27.2L45 27.1L45.4 27L45.7 27.6L46 27.4L46.3 26.5L46.7 26L47 29.3L47.3 30L47.6 25.8L48 26.5L48.3 26.1L48.6 30L48.9 27.8L49.3 29.6L49.6 27.9L49.9 27.4L50.3 29.4L50.6 28.6L50.9 28.4L51.2 31.8L51.6 29.3L51.9 31.3L52.2 31.8L52.5 28.7L52.9 29.3L53.2 30.3L53.5 29.6L53.8 27.9L54.2 27.4L54.5 25.8L54.8 28.6L55.2 27.1L55.5 24.8L55.8 26.9L56.1 24.8L56.5 26.1L56.8 26.5L57.1 26.1L57.4 27.4L57.8 27.8L58.1 28.3L58.4 27.9L58.7 29.1L59.1 29.5L59.4 29.1L59.7 30.6L60.1 28.3L60.4 28.6L60.7 28.4L61 29.1L61.4 31.5L61.7 30L62 31.1L62.3 31.9L62.7 33.7L63 32.8L63.3 31.1L63.6 32.3L64 30.6L64.3 30.3L64.6 32.5L65 31.3L65.3 31.8L65.6 31.3L65.9 30L66.3 30.3L66.6 29.6L66.9 31.5L67.2 32.8L67.6 33.2L67.9 30.7L68.2 32.9L68.5 30.7L68.9 28.6L69.2 30.5L69.5 31.5L69.9 29.1L70.2 30.9L70.5 29.3L70.8 31.8L71.2 31.5L71.5 30.7L71.8 33.2L72.1 31.1L72.5 32.9L72.8 33.1L73.1 31.1L73.4 33.1L73.8 34.3L74.1 31.7L74.4 30.5L74.8 31.1L75.1 34.2L75.4 32.9L75.7 34.8L76.1 35L76.4 34.4L76.7 32.9L77 34.2L77.4 35.1L77.7 33.5L78 31.8L78.3 31.3L78.7 32.5L79 32.7L79.3 31.9L79.7 32.3L80 35L80.3 32.8L80.6 32.9L81 33.1L81.3 33.6L81.6 35.6L81.9 31.5L82.3 31.8L82.6 31.3L82.9 31.9L83.2 34.2L83.6 30.6L83.9 34.4L84.2 33.2L84.6 34.8L84.9 35.2L85.2 36.6L85.5 33.6L85.9 32.5L86.2 34.2L86.5 34.3L86.8 33.5L87.2 34.4L87.5 34.2L87.8 35.2L88.1 34.8L88.5 33.1L88.8 33.7L89.1 33.1L89.5 35.2L89.8 33.1L90.1 33.9L90.4 34.3L90.8 33.9L91.1 31.9L91.4 35.2L91.7 30.6L92.1 32.3L92.4 33.1L92.7 33.1L93 32.3L93.4 31.9L93.7 32.7L94 33.1L94.4 33.9L94.7 31.7L95 33.5L95.3 31.9L95.7 31.8L96 30.6L96.3 32.3L96.6 33.1L97 34.8L97.3 35.2L97.6 36.6L97.9 36.9L98.3 36.5L98.6 37L98.9 36.8L99.3 35.1L99.6 38.6L99.9 36.5L100.2 35.9L100.6 36.8L100.9 38.5L101.2 36.5L101.5 34.2L101.9 35.1L102.2 33.9L102.5 37L102.8 36.5L103.2 35.1L103.5 36.1L103.8 34.2L104.2 35.9L104.5 35L104.8 34.8L105.1 33.7L105.5 34.2L105.8 36.1L106.1 37.6L106.4 36.5L106.8 37L107.1 36.1L107.4 35.1L107.7 31.8L108.1 34.2L108.4 35.9L108.7 35L109.1 36.5L109.4 35.2L109.7 37.6L110 37.6L110.4 36.1L110.7 37L111 36.8L111.3 35.1L111.7 37.6L112 36.5L112.3 36.5L112.6 36.9L113 36.5L113.3 36.5L113.6 35.2L114 37.6L114.3 36.8L114.6 37L114.9 36.1L115.3 36.9L115.6 36.6L115.9 36.5L116.2 36.5L116.6 35L116.9 36.5L117.2 36.5L117.5 36.6L117.9 35.1L118.2 33.5L118.5 34.3L118.9 33.9L119.2 35.6L119.5 36.1L119.8 37.8L120.2 35.9L120.5 36.8L120.8 40.5L121.1 37.4L121.5 37.8L121.8 41.9L122.1 38.7L122.4 39.6L122.8 39.6L123.1 40.8L123.4 38.6L123.8 40.1L124.1 40.1L124.4 40.6L124.7 40.1L125.1 38.8L125.4 40L125.7 37.6L126 39.4L126.4 39.6L126.7 38.7L127 42.7L127.3 40L127.7 39.6L128 36.5L128.3 38.7L128.7 41.7L129 40.1L129.3 37.6L129.6 40.8L130 42.2L130.3 42L130.6 40.8L130.9 41L131.3 40.1L131.6 41.7L131.9 40.6L132.2 42.2L132.6 44.6L132.9 43.5L133.2 43.9L133.6 44.6L133.9 42L134.2 42.7L134.5 43.5L134.9 42.4L135.2 44.2L135.5 42.2L135.8 44.6L136.2 42.4L136.5 39.4L136.8 44.3L137.1 42.2L137.5 41.7L137.8 40.8L138.1 40L138.5 41L138.8 40.1L139.1 38.7L139.4 38L139.8 37.8L140.1 41L140.4 40.8L140.7 41.7L141.1 42.2L141.4 43.3L141.7 42.7L142 44.8L142.4 46.8L142.7 42.2L143 44.2L143.4 42.4L143.7 46.8L144 45.9L144.3 44.8L144.7 44.6L145 45.9L145.3 45.9L145.6 46.8L146 44.2L146.3 44.2L146.6 44.6L146.9 43.6L147.3 42.7L147.6 43.9L147.9 39.6L148.3 39.4L148.6 40.8L148.9 41L149.2 41.3L149.6 41.7L149.9 40.5L150.2 40.1L150.5 38.8L150.9 40L151.2 42.7L151.5 44.3L151.8 44.8L152.2 44.3L152.5 42.7L152.8 44.8L153.2 43.2L153.5 44.2L153.8 44.2L154.1 44.6L154.5 43.5L154.8 45.9L155.1 44.6L155.4 44.8L155.8 43.3L156.1 43.5L156.4 42.4L156.7 43.8L157.1 42.4L157.4 43.8L157.7 37.8L158.1 41L158.4 38.2L158.7 39.1L159 39.6L159.4 41.3L159.7 41.9L160 42.4L160.3 41L160.7 42.2L161 44.2L161.3 43.2L161.6 41.3L162 41.9L162.3 43.9L162.6 44.9L163 44.6L163.3 45.2L163.6 47.2L163.9 45.4L164.3 44.3L164.6 46.8L164.9 47.2L165.2 44.4L165.6 46.9L165.9 42.2L166.2 46.9L166.5 45.2L166.9 43.5L167.2 41L167.5 42.2L167.9 42.4L168.2 43.2L168.5 41.3L168.8 38.6L169.2 41.3L169.5 39.6L169.8 39.6L170.1 40.8L170.5 39.4L170.8 42.4L171.1 43.2L171.4 44.2L171.8 44.2L172.1 45.4L172.4 44.8L172.8 42.7L173.1 41.7L173.4 44.8L173.7 44.3L174.1 45.9L174.4 44.8L174.7 46.8L175 49.8L175.4 47.5L175.7 49.5L176 47.7L176.3 49.8L176.7 50.1L177 49L177.3 45.9L177.7 48.2L178 45.4L178.3 46.1L178.6 47.5L179 44.8L179.3 44.4L179.6 43.9L179.9 44.8L180.3 41.7L180.6 43.3L180.9 43.5L181.2 45.9L181.6 47.5L181.9 48L182.2 47.5L182.6 48.2L182.9 49.3L183.2 49L183.5 50.1L183.9 49.8L184.2 53.5L184.5 54.2L184.8 51.2L185.2 51.7L185.5 52.7L185.8 51.7L186.1 54.2L186.5 50.1L186.8 49.8L187.1 53.5L187.5 50.7L187.8 51.2L188.1 51.7L188.4 51.2L188.8 49.5L189.1 52.7L189.4 52.1L189.7 52.8L190.1 55.1L190.4 52.7L190.7 53L191 54.8L191.4 55.5L191.7 57.7L192 57.6L192.4 57.3L192.7 57.9L193 57.3L193.3 55.1L193.7 55.4L194 59L194.3 54.8L194.6 55.4L195 59.2L195.3 55.1L195.6 55.1L195.9 52.7L196.3 53L196.6 52.7L196.9 53.6L197.3 54.8L197.6 55.4L197.9 54.2L198.2 55.1L198.6 55.4L198.9 54.7L199.2 56L199.5 57.7L199.9 55.3L200.2 59L200.5 57.7L200.8 58.5L201.2 60.5L201.5 60.5L201.8 59.2L202.2 57.7L202.5 59L202.8 60.6L203.1 58.9L203.5 56.7L203.8 57.7L204.1 60.3L204.4 58.5L204.8 56.5L205.1 56.9L205.4 57.3L205.7 57.7L206.1 56.5L206.4 59.2L206.7 57.7L207.1 57.7L207.4 61.8L207.7 63.4L208 63.5L208.4 68.4L208.7 67.1L209 70.7L209.3 71L209.7 69.3L210 71.6L210.3 70.1L210.6 65.9L211 65L211.3 65.9L211.6 65.5L212 63.4L212.3 63.5L212.6 64.3L212.9 68.4L213.3 68.3L213.6 70.1L213.9 71.1L214.2 75.8L214.6 76.5L214.9 79.5L215.2 80L215.5 81.6L215.9 80L216.2 79.5L216.5 77.4L216.9 77.6L217.2 78.8L217.5 78.8L217.8 82.4L218.2 81.1L218.5 83.2L218.8 86.6L219.1 91.7L219.5 91.7L219.8 89.5L220.1 89.2L220.4 86.9L220.8 90.5L221.1 92.1L221.4 90.5L221.8 90.5L222.1 89.5L222.4 90.5L222.7 92.6L223.1 94.1L223.4 97.4L223.7 96.3L224 96.3L224.4 92.6L224.7 94.8L225 94.8L225.3 91.7L225.7 94.1L226 97.4" fill="none" stroke-width="0.9" data-stroke="young"/>
+              <text x="34" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">cells between the two</text>
+              <text x="226" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">turns</text>
+            </svg>
+            <figcaption>Round by round they come closer. After about 23,500 turns they are one heap.</figcaption>
+          </figure>
+          <p>Why do they close in? A mote knows its cell, but not where in the cell it stands. That makes small mistakes in every turn; they warm the heaps up, the heaps swell, and the round gets smaller.</p>
+          <p><b>4. A cloud falls together</b> into a loose swarm. 100 motes start at rest.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph: within how many cells of the middle half of the cloud is: 12 at the start, 2 after 400 turns, then it opens again and swings between 3 and 8" data-figure="motes-cloud">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M30 16L30 100L226 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M30 100L30 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M95.3 100L95.3 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="95.3" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2,000</text>
+              <path d="M160.7 100L160.7 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="160.7" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">4,000</text>
+              <path d="M226 100L226 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="226" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">6,000</text>
+              <path d="M27.5 100L30 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M27.5 76L30 76" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="78.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">4</text>
+              <path d="M27.5 52L30 52" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="54.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">8</text>
+              <path d="M27.5 28L30 28" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="30.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">12</text>
+              <path d="M30 27.5L31.6 28L33.3 31.6L34.9 37.4L36.5 44.7L38.2 53.1L39.8 65L41.4 82L43.1 88L44.7 81L46.3 64L48 56.7L49.6 48.4L51.2 45.7L52.9 44.7L54.5 44.7L56.1 54.3L57.8 63.5L59.4 74.5L61 73.2L62.7 75.3L64.3 69.4L65.9 69.4L67.6 62.1L69.2 57.6L70.8 62.1L72.5 67.7L74.1 78.4L75.7 81L77.4 76L79 76L80.6 69.4L82.3 64L83.9 59.8L85.5 57.6L87.2 53.1L88.8 51.6L90.4 53.1L92.1 62.1L93.7 70L95.3 75.3L97 76L98.6 78.4L100.2 74.5L101.9 75.3L103.5 75.3L105.1 70L106.8 62.1L108.4 59.8L110 62.1L111.7 65L113.3 75.3L114.9 70L116.6 81L118.2 73.2L119.8 74.5L121.5 70L123.1 65L124.7 67.7L126.4 65L128 67.7L129.6 73.2L131.3 75.3L132.9 76L134.5 76L136.2 75.3L137.8 70L139.4 69.4L141.1 67.7L142.7 66.1L144.3 63.5L146 66.1L147.6 70L149.2 73.2L150.9 75.3L152.5 73.2L154.1 75.3L155.8 70L157.4 65L159 61.6L160.7 63.5L162.3 69.4L163.9 75.3L165.6 76L167.2 74.5L168.8 76L170.5 76L172.1 74.5L173.7 70L175.4 70L177 73.2L178.6 70L180.3 69.4L181.9 69.4L183.5 69.4L185.2 70L186.8 78.4L188.4 78.4L190.1 73.2L191.7 75.3L193.3 69.4L195 69.4L196.6 70L198.2 69.4L199.9 66.1L201.5 70L203.1 74.5L204.8 73.2L206.4 73.2L208 73.2L209.7 70L211.3 73.2L212.9 73.2L214.6 73.2L216.2 70L217.8 70L219.5 69.4L221.1 70L222.7 70L224.4 74.5L226 73.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <text x="34" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">half of the motes are within so many cells</text>
+              <text x="226" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">turns</text>
+            </svg>
+            <figcaption>They all fall to the middle, fly through each other and out again.</figcaption>
+          </figure>
+          <p>They never come to rest, since nothing rubs. But all 100 are still there after 20,000 turns.</p>
+          <p><b>5. Three motes coasting</b> keep their speeds, with nothing to drive them. From the first fifth of its way to the last the speed of each changes by less than 3 in 100.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="motes" data-title="The rule of MOTES, read as code">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="AS CODE"></div>
+          <p>All of it, but for the rim. <code>came</code> is what came in by a side of a cell, <code>push</code> and <code>place</code> are two numbers each for a mote.</p>
+          <pre class="code">one turn:
+
+# read
+for every free mote:
+  push.across += came[left] - came[right]
+  push.down   += came[above] - came[below]
+
+# share and send
+for every cell:
+  sum   = came[4 sides] + kept
+  share = sum div 2
+  kept  = sum mod 2
+  for every side:
+    sent[side] = share - came[side]
+                 - motes in this cell
+
+# the beads arrive
+for every cell and side:
+  came[side] = what the neighbour there
+               sent this way
+
+# roll: across in one turn, down in the next
+for every free mote:
+  place = place + push
+  if place &gt;= teeth: hop ahead,
+                     place -= teeth
+  if place &lt; 0:      hop back,
+                     place += teeth</pre>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHAT IT DOES NOT SAY"></div>
+          <p>No star, no distance, no pull, no speed, no path. A cell knows its four sides, a mote knows the cell it is in.</p>
+          <p><b>No fractions.</b> All numbers are whole, and halves are kept as a bead. So nothing is ever rounded, and in a world without a rim every turn could be <b>undone exactly</b>: we let six such worlds run thousands of turns and back, and each came to its start again, bead for bead. The maps here have a rim, and what went over it is gone.</p>
+          <p><b>The rim</b> has a rule of its own: each side out there watches what goes out and comes in, and slowly changes what comes in until both together are twice the sea again.</p>
+          <p><b>How it is checked.</b> The rule exists twice, in Python and in the JavaScript of this page, held equal by tests after every turn, in every number. The numbers and pictures on these pages come from runs of it.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="motes" data-title="What is put in, what comes out">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="PUT IN, COMES OUT"></div>
+          <p><b>Put in by us:</b></p>
+          <ul class="facts words">
+            <li><b>That a mote swallows</b>, for ever, and never gets full.</li>
+            <li><b>That beads push it</b>, away from where they come from.</li>
+            <li><b>The rings</b>, and how many teeth they have.</li>
+            <li><b>That the sea shares like a wave.</b></li>
+            <li><b>The grid</b> with its four sides, and a rim that holds the sea.</li>
+          </ul>
+          <p><b>Comes out by itself:</b></p>
+          <ul class="facts words">
+            <li><b>That motes fall together.</b></li>
+            <li><b>Twice as far, half the pull.</b></li>
+            <li><b>Orbits</b>, round ones and ovals that turn.</li>
+            <li><b>That heavy and light fall alike.</b></li>
+            <li><b>That stars hold together</b> with nothing but their own pull.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="NOT LIKE NATURE"></div>
+          <ul class="facts words">
+            <li><b>It is flat.</b> In space the pull would be a quarter at twice the distance. In a cube of cells the same rule gives that.</li>
+            <li><b>It jitters.</b> A planet of one mote is lost sooner or later.</li>
+            <li><b>Two heaps do not go round for ever.</b></li>
+            <li><b>Beads vanish</b> in the motes and come in over the rim. Nobody knows of such a sea in nature.</li>
+          </ul>
+          <p>So this is no claim about how the world is made. It shows that a law of gravity <b>can</b> come out of small steps between neighbours, with no word of it in the rule.</p>
           <div class="group" data-px="WHAT IS LEFT OUT"></div>
-          <p><b>Not in this way</b>, and why: STEP RULE, TRUE ORBIT and ARROWS (they belong to Newton's bodies), the graph of a map (hundreds of thousands of nodes; GRAPH plays a small world instead), a donut (the sea has a rim), adding motes (not in this version). BACK plays again from a state kept, since beads that went over the rim cannot be called back.</p>
+          <p><b>Not in this way</b>, and why: STEP RULE, TRUE ORBIT and ARROWS (they belong to Newton's bodies), a donut (the sea has a rim), adding motes (not in this version). BACK plays again from a state kept, since beads that went over the rim cannot be called back.</p>
         </div>
       </article>
       <article class="worlds-page" data-world="motes" data-title="Motes: CA and GRAPH" data-screen="organism">
@@ -7096,19 +7575,875 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p><b>What it is not.</b> This is about MOTES only: Newton's law is no graph here. The map is not played as a graph, that would be far too slow; it is played with whole numbers, and small worlds were compared turn by turn: the graph and the numbers are the same. A third of the rules do nothing but hold the sea at its level at the rim. The directions are put in by hand, a node for each, so it needs a grid. And some things are written into the rules, not explained by them: that a mote swallows, that beads push, that a ring has so many teeth.</p>
         </div>
       </article>
-      <!-- and made of SWELL (World, MADE OF; app-swell.js) -->
-      <article class="worlds-page" data-world="swell" data-title="What the swell does">
+      <article class="worlds-page" data-world="motes" data-title="Words and sources of MOTES">
         <div class="book-page">
-          <div class="group" data-px="GRAVITY"></div>
-          <div class="title" data-px="WHAT THE SWELL DOES"></div>
-          <p>Nothing here has a speed. Under NEWTON a planet that starts still falls into its star; only its speed sideways keeps it on its way round. SWELL has the first half of that and not the second: <b>everything falls in</b>. For things that go round, take NEWTON or MOTES.</p>
-          <p>At first nothing at all happens. The star has to fill the sea, cell by cell, before a bead comes as far as the planet. So the pull does not reach everywhere at once, it <b>sets out</b>. In a flat world like this one it thins out slowly: twice as far, half the pull. In our space it would be a quarter.</p>
-          <p><b>Heaps are not weights.</b> A heap of matter drops more beads than one piece, so it pulls more. But whether it is slower to move for being heavy, this small rule does not say.</p>
+          <div class="group" data-px="GRAVITY OF MOTES"></div>
+          <div class="title" data-px="THE WORDS"></div>
+          <ul class="facts words">
+            <li><b>Bead</b>: the smallest piece of the sea, on its way from a cell to the next.</li>
+            <li><b>Sea</b>: how many beads go by a side in a turn when all is calm, 40 to 120 by the map.</li>
+            <li><b>Mote</b>: a speck of matter. It swallows, is pushed and rolls.</li>
+            <li><b>Share</b>: half of all that came into a cell.</li>
+            <li><b>Push</b>: how many teeth a ring rolls on. The speed.</li>
+            <li><b>Teeth</b>: how many places a ring has. The inertia.</li>
+            <li><b>Hop</b>: from a cell to the next, when a ring passes its mark.</li>
+            <li><b>Turn</b>: read, send, roll, once for all.</li>
+            <li><b>Held fast</b>: a mote that swallows and never moves, as those of the star.</li>
+            <li><b>Rosette</b>: ovals, each turned against the last.</li>
+          </ul>
         </div>
         <div class="book-page">
-          <div class="group" data-px="THE MAPS"></div>
-          <p>Every line in the panel of the maps was measured for its map. They are exact runs: the same start always goes the same way, there is no chance in it.</p>
-          <p><b>Not in this way</b>, and why: STEP RULE, TRUE ORBIT and ARROWS (they belong to Newton's bodies), GRAPH and GRAPH RULES (nobody has written the things as rules of a graph yet), a donut (the beads need a rim to leave by), adding things with a finger (not in this version). MOTES is the larger relative of this rule, where things keep their speed.</p>
+          <div class="group" data-px="WHERE IT COMES FROM"></div>
+          <p><b>The sea</b> shares its beads as the cells of a <a href="https://en.wikipedia.org/wiki/Transmission-line_matrix_method" target="_blank" rel="noopener noreferrer">transmission-line matrix</a> do, a way to calculate waves that engineers use since the 1970s. Ours has whole numbers only.</p>
+          <p><b>A stream as the cause of gravity</b> is an old idea. <a href="https://en.wikipedia.org/wiki/Le_Sage%27s_theory_of_gravitation" target="_blank" rel="noopener noreferrer">Le Sage</a> thought of tiny particles that fly about everywhere and are caught by matter. It fails for the real world: planets would be slowed down, and matter would get hot from all that it swallows. Our motes swallow for ever and nothing happens to them; that is allowed in a game, not in nature.</p>
+          <p><b>The motes</b>, their rings and the graph rules were made for this project.</p>
+          <p><b>The small relative</b> is SWELL, one row further in MADE OF: the same idea with no waves, no rings and no speed. Read it first if this was too much at once.</p>
+        </div>
+      </article>
+      <!-- and made of SWELL (World, MADE OF; app-swell.js). The pictures are worked out by tests/write_swell_figures.py (data-figure), every number of
+           the words is a test in tests/test_swell_explanations.py. -->
+      <article class="worlds-page" data-world="swell" data-title="One bead too many, by hand">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="BY HAND"></div>
+          <p>The whole sea is one rule: a cell with <b>four beads or more</b> gives one to each of its four neighbours. You can play it with a pencil. Here are 5 by 5 cells; the number is how many beads lie there. In the middle stands a star.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 84" role="img" aria-label="Three squares of 5 by 5 cells with their beads as numbers: a cell with four in the middle; then two cells with four, above it and to its right; then none" data-figure="swell-spill">
+              <rect width="240" height="84" data-fill="space"/>
+              <text x="42" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">the star gives</text>
+              <rect x="12" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="18" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="24" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="30" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="36" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="42" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="48" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="54" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="60" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="66" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="12" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="18" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="24" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="30" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="36" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="42" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="48" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="54" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="60" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="66" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="12" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="18" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="24" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="30" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="36" y="40" width="12" height="12" data-fill="rock" stroke-width="0.6" data-stroke="link"/>
+              <text x="42" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">4</text>
+              <rect x="48" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="54" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="60" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="66" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="12" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="18" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="24" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="30" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="36" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="42" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="48" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="54" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="60" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="66" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="12" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="18" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="24" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="30" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="36" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="42" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="48" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="54" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="60" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="66" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <path d="M76 46L86 46" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M82.6 43.8L86 46L82.6 48.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <text x="120" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">one beat later</text>
+              <rect x="90" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="96" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="102" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="108" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="114" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="120" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="126" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="132" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="138" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="144" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="90" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="96" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="102" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="108" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="114" y="28" width="12" height="12" data-fill="rock" stroke-width="0.6" data-stroke="link"/>
+              <text x="120" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">4</text>
+              <rect x="126" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="132" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="138" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="144" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="90" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="96" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="102" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="108" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="114" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="120" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <rect x="126" y="40" width="12" height="12" data-fill="rock" stroke-width="0.6" data-stroke="link"/>
+              <text x="132" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">4</text>
+              <rect x="138" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="144" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="90" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="96" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="102" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="108" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="114" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="120" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="126" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="132" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="138" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="144" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="90" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="96" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="102" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="108" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="114" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="120" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="126" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="132" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="138" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="144" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <path d="M154 46L164 46" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M160.6 43.8L164 46L160.6 48.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <text x="198" y="10" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">two beats later</text>
+              <rect x="168" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="174" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="180" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="186" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="192" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="198" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="204" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="210" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="216" y="16" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="222" y="24.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="168" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="174" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="180" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="186" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="192" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="198" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <rect x="204" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="210" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="216" y="28" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="222" y="36.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="168" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="174" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="180" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="186" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="192" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="198" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="204" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="210" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <rect x="216" y="40" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="222" y="48.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="168" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="174" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="180" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="186" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="192" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="198" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <rect x="204" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="210" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="216" y="52" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="222" y="60.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="168" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="174" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="180" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="186" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="192" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="198" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+              <rect x="204" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="210" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <rect x="216" y="64" width="12" height="12" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <text x="222" y="72.7" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">1</text>
+            </svg>
+            <figcaption>Filled: four beads, about to spill. One bead of the star sets off three spills in two beats; then the sea is still again.</figcaption>
+          </figure>
+          <ol class="worlds-steps">
+            <li><b>The star gives.</b> Three beads lay in the middle, its bead makes four. That is one too many.</li>
+            <li><b>Beat 1.</b> The middle spills and is empty. Each of its neighbours has one more. Two of them had three: now they have four.</li>
+            <li><b>Beat 2.</b> Those two spill, both at once. One bead of each comes back to the middle, which has two now. No cell has four any more.</li>
+          </ol>
+          <p>No bead was lost: 41 at first, one from the star, 42 at the end. Beads are lost only at the rim, where a cell gives one to a side on which there is nobody.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="SMALL CAUSE, LARGE EFFECT"></div>
+          <p>Had two beads lain in the middle, nothing at all would have spilled. Whether a bead sets off nothing, three spills or hundreds hangs on what lies around, and nobody can tell from afar. So the spills come in bursts of every size, and the sea is never quite even.</p>
+          <p>A cell never holds more than three beads once it is at rest. The sea does not pile up into a hill round the star. It fills up to a little over two beads a cell, and from then on what the star gives is <b>handed on</b>, cell by cell, out to the rim. The swell you see is no height: it is how often a cell hands on.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="How a thing leans and steps">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="LEAN AND STEP"></div>
+          <p>A thing cannot see the star. All it notices is from which side a bead comes into its cell. It remembers one bead, no more: it <b>leans</b> to that side.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 216" role="img" aria-label="Four rows of three pictures of a cork among nine cells: two beads from the right, it leans and then stands one cell to the right; one from the right and one from the left, it stands upright again; both at once, nothing; right and below twice, it goes slantwise" data-figure="swell-step">
+              <rect width="240" height="216" data-fill="space"/>
+              <text x="8" y="12" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">twice from the right: a step</text>
+              <rect x="14" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="29.6" y="31.6" width="7.8" height="7.8" data-fill="young"/><rect x="31.2" y="33.2" width="4.7" height="4.7" data-fill="space"/>
+              <path d="M51.5 35.5L41.5 35.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M44.9 37.7L41.5 35.5L44.9 33.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M62 36L82 36" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M78.6 33.8L82 36L78.6 38.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="94" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="111.7" y="31.6" width="7.8" height="7.8" data-fill="young"/><rect x="113.2" y="33.2" width="4.7" height="4.7" data-fill="space"/><rect x="117.1" y="34.4" width="2.2" height="2.2" data-fill="space"/>
+              <path d="M131.5 35.5L121.5 35.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M124.9 37.7L121.5 35.5L124.9 33.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M142 36L162 36" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M158.6 33.8L162 36L158.6 38.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="174" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="16" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="29" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="42" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="202.6" y="31.6" width="7.8" height="7.8" data-fill="young"/><rect x="204.2" y="33.2" width="4.7" height="4.7" data-fill="space"/>
+              <text x="8" y="64" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">right, then left: upright again</text>
+              <rect x="14" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="29.6" y="83.6" width="7.8" height="7.8" data-fill="young"/><rect x="31.2" y="85.2" width="4.7" height="4.7" data-fill="space"/>
+              <path d="M51.5 87.5L41.5 87.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M44.9 89.7L41.5 87.5L44.9 85.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M62 88L82 88" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M78.6 85.8L82 88L78.6 90.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="94" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="111.7" y="83.6" width="7.8" height="7.8" data-fill="young"/><rect x="113.2" y="85.2" width="4.7" height="4.7" data-fill="space"/><rect x="117.1" y="86.4" width="2.2" height="2.2" data-fill="space"/>
+              <path d="M95.5 87.5L105.5 87.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M102.1 85.3L105.5 87.5L102.1 89.7" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M142 88L162 88" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M158.6 85.8L162 88L158.6 90.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="174" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="68" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="81" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="94" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="189.6" y="83.6" width="7.8" height="7.8" data-fill="young"/><rect x="191.2" y="85.2" width="4.7" height="4.7" data-fill="space"/>
+              <text x="8" y="116" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">from both at once: nothing</text>
+              <rect x="14" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="29.6" y="135.6" width="7.8" height="7.8" data-fill="young"/><rect x="31.2" y="137.2" width="4.7" height="4.7" data-fill="space"/>
+              <path d="M51.5 139.5L41.5 139.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M44.9 141.7L41.5 139.5L44.9 137.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M15.5 139.5L25.5 139.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M22.1 137.3L25.5 139.5L22.1 141.7" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M62 140L82 140" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M78.6 137.8L82 140L78.6 142.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="94" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="109.6" y="135.6" width="7.8" height="7.8" data-fill="young"/><rect x="111.2" y="137.2" width="4.7" height="4.7" data-fill="space"/>
+              <path d="M142 140L162 140" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M158.6 137.8L162 140L158.6 142.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="174" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="120" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="133" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="146" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="189.6" y="135.6" width="7.8" height="7.8" data-fill="young"/><rect x="191.2" y="137.2" width="4.7" height="4.7" data-fill="space"/>
+              <text x="8" y="168" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">right and below, twice: slantwise</text>
+              <rect x="14" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="14" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="27" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="40" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="29.6" y="187.6" width="7.8" height="7.8" data-fill="young"/><rect x="31.2" y="189.2" width="4.7" height="4.7" data-fill="space"/>
+              <path d="M51.5 191.5L41.5 191.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M44.9 193.7L41.5 191.5L44.9 189.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M33.5 209.5L33.5 199.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M31.3 202.9L33.5 199.5L35.7 202.9" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M62 192L82 192" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M78.6 189.8L82 192L78.6 194.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="94" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="94" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="107" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="120" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="111.7" y="189.7" width="7.8" height="7.8" data-fill="young"/><rect x="113.2" y="191.2" width="4.7" height="4.7" data-fill="space"/><rect x="117.1" y="195.1" width="2.2" height="2.2" data-fill="space"/>
+              <path d="M131.5 191.5L121.5 191.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M124.9 193.7L121.5 191.5L124.9 189.3" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M113.5 209.5L113.5 199.5" fill="none" stroke-width="1.1" data-stroke="born"/><path d="M111.3 202.9L113.5 199.5L115.7 202.9" fill="none" stroke-width="1.1" data-stroke="born"/>
+              <path d="M142 192L162 192" fill="none" stroke-width="1.1" data-stroke="star"/><path d="M158.6 189.8L162 192L158.6 194.2" fill="none" stroke-width="1.1" data-stroke="star"/>
+              <rect x="174" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="172" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="185" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="174" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="187" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="200" y="198" width="13" height="13" data-fill="space" stroke-width="0.6" data-stroke="link"/>
+              <rect x="202.6" y="200.6" width="7.8" height="7.8" data-fill="young"/><rect x="204.2" y="202.2" width="4.7" height="4.7" data-fill="space"/>
+            </svg>
+            <figcaption>Arrows: a bead comes in from that side. The dark spot is the side the thing leans to, as on the map close up.</figcaption>
+          </figure>
+          <ul class="facts words">
+            <li><b>Twice from one side</b>: it leans, and at the second bead it steps there and stands upright again.</li>
+            <li><b>From one side, then from the other</b>: the second bead sets it upright. Nothing is left of the two.</li>
+            <li><b>From both at once</b>: they undo each other in the same beat.</li>
+            <li><b>Left and right, up and down</b> are counted each for itself. So a thing can lean to the right and down together, and step slantwise.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHEN THE PLACE IS TAKEN"></div>
+          <p>In a cell there is room for one thing. If the place it wants is taken, or if two things want the same place in the same beat, <b>nobody goes</b>. The lean is used up all the same, and the counting begins anew. At the rim it is the same: nobody steps off the sheet.</p>
+          <p><b>The three kinds.</b> A <b>star</b> gives beads and does not notice any. <b>Matter</b> gives beads and steps. A <b>cork</b> gives none and steps: it is there to show where a thing would go.</p>
+          <p><b>What a thing does not have</b> is a speed. After a step it knows nothing of the step. It cannot swing past the star and come back, and it cannot go round. A mote of MOTES keeps its speed, and that is why planets circle there.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="Where the pull comes from">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="NOBODY PULLS"></div>
+          <p>No line of the rule says attract. Yet things fall to the star from everywhere, and the nearer the quicker. This is why.</p>
+          <p><b>Every bead must get out.</b> When the sea is full, it can keep no more. For every bead that the star gives, one goes over the rim. So through every circle round the star the same number of beads must go outwards, through a small one and through a large one.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 144" role="img" aria-label="A star with two circles round it, the second twice as wide; twelve arrows go out through each, so on the second they stand twice as far apart" data-figure="swell-circles">
+              <rect width="240" height="144" data-fill="space"/>
+              <circle cx="70" cy="72" r="28" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M92.2 78L102.8 80.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M100.1 77.8L102.8 80.8L99 82" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M86.3 88.3L94 96" fill="none" stroke-width="1" data-stroke="born"/><path d="M93.2 92.1L94 96L90.1 95.2" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M76 94.2L78.8 104.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M80 101L78.8 104.8L75.8 102.1" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M64 94.2L61.2 104.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M64.2 102.1L61.2 104.8L60 101" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M53.7 88.3L46 96" fill="none" stroke-width="1" data-stroke="born"/><path d="M49.9 95.2L46 96L46.8 92.1" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M47.8 78L37.2 80.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M41 82L37.2 80.8L39.9 77.8" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M47.8 66L37.2 63.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M39.9 66.2L37.2 63.2L41 62" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M53.7 55.7L46 48" fill="none" stroke-width="1" data-stroke="born"/><path d="M46.8 51.9L46 48L49.9 48.8" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M64 49.8L61.2 39.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M60 43L61.2 39.2L64.2 41.9" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M76 49.8L78.8 39.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M75.8 41.9L78.8 39.2L80 43" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M86.3 55.7L94 48" fill="none" stroke-width="1" data-stroke="born"/><path d="M90.1 48.8L94 48L93.2 51.9" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M92.2 66L102.8 63.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M99 62L102.8 63.2L100.1 66.2" fill="none" stroke-width="1" data-stroke="born"/>
+              <circle cx="70" cy="72" r="56" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M119.3 85.2L129.9 88" fill="none" stroke-width="1" data-stroke="born"/><path d="M127.2 85L129.9 88L126 89.3" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M106.1 108.1L113.8 115.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M113 111.9L113.8 115.8L109.9 115" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M83.2 121.3L86 131.9" fill="none" stroke-width="1" data-stroke="born"/><path d="M87.3 128L86 131.9L83 129.2" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M56.8 121.3L54 131.9" fill="none" stroke-width="1" data-stroke="born"/><path d="M57 129.2L54 131.9L52.7 128" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M33.9 108.1L26.2 115.8" fill="none" stroke-width="1" data-stroke="born"/><path d="M30.1 115L26.2 115.8L27 111.9" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M20.7 85.2L10.1 88" fill="none" stroke-width="1" data-stroke="born"/><path d="M14 89.3L10.1 88L12.8 85" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M20.7 58.8L10.1 56" fill="none" stroke-width="1" data-stroke="born"/><path d="M12.8 59L10.1 56L14 54.7" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M33.9 35.9L26.2 28.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M27 32.1L26.2 28.2L30.1 29" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M56.8 22.7L54 12.1" fill="none" stroke-width="1" data-stroke="born"/><path d="M52.7 16L54 12.1L57 14.8" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M83.2 22.7L86 12.1" fill="none" stroke-width="1" data-stroke="born"/><path d="M83 14.8L86 12.1L87.3 16" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M106.1 35.9L113.8 28.2" fill="none" stroke-width="1" data-stroke="born"/><path d="M109.9 29L113.8 28.2L113 32.1" fill="none" stroke-width="1" data-stroke="born"/>
+              <path d="M119.3 58.8L129.9 56" fill="none" stroke-width="1" data-stroke="born"/><path d="M126 54.7L129.9 56L127.2 59" fill="none" stroke-width="1" data-stroke="born"/>
+              <rect x="66" y="68" width="8" height="8" data-fill="born"/>
+              <text x="142" y="34" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">near: 12 beads go out</text>
+              <text x="142" y="44" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">through a small circle</text>
+              <text x="142" y="74" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">twice as far: the same</text>
+              <text x="142" y="84" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">12, through a circle</text>
+              <text x="142" y="94" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">twice as long</text>
+              <text x="142" y="114" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">so half as many</text>
+              <text x="142" y="124" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">for each cell</text>
+            </svg>
+            <figcaption>The same beads go out through both circles. On the second one they are spread over twice the length.</figcaption>
+          </figure>
+          <p>A thing somewhere on the way gets beads from all four sides, for beads go to and fro. But a few more come from the star's side than from the other: just the ones on their way out. On these few it falls. It steps <b>against</b> the stream, to where it comes from.</p>
+          <p><b>An example</b>, from the map The same planet, no speed. After 7,600 beats the cell 9 to the right of the star has spilled 632 times, the cell 11 to the right 519 times. A thing on the cell between them would have got 632 beads from the star's side and 519 from the other: 113 more, enough for 56 steps.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="TWICE AS FAR, HALF THE PULL"></div>
+          <p>A circle twice as far out is twice as long. The same beads are spread thinner, so each cell on it gets half as many. That is the law of the pull here, and nobody wrote it down: it is how a circle grows.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph: the pull against the distance from the star, 3 to 45 cells; six measured dots lie on the line that halves when the distance doubles" data-figure="swell-pull">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M34 16L34 100L224 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M34 100L34 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="34" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M73.6 100L73.6 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="73.6" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">10</text>
+              <path d="M113.2 100L113.2 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="113.2" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">20</text>
+              <path d="M152.8 100L152.8 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="152.8" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">30</text>
+              <path d="M192.3 100L192.3 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="192.3" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <path d="M31.5 100L34 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M31.5 58L34 58" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="60.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">half</text>
+              <path d="M31.5 16L34 16" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="18.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">1</text>
+              <path d="M45.9 16L47.9 28L49.8 37L51.8 44L53.8 49.6L55.8 54.2L57.8 58L59.7 61.2L61.7 64L63.7 66.4L65.7 68.5L67.6 70.4L69.6 72L71.6 73.5L73.6 74.8L75.6 76L77.5 77.1L79.5 78.1L81.5 79L83.5 79.8L85.5 80.6L87.4 81.3L89.4 82L91.4 82.6L93.4 83.2L95.4 83.7L97.3 84.2L99.3 84.7L101.3 85.2L103.3 85.6L105.2 86L107.2 86.4L109.2 86.7L111.2 87.1L113.2 87.4L115.1 87.7L117.1 88L119.1 88.3L121.1 88.5L123.1 88.8L125 89L127 89.3L129 89.5L131 89.7L133 89.9L134.9 90.1L136.9 90.3L138.9 90.5L140.9 90.7L142.9 90.8L144.8 91L146.8 91.2L148.8 91.3L150.8 91.5L152.8 91.6L154.7 91.7L156.7 91.9L158.7 92L160.7 92.1L162.6 92.2L164.6 92.4L166.6 92.5L168.6 92.6L170.6 92.7L172.5 92.8L174.5 92.9L176.5 93L178.5 93.1L180.5 93.2L182.4 93.3L184.4 93.4L186.4 93.5L188.4 93.5L190.4 93.6L192.3 93.7L194.3 93.8L196.3 93.9L198.3 93.9L200.2 94L202.2 94.1L204.2 94.1L206.2 94.2L208.2 94.3L210.1 94.3L212.1 94.4L214.1 94.5L216.1 94.5L218.1 94.6L220 94.6" fill="none" stroke-width="1.1" data-stroke="rock"/>
+              <circle cx="45.9" cy="15.2" r="2.2" data-fill="born"/>
+              <circle cx="53.8" cy="49.4" r="2.2" data-fill="born"/>
+              <circle cx="73.6" cy="74.8" r="2.2" data-fill="born"/>
+              <circle cx="113.2" cy="87.4" r="2.2" data-fill="born"/>
+              <circle cx="152.8" cy="91.6" r="2.2" data-fill="born"/>
+              <circle cx="212.1" cy="94.4" r="2.2" data-fill="born"/>
+              <text x="38" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">the pull, as a part of that at 3 cells</text>
+              <text x="224" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">cells from the star</text>
+            </svg>
+            <figcaption>Dots: measured with things that are held fast. Line: what the circles say. Nothing is fitted.</figcaption>
+          </figure>
+          <p>As a formula, with r cells from the star, and a star of n pieces that each give a bead every k beats:</p>
+          <p class="formula">beads more from the inner side, a beat = n / (π × k × r)</p>
+          <p>Measured from 10 to 45 cells away it is right to 1 in 100. Close to the star, at 3 cells, one sees that the sheet is made of squares: 7 in 100 too much along a row, 5 too little slantwise.</p>
+          <p><b>And in our world?</b> There the beads would go out through spheres, not circles. A sphere twice as wide has four times the surface, so a quarter would be left: that is Newton's law. A flat world has the milder one.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="What you see on the map" data-screen="map">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="READING THE MAP"></div>
+          <p>From afar you see no beads. They change in every beat, and the picture would do nothing but flicker. You see <b>how often each cell has spilled</b> since the start, in three tones.</p>
+          <ul class="facts words">
+            <li><b>Dark</b>: this cell has never spilled. For a thing here nothing has happened yet, and it has no way of knowing that there is a star.</li>
+            <li><b>First tone</b>: the swell has been here at least once. Its edge is ragged, for the sea was uneven at the start.</li>
+            <li><b>Second tone</b>: about one spill in 16 beats, or more. Here things fall quickly.</li>
+            <li><b>The trail</b>: every cell in which a free thing has been.</li>
+          </ul>
+          <p>The card counts <b>BEAT</b>, how often the rule was played, and <b>STEPS</b>, how many cells all things together have gone. One step of the game is several beats, 5 to 30 by the map, or you would wait long.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="CLOSE UP"></div>
+          <p>Go nearer with + until the lines between the cells show. Now <b>one step is one beat</b>, and you can watch the rule at work. Stop the time first: when it runs fast the beads are not drawn.</p>
+          <ul class="facts words">
+            <li><b>Dots in a cell</b> are its beads, none to three. With four it spills in the next beat.</li>
+            <li><b>A full square</b> gives beads, <b>a hollow one</b> is a cork.</li>
+            <li><b>Shifted, with a dark spot</b>: it leans to that side.</li>
+          </ul>
+          <p><b>Tap a thing</b>: a line says what it is, how it leans and how many steps it has taken. <b>Drag</b> moves the picture, since the things are far from the middle.</p>
+          <p><b>Back</b> goes back, too, but the rule itself cannot: from a sea at rest nobody can tell which cell spilled last. The game keeps the sea every 256 beats and plays forward again from there.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="The five maps, measured">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="FIVE MAPS"></div>
+          <p>There is no chance in the rule. The same start always goes the same way, so all that is told here you will see, too. Each sheet has 97 by 97 cells.</p>
+          <p><b>1. The same planet, no speed.</b> Star and planet stand where they stand on the first map of NEWTON, 30 cells apart. There the planet goes round.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph: how far the planet is from the star over 8,000 beats; level at 30 cells for 3,350 beats, then down in steps, ever steeper, to one cell after 7,382" data-figure="swell-planet">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M30 16L30 100L226 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M30 100L30 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M79 100L79 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="79" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2,000</text>
+              <path d="M128 100L128 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="128" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">4,000</text>
+              <path d="M177 100L177 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="177" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">6,000</text>
+              <path d="M226 100L226 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="226" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">8,000</text>
+              <path d="M27.5 100L30 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M27.5 73.8L30 73.8" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="76.3" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">10</text>
+              <path d="M27.5 47.5L30 47.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="50.1" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">20</text>
+              <path d="M27.5 21.2L30 21.2" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="26" y="23.9" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">30</text>
+              <path d="M30 21.2L112.1 21.2L112.1 23.9L123.3 23.9L123.3 26.5L124.7 26.5L124.7 26.5L124.7 26.5L124.7 29.1L131.5 29.1L131.5 31.8L140.3 31.8L140.3 34.4L148.3 34.4L148.3 37L148.4 37L148.4 37L153.1 37L153.1 37L154 37L154 39.6L154.3 39.6L154.3 39.6L159.8 39.6L159.8 42.2L160.7 42.2L160.7 44.9L163.2 44.9L163.2 47.5L167.7 47.5L167.7 50.1L174.1 50.1L174.1 52.8L178.4 52.8L178.4 55.4L183.2 55.4L183.2 58L184.4 58L184.4 58L186.9 58L186.9 60.6L188 60.6L188 60.6L188.5 60.6L188.5 63.2L190.2 63.2L190.2 65.9L190.6 65.9L190.6 68.5L195.2 68.5L195.2 71.1L196.4 71.1L196.4 71.1L197.6 71.1L197.6 71.1L198.5 71.1L198.5 73.8L200.8 73.8L200.8 76.4L203.3 76.4L203.3 79L204.3 79L204.3 81.6L204.4 81.6L204.4 81.6L205.3 81.6L205.3 84.2L206 84.2L206 84.2L206.6 84.2L206.6 86.9L208.7 86.9L208.7 89.5L209.9 89.5L209.9 92.1L209.9 92.1L209.9 92.1L210.7 92.1L210.7 94.8L210.8 94.8L210.8 94.8L210.9 94.8L210.9 97.4L226 97.4L226 97.4" fill="none" stroke-width="1.4" data-stroke="young"/>
+              <text x="34" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">cells from the star</text>
+              <text x="226" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">beats</text>
+              <text x="70" y="40" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">it waits</text>
+              <text x="148" y="54" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">it falls</text>
+            </svg>
+            <figcaption>For 3,350 beats nothing happens. Then it falls, ever quicker, and is there after 7,382.</figcaption>
+          </figure>
+          <p>The star gives a bead every second beat, and the sheet has to be filled before one comes through. That is the wait. The fall gets quicker since the pull is stronger further in.</p>
+          <p><b>2. The swell sets out.</b> 30 corks on three circles, 12, 25 and 40 cells from the star.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 126" role="img" aria-label="A graph of 30 dots, one a cork: its distance from the star against the beat of its first step; 12 cells away within 700 beats, 25 cells between 2,200 and 2,900, 40 cells between 6,400 and 7,300" data-figure="swell-news">
+              <rect width="240" height="126" data-fill="space"/>
+              <path d="M34 16L34 100L224 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <path d="M34 100L34 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="34" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <path d="M76.2 100L76.2 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="76.2" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">10</text>
+              <path d="M118.4 100L118.4 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="118.4" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">20</text>
+              <path d="M160.7 100L160.7 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="160.7" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">30</text>
+              <path d="M202.9 100L202.9 102.5" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="202.9" y="110" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">40</text>
+              <path d="M31.5 100L34 100" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="102.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">0</text>
+              <path d="M31.5 79L34 79" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="81.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">2,000</text>
+              <path d="M31.5 58L34 58" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="60.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">4,000</text>
+              <path d="M31.5 37L34 37" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="39.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">6,000</text>
+              <path d="M31.5 16L34 16" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="30" y="18.6" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">8,000</text>
+              <circle cx="85.4" cy="94.4" r="1.9" data-fill="young"/>
+              <circle cx="83.4" cy="93.1" r="1.9" data-fill="young"/>
+              <circle cx="84.8" cy="93.8" r="1.9" data-fill="young"/>
+              <circle cx="85.4" cy="94.7" r="1.9" data-fill="young"/>
+              <circle cx="83.4" cy="93.7" r="1.9" data-fill="young"/>
+              <circle cx="84.8" cy="92.8" r="1.9" data-fill="young"/>
+              <circle cx="139.8" cy="74.1" r="1.9" data-fill="young"/>
+              <circle cx="141.6" cy="71" r="1.9" data-fill="young"/>
+              <circle cx="141.6" cy="71.1" r="1.9" data-fill="young"/>
+              <circle cx="138.5" cy="70.1" r="1.9" data-fill="young"/>
+              <circle cx="140.3" cy="76.8" r="1.9" data-fill="young"/>
+              <circle cx="139.8" cy="71.1" r="1.9" data-fill="young"/>
+              <circle cx="141.6" cy="71.5" r="1.9" data-fill="young"/>
+              <circle cx="141.6" cy="73.1" r="1.9" data-fill="young"/>
+              <circle cx="138.5" cy="72.7" r="1.9" data-fill="young"/>
+              <circle cx="140.3" cy="73.8" r="1.9" data-fill="young"/>
+              <circle cx="202.9" cy="28.7" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="31.1" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="23.9" r="1.9" data-fill="young"/>
+              <circle cx="203" cy="24.3" r="1.9" data-fill="young"/>
+              <circle cx="203" cy="31.4" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="27" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="28" r="1.9" data-fill="young"/>
+              <circle cx="202.9" cy="28.1" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="26.2" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="26.8" r="1.9" data-fill="young"/>
+              <circle cx="203" cy="33" r="1.9" data-fill="young"/>
+              <circle cx="203" cy="27.8" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="29.5" r="1.9" data-fill="young"/>
+              <circle cx="202.1" cy="28.2" r="1.9" data-fill="young"/>
+              <text x="38" y="10" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">the beat of the first step</text>
+              <text x="224" y="120" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">cells from the star</text>
+            </svg>
+            <figcaption>Each dot is a cork. Twice as far, about four times the wait.</figcaption>
+          </figure>
+          <p>Why four times? The star fills a <b>disc</b>, and a disc twice as wide has four times as many cells. Here the news of a star is slow, and slower the further it has to go. In our world it travels at the speed of light, always the same: another thing this small rule does not have.</p>
+        </div>
+        <div class="book-page">
+          <p><b>3. Between two stars.</b> The left star is made of 9 pieces, the right one of 4. Where do 49 corks go?</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 146.1" role="img" aria-label="The map of two stars from above, a strong one at the left and a weak one at the right; 49 corks between them, 31 filled ones that go to the left star, 18 hollow ones that go to the right" data-figure="swell-between">
+              <rect width="240" height="146.1" data-fill="space"/>
+              <rect x="10" y="10" width="126.1" height="126.1" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <rect x="42.1" y="70.8" width="2" height="2" data-fill="born"/>
+              <rect x="43.5" y="70.8" width="2" height="2" data-fill="born"/>
+              <rect x="44.8" y="70.8" width="2" height="2" data-fill="born"/>
+              <rect x="42.1" y="72.1" width="2" height="2" data-fill="born"/>
+              <rect x="43.5" y="72.1" width="2" height="2" data-fill="born"/>
+              <rect x="44.8" y="72.1" width="2" height="2" data-fill="born"/>
+              <rect x="42.1" y="73.4" width="2" height="2" data-fill="born"/>
+              <rect x="43.5" y="73.4" width="2" height="2" data-fill="born"/>
+              <rect x="44.8" y="73.4" width="2" height="2" data-fill="born"/>
+              <rect x="99.4" y="70.8" width="2" height="2" data-fill="born"/>
+              <rect x="100.7" y="70.8" width="2" height="2" data-fill="born"/>
+              <rect x="99.4" y="72.1" width="2" height="2" data-fill="born"/>
+              <rect x="100.7" y="72.1" width="2" height="2" data-fill="born"/>
+              <circle cx="22.4" cy="22.4" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="22.4" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="22.4" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="22.4" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="22.4" r="2.6" data-fill="young"/>
+              <circle cx="106.9" cy="22.4" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="22.4" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="39.2" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="39.2" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="39.2" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="39.2" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="39.2" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="106.9" cy="39.2" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="39.2" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="56.1" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="56.1" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="56.1" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="56.1" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="56.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="106.9" cy="56.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="56.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="73.1" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="73.1" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="73.1" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="73.1" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="73.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="106.9" cy="73.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="73.1" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="90" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="90" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="90" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="90" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="90" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="106.9" cy="90" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="90" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="106.9" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="106.9" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="106.9" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="106.9" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="106.9" r="2.6" data-fill="young"/>
+              <circle cx="106.9" cy="106.9" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="106.9" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="22.4" cy="123.8" r="2.6" data-fill="young"/>
+              <circle cx="39.2" cy="123.8" r="2.6" data-fill="young"/>
+              <circle cx="56.1" cy="123.8" r="2.6" data-fill="young"/>
+              <circle cx="73.1" cy="123.8" r="2.6" data-fill="young"/>
+              <circle cx="90" cy="123.8" r="2.6" data-fill="young"/>
+              <circle cx="106.9" cy="123.8" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="123.8" cy="123.8" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <circle cx="149" cy="40" r="2.6" data-fill="young"/>
+              <text x="156" y="42.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">goes to the</text>
+              <text x="156" y="51.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">strong star: 31</text>
+              <circle cx="149" cy="70" r="2.2" fill="none" stroke-width="1.1" data-stroke="young"/>
+              <text x="156" y="72.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">goes to the</text>
+              <text x="156" y="81.6" font-size="7.5" font-family="sans-serif" text-anchor="start" data-fill="star">weak star: 18</text>
+            </svg>
+            <figcaption>Where each cork began. The border lies nearer to the weak star.</figcaption>
+          </figure>
+          <p>At the border both streams are equally strong. The strong star reaches further, so the border lies nearer to the weak one. A river basin has such a line, too: a watershed.</p>
+          <p><b>4. Two that meet.</b> Two free pieces of matter, 30 cells apart, in an even sea of two beads a cell. For 1,800 beats nothing happens. Then both start in the same beat, each to where the beads of the other come from, and after 5,700 beats they touch. They stay together.</p>
+          <p><b>5. Dust gathers.</b> 40 pieces of matter, thrown by lot. Every piece falls to every other.</p>
+          <figure class="worlds-figure">
+            <svg class="wide full" viewBox="0 0 240 118" role="img" aria-label="Bars: how many pieces and heaps are left of 40 pieces of matter, 36 after 0 beats, 35 after 1,000 beats, 28 after 3,000 beats, 20 after 6,000 beats, 9 after 10,000 beats, 3 after 20,000 beats, 2 after 30,000 beats, 2 after 40,000 beats" data-figure="swell-dust">
+              <rect width="240" height="118" data-fill="space"/>
+              <rect x="14" y="23.6" width="17" height="68.4" data-fill="young"/>
+              <text x="22.5" y="20.6" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">36</text>
+              <text x="22.5" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">0</text>
+              <rect x="41.5" y="25.5" width="17" height="66.5" data-fill="young"/>
+              <text x="50" y="22.5" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">35</text>
+              <text x="50" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">1,000</text>
+              <rect x="69" y="38.8" width="17" height="53.2" data-fill="young"/>
+              <text x="77.5" y="35.8" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">28</text>
+              <text x="77.5" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">3,000</text>
+              <rect x="96.5" y="54" width="17" height="38" data-fill="young"/>
+              <text x="105" y="51" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">20</text>
+              <text x="105" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">6,000</text>
+              <rect x="124" y="74.9" width="17" height="17.1" data-fill="young"/>
+              <text x="132.5" y="71.9" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">9</text>
+              <text x="132.5" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">10,000</text>
+              <rect x="151.5" y="86.3" width="17" height="5.7" data-fill="young"/>
+              <text x="160" y="83.3" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">3</text>
+              <text x="160" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">20,000</text>
+              <rect x="179" y="88.2" width="17" height="3.8" data-fill="young"/>
+              <text x="187.5" y="85.2" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <text x="187.5" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">30,000</text>
+              <rect x="206.5" y="88.2" width="17" height="3.8" data-fill="young"/>
+              <text x="215" y="85.2" font-size="7.5" font-family="sans-serif" text-anchor="middle" data-fill="star">2</text>
+              <text x="215" y="102" font-size="7" font-family="sans-serif" text-anchor="middle" data-fill="star">40,000</text>
+              <path d="M10 92L230 92" fill="none" stroke-width="0.9" data-stroke="rock"/>
+              <text x="228" y="112" font-size="7.5" font-family="sans-serif" text-anchor="end" data-fill="star">beats</text>
+            </svg>
+            <figcaption>Pieces and heaps that are left. Neighbours find each other first, then heap goes to heap.</figcaption>
+          </figure>
+          <p>It ends with two heaps, of 28 and of 12, not with one. A large heap hardly moves here. Why it is so slow, we have not found out.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="The rule, read as code">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="AS CODE"></div>
+          <p>This is all of it. <code>sea</code> is the number of beads of every cell, <code>lean</code> two numbers for every thing, each -1, 0 or 1.</p>
+          <pre class="code">one beat:
+
+# give
+if beat mod every == 0:
+  for every star and piece of matter:
+    sea[its cell] += 1
+
+# spill, all at once
+full = all cells with sea &gt;= 4
+for every cell in full:
+  sea[cell] -= 4
+  sea[each of its 4 neighbours] += 1
+
+# lean
+for every cork and piece of matter:
+  along = lean.along
+        + (right neighbour in full)
+        - (left neighbour in full)
+  down  = lean.down
+        + (lower neighbour in full)
+        - (upper neighbour in full)
+  step  = (+1 or -1 where along, down
+           is +2 or -2, else 0)
+  lean  = along, down
+          (0 where it steps)
+
+# step, all at once
+for every thing that wants to step:
+  if the place is on the sheet, empty,
+     and wanted by nobody else:
+    go there
+beat += 1</pre>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHAT THE CODE DOES NOT SAY"></div>
+          <p>There is no star in the lines about the lean, no distance, no direction to go in. <code>right neighbour in full</code> is a yes or a no: did it spill just now? More a thing never learns.</p>
+          <p><b>The order of the spills makes no difference.</b> One can also spill one cell after another, in any order, and the sea ends up the same with the same spills. Deepak Dhar showed this in 1990. Here all full cells spill in the same beat, since a thing has to know what came together.</p>
+          <p><b>Why it is fast.</b> The page does not go through all 9,409 cells in every beat. It keeps a list of those with four beads or more, and only these and their neighbours are touched.</p>
+          <p><b>How it is checked.</b> The rule exists twice, in Python and in the JavaScript of this page. Tests play both and hold them equal after every beat, in every cell. The numbers on these pages are held by tests as well, and the pictures are drawn from runs of the rule.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="The same rule as a graph">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="AS A GRAPH"></div>
+          <p>The rule can also be played by a graph and nothing else: nodes, links between them, and rules that take away a few links and put others in their place. <b>No node knows a number</b>, and no rule counts or adds.</p>
+          <p><b>The limits.</b> This game plays SWELL with numbers and shows no screen of the graph. The graph was played on small sheets, up to 36 cells; ours has 9,409. And a pile can be nine beads high at most. If more come, the graph stands still for ever. That happens where much matter gives in every beat.</p>
+          <p><b>A pile is a place on a ladder.</b> Ten nodes in a row are the ten rungs, from no bead to nine. The cell has a link to one of them. One bead more: the link goes one rung up. A spill: four rungs down.</p>
+          <p><b>A lean is a place, too.</b> A thing has a link to one of nine nodes: upright, or leaning to a side, along and down. A push moves that link one node on.</p>
+          <p><b>An empty cell holds "nobody".</b> Nobody is a thing of its own that is never pushed. When a cork steps, the cork and nobody change places. So the rules need no word for "empty".</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="ONE ROUND OF A CELL"></div>
+          <p>There is no clock over all cells. Each has a ring of eleven turns and goes round it by itself:</p>
+          <pre class="code">1      drop your bead, if it is due;
+       spill, if there are four or more
+2, 3   along: tell both neighbours,
+       then hear what they say
+4, 5   down: tell both, hear both
+6      ask for the place you want
+7-10   tell and hear once more
+11     settle: who got a place, goes there</pre>
+          <p><b>"None" is said as well.</b> A cell that does not spill says <i>none</i> to its neighbours. A rule can only see a link that is there, never that one is missing. If nothing were said, the neighbour could not know whether it may go on.</p>
+          <p><b>Why tell twice?</b> The second time all say <i>none</i>. It only makes sure that everybody around has asked for a place before anybody moves.</p>
+          <p><b>A place that two want.</b> The first who asks gets a promise. The second takes it away from both, and the place is shut for this round. So it does not matter who was first.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="THE THIRTEEN RULES"></div>
+          <p>In each round a cell makes eleven changes, one for each turn. Each is one of these:</p>
+          <ol>
+            <li><b>drop</b>: a bead falls in or none, and the pile says <i>bead</i> or <i>none</i></li>
+            <li><b>say</b>: the word goes to both sides</li>
+            <li><b>quiet</b>: none from both sides</li>
+            <li><b>both</b>: a bead from both sides, two more and no lean</li>
+            <li><b>push</b>: a bead from one side, one more and a lean</li>
+            <li><b>step</b>: the same, but it leans there already; now it wants to go there</li>
+            <li><b>stay</b>: it wants nothing</li>
+            <li><b>ask</b>: the place is free, it is promised</li>
+            <li><b>clash</b>: it was promised to another, neither gets it</li>
+            <li><b>shut</b>: somebody stands there, or two have clashed over it</li>
+            <li><b>settle</b>: nobody comes</li>
+            <li><b>move</b>: somebody comes, the two change places</li>
+            <li><b>rim</b>: outside, the answer is always <i>none</i></li>
+          </ol>
+          <p>Thirteen is much. We did not look for fewer. Five of them are only about who gets a place.</p>
+          <p><b>In any order.</b> A computer took one change after another in different orders and compared the graph with the numbers after every round of every cell: 45,658 numbers, none wrong. In the smallest worlds it tried every order there is. A second program, written anew, found the same in 120 more worlds, in seven orders each, some of them very uneven.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="SWELL beside MOTES and NEWTON">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="THREE WAYS"></div>
+          <p>The row MADE OF has three answers to one question: how does gravity come about?</p>
+          <ul class="facts words">
+            <li><b>NEWTON</b> says it straight out: masses attract, and here is the formula. Exact places, exact speeds. Things go round, for ever.</li>
+            <li><b>MOTES</b> has no formula of a pull. A sea of beads in a grid of cells pushes the motes, and a mote keeps its speed on a ring of beads. So things go round there, too, only more roughly.</li>
+            <li><b>SWELL</b> is what is left when you take away all that can be taken away. Beads that spill, things that lean. Things fall, and that is all.</li>
+          </ul>
+          <p>SWELL and MOTES share one idea: <b>matter changes the sea, and things go by the sea where they are</b>. Nobody reaches across the empty space. Newton himself found it absurd that a body should act on another far away with nothing between them. Einstein's answer was that matter bends space and time, and things go by how they are bent right where they are.</p>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="A SMALL WORLD ON PURPOSE"></div>
+          <p>What does the little one teach that the larger one does not? That a pull from afar needs very little. Cells with none to three beads are enough, and things that remember a single bead. And it shows by what it lacks what a speed is good for: without one there are no planets, no years, no Moon that stays up. All of it would long have fallen in.</p>
+          <p>Try it: play the first map here, then press NEWTON. The same two bodies, the same places. One rule more, and the planet lives.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="What we put in, and what comes out">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="PUT IN, COMES OUT"></div>
+          <p><b>Put in by us:</b></p>
+          <ul class="facts words">
+            <li><b>That a thing steps to where the beads come from.</b> With the opposite sign things would flee from the star. This is the heart of the matter, and we chose it. It is no law of nature.</li>
+            <li><b>That matter gives beads</b>, out of nothing and for ever.</li>
+            <li><b>The rim</b> that takes them away. Without it the sea would fill up and spill without end.</li>
+            <li><b>The grid</b> with its four sides, the four beads, the two for a step.</li>
+          </ul>
+          <p><b>Comes out by itself:</b></p>
+          <ul class="facts words">
+            <li><b>A pull from afar</b>, though every cell knows its four neighbours only.</li>
+            <li><b>Twice as far, half the pull.</b></li>
+            <li><b>The wait</b>: the pull sets out and arrives.</li>
+            <li><b>Two that attract each other</b>, though each only goes by the sea.</li>
+            <li><b>Heaps</b> out of dust, and a border between two stars.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHERE IT DIFFERS FROM NATURE"></div>
+          <ul class="facts words">
+            <li><b>Nothing circles</b>, for nothing has a speed.</li>
+            <li><b>A heap is not a weight.</b> It pulls more, since it gives more beads. But it hardly moves towards a small one, where in nature the two would meet at the point where a scale balances.</li>
+            <li><b>A star can give too much.</b> A cell can spill only once a beat. What a star gives beyond that stays lying in its own cell, and its pull grows no more.</li>
+            <li><b>One alone does not keep still.</b> In an uneven sea a piece of matter is pushed about by its own beads, some four to six cells in tens of thousands of beats.</li>
+            <li><b>The rim is felt.</b> 21 cells from it things are drawn inwards 8 in 100 more than they should.</li>
+            <li><b>Things fall too quickly</b>, in about three quarters of the time that the formula gives. A thing steps just when it was pushed; part of the beads that would push it back then fall on the place that it has left.</li>
+          </ul>
+          <p>If nobody gives beads and the sea is at rest, nothing ever happens. That is the best test of all: the pull is in the beads and nowhere else.</p>
+        </div>
+      </article>
+      <article class="worlds-page" data-world="swell" data-title="Words and sources">
+        <div class="book-page">
+          <div class="group" data-px="GRAVITY OF SWELL"></div>
+          <div class="title" data-px="THE WORDS"></div>
+          <ul class="facts words">
+            <li><b>Cell</b>: a square of the sheet. It holds beads and at most one thing.</li>
+            <li><b>Bead</b>: the smallest piece of the sea. It has no colour, no direction and no age.</li>
+            <li><b>Sea</b>: all cells with their beads.</li>
+            <li><b>Spill</b>: four beads leave a cell, one to each side. Physicists say topple.</li>
+            <li><b>Swell</b>: the sea where it spills often.</li>
+            <li><b>Beat</b>: once give, spill, lean and step, for all at once.</li>
+            <li><b>Thing</b>: a star, a piece of matter or a cork.</li>
+            <li><b>Lean</b>: what a thing remembers, one bead for left and right and one for up and down.</li>
+            <li><b>Rim</b>: the edge of the sheet. What goes over it is gone.</li>
+          </ul>
+        </div>
+        <div class="book-page">
+          <div class="group" data-px="WHERE IT COMES FROM"></div>
+          <p><b>The sea is known.</b> Cells that spill when they are full are the <a href="https://en.wikipedia.org/wiki/Abelian_sandpile_model" target="_blank" rel="noopener noreferrer">sandpile</a> of Per Bak, Chao Tang and Kurt Wiesenfeld, 1987. They wanted to know why so many things in nature come in bursts of every size. Their answer: a system that is slowly fed comes to the brink by itself and stays there. Later others looked at earthquakes and avalanches in this way. They called it <a href="https://en.wikipedia.org/wiki/Self-organized_criticality" target="_blank" rel="noopener noreferrer">self-organized criticality</a>.</p>
+          <p><b>That the order makes no difference</b> was shown by Deepak Dhar in 1990. That is why it is called the abelian sandpile.</p>
+          <p><b>The things are ours.</b> Leaning and stepping were made for this project. Whether somebody has put such things on a sandpile before we have not looked up.</p>
+          <p><b>A pull out of a stream</b> is an old idea, too. <a href="https://en.wikipedia.org/wiki/Le_Sage%27s_theory_of_gravitation" target="_blank" rel="noopener noreferrer">Le Sage</a> thought in the 18th century that tiny particles fly about everywhere and push bodies together, since each shades the other. It does not work for the real world: planets would be slowed down, and bodies would get hot. Our beads push in another way, but the lesson holds here, too: that a picture gives the right pull does not make it true.</p>
+          <p><b>To go on</b>: <a href="https://molntamas.github.io/imigraph-pages/little_swell.html" target="_blank" rel="noopener noreferrer">Little Swell</a>, the page about this rule, with eight maps and a sea to try by hand.</p>
         </div>
       </article>
       <!-- Quantum (level 5, PHYSICS): for a reader who knows computers and little physics. What it is; the
@@ -33446,7 +34781,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // Why a screen other than the map is not shown under Gravity.
   const GRAVITY_ONE_SCREEN = "Gravity made of NEWTON has one screen, its map: its bodies are exact numbers, no graph. Made of MOTES (the switch on the map) it has CA, GRAPH and GRAPH RULES too.";
   // And made of SWELL.
-  const SWELL_ONE_SCREEN = "Gravity made of SWELL has one screen, its map: no graph rules were written for its things yet. Zoom in on the map and it shows the single beads. Made of MOTES (the switch on the map) there are CA, GRAPH and GRAPH RULES.";
+  const SWELL_ONE_SCREEN = "Gravity made of SWELL has one screen, its map. Zoom in on it and it shows the single beads. (Its rule can be played as a graph, too: DEEPER in the explanation tells how. No screen shows it.) Made of MOTES (the switch on the map) there are CA, GRAPH and GRAPH RULES.";
   // And made of MOTES: its map, CA with GRAPH and PLAIN beside it, and GRAPH RULES.
   const MOTES_THREE_SCREENS = "Gravity made of MOTES has three screens: its map; CA (cellular automaton), how a cell of it works turn by turn, or GRAPH, its rule played as a graph on a small world; and GRAPH RULES, the rules of that graph. The map has a rim, so it closes to no donut.";
   // And under Quantum.
