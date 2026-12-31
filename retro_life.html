@@ -643,7 +643,7 @@ body[data-line="1"][data-view="map"] #line-key { display: block; }
 #line-all[data-none="1"] { display: none; }
 body[data-split="1"][data-line="1"][data-view="map"] #line-key { right: 12px; top: 118px; width: calc(var(--side) - 24px); }
 @media (max-height: 599px) {
-  body[data-split="1"][data-line="1"][data-view="map"] #line-key { right: 8px; top: 76px; width: calc(var(--side) - 16px); }
+  body[data-split="1"][data-line="1"][data-view="map"] #line-key { right: 8px; top: var(--below-card, 100px); width: calc(var(--side) - 16px); }
   #line-icon { margin: 3px 0 2px; }
   /* (the compact split of a phone held sideways: the line of where the run is one line, cut, beside
      RULE n, so that the column grows by nothing and the hint below keeps its room above the globes) */
@@ -714,7 +714,7 @@ body:is([data-tokens="1"], [data-beads="1"]):not([data-split="1"]) #waves-tools 
 body:is([data-tokens="1"], [data-beads="1"]) #waves-cell-open { display: none; }
 /* (a phone held upright: beside its card at the top, since a narrow one has no room right of the group of time) */
 @media (max-width: 699px) {
-  body:is([data-tokens="1"], [data-beads="1"]):not([data-split="1"]) #waves-tools { bottom: auto; top: 60px; }  /* (below INFO) */
+  body:is([data-tokens="1"], [data-beads="1"]):not([data-split="1"]) #waves-tools { bottom: auto; top: 114px; }  /* (below INFO and the World Explorer) */
   body:is([data-tokens="1"], [data-beads="1"]):not([data-split="1"]) #waves-how-open { width: 58px; min-height: 40px; padding: 4px 0; }
 }
 @media (min-width: 700px) and (min-height: 560px) { #waves-tools { left: 12px; bottom: 100px; } }
@@ -1187,7 +1187,7 @@ body[data-theme="kuroi"] #rules-name .plain { font-size: 15px; white-space: norm
   #rules { grid-template-columns: 150px minmax(0, 1fr) minmax(220px, 300px); padding: 8px; }
   #rules-list { margin-top: 48px; }  /* (below the card at the top, one line)*/
   #rules-card { font-size: 12px; }
-  body[data-view="rules"]:not([data-split="1"]):not([data-universe="1"]) #info { right: 324px; top: 8px; }  /* (over the picture's corner, not on the rule's card) */
+  body[data-view="rules"]:not([data-split="1"]):not([data-universe="1"]) #corner { right: 324px; top: 8px; }  /* (over the picture's corner, not on the rule's card) */
 }
 body[data-off="1"]:not([data-line="1"]) #organism-ways { display: none !important; }  /* (1D AUTOMATA: the row stays on a card, ALL WAYS is there under every rule) */
 body[data-off="1"][data-line="1"] :is(#line-close, #line-layout, #line-change) { display: none !important; }  /* (they are CAUSAL's, and nothing of it is drawn) */
@@ -1253,9 +1253,16 @@ body[data-view="donut"] #view-kana, body[data-view="organism"] #view-kana { colo
 
 /* INFO (app-info.js): its button at the top right corner of the picture, in a column at the card's right end;
    its panel (its place set by app-info.js, logic.infoPlace), scrolled inside itself. Shown and gone at once. */
-#info { position: absolute; right: 10px; top: 10px; z-index: 2; width: 44px; min-height: 44px; padding: 0; }
-#info [data-icon], #info > .px { height: 18px; }
-body:is([data-mode="learn"], [data-mode="big"], [data-insight="1"]) #info { display: none; }  /* (INSIGHT is a page of words itself) */
+/* the corner beside the card: INFO, and under it the way to the World Explorer; on GRAPH RULES beside it, whose strip of rules lies under it */
+#corner { position: absolute; right: 10px; top: 10px; z-index: 2; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+#corner button { width: 44px; min-height: 44px; padding: 0; flex: none; pointer-events: auto; }
+#corner button > .px { height: 18px; }
+body[data-view="rules"] #corner { flex-direction: row-reverse; }
+/* (a phone upright, the third screen of Life: side by side too, for the name plate of the organism lies under them) */
+@media (max-width: 699px) and (orientation: portrait) {
+  body[data-view="organism"][data-world-rule="life"]:not([data-universe="1"], [data-causes="1"]) #corner { flex-direction: row-reverse; }
+}
+body:is([data-mode="learn"], [data-mode="big"]) #corner, body[data-insight="1"] #info { display: none; }  /* (INSIGHT is a page of words itself) */
 #info-panel { position: absolute; z-index: 4; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 10px 14px 12px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--surface); color: var(--ink); border: var(--px) solid var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); font-size: 14px; line-height: 1.45; }
 #info-panel[hidden] { display: none; }
@@ -1638,7 +1645,23 @@ body[data-theme="kuroi"] #explorer button.lamp::before { border-width: 1px; }
 #explorer input::-webkit-search-cancel-button { display: none; }
 #explorer label.search button { border: 0; background: none; min-width: 30px; padding: 0; }
 #explorer .ways .row button { min-height: 36px; padding: 0 9px; }
+#explorer .values { display: contents; }
 #explorer-more { display: flex; flex-direction: column; gap: 11px; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; margin: 0 -10px -9px; padding: 4px 10px 12px; }
+
+/* a phone upright (data-narrow: logic.EXPLORER_NARROW): folded up one row of filters and MORE, without their counts; opened out every
+   group's name beside its values, close together, and all above the worlds at most about half of the window: what is longer scrolls */
+#explorer[data-narrow="1"] :is(#explorer-first, #explorer-more) { --dot: var(--quick); }
+#explorer[data-narrow="1"][data-more="0"] #explorer-first { flex-wrap: nowrap; gap: 5px; }
+#explorer[data-narrow="1"][data-more="0"] #explorer-first :is(.name, .count) { display: none; }
+#explorer[data-narrow="1"][data-more="0"] #explorer-first .chip { flex: 1 1 auto; }
+#explorer[data-narrow="1"] :is(#explorer-first, #explorer-more) .chip { padding: 0 5px; gap: 4px; justify-content: center; }
+#explorer[data-narrow="1"] :is(#explorer-first, #explorer-more) .chip::after { inset: -3px -2px; }
+#explorer[data-narrow="1"][data-more="1"] #explorer-side { max-height: 51%; gap: 7px; }
+#explorer[data-narrow="1"][data-more="1"] :is(#explorer-first, #explorer-more .group) { display: grid; grid-template-columns: calc(35 * var(--dot) + 5px) minmax(0, 1fr); gap: 5px 4px; align-items: start; flex: none; }
+#explorer[data-narrow="1"][data-more="1"] #explorer-first.group { grid-template-columns: calc(35 * var(--dot) + 5px) minmax(0, 1fr) auto; }
+#explorer[data-narrow="1"][data-more="1"] .group > .name { margin: 0; height: 28px; display: flex; align-items: center; }
+#explorer[data-narrow="1"][data-more="1"] .values { display: flex; flex-wrap: wrap; gap: 6px 5px; }
+#explorer[data-narrow="1"][data-more="1"] #explorer-more { flex: 0 1 auto; min-height: 0; max-height: none; gap: 6px; margin-top: -1px; padding: 0 10px 9px; }
 
 /* the line above the worlds, the columns, what is said */
 #explorer-main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -1670,6 +1693,14 @@ body[data-theme="kuroi"] #explorer button.lamp::before { border-width: 1px; }
 #explorer .go.met { border-color: var(--accent); }
 #explorer .go .words { font-size: 11.5px; }
 
+/* the places in the texts: a line of where, and the words typed as they stand there */
+#explorer .places { grid-column: 1 / -1; display: grid; gap: 5px; padding-top: 4px; justify-items: start; }
+#explorer .place { display: block; width: 100%; padding: 4px 8px 5px; text-align: left; font-size: 12px; line-height: 1.35; border-width: 0 0 0 3px; border-color: var(--dim); background: var(--bg); white-space: normal; }
+#explorer .place b { display: block; color: var(--dim); font-size: 11px; }
+#explorer mark { background: none; color: var(--accent); font-weight: 700; }
+body[data-theme="kuroi"] #explorer mark { text-decoration: underline; }
+.looked-for { box-shadow: -8px 0 0 var(--surface-2), -11px 0 0 var(--accent); background: var(--surface-2); }
+
 /* GRID: a row for a world, a column for a kind of screen; the heads and the worlds stay in sight */
 #explorer table { border-collapse: separate; border-spacing: 0; }
 #explorer :is(th, td) { padding: 0 4px 5px 0; vertical-align: top; text-align: left; font-weight: 400; }
@@ -1684,17 +1715,28 @@ body[data-theme="kuroi"] #explorer button.lamp::before { border-width: 1px; }
 #explorer td.word { font-size: 11.5px; line-height: 1.35; padding-right: 12px; }
 #explorer td.word .scroll { max-height: calc(var(--picture) * 0.75 + 12px); overflow-y: auto; }
 #explorer tbody th button { display: grid; grid-template-columns: auto; gap: 4px; justify-content: start; align-content: start; justify-items: start; text-align: left; border: 0; background: none; padding: 0; min-height: 0; width: 100%; }
-#explorer tbody th .art { height: 22px; }
-#explorer tbody th .who { font-weight: 700; font-size: 10.5px; line-height: 1.15; }
+#explorer tbody th .art { height: 26px; }
+#explorer tbody th .who { font-weight: 700; font-size: 12.5px; line-height: 1.15; }
 #explorer tbody th .about { color: var(--dim); font-size: 11px; line-height: 1.3; }
 #explorer .own { display: block; color: var(--dim); font-size: 10px; line-height: 1.25; padding-top: 2px; }
 #explorer .none { display: grid; place-items: center; aspect-ratio: 4 / 3; }
 #explorer .none::before { content: ""; width: 9px; height: 2px; background: var(--dim); }
+/* (the worlds are what one looks for first: their column is a panel of its own, their names large and in the accent) */
+#explorer :is(tbody th, thead th:first-child) { background: var(--surface-2); border-right: 3px solid var(--accent); padding-left: 8px; }
+#explorer tbody th { border-bottom: 1px solid var(--dim); padding-top: 4px; }
+#explorer tbody td { padding-top: 4px; }
+#explorer :is(thead th:nth-child(2), td:nth-child(2)) { padding-left: 6px; }
+#explorer td.pic:nth-child(2) { width: calc(var(--picture) + 10px); min-width: calc(var(--picture) + 10px); max-width: calc(var(--picture) + 10px); }
+#explorer thead th:first-child .head { color: var(--accent); }
+#explorer tbody th .who { color: var(--accent); }
+
 /* FIT: every world and every column in one look */
 #explorer-out[data-size="fit"] .own { display: none; }
-#explorer-out[data-size="fit"] :is(th, td) { padding-bottom: 3px; padding-right: 3px; }
+#explorer-out[data-size="fit"] :is(th, td) { padding-bottom: 2px; padding-right: 3px; }
+#explorer-out[data-size="fit"] :is(tbody th, td) { padding-top: 1px; }
 #explorer-out[data-size="fit"] tbody th { padding-left: 8px; }
 #explorer-out[data-size="fit"] td.pic { width: calc(var(--picture) + 3px); min-width: calc(var(--picture) + 3px); max-width: calc(var(--picture) + 3px); }
+#explorer-out[data-size="fit"] td.pic:nth-child(2) { width: calc(var(--picture) + 9px); min-width: calc(var(--picture) + 9px); max-width: calc(var(--picture) + 9px); }
 #explorer-out[data-size="fit"] tbody th .art { height: 15px; }
 #explorer-out[data-size="fit"] tbody th .who { font-size: 9px; }
 #explorer-out[data-size="fit"] tbody th button { gap: 2px; }
@@ -1705,7 +1747,7 @@ body[data-theme="kuroi"] #explorer button.lamp::before { border-width: 1px; }
 /* (a wide window: a sentence beside the world's icon) */
 #explorer-out[data-roomy="1"] tbody th button { grid-template-columns: 24px 1fr; gap: 0 8px; }
 #explorer-out[data-roomy="1"] tbody th .art { height: auto; width: 24px; grid-row: 1 / 3; }
-#explorer-out[data-roomy="1"] tbody th .who { font-size: 12px; }
+#explorer-out[data-roomy="1"] tbody th .who { font-size: 14px; }
 #explorer-out[data-roomy="1"][data-size="fit"] tbody th .art { width: 18px; }
 #explorer-out[data-roomy="1"][data-size="fit"] tbody th .who { font-size: 11.5px; }
 
@@ -1834,7 +1876,12 @@ body[data-split="1"][data-view] #hud {
   background: var(--surface); border-color: var(--ink); box-shadow: var(--px) var(--px) 0 var(--shadow); color: var(--ink);
 }
 body[data-split="1"][data-view] #hud { padding-right: 62px; }
-body[data-split="1"] #info { right: 22px; top: 22px; }
+/* (both on the card, which is high enough for the two) */
+body[data-split="1"] #corner { right: 20px; top: 19px; gap: 4px; }
+body[data-split="1"] #corner button { width: 42px; min-height: 40px; }
+body[data-split="1"]:not([data-view="rules"]):not([data-level="1"]):not([data-level="2"]) #hud { min-height: 98px; }
+body[data-split="1"][data-view="rules"] #hud { padding-right: 106px; }
+body[data-split="1"][data-view="rules"] #corner { top: 18px; }
 body[data-split="1"][data-view] #view-kana { color: var(--dim); opacity: 1; }
 body[data-split="1"][data-view] .hud-world { color: var(--dim); }
 body[data-split="1"] :is(.hud-title, .hud-line) { max-width: none; }
@@ -1877,14 +1924,18 @@ body[data-theme="kuroi"][data-split="1"][data-view] #universe-causal-layouts .pl
   body[data-split="1"] .hud-line.donut-only { display: none !important; }  /* (the counts of the nodes: little text on a phone)*/
   /* */
   body[data-split="1"]:is([data-view="map"], [data-view="donut"]) .hud-line { flex-direction: row; flex-wrap: wrap; align-items: normal; }
-  body[data-split="1"][data-view] :is(#stamp-bar, #cube-legend) { top: 76px; right: 8px; width: calc(var(--side) - 16px); }
+  body[data-split="1"][data-view] :is(#stamp-bar, #cube-legend) { top: var(--below-card, 100px); right: 8px; width: calc(var(--side) - 16px); }
   /* (the stamp bar on one line, its name cut where it is long: on two it lay on the hint below) */
   body[data-split="1"][data-view] #stamp-bar { flex-wrap: nowrap; gap: 4px; padding: 4px; }
   body[data-split="1"][data-view] #stamp-bar button { flex: none; min-height: 34px; padding: 2px 8px; }
   body[data-split="1"][data-view] #stamp-name { flex: 1 1 0; white-space: nowrap; padding: 0 4px; }
+  /* (one under the other in the corner of the card, which is as high as the two: beside each other they lay on a long name, SHEET WITH WALLS) */
   body[data-split="1"][data-view] #hud { padding-right: 52px; }
-  body[data-split="1"] #info { right: 8px; top: 8px; }  /* (the corner of the card) */
-  body[data-split="1"] #info > .px { height: 14px; }
+  body[data-split="1"]:not([data-view="rules"]):not([data-level="1"]):not([data-level="2"]) #hud { min-height: 85px; }
+  body[data-split="1"] #corner { right: 8px; top: 8px; gap: 0; }
+  body[data-split="1"] #corner button { width: 44px; min-height: 44px; }
+  body[data-split="1"] #corner #explorer-button { min-height: 41px; border-top: 0; }  /* (the line between the two is INFO's) */
+  body[data-split="1"] #corner button > .px { height: 14px; }
   body[data-split="1"][data-view] #cube-legend { display: none; }  /* (its lines only no line of whose turn it is)*/
   body[data-split="1"][data-view] #time { right: 8px; bottom: 8px; gap: 5px; padding: 4px 6px; }
   body[data-split="1"][data-view] #time button { width: 40px; min-height: 40px; }
@@ -2142,7 +2193,7 @@ body[data-rpg] { overflow: hidden; }
    over the layouts above. */
 #alone-close { display: none; }
 body[data-alone="1"] #alone-close:not([hidden]) { display: inline-flex; position: absolute; top: 10px; right: 10px; z-index: 40; width: 52px; min-height: 48px; padding: 0; }
-body[data-alone="1"] :is(#bar, #hud, #info, #info-panel, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
+body[data-alone="1"] :is(#bar, #hud, #corner, #info-panel, #hint, #time, #world-steps, #ring-forms, #organism-ways, #organism-pick, #organism-name, #organism-fate,
   #universe-placings, #universe-causal-layouts, #gravity-switch, #waves-cell, #waves-tools, #particle-tools, #pair-tools, #tokens-read, #hooft-cogs-read, #pull-cells-read, #motes-cells-read, #line-ways-read, #insight-card, #cube-legend, #line-key, #rule-key, #stamp-bar, #rules-list, #rules-rows, #rules-card, #wolfram-walk .chips) { display: none !important; }
 body[data-alone="1"] #rules[data-shown="1"] { display: block; padding: 0; }
 body[data-alone="1"] #rules-stage { position: absolute; inset: 8px; grid-template-rows: minmax(0, 1fr); }
@@ -2674,7 +2725,11 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
     </div>
     <!-- INFO (app-info.js): the one place of the words about what is shown, opened by the "i" and never by itself;
          and an answer to a press (a cell read, a refusal), laid on the card for a moment and kept in the panel -->
+    <!-- the corner beside the card: INFO, and the way to the World Explorer (app-explorer.js), from the level that has it -->
+    <div id="corner">
     <button type="button" id="info" title="Info: what is shown here (I)" aria-label="Info: what is shown here" aria-pressed="false" aria-controls="info-panel" data-icon="info"></button>
+    <button type="button" id="explorer-button" title="World Explorer: every world and every view, and a search in all texts (/)" aria-label="World Explorer: every world and every view" data-icon="lens" hidden></button>
+    </div>
     <section id="info-panel" aria-label="Info: what is shown here" hidden>
       <button type="button" id="info-close" title="Close (I or Esc)" aria-label="Close" data-icon="close"></button>
       <div id="info-words"></div>
@@ -2938,7 +2993,8 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
          article may add data-screen="(map, donut, organism or rules)": it is then the page that OPEN THE EXPLANATIONS
          (part World Explanations) opens on that screen (one per world and screen), or data-topic="(a name)": the page a
          button.open-worlds with that data-worlds-page opens. data-world may name several worlds,
-         separated by spaces: the page then stands in each of those chapters. Inside a page an element with
+         separated by spaces: the page then stands in each of those chapters. data-explorer="motes": the World Explorer
+         finds the page under that world of its own instead (app-texts.js). Inside a page an element with
          data-world-only="bounce critters" is shown only while one of those worlds is browsed (never data-rule-only here:
          that follows the rule that plays, and the reader browses other worlds). Pictures take their colours from the look
          (data-fill, data-stroke, data-colour, data-border; .cells[data-cells]), never a colour of their own. A link: an a
@@ -5352,7 +5408,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
         </div>
       </article>
       <!-- and made of MOTES (World, MADE OF; app-motes.js) -->
-      <article class="worlds-page" data-world="gravity" data-title="Gravity made of motes" data-topic="motes">
+      <article class="worlds-page" data-world="gravity" data-explorer="motes" data-title="Gravity made of motes" data-topic="motes">
         <div class="book-page">
           <div class="group" data-px="GRAVITY"></div>
           <div class="title" data-px="MADE OF MOTES"></div>
@@ -5366,7 +5422,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p>Every mote counts what comes from the left and from the right, from above and from below. The difference is added to its <b>push</b>. The push turns a ring of some thousand <b>teeth</b>, and once round is one cell further. A large push turns it fast. If nothing more comes from one side than from the other the push stays as it is, and the mote goes on at the same speed.</p>
         </div>
       </article>
-      <article class="worlds-page" data-world="gravity" data-title="What the motes do">
+      <article class="worlds-page" data-world="gravity" data-explorer="motes" data-title="What the motes do">
         <div class="book-page">
           <div class="group" data-px="GRAVITY"></div>
           <div class="title" data-px="WHAT THE MOTES DO"></div>
@@ -5378,7 +5434,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p><b>Not in this way</b>, and why: STEP RULE, TRUE ORBIT and ARROWS (they belong to Newton's bodies), the graph of a map (hundreds of thousands of nodes; GRAPH plays a small world instead), a donut (the sea has a rim), adding motes (not in this version). BACK plays again from a state kept, since beads that went over the rim cannot be called back.</p>
         </div>
       </article>
-      <article class="worlds-page" data-world="gravity" data-title="Motes: CA and GRAPH" data-screen="organism">
+      <article class="worlds-page" data-world="gravity" data-explorer="motes" data-title="Motes: CA and GRAPH" data-screen="organism">
         <div class="book-page">
           <div class="group" data-px="GRAVITY"></div>
           <div class="title" data-px="MOTES: CA"></div>
@@ -5407,7 +5463,7 @@ body:not([data-view="map"]) #universe-change { display: none; }  /* (GRAPH RULES
           <p>On the small world one step is a turn of every cell; <b>+1 ROUND</b> goes on to the end of the round at once. The menu has ONE REWRITE: then every step of the engine is shown, about 40 to 50 for a turn. A tap on a cell says what is in it and what came in.</p>
         </div>
       </article>
-      <article class="worlds-page" data-world="gravity" data-title="The same rule as a graph" data-screen="rules">
+      <article class="worlds-page" data-world="gravity" data-explorer="motes" data-title="The same rule as a graph" data-screen="rules">
         <div class="book-page">
           <div class="group" data-px="GRAVITY"></div>
           <div class="title" data-px="AS A GRAPH"></div>
@@ -7642,7 +7698,7 @@ to C:   0  1  0</pre>
       <div class="title"><h2><span data-px="WORLD EXPLORER"></span><span class="kana" lang="ja">せかい たんけん</span></h2><button type="button" id="explorer-close" aria-label="Close" title="Close (Esc)" data-icon="close"></button></div>
       <div class="ways">
         <label class="search"><span data-icon="lens"></span>
-          <input id="explorer-search" type="search" placeholder="A world, a map, a maker" aria-label="Search the worlds" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+          <input id="explorer-search" type="search" placeholder="A world, a view, any word" aria-label="Search the worlds, their views, maps and all texts" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
           <button type="button" id="explorer-wipe" aria-label="Clear the search" data-icon="close" hidden></button></label>
         <div id="explorer-ways" class="row" role="group" aria-label="How the worlds are shown">
           <button type="button" data-way="list" aria-pressed="true" title="A card for every world" data-px="LIST"></button>
@@ -38763,6 +38819,101 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
 </script>
+<script id="script-logic-texts">
+// Decisions of the page that need no page: the search of the World Explorer in all the words of the page
+// (app-texts.js gathers them): where words typed stand, and the piece of the text that shows it.
+//
+// One of the files logic-<area>.js that together make `RetroLife.logic` (which ones, in which order:
+// SCRIPTS in page.py); each adds its decisions to it and reaches another area's as `logic.name`.
+// They take what they need as plain values and give a plain value back, so that tests run them in
+// Node in milliseconds (Vitest: rpg/src/logic-texts.test.ts).
+//
+// Here nothing is forgiven, unlike in the names (logic-explorer.js): in so many words a slip would find everything.
+(function (root) {
+  "use strict";
+  root.RetroLife = root.RetroLife || /** @type {RetroLifeGlobal} */ ({});
+  const logic = (root.RetroLife.logic = root.RetroLife.logic || /** @type {Logic} */ ({}));
+
+  // Words as they are compared: small letters, no accents, a space for everything else.
+  /** @type {Logic["plainWords"]} */
+  const plainWords = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+
+  // A text to be searched: `lines` its paragraphs, its label searched too.
+  /** @type {Logic["textEntry"]} */
+  const textEntry = ({ lines, ...entry }) => ({ ...entry, text: lines.join("\n"), plain: " " + plainWords([entry.label, ...lines].join(" ")) + " " });
+
+  const TEXT_FROM = 3;  // letters typed: fewer stand nearly everywhere
+  const WHOLE_TO = 2;  // a word this short counts only as a whole word ("of" is not in "often")
+
+  /** @param {string} plain @param {string} word */
+  const stands = (plain, word) => plain.includes(" " + word + (word.length <= WHOLE_TO ? " " : ""));
+
+  // Whether the words stand in a text side by side as typed.
+  /** @type {Logic["textTogether"]} */
+  const textTogether = (entry, typed) => stands(entry.plain, plainWords(typed));
+
+  // The texts every word typed stands in, from the beginning of a word on; those with the words side by side as
+  // typed first, else in the order given.
+  /** @type {Logic["textHits"]} */
+  function textHits(typed, entries) {
+    const query = plainWords(typed), words = query.split(" ");
+    if (query.replace(/ /g, "").length < TEXT_FROM) return [];
+    const found = entries.filter((entry) => words.every((word) => stands(entry.plain, word)));
+    const together = (/** @type {ExplorerText} */ entry) => textTogether(entry, typed);
+    return [...found.filter(together), ...found.filter((entry) => !together(entry))];
+  }
+
+  // The words of a text with their places.
+  /** @param {string} text */
+  const wordsOf = (text) => Array.from(text.matchAll(/[\p{L}\p{N}\p{M}]+/gu), (match) => ({ word: plainWords(match[0]), from: match.index, to: match.index + match[0].length })).filter((one) => one.word);
+
+  const BEFORE = 36, AFTER = 104;  // letters shown round the place found
+
+  // Whether a word of a text is one that was typed.
+  const meant = (/** @type {string} */ word, /** @type {string} */ part) => (part.length <= WHOLE_TO ? word === part : word.startsWith(part));
+
+  // The best place for the words typed in a line: side by side, else (of the words scattered) the longest typed: "of" says little.
+  /** @param {{ word: string }[]} words @param {string[]} query */
+  function placeIn(words, query) {
+    const side = words.findIndex((_, k) => query.every((part, n) => (n === query.length - 1 ? words[k + n]?.word.startsWith(part) : words[k + n]?.word === part)));
+    if (side >= 0) return { first: side, points: query.length + 1 };
+    const there = query.filter((part) => words.some(({ word }) => meant(word, part))).sort((a, b) => b.length - a.length);
+    return { first: there.length ? words.findIndex(({ word }) => meant(word, there[0])) : 0, points: new Set(there).size };
+  }
+
+  // The piece of a text that shows the words typed: its line, and its parts, `hit` those that are the words. Where they
+  // stand side by side that place, else the line that has the most of them. Without any (they stand in the label): its beginning.
+  /** @type {Logic["textSnippet"]} */
+  function textSnippet(text, typed) {
+    const query = plainWords(typed).split(" ").filter(Boolean);
+    const lines = text.split("\n");
+    const all = lines.map(wordsOf);
+    let best = { line: 0, first: 0, points: 0 };
+    for (const [line, words] of all.entries()) {
+      const place = placeIn(words, query);
+      if (place.points > best.points) best = { line, ...place };
+    }
+    const shown = lines[best.line], words = all[best.line];
+    const at = words[best.first]?.from ?? 0;
+    const start = at <= BEFORE ? 0 : (words.find((one) => one.from >= at - BEFORE)?.from ?? at);
+    const end = shown.length <= at + AFTER ? shown.length : (words.filter((one) => one.to <= at + AFTER).pop()?.to ?? shown.length);
+    /** @type {{ text: string, hit: boolean }[]} */
+    const parts = [];
+    let done = start;
+    for (const { word, from, to } of words) {
+      if (from < start || to > end || !best.points || !query.some((part) => meant(word, part))) continue;
+      if (from > done) parts.push({ text: shown.slice(done, from), hit: false });
+      parts.push({ text: shown.slice(from, to), hit: true });
+      done = to;
+    }
+    if (done < end) parts.push({ text: shown.slice(done, end), hit: false });
+    return { line: best.line, parts, before: start > 0, after: end < shown.length };
+  }
+
+  Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({ plainWords, textEntry, textTogether, textHits, textSnippet }));
+})(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
+
+</script>
 <script id="script-logic-explorer">
 // Decisions of the page that need no page: the World Explorer, every world with every one of its screens.
 //
@@ -38809,17 +38960,21 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const EXPLORER_FIRST = Object.freeze(["map", "ca", "graph", "causal", "rules"]);
 
   // The filters. `many`: a world can have several of the group, and all that are on must hold; else
-  // one of those that are on is enough. The first stands in sight, the others under MORE FILTERS.
+  // one of those that are on is enough. The first stands in sight, the others under MORE FILTERS. `short`: its name on a
+  // phone, beside its values.
   /** @type {Logic["EXPLORER_FILTERS"]} */
   const EXPLORER_FILTERS = Object.freeze([
-    { key: "has", name: "HAS THE SCREEN", many: true, options: [["graph", "GRAPH"], ["rules", "GRAPH RULES"], ["ca", "CA"], ["surface", "SURFACE"], ["causal", "CAUSAL"]] },
-    { key: "space", name: "SPACE", many: false, options: [["1d", "1D"], ["2d", "2D"], ["3d", "3D"], ["grows", "GROWS"]] },
-    { key: "grid", name: "CELLS", many: false, options: [["squares", "SQUARES"], ["triangles", "TRIANGLES"], ["cubes", "CUBES"], ["none", "NO CELLS"]] },
-    { key: "rule", name: "RULE", many: false, options: [["neighbours", "NEIGHBOURS"], ["blocks", "BLOCKS"], ["rewriting", "REWRITING"], ["equation", "EQUATION"]] },
-    { key: "can", name: "IT CAN", many: true, options: [["back", "RUN BACK EXACTLY"], ["count", "KEEP ITS COUNT"], ["draw", "BE DRAWN ON"]] },
-    { key: "edge", name: "EDGE TO CHOOSE", many: true, options: [["wraps", "WRAPS"], ["walls", "WALLS"], ["open", "OPEN"]] },
-    { key: "level", name: "OPENS AT LEVEL", many: false, options: [["1", "1 LIFE"], ["3", "3 WORLDS"], ["5", "5 PHYSICS"]] },
+    { key: "has", name: "HAS THE SCREEN", short: "SCREEN", many: true, options: [["ca", "CA"], ["graph", "GRAPH"], ["causal", "CAUSAL"], ["surface", "SURFACE"], ["rules", "GRAPH RULES"]] },
+    { key: "space", name: "SPACE", short: "SPACE", many: false, options: [["1d", "1D"], ["2d", "2D"], ["3d", "3D"], ["grows", "GROWS"]] },
+    { key: "grid", name: "CELLS", short: "CELLS", many: false, options: [["squares", "SQUARES"], ["triangles", "TRIANGLES"], ["cubes", "CUBES"], ["none", "NO CELLS"]] },
+    { key: "rule", name: "RULE", short: "RULE", many: false, options: [["neighbours", "NEIGHBOURS"], ["blocks", "BLOCKS"], ["rewriting", "REWRITING"], ["equation", "EQUATION"]] },
+    { key: "can", name: "IT CAN", short: "IT CAN", many: true, options: [["back", "RUN BACK EXACTLY"], ["count", "KEEP ITS COUNT"], ["draw", "BE DRAWN ON"]] },
+    { key: "edge", name: "EDGE TO CHOOSE", short: "EDGE", many: true, options: [["wraps", "WRAPS"], ["walls", "WALLS"], ["open", "OPEN"]] },
+    { key: "level", name: "OPENS AT LEVEL", short: "LEVEL", many: false, options: [["1", "1 LIFE"], ["3", "3 WORLDS"], ["5", "5 PHYSICS"]] },
   ]);
+  // The values of the first group a phone shows while its filters are folded up: one row (the developer, 2026-12-30).
+  /** @type {Logic["EXPLORER_QUICK"]} */
+  const EXPLORER_QUICK = Object.freeze(["ca", "graph", "causal", "surface"]);
 
   // The worlds, in the order of the row of the rule (WORLD_ORDER; Gravity made of MOTES, a way of Gravity
   // with maps and screens of its own, right after it). `by` who made it; `space`, `grid`, `rule`, `can`,
@@ -38943,7 +39098,6 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
 
   // ---- the search: typos allowed
 
-  const plainWords = (/** @type {string} */ text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   // The slips a word of so many letters may have.
   const slipsAllowed = (/** @type {number} */ length) => (length <= 3 ? 0 : length <= 5 ? 1 : length <= 8 ? 2 : 3);
 
@@ -38971,7 +39125,7 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   // inside a word.
   /** @param {string} query @param {string} text */
   function farFrom(query, text) {
-    const words = plainWords(text).split(" "), whole = query.replace(/ /g, "");
+    const words = logic.plainWords(text).split(" "), whole = query.replace(/ /g, "");
     const starts = words.map((_, k) => words.slice(k).join(""));
     const stands = (/** @type {string} */ part) => (part.length > 3 && words.some((word) => word.includes(part))) || starts.some((start) => start.startsWith(part));
     const least = (/** @type {string} */ part) => {
@@ -38991,28 +39145,61 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     return sum === null ? together : together === null ? sum : Math.min(sum, together);
   }
 
-  // The worlds a query finds, the nearest first, each with the slips it is away and the maps that match.
-  // Slips count only where nothing is called exactly so; a name comes before a maker or another word,
-  // that before a map; and where a name is as near, a slip in a map's title does not count.
+  // The kinds of screens of a world a query names, alone or with the world ("causal", "life graph"), and how far it is from
+  // them; `whole`: a kind's name is typed out (then only that: GRAPH is not GRAPH RULES).
+  /** @param {ExplorerWorld} world @param {string} query */
+  function kindsNear(world, query) {
+    const own = EXPLORER_KINDS.filter(({ key }) => Object.hasOwn(world.screens, key)).map(({ key, name }) => {
+      const plain = logic.plainWords(name);
+      const far = Math.min(...[name, explorerName(world.key) + " " + name].map((words) => farFrom(query, words) ?? Infinity));
+      return { key, far, whole: query === plain || query.endsWith(" " + plain) || query.startsWith(plain + " ") };
+    });
+    const far = Math.min(...own.map((kind) => kind.far));
+    const near = own.filter((kind) => kind.far === far), whole = near.filter((kind) => kind.whole);
+    return { far, whole: whole.length > 0, kinds: (whole.length ? whole : near).map((kind) => kind.key) };
+  }
+
+  // The worlds a query finds, the best first, each with the slips it is away, the kinds of screens and the maps that match,
+  // and the texts the words stand in (`texts`, logic.textHits).
+  // A world's name comes first, then the name of a view, a maker or another word, a map, and last the texts. Slips count
+  // only where the words stand nowhere exactly so; and where a name is as near, a slip in a map's title does not count.
   // `maps`: the maps of each world, by its key.
+  const NAME = 0, VIEW = 1, MAP = 3;  // (2: a maker or another word)
   /** @type {Logic["explorerSearch"]} */
-  function explorerSearch(text, maps) {
-    const query = plainWords(text);
-    if (!query) return EXPLORER_WORLDS.map((world) => ({ key: world.key, slips: 0, maps: [] }));
+  function explorerSearch(text, maps, texts = []) {
+    const query = logic.plainWords(text);
+    if (!query) return EXPLORER_WORLDS.map((world) => ({ key: world.key, slips: 0, kinds: [], maps: [], texts: [] }));
+    const hits = logic.textHits(query, texts);
     const all = EXPLORER_WORLDS.map((world, order) => {
       const own = (maps[world.key] ?? []).map((map) => ({ map, far: farFrom(query, map.title) ?? Infinity }));
-      const name = farFrom(query, explorerName(world.key)) ?? Infinity;
+      const name = farFrom(query, explorerName(world.key)) ?? Infinity, view = kindsNear(world, query);
       const also = Math.min(...[world.by, ...world.aka].map((words) => farFrom(query, words) ?? Infinity));
-      const near = Math.min(name, also, ...own.map((entry) => entry.far));
-      const place = name === near ? 0 : also === near ? 1 : 2;
-      return { key: world.key, order, slips: near, place, maps: own.filter((entry) => entry.far === near).map((entry) => entry.map) };
-    }).filter((found) => found.slips < Infinity);
+      const fars = [name, view.far, also, Math.min(...own.map((entry) => entry.far))], near = Math.min(...fars);
+      const place = fars.indexOf(near), found = own.filter((entry) => entry.far === near && near < Infinity).map((entry) => entry.map);
+      return {
+        key: world.key, order, slips: near, place: place === VIEW && !view.whole ? VIEW + 0.5 : place, kinds: place === VIEW ? view.kinds : [], maps: found,
+        texts: hits.filter((hit) => hit.world === world.key && !found.some((map) => hit.goes.does === "map" && hit.goes.map === map.key)),
+      };
+    });
     const least = Math.min(...all.map((found) => found.slips));
-    const named = least > 0 && all.some((found) => found.slips === least && found.place === 0);
-    return all.filter((found) => found.slips === least && !(named && found.place === 2))
-      .sort((a, b) => a.place - b.place || a.order - b.order)
-      .map(({ key, slips, maps: hits }) => ({ key, slips, maps: hits }));
+    const named = least > 0 && all.some((found) => found.slips === least && found.place === NAME);
+    const called = least < Infinity && (least === 0 || !hits.length) ? all.filter((found) => found.slips === least && !(named && found.place === MAP)) : [];
+    // (by the texts alone: first where the words stand side by side, then where they stand in the most texts)
+    const rest = all.filter((found) => found.texts.length && !called.includes(found)).map((found) => ({ ...found, together: Number(logic.textTogether(found.texts[0], query)) }))
+      .sort((a, b) => b.together - a.together || b.texts.length - a.texts.length || a.order - b.order);
+    const shown = (/** @type {ExplorerFound} */ { key, slips, kinds, maps: own, texts: places }) => ({ key, slips, kinds, maps: own, texts: places });
+    return [
+      ...called.sort((a, b) => a.place - b.place || a.order - b.order).map(shown),
+      ...rest.map((found) => ({ ...shown(found), slips: 0, kinds: [], maps: [] })),
+    ];
   }
+
+  // The filters as the screens are shown by them, with the kinds a search names: these are asked for too (a surface).
+  /** @type {Logic["explorerAsked"]} */
+  const explorerAsked = (on, kinds) => (kinds.length ? { ...on, has: [...(on.has ?? []), ...kinds.filter((kind) => !(on.has ?? []).includes(kind))] } : on);
+  // The kinds of the worlds found that the grid gets a column for: not for the first letters typed, each of which begins some name.
+  /** @type {Logic["explorerNamed"]} */
+  const explorerNamed = (text, found) => (logic.plainWords(text).length < 3 ? [] : EXPLORER_KINDS.map((kind) => kind.key).filter((kind) => found.some((world) => world.kinds.includes(kind))));
 
   // ---- the filters (`on`: the values that are on, by the group's key)
 
@@ -39081,6 +39268,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   const EXPLORER_SIZES = Object.freeze(["fit", "m", "l"]);
   // The window whose search and filters stand in a column of their own at the left (app.css has the
   // same query): a desktop, and a phone held sideways.
+  /** @type {Logic["EXPLORER_NARROW"]} */
+  const EXPLORER_NARROW = "(max-width: 699px)";  // (a phone upright, where the window is none of EXPLORER_SPLIT: its filters fold up to one row)
   /** @type {Logic["EXPLORER_SPLIT"]} */
   const EXPLORER_SPLIT = Object.freeze(["(min-width: 1000px) and (min-height: 600px)", "(orientation: landscape) and (min-width: 700px) and (max-height: 599px)"]);
 
@@ -39147,8 +39336,8 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   /** @type {Logic["explorerGrid"]} */
   function explorerGrid({ wide, high, ratio, size, rows, pictures, words }) {
     const roomy = wide >= ROOMY_FROM, fit = size === "fit", many = Math.max(1, pictures);
-    const beside = EXPLORER_WORD * words + 14;
-    let first = roomy ? (fit ? 158 : 196) : fit ? 75 : 92;
+    const beside = EXPLORER_WORD * words + 20;
+    let first = roomy ? (fit ? 158 : 206) : fit ? 75 : 104;
     const room = wide - first - beside;
     let picture;
     if (fit) {
@@ -39163,6 +39352,17 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
     const longest = Math.max(...EXPLORER_KINDS.map((kind) => explorerHead(kind.key, size, picture).length)) * 6;
     const dot = Math.max(1, Math.min(Math.round(1.4 * ratio), Math.floor((picture / longest) * ratio))) / ratio;
     return { roomy, first: Math.floor(first), picture: Math.floor(picture), dot };
+  }
+
+  // A pixel of the letters in the one row of filters of a phone `wide` pixels wide, `words` its buttons, the last of them without a
+  // lamp: as large as elsewhere where they fit, else smaller, in whole pixels of the screen. The rest of a button: app.css.
+  const QUICK_ROOM = { side: 10, gap: 5, button: 14, lamp: 12 };
+  /** @type {Logic["explorerQuickDot"]} */
+  function explorerQuickDot(wide, ratio, words) {
+    const { side, gap, button, lamp } = QUICK_ROOM, most = Math.max(1, Math.round((ratio < 1.5 ? 1 : 1.4) * ratio));
+    const room = wide - 2 * side - gap * (words.length - 1) - button * words.length - lamp * (words.length - 1);
+    const letters = 6 * words.join("").length;
+    return Math.max(1, Math.min(most, Math.floor((room / letters) * ratio))) / ratio;
   }
 
   // The words of a column's head over pictures `picture` pixels wide: GRAPH RULES is RULES where all of it stands in one
@@ -39219,9 +39419,9 @@ texCoord = mod(texCoord, 1.0) * outFrame.zw + outFrame.xy;`},disable:!!e}}},8378
   }
 
   Object.assign(logic, /** @satisfies {Partial<Logic>} */ ({
-    EXPLORER_KINDS, EXPLORER_COLUMNS, EXPLORER_FIRST, EXPLORER_FILTERS, EXPLORER_WORLDS, EXPLORER_WAYS, EXPLORER_SIZES, EXPLORER_SPLIT,
-    explorerName, explorerLevel, explorerFacts, explorerSearch, explorerHolds, explorerTurn, explorerCount, explorerChosen, explorerWithout,
-    explorerAtStart, explorerKeep, explorerShown, explorerColumn, explorerCard, explorerFace, explorerStill, explorerGrid, explorerHead, explorerMove, explorerKey, explorerLocked, explorerOff,
+    EXPLORER_KINDS, EXPLORER_COLUMNS, EXPLORER_FIRST, EXPLORER_FILTERS, EXPLORER_WORLDS, EXPLORER_WAYS, EXPLORER_SIZES, EXPLORER_SPLIT, EXPLORER_NARROW, EXPLORER_QUICK,
+    explorerName, explorerLevel, explorerFacts, explorerSearch, explorerAsked, explorerNamed, explorerHolds, explorerTurn, explorerCount, explorerChosen, explorerWithout,
+    explorerAtStart, explorerKeep, explorerShown, explorerColumn, explorerCard, explorerFace, explorerStill, explorerGrid, explorerQuickDot, explorerHead, explorerMove, explorerKey, explorerLocked, explorerOff,
   }));
 })(/** @type {Window} */ (typeof window !== "undefined" ? window : /** @type {unknown} */ (globalThis)));
 
@@ -49286,10 +49486,10 @@ window.RetroLife.app.info = function (ctx) {
     const stage = boxOf("stage");
     const card = state.view === "rules" && !ctx.universeOn() ? $("rules-card").getBoundingClientRect() : null;
     const edge = window.matchMedia(logic.LOW_QUERY).matches ? 8 : 12;  // (of the column to its card, app.css)
-    const tops = ["hud", "info", "stamp-bar", "organism-pick", "organism-name", "waves-tools", ...(split() ? ["organism-map", "organism-ways", "line-key", "world-steps"] : [])];
+    const tops = ["hud", "corner", "stamp-bar", "organism-pick", "organism-name", "waves-tools", ...(split() ? ["organism-map", "organism-ways", "line-key", "world-steps"] : [])];
     const feet = ["time", "organism-ways", "world-steps", "ring-forms", "organism-fate", "universe-placings", "universe-causal-layouts", "gravity-switch", "waves-tools", "particle-tools", "pair-tools", "organism-pick"];
     // (a phone on its side without the column: the card and the controls under it at the left, others at the right)
-    const right = ["info", "waves-tools", "world-steps", "ring-forms", "organism-map", "organism-pick"].filter(shown).map((id) => boxOf(id).left);
+    const right = ["corner", "waves-tools", "world-steps", "ring-forms", "organism-map", "organism-pick"].filter(shown).map((id) => boxOf(id).left);
     // (what lies in the upper half is above the panel, the rest below it)
     const middle = (stage.top + stage.bottom) / 2;
     const at = card && card.width ? { left: card.left, top: card.top, width: card.width, height: card.height } : logic.infoPlace({
@@ -49379,7 +49579,7 @@ window.RetroLife.app.info = function (ctx) {
     const sheet = $("shade").hidden ? undefined : Array.from(/** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(".sheet"))).find((element) => !element.hidden);
     const card = boxOf(state.big ? "big-card" : "hud");
     const under = ["stamp-bar", ...(split() ? ["world-steps", "organism-pick"] : [])].filter(shown).map((id) => boxOf(id).top);
-    const beside = [...["info", ...(state.big ? ["world-steps"] : [])].filter(shown).map((id) => boxOf(id).left), ...ctx.waysBeside(), ...ctx.motesMapBeside()];
+    const beside = [...["corner", ...(state.big ? ["world-steps"] : [])].filter(shown).map((id) => boxOf(id).left), ...ctx.waysBeside(), ...ctx.motesMapBeside()];
     const at = sheet ? logic.saidOverSheet(sheet.getBoundingClientRect().left, stage, line) : logic.saidPlace(card, beside, stage, line, under);
     box.dataset.over = sheet ? "sheet" : "card";
     style.left = at.left - stage.left + "px";
@@ -50722,9 +50922,10 @@ window.RetroLife.app.worlds = function (ctx) {
   /** the world shown now: the rule that plays, or the mode WOLFRAM */
   const worldNow = () => (ctx.pairOn() ? "pair" : ctx.particleOn() ? "particle" : ctx.pullOn() ? "pull" : ctx.hooftOn() ? "hooft" : ctx.wavesOn() ? "waves" : ctx.quantumOn() ? "quantum" : ctx.gravityOn() ? "gravity" : ctx.universeOn() ? "wolfram" : state.world.rule);
   // the page of a world about a screen (data-screen of its article: every "What this is" opens the
-  // page of its screen) or a topic (data-topic: DETAILS of a page of INSIGHT), else the world's first page
+  // page of its screen) or a topic (data-topic: DETAILS of a page of INSIGHT) or of a title (a text the World Explorer
+  // found), else the world's first page
   const pageOf = (/** @type {string} */ world, /** @type {string} */ screen) => {
-    const about = screen ? order.findIndex((entry) => entry.world === world && (entry.page.dataset.screen === screen || entry.page.dataset.topic === screen)) : -1;
+    const about = screen ? order.findIndex((entry) => entry.world === world && [entry.page.dataset.screen, entry.page.dataset.topic, entry.page.dataset.title].includes(screen)) : -1;
     return about >= 0 ? about + 1 : Math.max(1, order.findIndex((entry) => entry.world === world) + 1);
   };
 
@@ -50869,11 +51070,164 @@ window.RetroLife.app.worlds = function (ctx) {
 };
 
 </script>
+<script id="script-app-texts">
+// all the words of the page about its worlds, for the search of the World Explorer
+//
+// Gathered from where they are written, so that nothing is written twice: INFO's few sentences on each view
+// (logic-info.js), the menu's "What this is", the World Explanations, the maps with their notes, the Lexicon,
+// the explanation of the Game of Life, INSIGHT, the GRAPH CARDS. Left out: the words on buttons, titles that only show under a
+// pointer, the lessons and the RPG, which are about no world. How they are searched: logic-texts.js.
+//
+// A section of the page (see app.js): window.RetroLife.app.texts(ctx) makes its functions and
+// returns the ones other sections call; `init` binds its events once all sections exist.
+"use strict";
+window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
+/** @param {Ctx} ctx */
+window.RetroLife.app.texts = function (ctx) {
+  const { $, data, logic, state } = ctx;
+
+  const INLINE = new Set(["A", "B", "BR", "CODE", "EM", "I", "LABEL", "MARK", "SMALL", "SPAN", "STRONG", "SUB", "SUP"]);
+  const SKIPPED = new Set(["BUTTON", "CANVAS", "SCRIPT", "STYLE", "svg"]);
+
+  // The paragraphs of a part of the page, each with its element, without what is said of other worlds only.
+  /** @param {HTMLElement} part @param {string} world */
+  function linesOf(part, world) {
+    /** @type {{ element: HTMLElement, text: string }[]} */
+    const lines = [];
+    let text = "";
+    const end = (/** @type {HTMLElement} */ element) => {
+      const line = text.replace(/\s+/g, " ").trim();
+      if (line) lines.push({ element, text: line });
+      text = "";
+    };
+    /** @param {HTMLElement} from @param {HTMLElement} block the paragraph it stands in */
+    function read(from, block) {
+      for (const node of from.childNodes) {
+        if (node.nodeType === 3) {
+          text += node.nodeValue;
+          continue;
+        }
+        const element = /** @type {HTMLElement} */ (node);
+        if (node.nodeType !== 1 || SKIPPED.has(element.tagName)) continue;
+        const only = element.dataset.worldOnly ?? element.dataset.ruleOnly;
+        if (only !== undefined && !only.split(" ").includes(world)) continue;
+        if (INLINE.has(element.tagName)) {
+          read(element, block);
+          if (element.tagName === "BR") text += " ";
+          continue;
+        }
+        end(block);
+        read(element, element);
+        end(element);
+      }
+    }
+    read(part, part);
+    end(part);
+    return lines;
+  }
+  const wordsOf = (/** @type {HTMLElement} */ part, /** @type {string} */ world) => linesOf(part, world).map((line) => line.text);
+
+  // ---- where they are
+
+  // The view a screen of the table shows, as INFO and the menu name it: the first view of a world's CA is "normal".
+  const viewOf = (/** @type {string | undefined} */ shows) => (shows === undefined || ["cells", "tokens", "wheels", "arrows"].includes(shows) ? "normal" : shows);
+
+  // The part of the menu that says what a screen is.
+  /** @param {string} world @param {string} kind @param {ExplorerScreen} goes */
+  function aboutOf(world, kind, goes) {
+    if (kind === "insight") return "insight-about";
+    if (kind === "causal" && logic.causalPlays(world)) return "causal-about";
+    return logic.infoMenu(world, goes.view, viewOf(goes.shows));
+  }
+
+  /** @type {Record<string, ExplorerMap[]>} */
+  const MAPS = {
+    life: data.maps, wireworld: data.wireMaps, critters: data.crittersMaps, bounce: data.gasMaps, bounce3d: data.cubeMaps, line: data.lineMaps, wolfram: data.universes,
+    gravity: data.gravityMaps, motes: data.motesMaps, quantum: data.quantumMaps, waves: data.wavesMaps, hooft: data.hooftMaps, pull: data.pullMaps, particle: data.particleMaps, pair: data.pairMaps,
+  };
+
+  // The screens of a world: the few sentences of INFO, then the menu's "What this is"; one of several views once, at the first.
+  /** @param {ExplorerWorld} row @returns {ExplorerText[]} */
+  function screensOf({ key: world, screens }) {
+    const own = Object.entries(screens).filter(([, goes]) => !goes.still);
+    const name = (/** @type {string} */ kind) => logic.KIND_WORDS[kind].name;
+    const short = own.flatMap(([kind, goes]) => {
+      const about = goes.view === "donut" || kind === "insight" ? null : logic.infoAbout(world, goes.view, viewOf(goes.shows));
+      return about ? [logic.textEntry({ world, kind, label: "View " + name(kind), goes: { does: "screen" }, lines: [logic.inked(about.text, state.theme)] })] : [];
+    });
+    /** @type {Map<string, string[]>} */
+    const parts = new Map();
+    for (const [kind, goes] of own) {
+      const id = aboutOf(world, kind, goes);
+      parts.set(id, [...(parts.get(id) ?? []), kind]);
+    }
+    const long = Array.from(parts, ([id, kinds]) => logic.textEntry({ world, kind: kinds[0], label: "View " + kinds.map(name).join(", ") + ": what this is", goes: { does: "screen" }, lines: wordsOf($(id), world) }));
+    return [...short, ...long];
+  }
+
+  // The chapter a page of the World Explanations is found under: Gravity made of MOTES has its pages in Gravity's (data-explorer).
+  /** @returns {ExplorerText[]} */
+  const explained = () => Array.from(/** @type {NodeListOf<HTMLElement>} */ ($("worlds-spread").querySelectorAll("article.worlds-page"))).flatMap((page) =>
+    (page.dataset.world ?? "").split(" ").map((chapter) => logic.textEntry({
+      world: page.dataset.explorer ?? chapter, kind: "map", label: "World Explanations: " + page.dataset.title, goes: { does: "explained", chapter, title: page.dataset.title ?? "" }, lines: wordsOf(page, chapter),
+    })));
+
+  /** @param {string} world @param {{ title: string, about: string, facts: string[] }[]} pages @returns {ExplorerText[]} */
+  const lexicon = (world, pages) => pages.map((page, k) => logic.textEntry({
+    world, kind: "map", label: "Lexicon: " + page.title, goes: { does: "lexicon", page: k + 1 }, lines: [page.about, ...page.facts],
+  }));
+
+  /** @returns {ExplorerText[]} */
+  function gathered() {
+    return [
+      ...logic.EXPLORER_WORLDS.map(({ key }) => logic.textEntry({ world: key, kind: "map", label: "The world", goes: { does: "screen" }, lines: [logic.WORLD_SAYS[key], logic.explorerFacts(key)] })),
+      ...logic.EXPLORER_WORLDS.flatMap(screensOf),
+      ...explained(),
+      ...Object.entries(MAPS).flatMap(([world, maps]) => maps.map((map) => logic.textEntry({ world, kind: "map", label: "Map: " + map.title, goes: { does: "map", map: map.key }, lines: [map.note ?? ""] }))),
+      ...lexicon("life", data.book.pages), ...lexicon("bounce", data.gasBook.pages), ...lexicon("critters", data.crittersBook.pages),
+      logic.textEntry({ world: "life", kind: "map", label: "The Game of Life explained", goes: { does: "life" }, lines: wordsOf($("explanation-text"), "life") }),
+      ...data.insight.pages.map((page) => logic.textEntry({ world: "wolfram", kind: "insight", label: "INSIGHT: " + page.title, goes: { does: "insight", page: page.key }, lines: [page.see, ...page.so.split("\n"), page.limit, ...(data.insight.walks[page.key] ?? []).flatMap((stop) => [stop.says, stop.because])] })),
+      ...data.graphCards.cards.map((card) => logic.textEntry({ world: card.world, kind: "rules", label: "Graph card: " + card.name, goes: { does: "card", card: card.key }, lines: [card.says, card.how, ...card.facts.map((fact) => fact.join(": "))] })),
+    ];
+  }
+
+  /** @type {ExplorerText[] | null} */
+  let texts = null;
+  /** @type {TextsPart["pageTexts"]} */
+  const pageTexts = () => (texts = texts ?? gathered());
+
+  // ---- the paragraph found, in the sheet that was opened for it: marked, and in sight. At once, nothing glides there.
+  /** @type {TextsPart["showFound"]} */
+  function showFound(goes, line) {
+    for (const old of document.querySelectorAll(".looked-for")) old.classList.remove("looked-for");
+    const part = goes.does === "life" ? $("explanation-text")
+      : goes.does === "explained" ? Array.from(/** @type {NodeListOf<HTMLElement>} */ ($("worlds-spread").querySelectorAll("article.worlds-page"))).find((page) => !page.hidden && page.dataset.title === goes.title) : null;
+    if (!part) return;
+    const element = linesOf(part, goes.does === "explained" ? goes.chapter : "life")[line]?.element;
+    if (!element || element === part) return;
+    element.classList.add("looked-for");
+    for (let box = element.parentElement; box && box !== document.body; box = box.parentElement) {
+      if (box.scrollHeight <= box.clientHeight + 1 || !["auto", "scroll"].includes(getComputedStyle(box).overflowY)) continue;
+      box.scrollTop += element.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 4;
+      return;
+    }
+  }
+
+  return {
+    pageTexts,
+    /** @type {TextsPart["worldMaps"]} */
+    worldMaps: () => MAPS,
+    showFound,
+    init() {},
+  };
+};
+
+</script>
 <script id="script-app-explorer">
 // the World Explorer: every world with every one of its screens, to search, to filter, to look over
 //
 // A window of its own over everything (`#explorer`), outside of all views, opened from the menu (tab
-// WORLD) and by the key /. The search and the filters say which worlds it shows; LIST and GRID are two
+// WORLD), by the lens beside INFO on every screen, and by the key /. The search and the filters say which worlds it shows; LIST and GRID are two
 // ways to see the same worlds: a card each, or a row each with a picture for every kind of screen, in
 // columns that can be put on and taken away. A press on a picture leads into the game, to that world
 // at that screen. Until then nothing of the game changes: the world waits, paused, and goes on when the
@@ -50889,14 +51243,10 @@ window.RetroLife.app.worlds = function (ctx) {
 window.RetroLife.app = window.RetroLife.app || /** @type {AppParts} */ ({});
 /** @param {Ctx} ctx */
 window.RetroLife.app.explorer = function (ctx) {
-  const { $, data, logic, pixel, render, savePrefs, state } = ctx;
+  const { $, logic, pixel, render, savePrefs, state } = ctx;
 
-  /** @type {Record<string, ExplorerMap[]>} */
-  const MAPS = {
-    life: data.maps, wireworld: data.wireMaps, critters: data.crittersMaps, bounce: data.gasMaps, bounce3d: data.cubeMaps, line: data.lineMaps, wolfram: data.universes,
-    gravity: data.gravityMaps, motes: data.motesMaps, quantum: data.quantumMaps, waves: data.wavesMaps, hooft: data.hooftMaps, pull: data.pullMaps, particle: data.particleMaps, pair: data.pairMaps,
-  };
   const COLUMNS = logic.EXPLORER_COLUMNS;
+  const TEXTS_FIRST = 2;  // places in the texts a card shows at first
 
   // what the browser keeps (the taste), and what lasts while the page is open (the search)
   let kept = logic.explorerAtStart(null);
@@ -50906,10 +51256,13 @@ window.RetroLife.app.explorer = function (ctx) {
   let more = false;  // the filters opened out
   let choosing = false;  // the lamps of the columns shown
   let saying = "";  // the column whose head was pressed: what it is
-  /** @type {{ key: string, kind: string, map: string | undefined, needs: number, words: string } | null} */
+  /** @type {{ needs: number, words: string, again: () => void } | null} */
   let locked = null;  // a screen above the level that was pressed
   let place = { top: 0, left: 0 };  // where the worlds were scrolled to
   let ran = false;  // whether the game ran when the explorer was opened
+  let named = /** @type {string[]} */ ([]);  // the kinds of screens the search names: the grid has a column for each
+  let hits = /** @type {ExplorerText[]} */ ([]);  // the texts found that are shown, by the number on their button
+  let opened = new Set();  // the worlds whose texts found are all shown
   let has = /** @type {boolean[][]} */ ([]);  // where the grid shows a picture, for the arrows
 
   const escaped = (/** @type {string} */ text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -50917,7 +51270,7 @@ window.RetroLife.app.explorer = function (ctx) {
   const icon = (/** @type {string} */ name) => '<span class="icon">' + pixel.icon(name) + "</span>";
   const column = (/** @type {string} */ key) => /** @type {ExplorerColumn} */ (COLUMNS.find((entry) => entry.key === key));
   const worldOf = (/** @type {string} */ key) => /** @type {ExplorerWorld} */ (logic.EXPLORER_WORLDS.find((world) => world.key === key));
-  const shown = () => logic.explorerShown(kept.columns, on);
+  const shown = () => logic.explorerShown(kept.columns, logic.explorerAsked(on, named));
 
   // ---- the pictures
 
@@ -50959,16 +51312,24 @@ window.RetroLife.app.explorer = function (ctx) {
       letters(label) + '<span class="count">' + count + "</span></button>";
   }
 
+  // A phone upright: folded up one row of the first group (logic.EXPLORER_QUICK) with MORE at its end, letters as large as fit
+  // there; opened out every group with its name beside its values, half of the window at most (app.css).
   /** @param {string[]} keys */
   function showFilters(keys) {
-    const [first, ...rest] = logic.EXPLORER_FILTERS;
-    const lamps = (/** @type {ExplorerFilter} */ group) => '<span class="name">' + letters(group.name) + "</span>" + group.options.map(([value, label]) => lamp(group, value, label, keys)).join("");
-    const others = logic.explorerChosen(on).filter((one) => one.group !== first.key).length;
-    $("explorer-first").innerHTML = lamps(first) + '<button type="button" class="chip more" data-does="more" aria-expanded="' + more + '" aria-controls="explorer-more">' + letters(more ? "LESS" : "MORE FILTERS") +
+    const split = logic.EXPLORER_SPLIT.some((query) => window.matchMedia(query).matches), narrow = !split && window.matchMedia(logic.EXPLORER_NARROW).matches;
+    const [first, ...rest] = logic.EXPLORER_FILTERS, quick = narrow && !more;
+    const lamps = (/** @type {ExplorerFilter} */ group) => '<span class="name">' + letters(narrow ? group.short : group.name) + '</span><div class="values">' +
+      group.options.filter(([value]) => !quick || logic.EXPLORER_QUICK.includes(value)).map(([value, label]) => lamp(group, value, label, keys)).join("") + "</div>";
+    const others = logic.explorerChosen(on).filter((one) => one.group !== first.key).length, word = more ? "LESS" : narrow ? "MORE" : "MORE FILTERS";
+    $("explorer-first").innerHTML = lamps(first) + '<button type="button" class="chip more" data-does="more" aria-expanded="' + more + '" aria-controls="explorer-more" title="' + (more ? "Fewer filters" : "All filters") + '">' + letters(word) +
       (others && !more ? '<span class="count">' + others + "</span>" : "") + "</button>";
     $("explorer-more").innerHTML = rest.map((group) => '<div class="group">' + lamps(group) + "</div>").join("");
-    const split = logic.EXPLORER_SPLIT.some((query) => window.matchMedia(query).matches);
-    $("explorer").dataset.split = split ? "1" : "0";
+    const { dataset, style } = $("explorer");
+    dataset.split = split ? "1" : "0";
+    dataset.narrow = narrow ? "1" : "0";
+    dataset.more = more ? "1" : "0";
+    const labels = first.options.filter(([value]) => logic.EXPLORER_QUICK.includes(value)).map(([, label]) => label);
+    style.setProperty("--quick", logic.explorerQuickDot(window.innerWidth, window.devicePixelRatio || 1, [...labels, "MORE"]) + "px");
     $("explorer-more").hidden = !more && !split;
     $("explorer-wipe").hidden = !query;
     for (const button of /** @type {NodeListOf<HTMLElement>} */ ($("explorer").querySelectorAll("[data-way]"))) button.setAttribute("aria-pressed", String(button.dataset.way === kept.way));
@@ -50985,24 +51346,41 @@ window.RetroLife.app.explorer = function (ctx) {
     $("explorer-columns").hidden = !(kept.way === "grid" && choosing);
     $("explorer-columns").innerHTML = COLUMNS.map((one) => '<button type="button" class="chip lamp" data-column="' + one.key + '" aria-pressed="' + shown().includes(one.key) + '" title="' + one.says + '">' + letters(one.name) + "</button>").join("") +
       '<button type="button" class="chip" data-does="first">' + letters("AS AT FIRST") + "</button>";
-    const slipped = query && found.length > 0 && found[0].slips > 0, said = !slipped && kept.way === "grid" && shown().includes(saying) ? column(saying) : null;
-    $("explorer-says").hidden = !slipped && !said;
-    $("explorer-says").innerHTML = slipped ? "Nothing is called <b>" + escaped(query.trim()) + "</b>. The nearest:" : said ? "<b>" + said.name + "</b>: " + said.says : "";
+    const slipped = query && found.length > 0 && found[0].slips > 0, inTexts = found.filter((world) => world.texts.length).length;
+    const elsewhere = kept.way === "grid" && inTexts > 0, said = !slipped && !elsewhere && kept.way === "grid" && shown().includes(saying) ? column(saying) : null;
+    $("explorer-says").hidden = !slipped && !said && !elsewhere;
+    $("explorer-says").innerHTML = slipped ? "Nothing is called <b>" + escaped(query.trim()) + "</b>. The nearest:" : elsewhere ? "<b>" + escaped(query.trim()) + "</b> stands in the texts of " + (inTexts === 1 ? "1 world" : inTexts + " worlds") + ": LIST shows where." : said ? "<b>" + said.name + "</b>: " + said.says : "";
   }
 
   // ---- the worlds
 
+  // The places in the texts of a world, each with the words typed in it; two at first, the rest at a press.
+  /** @param {string} key @param {ExplorerText[]} texts */
+  function textsOf(key, texts) {
+    if (!texts.length) return "";
+    const all = opened.has(key) || texts.length <= TEXTS_FIRST + 1;
+    const places = (all ? texts : texts.slice(0, TEXTS_FIRST)).map((text) => {
+      const { parts, before, after } = logic.textSnippet(text.text, query);
+      hits.push(text);
+      return '<button type="button" class="place" data-text="' + (hits.length - 1) + '"><b>' + escaped(text.label) + "</b><span>" + (before ? "… " : "") +
+        parts.map((part) => (part.hit ? "<mark>" + escaped(part.text) + "</mark>" : escaped(part.text))).join("") + (after ? " …" : "") + "</span></button>";
+    });
+    return '<div class="places">' + places.join("") + (all ? "" : '<button type="button" class="go" data-texts="' + key + '"><span class="words">' + (texts.length - TEXTS_FIRST) + " more places in the texts</span></button>") + "</div>";
+  }
+
   // LIST: a card each: the screen filtered for last (else the map), what the world is, a button for
-  // every screen it has (a surface when asked for: logic.explorerCard) and for every map the search found.
+  // every screen it has (a surface when asked for: logic.explorerCard), for every map the search found, and for the places
+  // in the texts where the words stand.
   /** @param {ExplorerFound[]} found */
   function listOf(found) {
-    const wanted = on.has ?? [];
-    const cards = found.map(({ key, maps }) => {
-      const screens = logic.explorerCard(key, kept.columns, on).map(column).map((kind) => '<button type="button" class="go' + (wanted.includes(kind.key) ? " met" : "") + '" data-open="' + key + " " + kind.key + '" title="' + kind.says + '">' + letters(kind.name) + "</button>").join("");
-      const hits = maps.slice(0, 4).map((map) => '<button type="button" class="go met" data-open="' + key + ' map" data-map="' + escaped(map.key) + '"><span class="words">Map: ' + escaped(map.title) + "</span></button>").join("") +
+    hits = [];
+    const cards = found.map(({ key, maps, kinds, texts }) => {
+      const asked = logic.explorerAsked(on, kinds), wanted = asked.has ?? [];
+      const screens = logic.explorerCard(key, kept.columns, asked).map(column).map((kind) => '<button type="button" class="go' + (wanted.includes(kind.key) ? " met" : "") + '" data-open="' + key + " " + kind.key + '" title="' + kind.says + '">' + letters(kind.name) + "</button>").join("");
+      const own = maps.slice(0, 4).map((map) => '<button type="button" class="go met" data-open="' + key + ' map" data-map="' + escaped(map.key) + '"><span class="words">Map: ' + escaped(map.title) + "</span></button>").join("") +
         (maps.length > 4 ? '<span class="count">and ' + (maps.length - 4) + " more maps</span>" : "");
-      return '<li class="world">' + picture(key, logic.explorerFace(key, on)) + '<div class="text"><div class="head">' + letters(logic.explorerName(key)) + "</div><p>" + escaped(logic.WORLD_SAYS[key]) + '</p><p class="facts">' + escaped(logic.explorerFacts(key)) + " " +
-        (MAPS[key].length === 1 ? "1 map." : MAPS[key].length + " maps.") + "</p></div>" + (hits ? '<div class="group">' + hits + "</div>" : "") + '<div class="group">' + screens + "</div></li>";
+      return '<li class="world">' + picture(key, logic.explorerFace(key, asked)) + '<div class="text"><div class="head">' + letters(logic.explorerName(key)) + "</div><p>" + escaped(logic.WORLD_SAYS[key]) + '</p><p class="facts">' + escaped(logic.explorerFacts(key)) + " " +
+        (ctx.worldMaps()[key].length === 1 ? "1 map." : ctx.worldMaps()[key].length + " maps.") + "</p></div>" + (own ? '<div class="group">' + own + "</div>" : "") + '<div class="group">' + screens + "</div>" + textsOf(key, texts) + "</li>";
     });
     return '<ul class="list">' + cards.join("") + "</ul>";
   }
@@ -51013,7 +51391,7 @@ window.RetroLife.app.explorer = function (ctx) {
     switch (one.key) {
       case "about": return '<td class="word">' + escaped(logic.WORLD_SAYS[key]) + "</td>";
       case "facts": return '<td class="word">' + escaped(logic.explorerFacts(key)) + "</td>";
-      case "maps": return '<td class="word"><div class="scroll">' + MAPS[key].map((map) => escaped(map.title)).join(", ") + "</div></td>";
+      case "maps": return '<td class="word"><div class="scroll">' + ctx.worldMaps()[key].map((map) => escaped(map.title)).join(", ") + "</div></td>";
       default: {
         const screen = worldOf(key).screens[one.key];
         if (!screen) return '<td class="pic"><span class="none" title="' + escaped(logic.explorerName(key)) + " has no " + one.name + '"></span></td>';
@@ -51045,7 +51423,7 @@ window.RetroLife.app.explorer = function (ctx) {
   /** @param {string[]} keys the worlds the search finds */
   function nothing(keys) {
     const ways = logic.explorerWithout(keys, on).map((one) => '<button type="button" class="chip" data-filter="' + one.group + " " + one.value + '">' + letters("WITHOUT " + one.label) + '<span class="count">' + one.count + "</span></button>").join("");
-    return '<div class="nothing"><p>' + (keys.length ? "No world has all of this" + (query.trim() ? " and is called " + escaped(query.trim()) : "") : "No world and no map is called " + escaped(query.trim())) + ".</p>" + ways +
+    return '<div class="nothing"><p>' + (keys.length ? "No world has all of this" + (query.trim() ? " and is called " + escaped(query.trim()) : "") : "Nothing is called " + escaped(query.trim()) + ", and it stands in no text") + ".</p>" + ways +
       (query ? '<button type="button" class="chip" data-does="wipe">' + letters("CLEAR THE SEARCH") + "</button>" : "") + "</div>";
   }
 
@@ -51079,8 +51457,9 @@ window.RetroLife.app.explorer = function (ctx) {
   function show(top = false) {
     const out = $("explorer-out"), held = focused(), at = { top: out.scrollTop, left: out.scrollLeft };
     dress();
-    const searched = logic.explorerSearch(query, MAPS), keys = searched.map((world) => world.key);
+    const searched = logic.explorerSearch(query, ctx.worldMaps(), query.trim() ? ctx.pageTexts() : []), keys = searched.map((world) => world.key);
     const found = searched.filter((world) => logic.explorerHolds(world.key, on));
+    named = logic.explorerNamed(query, found);
     showFilters(keys);
     showBar(found);
     showLocked();
@@ -51169,7 +51548,7 @@ window.RetroLife.app.explorer = function (ctx) {
   function exploreTo(key, kind, map) {
     const shut = logic.explorerLocked(key, kind, state.level);
     if (shut) {
-      locked = { key, kind, map, ...shut };
+      locked = { ...shut, again: () => exploreTo(key, kind, map) };
       if (explorerOpen()) show();
       return;
     }
@@ -51191,6 +51570,29 @@ window.RetroLife.app.explorer = function (ctx) {
     savePrefs();
   }
 
+  // To where a text found is read: its screen, its map, or the sheet it stands in, at its paragraph.
+  /** @param {ExplorerText} text */
+  function readText(text) {
+    const { world, kind, goes } = text, line = logic.textSnippet(text.text, query).line;
+    const shut = logic.explorerLocked(world, kind, state.level);
+    if (shut) {
+      locked = { ...shut, again: () => readText(text) };
+      return show();
+    }
+    switch (goes.does) {
+      case "screen": return exploreTo(world, kind);
+      case "map": return exploreTo(world, "map", goes.map);
+      case "insight": exploreTo(world, kind); return ctx.openInsight(goes.page);
+      // (the Lexicon shows the pages of the world shown)
+      case "lexicon": exploreTo(world, "map"); return ctx.openBook(goes.page);
+      case "explained": ctx.openWorlds(goes.chapter, goes.title); break;
+      case "life": ctx.openExplanation(); break;
+      case "card": ctx.openGraphCard(goes.card); break;
+    }
+    ctx.showFound(goes, line);
+    ctx.wentTo();
+  }
+
   // ---- presses and keys
 
   /** @type {Record<string, () => void>} */
@@ -51203,14 +51605,15 @@ window.RetroLife.app.explorer = function (ctx) {
   };
   function wipe() {
     query = "";
+    opened = new Set();
     $("explorer-search").value = "";
     show(true);
   }
   function raise() {
     if (!locked) return;
-    const { key, kind, map, needs } = locked;
+    const { needs, again } = locked;
     ctx.setLevel(needs);
-    exploreTo(key, kind, map);
+    again();
   }
 
   /** @param {DOMStringMap} pressed what the button says it does */
@@ -51219,6 +51622,7 @@ window.RetroLife.app.explorer = function (ctx) {
       const [key, kind] = pressed.open.split(" ");
       return exploreTo(key, kind, pressed.map);
     }
+    if (pressed.text) return readText(hits[Number(pressed.text)]);
     if (pressed.does === "raise") return raise();
     if (pressed.does === "wipe") return wipe();
     let top = false;
@@ -51234,10 +51638,16 @@ window.RetroLife.app.explorer = function (ctx) {
       top = true;
     } else if (pressed.size) kept.size = pressed.size;
     else if (pressed.column) {
+      // (a column the search brought: taken away with the search)
+      if (named.includes(pressed.column)) {
+        kept.columns = kept.columns.filter((key) => key !== pressed.column);
+        return wipe();
+      }
       const next = logic.explorerColumn(kept.columns, on, pressed.column);
       kept.columns = next.columns;
       on = next.on;
-    } else if (pressed.says) saying = saying === pressed.says ? "" : pressed.says;
+    } else if (pressed.texts) opened.add(pressed.texts);
+    else if (pressed.says) saying = saying === pressed.says ? "" : pressed.says;
     else return;
     show(top);
     savePrefs();
@@ -51276,7 +51686,7 @@ window.RetroLife.app.explorer = function (ctx) {
     /** @type {ExplorerPart["explorerState"]} */
     explorerState: () => ({ ...kept, query, on }),
     init() {
-      $("explorer-open").addEventListener("click", () => openExplorer());
+      for (const id of ["explorer-open", "explorer-button"]) $(id).addEventListener("click", () => openExplorer());
       $("explorer-close").addEventListener("click", ctx.closeSheets);
       $("explorer-wipe").addEventListener("click", () => {
         wipe();
@@ -51284,6 +51694,7 @@ window.RetroLife.app.explorer = function (ctx) {
       });
       $("explorer-search").addEventListener("input", () => {
         query = /** @type {string} */ ($("explorer-search").value);
+        opened = new Set();
         show(true);
       });
       $("explorer").addEventListener("click", (event) => {
@@ -57121,7 +57532,7 @@ window.RetroLife.app.lineWays = function (ctx) {
   }
 
   const hand = ctx.makeGraphHand({
-    canvas, left: ["hud", "line-views", "line-ways-options", "time"], right: ["info"], on: webOn, tap, free: logic.waysFree,
+    canvas, left: ["hud", "line-views", "line-ways-options", "time"], right: ["corner"], on: webOn, tap, free: logic.waysFree,
     bounds: ({ width, height }) => [0, 0, width, height],
     inside: (all) => roomIn(all, "web").body,
     closest: ({ width, height }) => logic.waysNearest(logic.waysGaps(places, width, height), web.start.length),
@@ -60548,7 +60959,7 @@ window.RetroLife.app.moteCells = function (ctx) {
     const split = document.body.dataset.split === "1", box = canvas.getBoundingClientRect();
     const free = logic.hooftRoom(box, ["hud", "time", "organism-ways"].map((id) => $(id).getBoundingClientRect()));
     // (a phone held sideways: the picture between the card and INFO)
-    const right = !split && free.left > 0 ? $("info").getBoundingClientRect().left - box.left : box.width;
+    const right = !split && free.left > 0 ? $("corner").getBoundingClientRect().left - box.left : box.width;
     return { box, free, laid: logic.motesCellsLayout({ left: free.left + 4, top: free.top + 4, right: right - 4, bottom: free.bottom - 6, under: box.width - 4 }) };
   }
   // The pixels of a cell with the whole map in the window.
@@ -63705,7 +64116,7 @@ window.RetroLife.app.beadGraph = function (ctx) {
   const plainShown = () => state.wavesThird === "plain";
 
   // the camera: fitted until the hand moves it (app-graphhand.js)
-  const hand = ctx.makeGraphHand({ canvas, bounds: engine.bounds(SMALL), left: ["hud", "organism-ways", "time"], right: ["waves-tools", "info"], on: beadsOn, tap: tapped });
+  const hand = ctx.makeGraphHand({ canvas, bounds: engine.bounds(SMALL), left: ["hud", "organism-ways", "time"], right: ["waves-tools", "corner"], on: beadsOn, tap: tapped });
 
   const worldNow = () => (world = world || engine.create(SMALL, key));
 
@@ -64125,7 +64536,7 @@ window.RetroLife.app.moteGraph = function (ctx) {
   const worldNow = () => (world = world || engine.create(SMALL, key));
   const split = () => document.body.dataset.split === "1";
   const hand = ctx.makeGraphHand({
-    canvas, bounds: engine.bounds(SMALL), left: ["hud", "organism-ways", "time"], right: ["info"], on: motesGraphOn, tap: tapped,
+    canvas, bounds: engine.bounds(SMALL), left: ["hud", "organism-ways", "time"], right: ["corner"], on: motesGraphOn, tap: tapped,
     inside: (all) => (split() ? all : { ...all, bottom: all.bottom - KEY }),
   });
 
@@ -64473,7 +64884,7 @@ window.RetroLife.app.moteMap = function (ctx) {
 
   const fitOf = (/** @type {{ width: number, height: number }} */ view) => logic.motesCellsFit(Math.min(view.width, view.height), runNow().size, window.devicePixelRatio || 1);
   const hand = ctx.makeGraphHand({
-    canvas, left: ["hud", "organism-ways", "time"], right: ["info"], on: motesMapOn, tap: tapped,
+    canvas, left: ["hud", "organism-ways", "time"], right: ["corner"], on: motesMapOn, tap: tapped,
     inside: (all) => logic.motesMapLaid(all, split(), state.alone).window,
     bounds: (view) => {
       const { size } = runNow(), edge = (Math.min(view.width, view.height) / fitOf(view) - size) / 2;
@@ -66260,7 +66671,7 @@ window.RetroLife.app.causal = function (ctx) {
     const box = canvas.getBoundingClientRect();
     if (document.body.dataset.split === "1") return { box, left: logic.SPLIT_MARGIN, right: box.width - logic.SPLIT_MARGIN, top: logic.SPLIT_MARGIN, bottom: box.height - logic.SPLIT_MARGIN };
     const boxOf = (/** @type {string} */ id) => $(id).getBoundingClientRect();
-    const free = logic.beadsRoom(box, ["hud", "organism-ways", "time"].map(boxOf), ["info"].map(boxOf));
+    const free = logic.beadsRoom(box, ["hud", "organism-ways", "time"].map(boxOf), ["corner"].map(boxOf));
     return { box, left: free.left + 8, right: Math.max(free.left + 60, free.right - 8), top: free.top + 6, bottom: Math.max(free.top + 60, free.bottom - 6) };
   }
   // the corners of the frame every step of the run lies in, and the radius of the sphere round it
@@ -67436,7 +67847,7 @@ window.RetroLife.app.pullCells = function (ctx) {
     const margin = Math.round(10 * ratio);
     const at = { left: Math.round(room.left * ratio) + margin, top: Math.round(room.top * ratio) + margin, wide: 0, high: 0 };
     // (a phone held sideways: the picture between the card and INFO)
-    const right = !split && room.left > 0 ? $("info").getBoundingClientRect().left - box.left : box.width;
+    const right = !split && room.left > 0 ? $("corner").getBoundingClientRect().left - box.left : box.width;
     at.wide = Math.round(right * ratio) - at.left - margin;
     if (!split) {
       // (no words beside the picture: a line over it)
@@ -72952,7 +73363,7 @@ window.RetroLife.app.draw = function (ctx) {
     const card = $("screen-off");
     const boxOf = (/** @type {string} */ id) => $(id).getBoundingClientRect();
     const free = ctx.lineGraphOn() && document.body.dataset.split !== "1"
-      ? logic.offCardPlace(boxOf("stage"), boxOf("screen-off").width, boxOf("info"), ["hud", "info", "organism-ways", "time"].map(boxOf)) : null;
+      ? logic.offCardPlace(boxOf("stage"), boxOf("screen-off").width, boxOf("corner"), ["hud", "corner", "organism-ways", "time"].map(boxOf)) : null;
     const left = free ? free.across + "px" : "", top = free ? free.middle + "px" : "", high = free ? free.high + "px" : "";
     if (card.style.left !== left) card.style.left = left;
     if (card.style.top !== top) card.style.top = top;
@@ -75011,6 +75422,7 @@ window.RetroLife.app.screens = function (ctx) {
     // why (stepWorld)
     $("world-steps").dataset.off = worlds.length < 2 ? "1" : "0";
     $("surfaces-lamp").setAttribute("aria-pressed", String(state.surfaces));
+    $("explorer-button").hidden = logic.explorerOff(level) !== null;
     if (!state.learn && !state.big) showNext();
     ctx.showMenu();
   }
@@ -78318,7 +78730,7 @@ window.RetroLife.app.probe = function (ctx) {
   // while it is being made; "basics" first, because the others take its functions along).
   /** @type {(keyof AppParts)[]} */
   const SECTIONS = [
-    "basics", "info", "bigmode", "camera", "organism", "book", "worlds", "explorer", "rings", "blockgraph", "cube", "line", "lineRun", "lineGraph", "lineCausal", "lineCausalDraw", "lineSurface", "ruleKey", "universe", "gravity", "motes", "graphHand", "moteCells", "moteHow", "moteDraw", "quantum", "bricks", "waves", "waveTokens", "lineWays", "beadGraph", "moteGraph", "moteMap", "waveHow", "hooft", "hooftCogs", "cogsGraph", "causal", "card", "pull", "pullCells", "pullHow", "particle", "particleCells", "pairCells", "pair", "insightDraw", "insight", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
+    "basics", "info", "bigmode", "camera", "organism", "book", "worlds", "texts", "explorer", "rings", "blockgraph", "cube", "line", "lineRun", "lineGraph", "lineCausal", "lineCausalDraw", "lineSurface", "ruleKey", "universe", "gravity", "motes", "graphHand", "moteCells", "moteHow", "moteDraw", "quantum", "bricks", "waves", "waveTokens", "lineWays", "beadGraph", "moteGraph", "moteMap", "waveHow", "hooft", "hooftCogs", "cogsGraph", "causal", "card", "pull", "pullCells", "pullHow", "particle", "particleCells", "pairCells", "pair", "insightDraw", "insight", "universeRules", "universeChange", "rules", "plain", "draw", "world", "tutorial",
     "screens", "wires", "stamps", "touch", "sheets", "buttons", "browser", "places", "probe",
   ];
   const binders = [];
