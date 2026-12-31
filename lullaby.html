@@ -83,17 +83,18 @@ small{color:var(--soft);font-size:14px}
 <div class="rules" id="rules"></div>
 <p>That is all: no dice, no counters, no bead made or lost.</p>
 
-<h2>Why the spiral goes to the rock</h2>
+<h2>Why a spiral ends up at the rock</h2>
 <ul>
 <li><b>Fresh beads are the time.</b> A cell can only change when a fresh bead lands on it.</li>
 <li><b>The rock tires beads.</b> So near the rock fewer fresh ones land, and time runs slowly there. No rule says so. Press “See the time”.</li>
-<li><b>A spiral turns, and its side near the rock turns more slowly.</b> It is like a cart with one wheel in the sand: it swings to that side. (This is how we picture it. That spirals go there is measured, this reason is not.)</li>
+<li><b>Spirals drift to where time is slow.</b> Slow time alone is enough: with no rock and no beads, only a slower clock in the middle, a spiral sat there in the end in 61 of 64 tries.</li>
+<li><b>Mostly it is not the spiral you let go.</b> Near the rock its waves tear into many small spirals, left ones and right ones. A left one and a right one wipe each other out, and one is left over at the rock. Why it ends so we only know in part.</li>
 <li><b>Try it without:</b> press “The rock tires beads”, so that it tires nobody. Then time runs the same everywhere, and the spiral wanders about as chance has it.</li>
 </ul>
 
 <h2>What it cannot do, and what came out</h2>
-<p><b>What it leaves out, first.</b> It is a toy and no law of nature. A spiral has no weight and keeps no speed, so nothing goes round the rock as a planet does. The rock is held, and spirals do not pull each other. That only fresh beads count as time is put in by us. And not all clocks slow down alike: waves do, but a spiral in a place with few fresh beads turns even slower than it should. That spirals go to where they turn slowly is known from research on the heart. The numbers below are ours alone so far; a second check is under way.</p>
-<div class="facts"><section><b>15 of 16</b>spirals sat on a small rock after 20,000 beats, let go 65 cells away. If the rock tires nobody: 1 of 16.</section><section><b>0.24</b>of full speed is how fast time runs beside a larger rock, 3 cells from its rim. Forty cells further it is 0.73. If the rock tires nobody, it is 1.00 everywhere.</section><section><b>14 of 16</b>worlds that began by lot were still alive after 40,000 beats, kept going by spirals on the rock. If the rock tires nobody: 6 of 16.</section><section><b>4 in 100</b>is the most by which waves differ in speed, counted in the time of the place, while that time runs two, four and eight times slower.</section></div>
+<p><b>What it leaves out, first.</b> It is a toy and no law of nature. A spiral has no weight and keeps no speed, so nothing goes round the rock as a planet does. The rock is held, and nothing here goes to another spiral because that one pulls. That only fresh beads count as time is put in by us. And not all clocks slow down alike: waves do, but a spiral in a place with few fresh beads turns even slower than it should. A second A.I. helper has built this world anew and checked it: the counts below stood, and some sentences of ours had to be corrected.</p>
+<div class="facts"><section><b>56 of 64</b>worlds had a spiral on the small rock after 20,000 beats, when one was let go 65 cells away. If the rock tires nobody: 6 of 64.</section><section><b>0.24</b>of full speed is how fast time runs beside a larger rock, 3 cells from its rim. Forty cells further it is 0.73. If the rock tires nobody, it is 1.00 everywhere.</section><section><b>35 of 48</b>worlds that began by lot were still alive after 40,000 beats, kept going by spirals on the rock. If the rock tires nobody: 20 of 48.</section><section><b>8 in 100</b>is the most that waves lose in speed, counted in the time of the place, while that time runs two, four and eight times slower.</section></div>
 <p>The big Lull, with planets, stars and light: <a href="https://molntamas.github.io/imigraph-pages/rolling_lull.html">Rolling Lull</a>.</p>
 </main>
 <script>
@@ -201,7 +202,7 @@ const DARK = "#1f1430", STONE = [52,44,66], LIGHT = [255,250,226], BEAD = { 1:[2
 const ring = N => { const out = Array.from({ length:256 }, () => STONE); for (let k = 0; k < N; k++) { const h = k / N * 6, x = v => { const a = Math.abs(((v + h) % 6) - 3) - 1; return Math.round(96 + 134 * clamp(a, 0, 1)); }; out[k] = [x(0), x(4), x(2)]; } return out; };
 const HILL = 3; // the radius of a rock
 const MAPS = [
-  { id:"fall", name:"A spiral falls", rocks:[[0,0]], put:[[-44,-18,1]], say:"One spiral, and a small rock in the middle. After some 4,000 to 10,000 beats the spiral sits on the rock, and there it stays." },
+  { id:"fall", name:"A spiral and a rock", rocks:[[0,0]], put:[[-44,-18,1]], say:"One spiral, and a small rock in the middle. After some 4,000 to 10,000 beats a spiral sits on the rock, and there it stays. Watch how the waves tear on the way." },
   { id:"chance", name:"Out of chance", rocks:[[0,0]], soup:true, say:"Every cell begins with a colour drawn by lot. Spirals come out of it by themselves, left ones and right ones. A left one and a right one that meet wipe each other out. Those that are left go to the rock. If none is left, the sheet comes to rest in one colour: start again, and see how it ends this time." },
   { id:"two", name:"Two rocks", start:2, rocks:[[-36,0],[36,0]], soup:true, say:"The same with two rocks. Which one gets the spirals? Look at the time, too: between the rocks it is slow as well." },
   { id:"ring", name:"Many pebbles", rocks:Array.from({ length:7 }, (_, k) => [48 * Math.cos(k * Math.PI / 3.5), 48 * Math.sin(k * Math.PI / 3.5)]), soup:true, say:"Seven small rocks in a ring. Inside of the ring all beads have a long way from the rim." },
