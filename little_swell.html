@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Swell</title>
+<meta name="claude:search" content="A small cellular automaton to play with, in the spirit of the Game of Life. Matter drops beads into a sea of cells, full cells spill over, and things step to the side the beads come from. So they fall together from afar, though no rule says that anything attracts. Pick a map, put matter, stars and corks, zoom in to single beads, and see the three rules as pictures.">
+<style>
+:root{--paper:#fff3ea;--ink:#2a1b2e;--soft:#6d5a6b;--line:#e6cfc3;--card:#fffaf5;--hot:#d8442f;--night:#1f1430;--sleeper:#ff9d7a;--fresh:#79d3ff;--tired:#6c5a85;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#241829;--ink:#fbe9df;--soft:#c3aabb;--line:#4b374f;--card:#2f2135;--hot:#ff8a6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin:52px 0 10px}h3{font-size:18px;margin:0 0 4px}
+p{max-width:68ch;margin:8px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+:root[data-theme=dark] button.go{color:#241829}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#241829}}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#play{display:grid;gap:14px;margin-top:14px}
+@media(min-width:900px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}}
+#stage{position:relative;background:var(--night);border-radius:18px;overflow:hidden;aspect-ratio:1;max-height:min(82vh,760px);width:100%;margin:0 auto}
+#sheet{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+#zoom button{width:44px;padding:0;font-size:22px;line-height:1;background:rgba(255,250,245,.92);color:#2a1b2e;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.maps button{text-align:left;border-radius:12px;line-height:1.3}
+label{display:grid;gap:2px;font-size:15px}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot)}
+.panel{display:grid;gap:14px}
+#say{margin:0;min-height:4.6em}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#numbers div{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--soft)}
+#numbers b{display:block;font:600 24px/1.2 Fredoka,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:0;padding:0;list-style:none}
+.key i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.rules section,.facts section{background:var(--card);border-radius:18px;padding:16px}
+.film{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin:10px 0 4px}
+.film svg{width:100%;background:var(--night);border-radius:8px;display:block}
+.facts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.facts b{font:600 30px/1.1 Fredoka,system-ui,sans-serif;display:block;margin-bottom:4px}
+ul{padding-left:20px;max-width:68ch}li{margin:4px 0}
+a{color:var(--hot)}
+small{color:var(--soft);font-size:14px}
+</style>
+<style>
+:root{--paper:#ecf4f2;--ink:#0f2f3d;--soft:#54707a;--line:#c5d8d6;--card:#fafdfc;--hot:#c94f28;--night:#0a2036}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0e222d;--ink:#e3f1ee;--soft:#9bb7bb;--line:#2b4653;--card:#152e3b;--hot:#ff9168}}
+:root[data-theme=dark]{--paper:#0e222d;--ink:#e3f1ee;--soft:#9bb7bb;--line:#2b4653;--card:#152e3b;--hot:#ff9168}
+#two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ramp{height:14px;border-radius:7px;margin:4px 0}
+#legend small{display:block}
+#say{min-height:6.2em}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+</head>
+<body>
+<main>
+<h1>Little Swell</h1>
+<p>Matter drops beads into a sea. Where a cell gets too full, it spills over into its neighbours. A thing steps to the side the beads come from. That is all, and yet everything falls together, even from far away.</p>
+
+<div id="play">
+  <div id="stage"><canvas id="sheet" aria-label="The sheet of cells"></canvas>
+    <div id="zoom"><button id="in" aria-label="Closer">+</button><button id="out" aria-label="Further away">&minus;</button></div></div>
+  <div class="panel">
+    <div class="row"><button class="go" id="run">Play</button><button id="one">One beat</button><button id="again">Start again</button></div>
+    <div class="maps" id="maps" role="group" aria-label="Maps"></div>
+    <p id="say" aria-live="polite"></p>
+    <div id="two" role="group" aria-label="What you see"><button id="see-swell">See the swell</button><button id="see-beads">See the beads</button></div>
+    <div id="legend"></div>
+    <div id="numbers"><div><b id="n-beat">0</b>beats</div><div><b id="n-sea">0</b>beads a cell</div><div><b id="n-steps">0</b>steps taken</div></div>
+    <label for="speed"><span>Speed: <span id="speed-says"></span></span><input type="range" id="speed" min="0" max="5" step="1" value="3"></label>
+    <div class="row"><button id="gives"></button></div>
+    <div class="row" role="group" aria-label="What your finger does" id="brushes"></div>
+    <small>Nothing moves before you tap Play. When it runs, the picture shows the mean of the last beats, so that it does not flicker. Single beads show close up, when it stands still or goes one beat a second.</small>
+  </div>
+</div>
+
+<h2>The three rules</h2>
+<p>A cell holds some beads, and perhaps a thing. Every beat, all cells do this at once. These pictures are made by the rule itself, one beat after the other.</p>
+<div class="rules" id="rules"></div>
+<p>There are three things. <b>Matter</b> gives beads and can move. A <b>star</b> gives beads and is held fast. A <b>cork</b> gives nothing and only goes along. Beads from opposite sides cancel. If a place is taken, or two want it, nobody gets it, and the lean is used up. No thing has a speed or a direction, nothing wears off, and there are no dice.</p>
+
+<h2>What comes out of it</h2>
+<p><b>What it cannot do, first.</b> It is a toy and no law of nature. A thing has no swing: it steps only when it is pushed and forgets the push at once. So nothing circles, and in the end nearly everything lies in a heap or two (if matter gives very often, many heaps stay). The sheet is flat, and its edge lets the beads run out; without an edge the sea would fill up. That things go to where the beads come from is a rule of ours. And they fall a fifth quicker than reckoned on paper: a thing steps just when it has been pushed, and part of the push back falls on the place it has left. One that waits for sixteen beads falls as reckoned. A big heap hardly moves towards a small one, unlike real weights.</p>
+<div class="facts"><section><b>96 of 96</b>corks fell to a star, from 15, 30 and 45 cells away. If the star gives nothing: 0 of 16, and not one step in all these worlds.</section><section><b>32 of 32</b>pairs of free matter met, from 30 cells apart. Their middle moved by 6 cells at most. If matter gives nothing, no pair ever stirs.</section><section><b>60 into 2</b>pieces of matter, thrown by lot, lay in one to 3 heaps after 160,000 beats, in 12 of 12 worlds. If matter gives nothing: 0 steps.</section><section><b>1 in 100</b>is the most by which the beads that a held thing counts differ from the pull reckoned on paper, 10 to 45 cells away. It is the same law as in the big Swell: twice as far, half the pull.</section></div>
+
+<h2>Why things fall, though no rule says “attract”</h2>
+<ul>
+<li><b>What goes in must come out.</b> Once the sea is full, as many beads drop over the edge as matter gives.</li>
+<li><b>So more beads come from the side of the matter</b> than from the other side. Twice as far away it is half as many more, for the same beads run through a circle twice as long.</li>
+<li><b>Two more from one side are a step.</b> A cork adds nothing to this, it only counts.</li>
+<li><b>Matter pulls matter the same way.</b> Each piece steps towards the other’s beads. Its own beads come back from all sides alike, so alone in the middle of an even sea it stays where it is. Nearer to the edge it goes inwards once the swell has reached the edge. In an uneven sea it trembles and strays, the longer the farther.</li>
+<li><b>The news needs time.</b> A thing far away feels nothing until the swell has reached it.</li>
+</ul>
+<p>Rule 1 is an old acquaintance: the sandpile of Per Bak, Chao Tang and Kurt Wiesenfeld (1987). The things that lean on it are what we added.</p>
+<p>The big one, with speeds, orbits and a particle that is a wave: <a href="https://molntamas.github.io/imigraph-pages/see_the_motes.html">see the motes at work</a>. The other small world, where things gather because less happens: <a href="https://molntamas.github.io/imigraph-pages/little_lull.html">Little Lull</a>.</p>
+</main>
+<script>
+// Little Swell: beads that spill, things that lean and step, matter that gives. The same world as research/physics-from-automata/little_swell.py,
+// to which experiments/wolframs-game-of-life/tests/test_little_swell.py holds it, cell by cell.
+"use strict";
+const NOBODY = 0, MATTER = 1, STAR = 2, CORK = 3;
+const SHORE = -(2 ** 30); // a frame of cells round the sheet that never fills up: what goes over the rim is gone
+
+class LittleSwell {
+  constructor(side, every = 16) {
+    this.side = side; this.w = side + 2; this.every = every; this.gives = true; this.beat = 0; this.steps = 0;
+    const n = this.w * this.w;
+    this.sea = new Int32Array(n).fill(SHORE); this.who = new Uint8Array(n); this.often = new Int32Array(n);
+    this.full = new Float64Array(n).fill(-1); this.seen = new Float64Array(n).fill(-1); this.wanted = new Uint8Array(n);
+    this.things = []; this.hot = [];
+    this.fill(() => 0);
+  }
+  at(x, y) { return (y + 1) * this.w + x + 1; }
+  inside(c) { const x = c % this.w, y = c / this.w | 0; return x > 0 && y > 0 && x <= this.side && y <= this.side; }
+  fill(beads) { for (let y = 0; y < this.side; y++) for (let x = 0; x < this.side; x++) this.sea[this.at(x, y)] = beads(x, y); this.refresh(); }
+  // which cells are about to spill; after every change by hand
+  refresh() { this.hot = []; for (let c = 0; c < this.sea.length; c++) if (this.sea[c] >= 4) this.hot.push(c); }
+  put(kind, x, y) { const c = this.at(x, y); this.clear(x, y); this.who[c] = kind; const t = { kind, c, along:0, down:0 }; this.things.push(t); return t; }
+  clear(x, y) { const c = this.at(x, y); if (this.who[c]) { this.who[c] = NOBODY; this.things = this.things.filter(t => t.c !== c); } }
+  step() {
+    const { sea, who, w, full, seen, often, things, wanted } = this, now = this.beat;
+    if (this.gives && now % this.every === 0) for (const t of things) if (t.kind !== CORK && ++sea[t.c] === 4) this.hot.push(t.c);
+    // rule 1: all full cells spill at once
+    const hot = this.hot, next = [];
+    for (const c of hot) { full[c] = now; often[c]++; sea[c] -= 4; }
+    for (const c of hot) { sea[c-1]++; sea[c+1]++; sea[c-w]++; sea[c+w]++; }
+    const look = c => { if (sea[c] >= 4 && seen[c] !== now) { seen[c] = now; next.push(c); } };
+    for (const c of hot) { look(c); look(c - 1); look(c + 1); look(c - w); look(c + w); }
+    this.hot = next;
+    // rule 2: lean, and at the second bead say where one wants to go
+    let want = false;
+    for (const t of things) {
+      t.goal = 0; if (t.kind === STAR) continue;
+      const c = t.c, f = k => full[k] === now ? 1 : 0;
+      let along = t.along + f(c + 1) - f(c - 1), down = t.down + f(c + w) - f(c - w);
+      const right = along >= 2 ? 1 : along <= -2 ? -1 : 0, low = down >= 2 ? 1 : down <= -2 ? -1 : 0;
+      t.along = right ? 0 : along; t.down = low ? 0 : down;
+      if ((right || low) && this.inside(c + right + low * w)) { t.goal = c + right + low * w; if (wanted[t.goal] < 2) wanted[t.goal]++; want = true; }
+    }
+    if (want) {
+      for (const t of things) t.goes = t.goal && !who[t.goal] && wanted[t.goal] === 1;
+      for (const t of things) { if (!t.goal) continue; wanted[t.goal] = 0; if (!t.goes) continue; who[t.c] = NOBODY; who[t.goal] = t.kind; t.c = t.goal; this.steps++; }
+    }
+    this.beat++;
+  }
+  beads() { let sum = 0; for (let y = 0; y < this.side; y++) for (let c = this.at(0, y), e = c + this.side; c < e; c++) sum += this.sea[c]; return sum; }
+}
+if (typeof module !== "undefined") module.exports = { LittleSwell, NOBODY, MATTER, STAR, CORK };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const LOOKS = { [MATTER]:["#ff8f66", "#7c2c12"], [STAR]:["#ffd65c", "#6d4c00"], [CORK]:["#ffffff", "#30505e"] };
+const BEADS = [[10,32,54], [18,62,92], [34,104,134], [72,160,176], [226,246,236]], BEAD = "#d9f3ee";
+const SIDE = 160, MID = 80;
+const around = (many, far, kind, turn = 0) => Array.from({ length:many }, (_, k) => { const f = turn + 2 * Math.PI * k / many; return [kind, Math.round(MID + far * Math.cos(f)), Math.round(MID + far * Math.sin(f))]; });
+const block = (kind, x, y, n) => Array.from({ length:n * n }, (_, k) => [kind, x + k % n, y + (k / n | 0)]);
+// what is there at first: even: two beads in every cell; else 0 to 3 by lot
+const MAPS = [
+  { id:"swell", name:"The sea swells", every:4, speed:4, put:() => [...block(STAR, MID - 1, MID - 1, 2), ...around(7, 18, CORK, .2), ...around(9, 38, CORK, .5), ...around(11, 60, CORK)], say:"A star drops beads, and the sea swells out from it. The corks give nothing and only wait. Those nearby go first. Those far away stand still until the swell has come to them, and then they fall too." },
+  { id:"two", name:"Two that meet", every:4, speed:3, even:true, put:() => [[MATTER, MID - 18, MID - 4], [MATTER, MID + 18, MID + 4]], say:"Two pieces of matter, nothing else. Each steps to where the other’s beads come from. They meet in the middle, slowly at first and then quicker and quicker." },
+  { id:"alone", name:"One alone", every:4, speed:2, even:true, put:() => [[MATTER, MID, MID]], say:"One piece of matter in an even sea. It stirs up the sea all around, and yet it stands still, for its own beads come back from all sides alike. Only after some 177,000 beats it takes a step: it is half a cell off the middle, and feels the edge. See the beads, too: they make a pattern." },
+  { id:"dust", name:"Dust", every:48, speed:5, put:dice => Array.from({ length:70 }, () => [MATTER, 4 + dice() * (SIDE - 8) | 0, 4 + dice() * (SIDE - 8) | 0]), say:"Seventy pieces of matter, thrown by lot. Neighbours find each other first, then heap goes to heap. In the end a few heaps are left, often only one. It takes some 100,000 beats: half a minute or so on a computer, longer on a phone." },
+  { id:"ring", name:"A ring falls in", every:24, speed:4, even:true, put:() => around(32, 45, MATTER), say:"A ring of matter in an even sea. Nothing is in the middle, and still the ring closes. Every piece feels all the others." },
+  { id:"between", name:"Between two stars", every:12, speed:4, put:() => [...block(STAR, MID - 36, MID - 1, 3), ...block(STAR, MID + 34, MID, 2), ...Array.from({ length:49 }, (_, k) => [CORK, 14 + 22 * (k % 7), 14 + 22 * (k / 7 | 0)])], say:"Two stars, the left one more than twice as strong, and corks in rows. Which cork goes where? Somewhere between the stars is a watershed. It lies nearer to the weaker one." },
+  { id:"flower", name:"The flower", every:1, speed:4, even:true, look:"beads", put:() => [[STAR, MID, MID]], say:"Only rule 1 here: one star, a bead in every beat, an even sea. Look at the beads. Nobody has drawn this pattern. It is the well-known picture of the sandpile." },
+  { id:"own", name:"Your own", every:8, speed:3, even:true, put:() => [], say:"An even sea, two beads in every cell. Pick what your finger puts, tap on the sheet, then tap Play." },
+];
+const BRUSHES = [["move","Move the picture"],["matter","Matter"],["star","Star"],["cork","Cork"],["beads","A splash of beads"],["clear","Take away"]];
+const SPEEDS = [["one beat a second", 1/60], ["15 beats a second", .25], ["120 beats a second", 2], ["600 beats a second", 10], ["3,000 beats a second", 50], ["as fast as it goes", 4000]];
+let map = MAPS[0], world, start = 1, running = false, brush = "move", look = "swell", gives = true, due = 0;
+let high, mean, before, since = 0, view = { x:0, y:0, zoom:1 }, small = document.createElement("canvas"), pixels;
+
+function build() {
+  let s = start * 77 + 5; const dice = () => (s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296; for (let k = 0; k < 9; k++) dice();
+  world = new LittleSwell(SIDE, map.every); world.gives = gives;
+  world.fill(() => map.even ? 2 : dice() * 4 | 0);
+  for (const [kind, x, y] of map.put(dice)) world.put(kind, x, y);
+  small.width = small.height = SIDE; pixels = small.getContext("2d").createImageData(SIDE, SIDE); pixels.data.fill(255);
+  high = new Float32Array(SIDE * SIDE); mean = new Float32Array(SIDE * SIDE); before = new Int32Array(SIDE * SIDE); since = 0;
+  blend(1); view = { x:0, y:0, zoom:1 }; due = 0; tell(true); draw();
+}
+function choose(m) { map = m; start = 1; $("speed").value = m.speed; look = m.look || "swell"; gives = true; $("say").textContent = m.say; words(); marks(); build(); }
+function words() { $("speed-says").textContent = SPEEDS[$("speed").value][0]; }
+const css = c => `rgb(${c})`;
+function marks() {
+  for (const b of $("maps").children) b.setAttribute("aria-pressed", b.dataset.id === map.id); for (const b of $("brushes").children) b.setAttribute("aria-pressed", b.dataset.id === brush);
+  $("gives").setAttribute("aria-pressed", gives); $("gives").textContent = gives ? `Matter gives a bead every ${map.every === 1 ? "beat" : map.every + " beats"}` : "Matter gives nothing";
+  $("see-swell").setAttribute("aria-pressed", look === "swell"); $("see-beads").setAttribute("aria-pressed", look === "beads"); $("run").textContent = running ? "Pause" : "Play";
+  const things = `<ul class="key">${[[MATTER, "matter"], [STAR, "star, held fast"], [CORK, "cork"]].map(([k, n]) => `<li><i style="background:${LOOKS[k][0]};border:2px solid ${LOOKS[k][1]}${k === STAR ? ";border-radius:2px" : ""}"></i>${n}</li>`).join("")}</ul>`;
+  $("legend").innerHTML = (look === "swell" ? `<div class="ramp" style="background:linear-gradient(90deg,${[0, .25, .5, .75, 1].map(f => css(sea(f))).join()})"></div><small>dark: the sea lies still; light: the cells spill often</small>`
+    : `<div class="ramp" style="background:linear-gradient(90deg,${[0, 1, 2, 3].map(k => `${css(BEADS[k])} ${k * 25}% ${k * 25 + 25}%`).join()})"></div><small>beads in a cell: none, one, two, three</small>`) + things;
+}
+// how often a cell spills: from deep blue over green to nearly white
+function sea(f) { const stops = [[10,32,54],[17,76,112],[34,132,152],[120,196,182],[240,248,222]], p = clamp(f, 0, 1) * 4, k = Math.min(3, p | 0); return stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * (p - k))); }
+const SEA = Array.from({ length:101 }, (_, k) => sea(k / 100));
+
+// ------------------------------------------------------------------------------------------- the picture
+function blend(k) { const s = world.sea; for (let y = 0, i = 0; y < SIDE; y++) for (let x = 0, c = world.at(0, y); x < SIDE; x++, i++, c++) mean[i] += (Math.min(s[c], 4) - mean[i]) * k; }
+function clock() { // how often each cell has spilt in the last beats; the mean reaches back over some gifts of the matter
+  const many = world.beat - since; if (many < 1) return;
+  const back = 60 + 12 * map.every, k = 1 - Math.exp(-many / back);
+  for (let y = 0, i = 0; y < SIDE; y++) for (let x = 0, c = world.at(0, y); x < SIDE; x++, i++, c++) { high[i] += ((world.often[c] - before[i]) / many - high[i]) * k; before[i] = world.often[c]; }
+  since = world.beat;
+}
+function paint() {
+  const d = pixels.data;
+  for (let i = 0, q = 0; i < SIDE * SIDE; i++, q += 4) {
+    let c; if (look === "swell") c = SEA[Math.min(100, Math.sqrt(high[i]) * 100) | 0];
+    else { const m = clamp(mean[i], 0, 3.999), k = m | 0, f = m - k; c = f < .01 ? BEADS[k] : BEADS[k].map((v, j) => v + (BEADS[k + 1][j] - v) * f); }
+    d[q] = c[0]; d[q+1] = c[1]; d[q+2] = c[2];
+  }
+  small.getContext("2d").putImageData(pixels, 0, 0);
+}
+function size() { const c = $("sheet"), r = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c; }
+const cellSize = () => Math.max($("sheet").width, $("sheet").height) / SIDE * view.zoom;
+const PLACES = [[[.5,.5]], [[.3,.3],[.7,.7]], [[.3,.3],[.7,.3],[.5,.72]], [[.28,.28],[.72,.28],[.28,.72],[.72,.72]]];
+function drawBeads(x, n, X, Y, cell) { // up to eight one by one, more of them as a number
+  if (n < 1) return; x.fillStyle = BEAD;
+  if (n > 8) { x.font = `700 ${cell * .42}px "Nunito Sans", sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(n, X + cell / 2, Y + cell / 2); return; }
+  const places = n <= 4 ? PLACES[n - 1] : Array.from({ length:n }, (_, k) => [.2 + .3 * (k % 3), .2 + .3 * (k / 3 | 0)]);
+  for (const [a, b] of places) { x.beginPath(); x.arc(X + a * cell, Y + b * cell, cell * .11, 0, 7); x.fill(); }
+}
+function drawThing(x, t, X, Y, cell, ring = 1) { // it leans to where the last bead came from
+  const big = cell >= 10, r = big ? cell * .34 : Math.max(cell * .5, 2.6 * ring), [face, edge] = LOOKS[t.kind], lean = big ? cell * .15 : 0;
+  const a = X + cell / 2 + t.along * lean, b = Y + cell / 2 + t.down * lean;
+  x.beginPath(); if (t.kind === STAR) x.rect(a - r, b - r, 2 * r, 2 * r); else x.arc(a, b, r, 0, 7);
+  x.fillStyle = face; x.fill(); x.lineWidth = big ? cell * .07 : Math.max(1, r * .3); x.strokeStyle = edge; x.stroke();
+  if (big && (t.along || t.down)) { x.beginPath(); x.moveTo(a - t.along * r * .4, b - t.down * r * .4); x.lineTo(a + t.along * r * .7, b + t.down * r * .7); x.lineCap = "round"; x.stroke(); x.lineCap = "butt"; }
+}
+const quiet = () => !running || +$("speed").value === 0;
+function draw() {
+  const c = size(), x = c.getContext("2d"), L = SIDE, cell = cellSize(), ring = Math.min(2, devicePixelRatio || 1);
+  view.x = clamp(view.x, 0, Math.max(0, L - c.width / cell)); view.y = clamp(view.y, 0, Math.max(0, L - c.height / cell));
+  paint(); x.fillStyle = "#0a2036"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = look === "swell" && cell < 14; x.imageSmoothingQuality = "medium"; x.drawImage(small, -view.x * cell, -view.y * cell, L * cell, L * cell);
+  const X = v => (v - view.x) * cell, Y = v => (v - view.y) * cell, x0 = Math.floor(view.x), y0 = Math.floor(view.y);
+  if (cell >= 14) {
+    x.strokeStyle = "rgba(255,255,255,.16)"; x.lineWidth = 1; x.beginPath();
+    for (let i = 0; i * cell < c.width + cell; i++) { x.moveTo(X(x0 + i), 0); x.lineTo(X(x0 + i), c.height); } for (let i = 0; i * cell < c.height + cell; i++) { x.moveTo(0, Y(y0 + i)); x.lineTo(c.width, Y(y0 + i)); } x.stroke();
+    if (quiet()) for (let b = y0; b < L && Y(b) < c.height; b++) for (let a = x0; a < L && X(a) < c.width; a++) drawBeads(x, world.sea[world.at(a, b)], X(a), Y(b), cell);
+  }
+  trails(x, X, Y, cell);
+  for (const t of world.things) drawThing(x, t, X(t.c % world.w - 1), Y((t.c / world.w | 0) - 1), cell, ring);
+}
+function trails(x, X, Y, cell) { // where each has gone
+  x.lineWidth = clamp(cell * .4, 1.2, 4); x.lineJoin = x.lineCap = "round";
+  for (const t of world.things) {
+    if (t.kind === STAR) continue; const a = t.c % world.w - .5, b = (t.c / world.w | 0) - .5, w = t.way ||= [], n = w.length;
+    if (!n || Math.hypot(a - w[n-2], b - w[n-1]) > 1.6) { w.push(a, b); if (n > 600) w.splice(0, 2); }
+    if (w.length < 4) continue;
+    x.beginPath(); x.moveTo(X(w[0]), Y(w[1])); for (let k = 2; k < w.length; k += 2) x.lineTo(X(w[k]), Y(w[k+1])); x.strokeStyle = LOOKS[t.kind][0] + "66"; x.stroke();
+  }
+  x.lineCap = "butt";
+}
+let told = 0;
+function tell(now) {
+  const t = performance.now(); if (!now && t - told < 500) return; told = t;
+  $("n-beat").textContent = world.beat.toLocaleString("en"); $("n-sea").textContent = (world.beads() / (SIDE * SIDE)).toFixed(2); $("n-steps").textContent = world.steps.toLocaleString("en");
+}
+function frame() {
+  if (running && !document.hidden) {
+    due += SPEEDS[$("speed").value][1]; let many = Math.floor(due), did = 0; const end = performance.now() + 11; due -= many;
+    while (many-- > 0) { world.step(); did++; if (!(did & 7) && performance.now() > end) break; }
+    if (did) { blend(+$("speed").value === 0 ? 1 : clamp(did / (20 + 4 * map.every), .02, .5)); clock(); draw(); tell(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ------------------------------------------------------------------------------------------- fingers
+const fingers = new Map(); let last = null;
+const spot = e => { const r = $("sheet").getBoundingClientRect(), k = $("sheet").width / r.width; return { x:(e.clientX - r.left) * k, y:(e.clientY - r.top) * k }; };
+function zoomAt(p, f) { const s = cellSize(), z = clamp(view.zoom * f, 1, SIDE / 9), t = s * z / view.zoom; view.x += p.x / s - p.x / t; view.y += p.y / s - p.y / t; view.zoom = z; draw(); }
+function dab(p, first) {
+  const s = cellSize(), a = Math.floor(view.x + p.x / s), b = Math.floor(view.y + p.y / s), ok = (x, y) => x >= 0 && y >= 0 && x < SIDE && y < SIDE;
+  if (!ok(a, b)) return;
+  if (brush === "matter" || brush === "star" || brush === "cork") { if (first || !world.who[world.at(a, b)]) world.put({ matter:MATTER, star:STAR, cork:CORK }[brush], a, b); }
+  else if (brush === "clear") { for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (ok(a + x, b + y)) world.clear(a + x, b + y); }
+  else if (first) { for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) if (x * x + y * y < 40 && ok(a + x, b + y)) world.sea[world.at(a + x, b + y)] += 4; world.refresh(); }
+  if (!running) blend(1); draw(); tell(true);
+}
+$("sheet").addEventListener("pointerdown", e => { $("sheet").setPointerCapture(e.pointerId); fingers.set(e.pointerId, spot(e)); last = null; if (brush !== "move" && fingers.size === 1) dab(spot(e), true); });
+$("sheet").addEventListener("pointermove", e => {
+  if (!fingers.has(e.pointerId)) return; const was = fingers.get(e.pointerId), p = spot(e); fingers.set(e.pointerId, p);
+  if (fingers.size === 2) { const [a, b] = [...fingers.values()], now = { d:Math.hypot(a.x - b.x, a.y - b.y), x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 }; if (last) { const s = cellSize(); view.x -= (now.x - last.x) / s; view.y -= (now.y - last.y) / s; zoomAt(now, now.d / Math.max(last.d, 1)); } last = now; return; }
+  if (brush === "move") { const s = cellSize(); view.x -= (p.x - was.x) / s; view.y -= (p.y - was.y) / s; draw(); } else dab(p, false);
+});
+for (const t of ["pointerup", "pointercancel"]) $("sheet").addEventListener(t, e => { fingers.delete(e.pointerId); last = null; });
+$("sheet").addEventListener("wheel", e => { e.preventDefault(); zoomAt(spot(e), Math.exp(-e.deltaY * .0015)); }, { passive:false });
+const centre = () => ({ x:$("sheet").width / 2, y:$("sheet").height / 2 });
+$("in").onclick = () => zoomAt(centre(), 1.8); $("out").onclick = () => zoomAt(centre(), 1 / 1.8);
+$("run").onclick = () => { running = !running; if (!running) blend(1); marks(); draw(); };
+$("one").onclick = () => { running = false; marks(); world.step(); blend(1); clock(); draw(); tell(true); };
+$("again").onclick = () => { start++; build(); };
+$("see-swell").onclick = () => { look = "swell"; marks(); draw(); }; $("see-beads").onclick = () => { look = "beads"; marks(); draw(); };
+$("maps").innerHTML = MAPS.map(m => `<button data-id="${m.id}">${m.name}</button>`).join("");
+$("maps").onclick = e => { const b = e.target.closest("button"); if (b) { running = false; choose(MAPS.find(m => m.id === b.dataset.id)); } };
+$("brushes").innerHTML = BRUSHES.map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
+$("brushes").onclick = e => { const b = e.target.closest("button"); if (b) { brush = b.dataset.id; marks(); } };
+$("gives").onclick = () => { gives = !gives; world.gives = gives; marks(); };
+$("speed").oninput = () => { words(); due = 0; draw(); };
+new ResizeObserver(() => world && draw()).observe($("stage"));
+
+// ------------------------------------------------------------------------------------------- the rules, played by the rule itself
+const picture = w => {
+  const L = w.side, k = 24, dot = (a, b, r, f) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${f}"/>`; let out = "";
+  for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) {
+    const n = w.sea[w.at(x, y)]; out += `<rect x="${x * k}" y="${y * k}" width="${k}" height="${k}" fill="${css(BEADS[Math.min(n, 3)])}" stroke="#ffffff30"/>`;
+    if (n > 0) for (const [a, b] of n <= 4 ? PLACES[n - 1] : Array.from({ length:n }, (_, j) => [.2 + .3 * (j % 3), .2 + .3 * (j / 3 | 0)])) out += dot((x + a) * k, (y + b) * k, 2.6, BEAD);
+  }
+  for (const t of w.things) { const a = (t.c % w.w - .5) * k + t.along * 5, b = ((t.c / w.w | 0) - .5) * k + t.down * 5, [face, edge] = LOOKS[t.kind];
+    out += t.kind === STAR ? `<rect x="${a - 7.5}" y="${b - 7.5}" width="15" height="15" fill="${face}" stroke="${edge}" stroke-width="2"/>` : `<circle cx="${a}" cy="${b}" r="8" fill="${face}" stroke="${edge}" stroke-width="2"/>`;
+    if (t.along || t.down) out += `<path d="M${a - t.along * 3} ${b - t.down * 3}L${a + t.along * 5} ${b + t.down * 5}" stroke="${edge}" stroke-width="2" stroke-linecap="round"/>`; }
+  return `<svg viewBox="0 0 ${L * k} ${L * k}" aria-hidden="true">${out}</svg>`;
+};
+const strip = (rows, things, every, looks) => {
+  const w = new LittleSwell(rows.length, every || 1); w.gives = !!every; w.fill((x, y) => +rows[y][x]); for (const t of things) w.put(...t);
+  let out = ""; for (const beat of looks) { while (w.beat < beat) w.step(); out += picture(w); } return `<div class="film">${out}</div>`;
+};
+$("rules").innerHTML = [
+  ["1. Spill", strip(["11011","01310","13431","01310","10111"], [], 0, [0, 1, 2]), "A cell with four beads or more gives one to each of its four neighbours. That can fill them, and then they spill too. What goes over the edge of the sheet is gone."],
+  ["2. Lean and step", strip(["01010","10101","01810","10101","01010"], [[CORK, 1, 2]], 0, [0, 1, 2]) + strip(["01010","10101","40410","10101","01010"], [[CORK, 1, 2]], 0, [0, 1]), "A bead that comes in from a side makes a thing lean to that side (first beat). A second one from there, and it takes a step and leans that way no more. It can lean along and down at once, and then step slantwise. Below: a bead from the left and one from the right in the same beat cancel."],
+  ["3. Give", strip(["11111","12121","11211","12121","11111"], [[MATTER, 2, 2]], 2, [0, 1, 3]), "Every so many beats matter drops one bead into its own cell, before the cells spill. Here it is every second beat, and each picture is the next gift."],
+].map(([h, f, t]) => `<section><h3>${h}</h3>${f}<p>${t}</p></section>`).join("");
+choose(MAPS[0]); requestAnimationFrame(frame);
+window.swell = { get world() { return world; }, choose: id => choose(MAPS.find(m => m.id === id)), run: n => { for (let k = 0; k < n; k++) { world.step(); if (k % 50 === 49) { clock(); blend(.05); trails(document.createElement("canvas").getContext("2d"), v => v, v => v, 1); } } clock(); draw(); tell(true); }, see: v => { look = v; marks(); draw(); }, view: v => { Object.assign(view, v); draw(); } };
+}
+</script>
+</body>
+</html>
