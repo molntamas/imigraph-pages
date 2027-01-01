@@ -1,0 +1,461 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.863
+Two round things on a dark sheet. I tap the left one.
+
+00:00:03.903 --> 00:00:04.705
+Just once.
+
+00:00:05.245 --> 00:00:06.894
+A square of light runs out of it.
+
+00:00:06.934 --> 00:00:09.059
+And when that light gets to the other one...
+
+00:00:10.099 --> 00:00:11.055
+Hey! Who poked me?
+
+00:00:11.395 --> 00:00:13.493
+Nobody touched you. It was only light.
+
+00:00:14.833 --> 00:00:17.064
+Hello! I am Onigiri, the rice ball.
+
+00:00:17.104 --> 00:00:21.108
+And this is Little Glint, a world of light, made by one small rule.
+
+00:00:21.348 --> 00:00:23.456
+And I'm a charge. I'm the one who got poked.
+
+00:00:23.696 --> 00:00:25.085
+You don't need any physics.
+
+00:00:25.125 --> 00:00:27.640
+And soon you could play the whole rule with a pencil.
+
+00:00:28.580 --> 00:00:32.104
+But first, what it is not. It is a toy, not real light.
+
+00:00:32.144 --> 00:00:33.565
+Nothing pulls here.
+
+00:00:33.605 --> 00:00:37.129
+A charge stays in its place, and only goes up and down.
+
+00:00:37.169 --> 00:00:40.985
+Light never fades. It runs out as a square, not as a circle.
+
+00:00:41.025 --> 00:00:44.082
+And two flashes of the same kind melt into one.
+
+00:00:44.422 --> 00:00:45.282
+So what's left?
+
+00:00:45.522 --> 00:00:48.257
+Light that runs out, and moves somebody far away.
+
+00:00:48.297 --> 00:00:49.266
+Let's see how.
+
+00:00:50.206 --> 00:00:53.290
+This is a cell. It has four ways, one to each neighbour:
+
+00:00:53.330 --> 00:00:54.852
+left, right, up and down.
+
+00:00:55.192 --> 00:00:57.720
+On each way there is room for one thing.
+
+00:00:57.760 --> 00:00:59.618
+A plus, a minus, or nothing.
+
+00:00:59.658 --> 00:01:01.964
+A plus or a minus is called a token.
+
+00:01:02.004 --> 00:01:04.644
+And all the tokens together are the light.
+
+00:01:04.984 --> 00:01:06.302
+Can a token be a little weak?
+
+00:01:06.542 --> 00:01:08.392
+Never. It is there, or it isn't.
+
+00:01:08.432 --> 00:01:10.381
+That's why light never fades here.
+
+00:01:11.321 --> 00:01:12.427
+Now, one step.
+
+00:01:12.467 --> 00:01:16.039
+By each of its four sides, something comes into the cell.
+
+00:01:16.079 --> 00:01:19.078
+Put these four in order. A plus is the highest.
+
+00:01:19.118 --> 00:01:22.174
+Nothing is in the middle. A minus is the lowest.
+
+00:01:22.614 --> 00:01:23.920
+And here is the rule.
+
+00:01:23.960 --> 00:01:26.262
+The highest and the lowest change places.
+
+00:01:26.302 --> 00:01:28.006
+What lies between them stays.
+
+00:01:28.546 --> 00:01:32.560
+Then everything goes out at the side where it lies now, and into the next cell.
+
+00:01:32.600 --> 00:01:34.372
+That's the whole rule for light.
+
+00:01:35.212 --> 00:01:38.414
+Let's try it by hand. A minus comes in from the left.
+
+00:01:38.454 --> 00:01:41.107
+At the other three sides, there is nothing.
+
+00:01:41.147 --> 00:01:43.580
+So the highest is nothing, three times.
+
+00:01:43.620 --> 00:01:45.448
+And the lowest is the minus.
+
+00:01:45.788 --> 00:01:47.106
+They change places.
+
+00:01:47.146 --> 00:01:51.775
+Now nothing lies at the left, and a minus lies at each of the other three sides.
+
+00:01:51.815 --> 00:01:52.969
+And out they go:
+
+00:01:53.009 --> 00:01:54.327
+up, right and down.
+
+00:01:54.667 --> 00:01:56.433
+Wait. One came in, and three go out?
+
+00:01:56.673 --> 00:01:59.776
+Yes! That's how light spreads. It grows out of nothing here.
+
+00:01:59.816 --> 00:02:01.253
+Real light can't do that.
+
+00:02:02.193 --> 00:02:04.133
+Now all cells do this at once.
+
+00:02:04.173 --> 00:02:07.597
+After one step, there are four tokens. After two, twelve.
+
+00:02:07.637 --> 00:02:09.027
+After three, twenty.
+
+00:02:09.467 --> 00:02:11.532
+Look at a cell inside the edge.
+
+00:02:11.572 --> 00:02:15.343
+A minus comes in by two sides, and goes out by the other two.
+
+00:02:15.383 --> 00:02:18.414
+So the light goes on, and behind it, it is dark.
+
+00:02:18.854 --> 00:02:23.184
+After ten steps, the light stands on all the cells that are ten steps away.
+
+00:02:23.224 --> 00:02:26.044
+And together, they make a square on its corner.
+
+00:02:26.884 --> 00:02:28.450
+What if two flashes meet?
+
+00:02:28.490 --> 00:02:31.920
+Here, a minus comes from the left, and a plus from the right.
+
+00:02:31.960 --> 00:02:33.215
+They change places.
+
+00:02:33.255 --> 00:02:37.047
+So a plus goes back to the left, and a minus goes back to the right.
+
+00:02:37.487 --> 00:02:38.924
+Each one was turned back.
+
+00:02:38.964 --> 00:02:42.447
+But from far away, it looks as if they ran right through each other.
+
+00:02:42.787 --> 00:02:43.635
+That's sneaky!
+
+00:02:43.975 --> 00:02:46.962
+And two alike? Now a minus comes from both sides.
+
+00:02:47.002 --> 00:02:50.210
+Above and below there is nothing, and that is higher.
+
+00:02:50.250 --> 00:02:51.751
+So they change places.
+
+00:02:51.791 --> 00:02:55.273
+The minuses go off up and down, and none goes straight on.
+
+00:02:55.713 --> 00:02:59.569
+That's why two alike melt into one outline, like two drops of water.
+
+00:03:00.809 --> 00:03:01.579
+And now me!
+
+00:03:01.819 --> 00:03:04.693
+Right. A charge is a cell with a rule of its own.
+
+00:03:04.733 --> 00:03:07.713
+Whatever comes, it turns back, with the other sign.
+
+00:03:08.053 --> 00:03:11.626
+And every plus lifts it by one. Every minus lowers it by one.
+
+00:03:11.666 --> 00:03:13.245
+We call that its height.
+
+00:03:13.685 --> 00:03:15.858
+Here is the one from the beginning.
+
+00:03:15.898 --> 00:03:18.719
+Two minuses come, from the left and from below.
+
+00:03:18.759 --> 00:03:21.526
+So it sinks by two, and sends two pluses back.
+
+00:03:21.866 --> 00:03:23.085
+Down I go! And I shine!
+
+00:03:23.325 --> 00:03:24.957
+Yes. Light moves a charge.
+
+00:03:24.997 --> 00:03:27.519
+And a charge that is moved sends out light.
+
+00:03:28.559 --> 00:03:31.836
+And your finger? When you tap a charge, you shake it.
+
+00:03:31.876 --> 00:03:35.715
+It goes up by two, and each of its four ways out gets one less.
+
+00:03:35.755 --> 00:03:38.919
+So nothing becomes a minus. A plus becomes nothing.
+
+00:03:38.959 --> 00:03:42.460
+And a minus can't go lower, so it turns over into a plus.
+
+00:03:42.900 --> 00:03:47.224
+Four steps later it comes down by two, and each way out gets one more.
+
+00:03:47.264 --> 00:03:49.980
+So one tap sends out two squares of light.
+
+00:03:50.020 --> 00:03:51.645
+First minus, then plus.
+
+00:03:52.885 --> 00:03:55.016
+You can watch all this in the game.
+
+00:03:55.056 --> 00:03:59.251
+The screen CA shows the cells close up, and plays every step in two parts.
+
+00:03:59.591 --> 00:04:00.300
+Part one:
+
+00:04:00.340 --> 00:04:01.298
+what comes in.
+
+00:04:01.338 --> 00:04:03.994
+Every token stands at the side by which it came.
+
+00:04:04.534 --> 00:04:05.225
+Part two:
+
+00:04:05.265 --> 00:04:08.294
+high and low. Now you see what every cell has made of it.
+
+00:04:08.634 --> 00:04:11.147
+Tap a cell, and the words say what it does.
+
+00:04:11.187 --> 00:04:14.431
+Press how it works, and you see it large, in three parts.
+
+00:04:14.471 --> 00:04:18.705
+Roll the wheel back, or pinch with two fingers, and you see the whole sheet.
+
+00:04:19.645 --> 00:04:20.513
+And the map?
+
+00:04:20.553 --> 00:04:24.450
+The light of one shake stands only on the white squares of a chessboard.
+
+00:04:24.490 --> 00:04:26.721
+One step later, only on the black ones.
+
+00:04:26.761 --> 00:04:28.740
+Drawn like that, it would flicker.
+
+00:04:29.080 --> 00:04:31.341
+So the map holds the picture still.
+
+00:04:31.381 --> 00:04:34.765
+A cell that lights up keeps its colour for a few steps.
+
+00:04:34.805 --> 00:04:38.414
+Then it shows what came in the meantime. A small dot means:
+
+00:04:38.454 --> 00:04:40.210
+as many pluses as minuses.
+
+00:04:40.550 --> 00:04:41.702
+My eyes say thank you!
+
+00:04:42.442 --> 00:04:43.934
+Now something lovely.
+
+00:04:43.974 --> 00:04:47.056
+Let two things change places, and then once more.
+
+00:04:47.096 --> 00:04:50.688
+Everything is as before. So the same rule also leads back.
+
+00:04:51.128 --> 00:04:53.048
+On this map, nothing can leave.
+
+00:04:53.088 --> 00:04:55.909
+What goes out on one side comes in on the other.
+
+00:04:55.949 --> 00:04:59.194
+One shake, and after three hundred steps, it is a storm.
+
+00:04:59.734 --> 00:05:01.189
+Now we press run back.
+
+00:05:01.229 --> 00:05:04.072
+Every token turns round, and finds its way home.
+
+00:05:06.312 --> 00:05:08.444
+And at step zero, all is dark again.
+
+00:05:08.684 --> 00:05:09.767
+It didn't forget a thing!
+
+00:05:10.507 --> 00:05:14.031
+What else can this rule do? A row of charges is a mirror.
+
+00:05:14.071 --> 00:05:18.613
+The light comes back as if a second lamp stood behind it, just as far away.
+
+00:05:19.253 --> 00:05:20.507
+Take one charge out.
+
+00:05:20.547 --> 00:05:23.940
+Light goes through the gap, and behind it, it spreads out anew.
+
+00:05:24.680 --> 00:05:25.536
+And five of us?
+
+00:05:25.776 --> 00:05:27.496
+Five are enough for trouble.
+
+00:05:27.536 --> 00:05:31.068
+They throw the light to and fro, until the whole sheet is full.
+
+00:05:31.108 --> 00:05:34.019
+And it stays full, because light here is never dim.
+
+00:05:34.859 --> 00:05:36.172
+And now a large map.
+
+00:05:36.212 --> 00:05:38.876
+This is a maze, and all its walls are charges.
+
+00:05:38.916 --> 00:05:41.892
+One shake, up here. Who will be reached, down there?
+
+00:05:42.232 --> 00:05:44.818
+The light runs into all the corridors at once.
+
+00:05:48.058 --> 00:05:50.726
+After four hundred and four steps, it is there.
+
+00:05:50.766 --> 00:05:53.026
+And no way through the maze is shorter.
+
+00:05:53.066 --> 00:05:54.508
+Nobody searched for it.
+
+00:05:54.548 --> 00:05:57.420
+The light that came first came by the shortest way.
+
+00:05:58.260 --> 00:06:00.112
+So what kind of thing is this?
+
+00:06:00.152 --> 00:06:02.214
+It is called a cellular automaton:
+
+00:06:02.254 --> 00:06:05.734
+a sheet of cells. Each one looks only at its four neighbours.
+
+00:06:05.774 --> 00:06:08.677
+And all take their step at once, by the same rule.
+
+00:06:09.017 --> 00:06:11.205
+And it has only whole numbers in it.
+
+00:06:11.245 --> 00:06:13.115
+Plus one, minus one, and zero.
+
+00:06:13.155 --> 00:06:15.820
+And the height of a charge is simply counted.
+
+00:06:15.860 --> 00:06:17.412
+Nothing is ever rounded.
+
+00:06:18.152 --> 00:06:20.726
+And once more, honestly, what it is not.
+
+00:06:20.766 --> 00:06:24.135
+Real light fades with distance. This light never does.
+
+00:06:24.175 --> 00:06:27.886
+Real light runs out as a circle, and this light as a square.
+
+00:06:27.926 --> 00:06:30.159
+Real light adds up where it meets.
+
+00:06:30.199 --> 00:06:32.205
+Here, two alike melt into one.
+
+00:06:32.545 --> 00:06:33.772
+And nothing pulls.
+
+00:06:33.812 --> 00:06:37.044
+Our charges wait for light, and never leave their place.
+
+00:06:37.084 --> 00:06:41.267
+Another world of the game, called Charges, has charges that pull and move.
+
+00:06:41.507 --> 00:06:42.330
+Those show-offs!
+
+00:06:43.370 --> 00:06:46.097
+So, the highest and the lowest change places.
+
+00:06:46.137 --> 00:06:48.485
+And far away, somebody begins to move.
+
+00:06:48.825 --> 00:06:52.472
+Open the map called Your own, put a few charges on it, and tap one.
+
+00:06:52.712 --> 00:06:53.596
+But be gentle!
+
+00:06:53.836 --> 00:06:54.526
+Bye bye!
+
