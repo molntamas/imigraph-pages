@@ -1,0 +1,818 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.330
+Here is a little cell. It can be alive, or dead.
+
+00:00:03.370 --> 00:00:04.663
+Right now, it is dead.
+
+00:00:05.103 --> 00:00:08.451
+We toss a coin for it. Heads is alive, tails is dead.
+
+00:00:08.491 --> 00:00:12.242
+So we find it alive half the time. And if we toss once more?
+
+00:00:12.282 --> 00:00:14.367
+Still half the time. Of course.
+
+00:00:14.907 --> 00:00:17.447
+Now a quantum cell. No coin. It splits:
+
+00:00:17.487 --> 00:00:19.741
+it becomes dead and alive at once.
+
+00:00:19.781 --> 00:00:22.609
+We look, and we find it alive half the time.
+
+00:00:22.649 --> 00:00:24.329
+Just like with the coin.
+
+00:00:24.869 --> 00:00:28.567
+But now we let it split a second time, before we look. Dead.
+
+00:00:28.607 --> 00:00:30.945
+Dead. Dead again. Every single time!
+
+00:00:31.285 --> 00:00:33.413
+Wait. Twice as much luck, and the luck is gone?
+
+00:00:33.653 --> 00:00:34.039
+Yes!
+
+00:00:34.079 --> 00:00:35.232
+And when you know why,
+
+00:00:35.272 --> 00:00:38.302
+you know what makes a quantum world different from a game of dice.
+
+00:00:39.442 --> 00:00:41.595
+Hello! I am Onigiri, the rice ball.
+
+00:00:41.635 --> 00:00:43.895
+And this film is about quantum cells.
+
+00:00:44.135 --> 00:00:45.683
+And I'm a cell! I'm alive. I think.
+
+00:00:45.923 --> 00:00:47.881
+You don't need to know any physics.
+
+00:00:47.921 --> 00:00:49.586
+Only adding, and multiplying.
+
+00:00:49.626 --> 00:00:51.877
+And you can jump to any chapter you like.
+
+00:00:52.917 --> 00:00:55.489
+Our world is a line of cells, side by side.
+
+00:00:55.529 --> 00:00:59.646
+Each one is alive, that's a bright square, or dead, that's an empty one.
+
+00:00:59.686 --> 00:01:01.245
+Each has two neighbours:
+
+00:01:01.285 --> 00:01:03.590
+one at the left, and one at the right.
+
+00:01:03.630 --> 00:01:06.575
+And beyond both ends everything is dead, for ever.
+
+00:01:06.815 --> 00:01:07.937
+That sounds a bit sad.
+
+00:01:08.177 --> 00:01:09.843
+It's just very quiet there.
+
+00:01:09.883 --> 00:01:12.426
+Such a world is called a cellular automaton.
+
+00:01:12.466 --> 00:01:15.321
+Perhaps you know the famous one, the Game of Life.
+
+00:01:15.361 --> 00:01:18.266
+There the cells lie on a sheet, and here on a line.
+
+00:01:18.306 --> 00:01:21.005
+They look at their neighbours, and they change.
+
+00:01:21.045 --> 00:01:22.659
+Nothing else ever happens.
+
+00:01:23.699 --> 00:01:26.210
+The rule has two halves. The first half is:
+
+00:01:26.250 --> 00:01:28.813
+count. The cell looks at its two neighbours.
+
+00:01:28.853 --> 00:01:31.104
+How many are alive? None, one, or two.
+
+00:01:31.544 --> 00:01:34.440
+In our example, the right number is exactly one.
+
+00:01:34.480 --> 00:01:37.051
+With one live neighbour, the cell changes.
+
+00:01:37.091 --> 00:01:39.172
+With none, or with two, it rests.
+
+00:01:39.412 --> 00:01:41.661
+And if I'm alive myself? Does that count, too?
+
+00:01:41.901 --> 00:01:43.933
+No, only your neighbours count.
+
+00:01:43.973 --> 00:01:46.734
+Physicists call such rules Goldilocks rules,
+
+00:01:46.774 --> 00:01:49.703
+after the girl in the house of the three bears.
+
+00:01:49.743 --> 00:01:52.168
+Not too few, not too many. Just right.
+
+00:01:52.508 --> 00:01:54.002
+And the cells take turns.
+
+00:01:54.042 --> 00:01:56.922
+While a cell has its turn, its neighbours hold still.
+
+00:01:56.962 --> 00:01:58.457
+So it can count in peace.
+
+00:01:59.497 --> 00:02:01.224
+The second half of the rule is:
+
+00:02:01.264 --> 00:02:04.043
+change. But what does that mean? Here you can choose.
+
+00:02:04.083 --> 00:02:05.476
+There are three buttons.
+
+00:02:05.816 --> 00:02:08.982
+Flip. Dead becomes alive, and alive becomes dead.
+
+00:02:09.022 --> 00:02:11.022
+That's an ordinary automaton.
+
+00:02:11.462 --> 00:02:12.867
+Toss. A coin decides.
+
+00:02:12.907 --> 00:02:15.543
+Afterwards the cell is dead, or it is alive.
+
+00:02:15.583 --> 00:02:17.202
+We only don't know which.
+
+00:02:17.642 --> 00:02:20.277
+And split. The cell becomes dead and alive.
+
+00:02:20.317 --> 00:02:22.461
+Not one of the two. Both, at once.
+
+00:02:22.701 --> 00:02:23.995
+Both? What does that feel like?
+
+00:02:24.235 --> 00:02:25.472
+Nobody can tell you.
+
+00:02:25.512 --> 00:02:28.468
+But we can write it down, and we can calculate with it.
+
+00:02:28.508 --> 00:02:29.892
+That's what comes next.
+
+00:02:30.932 --> 00:02:33.950
+When one cell is both, then the whole line is both.
+
+00:02:33.990 --> 00:02:36.632
+So we make a list. Every entry is a pattern:
+
+00:02:36.672 --> 00:02:39.637
+it says for each cell whether it is alive or dead.
+
+00:02:40.076 --> 00:02:42.746
+An ordinary world is always in one pattern.
+
+00:02:42.786 --> 00:02:46.892
+A quantum world is in all the patterns of its list, at the same time.
+
+00:02:47.332 --> 00:02:49.604
+And beside every pattern stands a number.
+
+00:02:49.644 --> 00:02:52.013
+It says how strongly this pattern is there.
+
+00:02:52.053 --> 00:02:55.701
+And this little number is the most important thing in the whole film.
+
+00:02:56.741 --> 00:02:59.213
+Think of the number as the side of a square.
+
+00:02:59.253 --> 00:03:01.624
+Then the area of the square is the chance.
+
+00:03:01.664 --> 00:03:04.587
+It says how often we find this pattern, when we look.
+
+00:03:05.027 --> 00:03:07.203
+Side one, area one. That means:
+
+00:03:07.243 --> 00:03:10.017
+always. But what if the chance is a half?
+
+00:03:10.057 --> 00:03:13.012
+Then the side is about zero point seven one.
+
+00:03:13.052 --> 00:03:16.605
+Because zero point seven one, times itself, is a half.
+
+00:03:17.045 --> 00:03:20.563
+So when a cell splits, each part gets zero point seven one.
+
+00:03:20.603 --> 00:03:22.589
+Two squares, a half and a half.
+
+00:03:22.629 --> 00:03:24.724
+And together, they are one again.
+
+00:03:24.964 --> 00:03:26.673
+So the number isn't the chance.
+
+00:03:26.713 --> 00:03:28.754
+I have to multiply it by itself first.
+
+00:03:28.993 --> 00:03:32.734
+Exactly. And now comes the trick. A number can also be minus.
+
+00:03:32.774 --> 00:03:35.893
+Minus one half, times itself, is plus one quarter.
+
+00:03:35.933 --> 00:03:39.222
+So when you look, you can't tell a minus from a plus.
+
+00:03:40.262 --> 00:03:43.689
+And where does a minus come from? From one single place.
+
+00:03:43.729 --> 00:03:47.380
+A dead cell splits into dead and alive, and both get a plus.
+
+00:03:47.420 --> 00:03:51.574
+A living cell splits into dead, with a plus, and alive, with a minus.
+
+00:03:52.014 --> 00:03:55.563
+And that is the whole difference between a quantum cell and a coin.
+
+00:03:55.603 --> 00:03:56.596
+One minus sign.
+
+00:03:56.836 --> 00:03:59.637
+One tiny line? And that makes everything so strange?
+
+00:03:59.877 --> 00:04:00.694
+Just watch.
+
+00:04:01.734 --> 00:04:05.392
+Back to our riddle. The cell is dead, with the number one.
+
+00:04:05.432 --> 00:04:06.317
+It splits:
+
+00:04:06.357 --> 00:04:10.130
+dead, zero point seven one. And alive, zero point seven one.
+
+00:04:10.570 --> 00:04:13.885
+Now both of them split again. Two ways lead to alive.
+
+00:04:13.925 --> 00:04:16.443
+The way from dead brings plus one half.
+
+00:04:16.483 --> 00:04:19.116
+The way from alive brings minus one half.
+
+00:04:19.156 --> 00:04:21.845
+Together that makes zero. Nothing is left!
+
+00:04:22.285 --> 00:04:25.794
+And two ways lead to dead. Plus one half, and plus one half.
+
+00:04:25.834 --> 00:04:28.751
+That makes one. So the cell is dead, for certain.
+
+00:04:28.991 --> 00:04:30.497
+The two ways took each other away!
+
+00:04:30.737 --> 00:04:33.626
+They did. With the coin, the ways are the same.
+
+00:04:33.666 --> 00:04:35.395
+But a chance has no minus.
+
+00:04:35.435 --> 00:04:38.324
+One quarter and one quarter always make a half.
+
+00:04:38.764 --> 00:04:42.977
+When ways help each other, or cancel, physicists call it interference.
+
+00:04:43.017 --> 00:04:46.055
+Ripples on a pond do it, too. And did you notice?
+
+00:04:46.095 --> 00:04:48.910
+Splitting twice brought us back to the start.
+
+00:04:48.950 --> 00:04:52.715
+So this world can also run backwards. As long as nobody looks.
+
+00:04:53.755 --> 00:04:57.100
+Now the whole line. Only the cell in the middle is alive.
+
+00:04:57.140 --> 00:04:59.625
+That is one pattern, with the number one.
+
+00:04:59.665 --> 00:05:02.203
+Let's play it by hand, one cell at a time.
+
+00:05:02.643 --> 00:05:03.967
+Turn one, cell two.
+
+00:05:04.007 --> 00:05:07.403
+Its left neighbour is dead, its right neighbour is alive.
+
+00:05:07.443 --> 00:05:08.767
+That's exactly one.
+
+00:05:08.807 --> 00:05:12.967
+So it splits, and we have two patterns, each with zero point seven one.
+
+00:05:13.407 --> 00:05:14.814
+Turn two, cell four.
+
+00:05:14.854 --> 00:05:17.654
+It has its turn in every pattern of the list.
+
+00:05:17.694 --> 00:05:20.715
+It counts one both times, so both patterns split.
+
+00:05:20.755 --> 00:05:23.387
+Now there are four, and each has one half.
+
+00:05:23.827 --> 00:05:25.175
+Turn three, cell one.
+
+00:05:25.215 --> 00:05:28.465
+In two patterns its neighbour is dead, and there it rests.
+
+00:05:28.505 --> 00:05:31.909
+In the other two its neighbour is alive, and there it splits.
+
+00:05:32.149 --> 00:05:34.101
+So it rests and splits at the same time?
+
+00:05:34.341 --> 00:05:37.002
+Yes, each in its own pattern. That makes six.
+
+00:05:37.042 --> 00:05:39.491
+And turn four, in the middle, makes nine.
+
+00:05:39.531 --> 00:05:44.258
+Three of them have a minus, because here a living cell was split for the first time.
+
+00:05:45.298 --> 00:05:48.698
+Two turns later it happens. Look at these two patterns.
+
+00:05:48.738 --> 00:05:51.461
+They are alike, only cell two is different.
+
+00:05:51.501 --> 00:05:55.069
+One has minus one quarter, the other has plus one quarter.
+
+00:05:55.109 --> 00:05:57.268
+And now cell two splits, in both.
+
+00:05:57.808 --> 00:06:01.728
+Into the upper pattern come a minus and a plus, of the same size.
+
+00:06:01.768 --> 00:06:04.852
+Gone! Into the lower pattern come two times minus.
+
+00:06:04.892 --> 00:06:06.190
+So that one grows.
+
+00:06:06.430 --> 00:06:08.307
+So what the one loses, the other one gets.
+
+00:06:08.547 --> 00:06:09.124
+Right.
+
+00:06:09.164 --> 00:06:12.516
+Cancelling in one place always makes another place stronger.
+
+00:06:12.556 --> 00:06:15.291
+All the squares together are always exactly one.
+
+00:06:16.331 --> 00:06:19.739
+Now let's open the game. The first screen is the map.
+
+00:06:19.779 --> 00:06:23.830
+Here the line is longer, fifty one cells, and only one is alive.
+
+00:06:23.870 --> 00:06:26.635
+Every row is one step, and time goes down.
+
+00:06:27.075 --> 00:06:29.697
+In one step, every second cell has its turn.
+
+00:06:29.737 --> 00:06:32.837
+In the next step, the others. So it goes much faster.
+
+00:06:33.277 --> 00:06:37.293
+After seven steps, the list already has a hundred and twelve patterns.
+
+00:06:37.333 --> 00:06:40.496
+Nobody can draw that. So the game asks for every cell:
+
+00:06:40.536 --> 00:06:42.577
+how often would I find you alive?
+
+00:06:42.617 --> 00:06:44.445
+The brighter, the more often.
+
+00:06:44.885 --> 00:06:46.379
+It looks like a mountain in the night!
+
+00:06:47.419 --> 00:06:49.388
+And now press the three buttons.
+
+00:06:49.428 --> 00:06:52.719
+It's the same line and the same step, only in three ways.
+
+00:06:53.159 --> 00:06:56.383
+Flip. Everything is alive or dead. There is nothing to guess.
+
+00:06:56.823 --> 00:06:57.424
+Toss.
+
+00:06:57.464 --> 00:07:01.791
+With the coin, life only creeps outward, like a drop of ink in water.
+
+00:07:01.831 --> 00:07:04.994
+To get twice as far, it needs four times as long.
+
+00:07:05.434 --> 00:07:08.179
+And split. Now it runs outward like a wave.
+
+00:07:08.219 --> 00:07:12.045
+After twenty four steps, it is twice as wide as with the coin.
+
+00:07:12.285 --> 00:07:13.847
+But you said they take the same ways!
+
+00:07:14.087 --> 00:07:14.787
+They do.
+
+00:07:14.827 --> 00:07:18.383
+But near the middle, many ways meet, with plus and with minus,
+
+00:07:18.423 --> 00:07:21.714
+and take each other away. What is left is mostly far out.
+
+00:07:21.754 --> 00:07:23.723
+All of that from one minus sign.
+
+00:07:24.763 --> 00:07:25.696
+Next button:
+
+00:07:25.736 --> 00:07:29.374
+Look at all. It asks every cell at once. And what do you find?
+
+00:07:29.414 --> 00:07:32.024
+Never a mixture. Always one single pattern.
+
+00:07:32.464 --> 00:07:35.779
+Which one, that is chance. But the squares say how often.
+
+00:07:35.819 --> 00:07:40.039
+All the other patterns are gone, and the line goes on from this one alone.
+
+00:07:40.079 --> 00:07:43.182
+Press back, look again, and you may find another one.
+
+00:07:43.422 --> 00:07:44.731
+And what if I look all the time?
+
+00:07:44.971 --> 00:07:46.963
+Then the quantum part is gone!
+
+00:07:47.003 --> 00:07:50.292
+After each look, only one pattern is left. It splits.
+
+00:07:50.332 --> 00:07:53.960
+But before two of its ways can meet, you have looked again.
+
+00:07:54.000 --> 00:07:55.823
+So nothing can ever cancel.
+
+00:07:55.863 --> 00:07:59.547
+A quantum cell that is always watched is a cell with a coin.
+
+00:07:59.587 --> 00:08:00.337
+Exactly.
+
+00:08:01.377 --> 00:08:04.204
+You can also tap one cell, and ask only this one.
+
+00:08:04.244 --> 00:08:05.924
+Then something odd happens.
+
+00:08:05.964 --> 00:08:08.998
+We play twelve steps, and ask the cell in the middle.
+
+00:08:09.038 --> 00:08:10.666
+One time in four, it says:
+
+00:08:10.706 --> 00:08:11.239
+dead.
+
+00:08:11.679 --> 00:08:14.245
+Now look at cell twenty, six places away.
+
+00:08:14.285 --> 00:08:18.402
+Before, we would have found it alive in sixty two of a hundred looks.
+
+00:08:18.442 --> 00:08:20.121
+Now it's only thirty two.
+
+00:08:20.361 --> 00:08:21.968
+Did the middle one call it on the phone?
+
+00:08:22.208 --> 00:08:24.462
+No, nothing ran from one to the other.
+
+00:08:24.502 --> 00:08:27.016
+The patterns with a living middle are gone,
+
+00:08:27.056 --> 00:08:29.987
+and they took their share of cell twenty with them.
+
+00:08:30.027 --> 00:08:32.490
+You can't send a message that way, either.
+
+00:08:32.530 --> 00:08:34.314
+Nobody can choose the answer.
+
+00:08:34.754 --> 00:08:37.509
+Such cells are tied together. Physicists say:
+
+00:08:37.549 --> 00:08:40.632
+entangled. The button Tied shows it for every cell.
+
+00:08:40.672 --> 00:08:43.591
+The brighter, the more it is tied to the others.
+
+00:08:44.631 --> 00:08:46.922
+The third screen takes it all apart.
+
+00:08:46.962 --> 00:08:49.475
+CA shows a single turn, on a small line.
+
+00:08:49.515 --> 00:08:51.639
+On the left is every pattern now.
+
+00:08:51.679 --> 00:08:54.358
+On the right, every pattern after the turn.
+
+00:08:54.398 --> 00:08:57.077
+And the yellow frame says whose turn it is.
+
+00:08:57.517 --> 00:09:00.998
+The bars are the numbers. Filled, to the right, is plus.
+
+00:09:01.038 --> 00:09:04.064
+Hollow, to the left, is minus. And a cross says:
+
+00:09:04.104 --> 00:09:07.016
+here plus and minus met, and nothing was left.
+
+00:09:07.456 --> 00:09:10.452
+One pattern is marked, and its ways are drawn strong.
+
+00:09:10.492 --> 00:09:12.715
+Tap another one, and you see its ways.
+
+00:09:13.755 --> 00:09:15.475
+And then there is All ways.
+
+00:09:15.515 --> 00:09:18.409
+Every pattern has a column, every turn has a row.
+
+00:09:18.449 --> 00:09:22.088
+The bigger the dot, the more often you would find that pattern.
+
+00:09:22.128 --> 00:09:25.395
+So you can follow every way, from the top to the bottom.
+
+00:09:25.835 --> 00:09:27.662
+Where a cell splits, a way parts.
+
+00:09:27.702 --> 00:09:29.816
+Where ways meet, the numbers are added.
+
+00:09:29.856 --> 00:09:31.634
+And there are our crosses again.
+
+00:09:32.074 --> 00:09:34.652
+Now press toss. It's the same web of ways.
+
+00:09:34.692 --> 00:09:37.870
+But there isn't a single cross. Chances never cancel.
+
+00:09:38.910 --> 00:09:42.614
+In the panel of the maps are four more worlds. Two live cells:
+
+00:09:42.654 --> 00:09:44.596
+for five steps, each is alone.
+
+00:09:44.636 --> 00:09:48.780
+Then they meet, and the list grows to more than ten thousand patterns.
+
+00:09:49.220 --> 00:09:51.780
+One or two neighbours has two right numbers.
+
+00:09:51.820 --> 00:09:54.796
+After some twenty steps, the picture is nearly even.
+
+00:09:55.236 --> 00:09:57.931
+No live neighbour has the right number zero.
+
+00:09:57.971 --> 00:10:00.611
+So two live cells never stand side by side.
+
+00:10:00.651 --> 00:10:03.018
+And everything begins to move at once.
+
+00:10:03.458 --> 00:10:06.603
+And Like a row of atoms is the same rule with flip.
+
+00:10:06.643 --> 00:10:10.682
+It beats like a heart, over and over, and every beat has six steps.
+
+00:10:11.822 --> 00:10:13.712
+And who thinks of such things?
+
+00:10:13.752 --> 00:10:18.324
+In nineteen eighty one, Richard Feynman gave a talk about physics and computers.
+
+00:10:18.364 --> 00:10:22.721
+He had a Nobel Prize, he played the bongo drums, and he loved a good riddle.
+
+00:10:23.161 --> 00:10:23.951
+He asked:
+
+00:10:23.991 --> 00:10:26.938
+can an ordinary computer imitate quantum nature?
+
+00:10:26.978 --> 00:10:30.590
+And he saw that it gets far too much to do. So his idea was:
+
+00:10:30.630 --> 00:10:33.135
+build a computer that is quantum itself.
+
+00:10:33.175 --> 00:10:35.680
+Because nature isn't classical, he said.
+
+00:10:35.720 --> 00:10:37.505
+And he even swore a little.
+
+00:10:37.945 --> 00:10:39.988
+Seven years later, in Vienna,
+
+00:10:40.028 --> 00:10:44.093
+Gerhard Grössing and Anton Zeilinger gave our subject its name:
+
+00:10:44.133 --> 00:10:45.996
+quantum cellular automata.
+
+00:10:46.036 --> 00:10:49.507
+In twenty twenty two, Zeilinger shared a Nobel Prize,
+
+00:10:49.547 --> 00:10:52.065
+for experiments with entangled light.
+
+00:10:52.505 --> 00:10:57.302
+And the Goldilocks rules that we play here come from Logan Hillberry, Lincoln Carr,
+
+00:10:57.342 --> 00:11:00.129
+and their team. That was in twenty twenty one.
+
+00:11:01.169 --> 00:11:02.695
+Why is it so much to do?
+
+00:11:02.735 --> 00:11:05.879
+Because every cell more doubles the number of patterns.
+
+00:11:05.919 --> 00:11:08.176
+With five cells, there are thirty two.
+
+00:11:08.216 --> 00:11:10.786
+With fifteen, more than thirty two thousand.
+
+00:11:10.826 --> 00:11:13.866
+And with fifty, more than a thousand million million.
+
+00:11:14.106 --> 00:11:15.808
+But our line has fifty one cells!
+
+00:11:16.048 --> 00:11:18.140
+Well spotted! That is a lucky case.
+
+00:11:18.180 --> 00:11:22.819
+From one live cell, this rule only makes patterns with a single block of live cells.
+
+00:11:22.859 --> 00:11:26.770
+And there are only one thousand three hundred and twenty six of those.
+
+00:11:27.210 --> 00:11:29.295
+A quantum machine needs no list.
+
+00:11:29.335 --> 00:11:31.476
+It simply is in all the patterns.
+
+00:11:31.516 --> 00:11:35.949
+In twenty twenty two, the rule of our first map ran on a quantum computer,
+
+00:11:35.989 --> 00:11:37.962
+with up to twenty three cells.
+
+00:11:38.002 --> 00:11:42.659
+And in twenty twenty six, a row of up to thirty five atoms played another one:
+
+00:11:42.699 --> 00:11:45.511
+an atom that is up keeps its neighbours down.
+
+00:11:46.651 --> 00:11:49.171
+So let's be honest about our small world.
+
+00:11:49.211 --> 00:11:52.167
+Nothing quantum comes out of ordinary cells here.
+
+00:11:52.207 --> 00:11:55.217
+The minus sign, and that the square is the chance:
+
+00:11:55.257 --> 00:11:59.521
+we put them in ourselves, because that is how quantum physics calculates.
+
+00:11:59.961 --> 00:12:02.153
+And your phone is no quantum machine.
+
+00:12:02.193 --> 00:12:04.645
+It works out all the patterns, one by one.
+
+00:12:04.685 --> 00:12:06.566
+That's why the lines are short.
+
+00:12:07.006 --> 00:12:10.696
+And is the cell really dead and alive? The numbers don't say.
+
+00:12:10.736 --> 00:12:12.143
+Some physicists say:
+
+00:12:12.183 --> 00:12:14.258
+yes, both are there. Others say:
+
+00:12:14.298 --> 00:12:16.262
+the list is only what we know.
+
+00:12:16.302 --> 00:12:20.771
+And Gerard 't Hooft, from our other film, thinks of little cogs underneath.
+
+00:12:20.811 --> 00:12:24.445
+But so far, the numbers have been right in every experiment.
+
+00:12:25.585 --> 00:12:29.359
+So now you know the secret. A coin only knows how often.
+
+00:12:29.399 --> 00:12:32.250
+A quantum cell also knows plus and minus.
+
+00:12:32.290 --> 00:12:36.064
+And so, two ways to the same place can be no way at all.
+
+00:12:36.404 --> 00:12:38.387
+Onigiri? Am I alive now, or dead?
+
+00:12:38.727 --> 00:12:39.676
+Well. Let's look!
+
+00:12:41.016 --> 00:12:41.845
+Alive! Phew.
+
+00:12:42.185 --> 00:12:43.955
+Lucky you! And you, out there:
+
+00:12:43.995 --> 00:12:47.124
+open the game, press Split, and then press Toss. Bye bye!
+
+00:12:47.364 --> 00:12:48.771
+Bye! And please, don't look again!
+
