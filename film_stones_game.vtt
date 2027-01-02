@@ -1,0 +1,629 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.158
+A stone on a dark sheet. It is all alone.
+
+00:00:03.198 --> 00:00:06.066
+There is nobody here who could push it, or pull it.
+
+00:00:06.606 --> 00:00:08.334
+And yet, it runs. On and on.
+
+00:00:09.274 --> 00:00:10.303
+Hey! Who's pushing me?
+
+00:00:10.643 --> 00:00:12.486
+You are. You just don't know it yet.
+
+00:00:13.826 --> 00:00:16.084
+Hello! I am Onigiri, the rice ball.
+
+00:00:16.124 --> 00:00:21.016
+And this is Stones, a world where stones are carried on by what they leave behind.
+
+00:00:21.256 --> 00:00:23.552
+And I'm a stone. I leave things lying around.
+
+00:00:23.792 --> 00:00:25.366
+You don't need any physics.
+
+00:00:25.406 --> 00:00:29.132
+Just four small rules, and you could play them with a handful of coins.
+
+00:00:30.072 --> 00:00:33.407
+But first, what it is not. It is a toy, made for fun.
+
+00:00:33.447 --> 00:00:38.212
+Real gravity does not work like this, and the pull in here was put in by hand.
+
+00:00:38.252 --> 00:00:41.015
+A stone has one speed, and four directions.
+
+00:00:41.055 --> 00:00:43.703
+Round a star, there is only one distance.
+
+00:00:43.743 --> 00:00:45.705
+And the rule cannot run back.
+
+00:00:46.045 --> 00:00:46.994
+That's a long list!
+
+00:00:47.234 --> 00:00:50.329
+It is. And still, four small rules make a lot happen.
+
+00:00:50.369 --> 00:00:51.392
+Let's see how.
+
+00:00:52.332 --> 00:00:53.946
+The sheet is made of cells.
+
+00:00:53.986 --> 00:00:56.603
+And in every cell lie tokens, like small coins.
+
+00:00:56.643 --> 00:00:58.057
+Most of them are plain.
+
+00:00:58.097 --> 00:01:00.764
+They are everywhere, so we don't even draw them.
+
+00:01:01.104 --> 00:01:03.909
+When a stone touches plain tokens, they get hot.
+
+00:01:03.949 --> 00:01:07.386
+Later, they turn cool. And much later, they are plain again.
+
+00:01:07.826 --> 00:01:10.640
+Keep just one thing in mind. Hot tokens push.
+
+00:01:10.680 --> 00:01:12.151
+And cool tokens pull.
+
+00:01:12.491 --> 00:01:14.222
+Hot pushes, cool pulls. Got it!
+
+00:01:15.062 --> 00:01:15.893
+Rule one:
+
+00:01:15.933 --> 00:01:16.532
+deal.
+
+00:01:16.572 --> 00:01:20.947
+In every turn, each cell deals out its tokens, one by one, like cards.
+
+00:01:20.987 --> 00:01:24.723
+One to itself. One to the right. One down. One to the left.
+
+00:01:24.763 --> 00:01:27.512
+One up. And then again from the beginning.
+
+00:01:28.052 --> 00:01:29.030
+We had seven.
+
+00:01:29.070 --> 00:01:33.210
+So two stay here, two go right, and one goes down, one left, and one up.
+
+00:01:33.250 --> 00:01:36.318
+In the next turn, the cell goes on where it stopped:
+
+00:01:36.358 --> 00:01:37.175
+with down.
+
+00:01:37.515 --> 00:01:38.345
+And no dice?
+
+00:01:38.585 --> 00:01:39.269
+No dice.
+
+00:01:39.309 --> 00:01:42.424
+It looks like chance, but each cell just deals in turn.
+
+00:01:43.364 --> 00:01:44.183
+Rule two:
+
+00:01:44.223 --> 00:01:47.504
+cool. Every cell counts the hot tokens that come in.
+
+00:01:47.544 --> 00:01:50.825
+And in our small example, each sixth one turns cool.
+
+00:01:51.265 --> 00:01:54.574
+On most of the large maps, it is only each eightieth.
+
+00:01:54.614 --> 00:01:57.696
+So a token stays hot for a while, and wanders on.
+
+00:01:58.136 --> 00:01:59.920
+The cool ones are counted too.
+
+00:01:59.960 --> 00:02:03.518
+And after many, many more, one of them fades, and is plain again.
+
+00:02:04.458 --> 00:02:05.311
+Rule three:
+
+00:02:05.351 --> 00:02:08.097
+vote. The stone looks at what has just come in.
+
+00:02:08.137 --> 00:02:09.726
+Every token has one vote.
+
+00:02:10.066 --> 00:02:11.834
+From the left come three hot ones.
+
+00:02:11.874 --> 00:02:13.732
+They push the stone away from there.
+
+00:02:13.772 --> 00:02:15.630
+So that's three votes for the right.
+
+00:02:15.970 --> 00:02:18.791
+From the right comes a hot one. It pushes back.
+
+00:02:18.831 --> 00:02:22.353
+And a cool one. It pulls the stone to the side it came from.
+
+00:02:22.393 --> 00:02:23.972
+So these two cancel out.
+
+00:02:24.412 --> 00:02:26.691
+Together, that makes three votes for the right.
+
+00:02:27.631 --> 00:02:28.441
+Rule four:
+
+00:02:28.481 --> 00:02:32.051
+step. Here, two votes are enough, and the stone goes one cell.
+
+00:02:32.091 --> 00:02:33.962
+Never more than one in a turn.
+
+00:02:34.002 --> 00:02:37.201
+The vote that is left over, it keeps for the next time.
+
+00:02:37.541 --> 00:02:40.285
+Then it touches ten plain tokens in its new cell.
+
+00:02:40.325 --> 00:02:41.651
+And now they are hot.
+
+00:02:41.991 --> 00:02:43.090
+And then? All over again?
+
+00:02:43.330 --> 00:02:46.922
+All over again. Deal, cool, vote, step. That's the whole rule.
+
+00:02:48.262 --> 00:02:50.939
+Now, the riddle. Why do you run, all by yourself?
+
+00:02:51.179 --> 00:02:54.706
+As long as you rest, your hot tokens lie round you on all sides.
+
+00:02:54.746 --> 00:02:57.406
+They push from everywhere, and nothing happens.
+
+00:02:57.846 --> 00:03:00.710
+But now we move you, just once, by two cells.
+
+00:03:00.750 --> 00:03:04.524
+And most of your hot tokens lie behind you. They push you on.
+
+00:03:04.564 --> 00:03:08.338
+You step, and touch new ones. And those lie behind you again.
+
+00:03:08.678 --> 00:03:10.255
+I'm running away from my own mess!
+
+00:03:10.695 --> 00:03:12.632
+You are. And we tried it out.
+
+00:03:12.672 --> 00:03:16.812
+Above, we take all the hot tokens away, and the stone stops at once.
+
+00:03:16.852 --> 00:03:19.862
+Only later, its new ones may set it going again.
+
+00:03:19.902 --> 00:03:23.251
+Below, we take away all the cool ones, and it runs on.
+
+00:03:24.991 --> 00:03:28.180
+How fast is it? One step in every three or four turns.
+
+00:03:28.220 --> 00:03:29.902
+And that's its only speed.
+
+00:03:30.242 --> 00:03:33.199
+A stone that touches fewer tokens stands still.
+
+00:03:33.239 --> 00:03:35.348
+Its push is too weak for a step.
+
+00:03:35.388 --> 00:03:37.722
+And one that touches more is faster.
+
+00:03:37.762 --> 00:03:39.928
+But each kind has just one speed.
+
+00:03:40.268 --> 00:03:41.218
+I'm the one in the middle!
+
+00:03:42.258 --> 00:03:43.565
+Now something new:
+
+00:03:43.605 --> 00:03:44.295
+a star.
+
+00:03:44.335 --> 00:03:48.449
+It is held fast, and it touches ten times as many tokens as a stone.
+
+00:03:48.789 --> 00:03:51.052
+Close to the star, the hot ones win.
+
+00:03:51.092 --> 00:03:54.012
+So up to five cells away, a stone is pushed off.
+
+00:03:54.052 --> 00:03:56.424
+Farther out, most of them have cooled.
+
+00:03:56.464 --> 00:03:59.110
+So from six cells on, a stone is pulled in.
+
+00:03:59.550 --> 00:04:02.464
+And in between, there is a ring where neither wins.
+
+00:04:02.504 --> 00:04:04.226
+That's where the stone goes.
+
+00:04:04.266 --> 00:04:06.921
+And its own hot tokens, behind it, push it on.
+
+00:04:06.961 --> 00:04:08.631
+So it goes round and round.
+
+00:04:09.571 --> 00:04:12.365
+One round takes some hundred and thirty turns.
+
+00:04:12.405 --> 00:04:16.344
+Now we let it go at six cells, at twelve, at twenty, and at thirty.
+
+00:04:17.584 --> 00:04:22.346
+And every time, it comes to the very same ring, five and a half cells from the star.
+
+00:04:22.686 --> 00:04:25.358
+That's pretty. But a planet doesn't do that.
+
+00:04:25.398 --> 00:04:28.342
+A planet can go round near its star, or far away.
+
+00:04:28.382 --> 00:04:30.186
+Our stone has one ring only.
+
+00:04:30.426 --> 00:04:31.553
+It's my favourite ring!
+
+00:04:32.493 --> 00:04:35.126
+And here are two stones, and nobody is held.
+
+00:04:35.166 --> 00:04:38.654
+They go round each other. But look closely. Not on a circle.
+
+00:04:38.694 --> 00:04:39.617
+On a square!
+
+00:04:40.157 --> 00:04:43.315
+That's because the sheet is made of rows and columns,
+
+00:04:43.355 --> 00:04:45.592
+and a stone likes to run along them.
+
+00:04:45.632 --> 00:04:47.706
+Real stars don't care about rows.
+
+00:04:49.246 --> 00:04:51.735
+In the game, you find all this on the map.
+
+00:04:51.775 --> 00:04:53.526
+Hot tokens are pink squares:
+
+00:04:53.566 --> 00:04:56.476
+the larger, the more. Cool ones colour the ground.
+
+00:04:56.516 --> 00:04:58.583
+And the small marks are the trail:
+
+00:04:58.623 --> 00:05:00.638
+the cells where a stone has been.
+
+00:05:00.978 --> 00:05:04.605
+Roll the wheel, or spread two fingers, and you come closer.
+
+00:05:04.645 --> 00:05:07.032
+Now every cell shows its two numbers:
+
+00:05:07.072 --> 00:05:09.627
+the hot ones above, the cool ones below.
+
+00:05:09.667 --> 00:05:13.464
+The thick frame is a stone, and the yellow bars are its votes.
+
+00:05:13.904 --> 00:05:15.168
+And you can build.
+
+00:05:15.208 --> 00:05:19.082
+Press the plus, pick a stone, a star, or a mirror, and tap a cell.
+
+00:05:19.122 --> 00:05:20.822
+The eraser takes one away.
+
+00:05:20.862 --> 00:05:24.247
+Tap the cross, and you can drag a stone to another place.
+
+00:05:25.187 --> 00:05:28.623
+The second screen, CA, shows one turn in its four parts.
+
+00:05:28.863 --> 00:05:30.653
+Deal. Cool. Vote. And step.
+
+00:05:31.093 --> 00:05:32.418
+One cell is framed.
+
+00:05:32.458 --> 00:05:35.913
+Here it is again, drawn large, with its sum, line by line.
+
+00:05:35.953 --> 00:05:38.479
+Tap another cell, and that one is framed.
+
+00:05:38.819 --> 00:05:41.547
+And with the buttons, you choose what to look at:
+
+00:05:41.587 --> 00:05:44.867
+one stone, a stone near a star, two stones, or your own map.
+
+00:05:45.807 --> 00:05:48.732
+Now forty stones. And first, without any push.
+
+00:05:48.772 --> 00:05:52.324
+Here every token turns cool at once, so all of them pull.
+
+00:05:52.664 --> 00:05:53.969
+Too close! Way too close!
+
+00:05:54.309 --> 00:05:56.579
+In the end, all forty stand on four cells.
+
+00:05:56.619 --> 00:05:58.456
+And nothing more will come of it.
+
+00:05:58.496 --> 00:06:00.237
+That's why the push was put in.
+
+00:06:00.777 --> 00:06:03.892
+So, the same start, with the push. They gather, too.
+
+00:06:03.932 --> 00:06:07.102
+First many small heaps, then fewer, and at last, one.
+
+00:06:07.142 --> 00:06:09.332
+But inside a heap, they keep apart.
+
+00:06:09.372 --> 00:06:11.780
+Each of the forty has a cell to itself.
+
+00:06:13.120 --> 00:06:15.518
+There are only four numbers in the rule.
+
+00:06:15.558 --> 00:06:19.017
+How many tokens a stone touches. How many votes make a step.
+
+00:06:19.057 --> 00:06:21.561
+And when a token cools, and when it fades.
+
+00:06:22.001 --> 00:06:24.582
+With these four, the push wins everywhere.
+
+00:06:24.622 --> 00:06:27.913
+Eighty stones move apart, until each one has its place.
+
+00:06:27.953 --> 00:06:30.916
+Then hardly anything moves. We call it a crystal.
+
+00:06:31.456 --> 00:06:33.449
+Now we change one single number:
+
+00:06:33.489 --> 00:06:35.749
+three votes make a step, and not ten.
+
+00:06:35.789 --> 00:06:38.745
+And nobody comes to rest any more. That's a crowd.
+
+00:06:39.285 --> 00:06:43.687
+And with these, stones draw together in clumps, and the clumps race over the sheet.
+
+00:06:43.727 --> 00:06:44.336
+Comets!
+
+00:06:44.676 --> 00:06:48.080
+In the menu, under They are, you can turn one kind into another,
+
+00:06:48.120 --> 00:06:49.507
+in the middle of a run.
+
+00:06:50.647 --> 00:06:53.446
+The third thing you can put down is a mirror.
+
+00:06:53.486 --> 00:06:57.787
+It is held fast too, but it touches only half as many tokens as a stone.
+
+00:06:57.827 --> 00:07:00.959
+Young, hot ones are always round it. And they push.
+
+00:07:01.399 --> 00:07:03.019
+A stone runs straight at it.
+
+00:07:03.059 --> 00:07:05.705
+And three cells before the mirror, it turns back.
+
+00:07:06.145 --> 00:07:08.997
+Another one comes by, just one cell beside a mirror.
+
+00:07:09.037 --> 00:07:10.494
+And it turns the corner.
+
+00:07:11.834 --> 00:07:14.180
+With corners, we can build something.
+
+00:07:14.220 --> 00:07:17.288
+Stone B, up here, wants to go across to the right.
+
+00:07:17.328 --> 00:07:20.562
+Stone K comes up from below, and would block its way.
+
+00:07:20.602 --> 00:07:24.336
+But stone A comes first, and turns K aside. So B gets through.
+
+00:07:24.876 --> 00:07:26.169
+And now without A.
+
+00:07:26.209 --> 00:07:28.945
+K runs up across the way, and B has to stop.
+
+00:07:29.385 --> 00:07:31.861
+So B gets through only if A is there, too.
+
+00:07:31.901 --> 00:07:34.062
+In a computer, that's called an and.
+
+00:07:34.102 --> 00:07:37.626
+We tried twelve different starts, and it was right every time.
+
+00:07:37.966 --> 00:07:38.915
+So I'm a computer?
+
+00:07:39.155 --> 00:07:39.989
+Not quite.
+
+00:07:40.029 --> 00:07:43.156
+After a few corners in a row, a stone loses its way.
+
+00:07:43.196 --> 00:07:46.104
+So nobody has built a whole computer out of you.
+
+00:07:47.044 --> 00:07:49.199
+The third screen also has a graph.
+
+00:07:49.239 --> 00:07:53.972
+It is the same rule, on a very small world, made of nothing but points and links.
+
+00:07:54.012 --> 00:07:57.702
+Eleven little rules take some links away, and put new ones in.
+
+00:07:57.742 --> 00:08:00.939
+And some four hundred of these changes make one turn.
+
+00:08:01.379 --> 00:08:04.496
+Plain shows it just as it is. Only points and lines.
+
+00:08:04.536 --> 00:08:06.837
+Even the numbers are points in a row.
+
+00:08:07.277 --> 00:08:10.235
+Causal shows which change made which other one possible.
+
+00:08:10.675 --> 00:08:13.735
+And the fourth screen shows the eleven rules one by one:
+
+00:08:13.775 --> 00:08:16.334
+what is there before, and what is there after.
+
+00:08:17.274 --> 00:08:20.139
+Can all this run back? Look at this cool token.
+
+00:08:20.179 --> 00:08:23.756
+Maybe it was hot just now, and has turned cool in this turn.
+
+00:08:23.796 --> 00:08:25.948
+Or maybe it was cool all the time.
+
+00:08:25.988 --> 00:08:28.359
+Both ways lead to the very same sheet.
+
+00:08:28.399 --> 00:08:30.661
+So the rule can't know the way back.
+
+00:08:31.101 --> 00:08:32.220
+But there's a button, Back!
+
+00:08:32.460 --> 00:08:33.135
+There is.
+
+00:08:33.175 --> 00:08:36.188
+The game remembers earlier turns, and plays on from there.
+
+00:08:37.128 --> 00:08:40.499
+So what kind of thing is this? It is a cellular automaton:
+
+00:08:40.539 --> 00:08:41.725
+a sheet of cells.
+
+00:08:41.765 --> 00:08:44.923
+Each one looks only at itself and its four neighbours.
+
+00:08:44.963 --> 00:08:47.908
+And all take their turn at once, by the same rule.
+
+00:08:48.248 --> 00:08:49.214
+But I walk around!
+
+00:08:49.454 --> 00:08:52.530
+You do. You're something extra that goes from cell to cell.
+
+00:08:52.570 --> 00:08:54.687
+And there are only whole numbers in it.
+
+00:08:54.727 --> 00:08:56.126
+Nothing is ever rounded.
+
+00:08:57.066 --> 00:08:59.950
+And once more, honestly. Is this gravity? No.
+
+00:08:59.990 --> 00:09:04.135
+Throw a ball into space, and it flies on, at any speed you gave it.
+
+00:09:04.175 --> 00:09:06.485
+A pull changes its motion a little.
+
+00:09:06.525 --> 00:09:08.434
+Here, a pull is just a step.
+
+00:09:08.474 --> 00:09:11.186
+When nobody votes, the stone stands still.
+
+00:09:11.526 --> 00:09:15.393
+So there are no planets in here. But look what we got instead.
+
+00:09:15.433 --> 00:09:16.484
+We only said:
+
+00:09:16.524 --> 00:09:18.954
+young tokens push, and old ones pull.
+
+00:09:18.994 --> 00:09:23.263
+And out came a runner, a ring, heaps, a crystal, a crowd, and comets.
+
+00:09:23.303 --> 00:09:25.388
+Nobody had to write those down.
+
+00:09:25.728 --> 00:09:26.300
+And me!
+
+00:09:27.340 --> 00:09:28.530
+Now it's your turn.
+
+00:09:28.570 --> 00:09:32.414
+Put a star on the sheet, put a few stones round it, and see what they do.
+
+00:09:32.654 --> 00:09:33.849
+And take us home afterwards!
+
+00:09:34.089 --> 00:09:34.780
+Bye bye!
+
