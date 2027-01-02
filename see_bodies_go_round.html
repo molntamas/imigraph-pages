@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lull: see bodies go round with nothing that pulls</title>
+<title>Lull: see bodies go round where time is slow</title>
 <style>
 :root { --paper:#f3f0e8; --panel:#ebe6da; --card:#f8f5ec; --line:#cfc8b8; --ink:#2b2f33; --soft:#5f6468; --dark:#232a31;
   --warn:#8a4b2a; --good:#3f6b3a; --link:#2f5d6b; --amber:#c25a2c; --blue:#2b78a8; color-scheme:light; }
@@ -124,7 +124,7 @@ button:disabled { opacity:.35; cursor:default; }
 </head>
 <body>
 <header>
-  <h1>Lull: see bodies go round with nothing that pulls</h1>
+  <h1>Lull: see bodies go round where time is slow</h1>
   
   <p class="lead">Bodies tire the beads around them, so less happens there. On a flat sheet that alone makes one body go round another.</p>
   <button type="button" id="to-how">How this world works, with pictures</button>
@@ -180,7 +180,7 @@ button:disabled { opacity:.35; cursor:default; }
 <h2>What is gained</h2>
 <div class="box good">
 <ul>
-<li><b>Going round without a pull.</b> No cell knows where the star is. Less happens near it, and that is enough: in the main table 8 of 8 bodies go three times round.</li>
+<li><b>A pull made of slow time.</b> No cell knows where the star is. Less happens near it, and that is enough: in the main table 8 of 8 bodies go three times round.</li>
 <li><b>Two free bodies go round each other</b>, 8 of 8, and nothing is held.</li>
 <li><b>One sees what does it.</b> If nobody tires beads, the body goes straight on. If only the body does, it goes straight on and stays whole. If only the star does, it is torn. It takes both.</li>
 <li><b>A body holds itself together</b> by its own hollow. Nothing else holds it.</li>
@@ -1964,7 +1964,7 @@ button:disabled { opacity:.35; cursor:default; }
     const bars = `<p class="soft">Bars: events of a cell in 1,000 beats, counted here over the last ${number(16384)} or so. They begin far above 0.</p>`;
     if (torn !== null) return { title: "Why did it fall apart?", high: 190, draw, text: `${bars}<p>Every wave gets wider by itself. ${this.held ? "And the part nearer to the star turns sooner than the part farther out, which pulls it apart. " : ""}This body tires no beads, so nothing is rarer around it. <b>What keeps a body together here is its own hollow.</b> (See the scene in which only the body tires beads.)</p>` };
     const text = turns ? `${bars}<p>Think of people who walk arm in arm. If those on the inner side take fewer steps, the row turns.</p>
-      <p>Here a row is a line of cells whose hands stand alike, and a step is an event. On the side of ${one} <b>${number(100 * less, 1)} in 100</b> events are missing, so there the hands are late. The row turns, and the body's way with it. <b>So it goes round, and nothing pulls it.</b></p>`
+      <p>Here a row is a line of cells whose hands stand alike, and a step is an event. On the side of ${one} <b>${number(100 * less, 1)} in 100</b> events are missing, so there the hands are late. The row turns, and the body's way with it. <b>So it goes round: slow time is all the pull there is.</b></p>`
       : `${bars}<p>Think of people who walk arm in arm. If all take the same number of steps, the row goes straight on.</p><p>Here a row is a line of cells whose hands stand alike, and a step is an event. Both halves have as many. <b>So the body goes straight on.</b></p>`;
     return { title: turns ? "Why does it go round?" : "Why does it go straight on?", high: 190, draw, text };
   };
@@ -1973,7 +1973,7 @@ button:disabled { opacity:.35; cursor:default; }
   if (node) module.exports = api; else root.RoundPanels = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
-// The scenes of the page "See bodies go round with nothing that pulls" and their words. Numbers from the tables are filled in by build_page.py
+// The scenes of the page "See bodies go round where time is slow" and their words. Numbers from the tables are filled in by build_page.py
 // ([[..]]); what the page counts itself is said to be so.
 (function (root) {
   "use strict";

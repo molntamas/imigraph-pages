@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lull: see the fall with nothing that pulls</title>
+<title>Lull: see how things fall where time is slow</title>
 <style>
 :root { --paper:#f3f0e8; --panel:#ebe6da; --card:#f8f5ec; --line:#cfc8b8; --ink:#2b2f33; --soft:#5f6468; --dark:#232a31;
   --warn:#8a4b2a; --good:#3f6b3a; --link:#2f5d6b; --amber:#c25a2c; --blue:#2b78a8; color-scheme:light; }
@@ -120,7 +120,7 @@ button:disabled { opacity:.35; cursor:default; }
 </head>
 <body>
 <header>
-  <h1>Lull: see the fall with nothing that pulls</h1>
+  <h1>Lull: see how things fall where time is slow</h1>
   
   <p class="lead">Matter tires the beads that wander, so less happens near it. That alone makes things fall.</p>
   <button type="button" id="to-how">How this world works, with pictures</button>
@@ -174,7 +174,7 @@ button:disabled { opacity:.35; cursor:default; }
 <h2>What is gained</h2>
 <div class="box good">
 <ul>
-<li><b>Falling without a pull.</b> No cell knows where matter is. Near matter less happens, and that is enough: longest chains bend, waves drift.</li>
+<li><b>A pull made of slow time.</b> No cell knows where matter is. Near matter less happens, and that is enough: longest chains bend, waves drift.</li>
 <li><b>Heavy and light fall alike</b>, though nobody told them to: 28.72 ± 0.04, 28.82 ± 0.05 and 28.77 ± 0.04 cells.</li>
 <li><b>Two bodies move towards each other</b>, and the heavier one moves less. One body alone stays.</li>
 <li><b>No dice needed.</b> A small rule in every cell says when it rests, and it falls as well as with dice.</li>
@@ -2506,7 +2506,7 @@ button:disabled { opacity:.35; cursor:default; }
     const more = top - at(0);
     const text = `<p>Many ways lead down to this cell. Each gathers events. The curve says: the most that one can gather, by where the way begins.</p>
       <p>${sideways === null ? "Here no way gathers more than one that begins straight above." : `Straight above: <b>${number(at(0))}</b> events. ${Math.abs(mid)} cells ${w.matter < 0 ? `to the ${mid > 0 ? "right" : "left"}` : mid * out > 0 ? "farther out" : "nearer to matter"}: <b>${number(top)}</b>, ${plural(more, "event", "events")} more.`}</p>
-      <p>${w.matter < 0 ? "Without matter no side is better than the other. Which side wins is the beads' whim, and over many stretches it evens out." : "Going sideways costs a few events. But farther out more happens, so a way that waits there and comes in late gathers more. <b>That is the whole fall: nothing pulls.</b>"}</p>`;
+      <p>${w.matter < 0 ? "Without matter no side is better than the other. Which side wins is the beads' whim, and over many stretches it evens out." : "Going sideways costs a few events. But farther out more happens, so a way that waits there and comes in late gathers more. <b>That is the whole fall, and the whole pull.</b>"}</p>`;
     return { title: "Why does it bend?", high: 168, draw, text };
   }
 
@@ -2541,7 +2541,7 @@ button:disabled { opacity:.35; cursor:default; }
     };
     const turn = gap * body.mass / (2 * Math.PI) * 360, side = less ? "right" : "left", even = turn < 4;
     const text = `<p>The hands of this wave turn only when something happens in their cell. ${w.beat < 2 ? "At the start they all point the same way." : even ? "Both halves have had nearly the same number of events, so the hands still point the same way, and the body stays." : `The ${side} half has had <b>${number(gap)} events fewer</b>, so its hands are behind, by some ${number(turn)} degrees.`}</p>
-      <p>${even ? "If one half had fewer events, its hands would fall behind, and the body would move to that side." : "Neighbours even out their heights over the links. If all hands stand alike, as much goes to the left as to the right. If one side is behind, more goes to that side than comes back. <b>So the body moves to where less has happened</b>, and nothing pulls it."}</p>`;
+      <p>${even ? "If one half had fewer events, its hands would fall behind, and the body would move to that side." : "Neighbours even out their heights over the links. If all hands stand alike, as much goes to the left as to the right. If one side is behind, more goes to that side than comes back. <b>So the body moves to where less has happened.</b> That is all the pull there is."}</p>`;
     return { title: `Why does ${run.look.asked || "it"} move?`, high: 134, draw, text };
   }
 
@@ -2549,7 +2549,7 @@ button:disabled { opacity:.35; cursor:default; }
   if (node) module.exports = api; else root.FallPanels = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
-// The scenes of the page "See the fall with nothing that pulls" and their words. Numbers from the tables are filled in by build_page.py
+// The scenes of the page "See how things fall where time is slow" and their words. Numbers from the tables are filled in by build_page.py
 // ([[..]]); what the page counts itself is said to be so.
 (function (root) {
   "use strict";
